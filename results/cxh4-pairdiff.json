@@ -1,0 +1,221 @@
+{
+ "bead": "mathgraph-cxh.4",
+ "note": "Harvest (mathgraph.harvest, PFR excluded) over the local mathgraph-data/blueprints clones before and after the latex._clean fix. The local clones give 340 pairs, not the pinned 439 (equational_theories is not cloned locally), so this is the diff for the pairs re-harvesting would change; the pinned file itself is unchanged. Its 25 equational_theories pairs that start with a number are real equation numbers and are unaffected.",
+ "pairs_before": 340,
+ "pairs_after": 339,
+ "changed": 29,
+ "dropped": 1,
+ "added": 0,
+ "rows": [
+  {
+   "project": "FLT",
+   "id": "Continuous.restrictedProduct_congrRight",
+   "in_pinned": true,
+   "before": "531 If the MATH and MATH are topological spaces and the MATH are continuous functions, then the restricted product MATH is a continuous function",
+   "after": "If the MATH and MATH are topological spaces and the MATH are continuous functions, then the restricted product MATH is a continuous function"
+  },
+  {
+   "project": "FLT",
+   "id": "ContinuousMulEquiv.restrictedProductUnits",
+   "in_pinned": true,
+   "before": "582 If MATH are a family of topological monoids equipped with open submonoids MATH , then the canonical map MATH is a homeomorphism",
+   "after": "If MATH are a family of topological monoids equipped with open submonoids MATH , then the canonical map MATH is a homeomorphism"
+  },
+  {
+   "project": "FLT",
+   "id": "FreyCurve",
+   "in_pinned": true,
+   "before": "Frey. 21 Given a Frey package MATH , the corresponding Frey curve (considered by Frey and, before him, Hellegouarch) is the elliptic curve over MATH defined by the equation MATH",
+   "after": "Frey. Given a Frey package MATH , the corresponding Frey curve (considered by Frey and, before him, Hellegouarch) is the elliptic curve over MATH defined by the equation MATH"
+  },
+  {
+   "project": "FLT",
+   "id": "Homeomorph.restrictedProductMatrix",
+   "in_pinned": true,
+   "before": "571 If MATH are topological spaces and the MATH are open subspaces, then the obvious map MATH is a homeomorphism",
+   "after": "If MATH are topological spaces and the MATH are open subspaces, then the obvious map MATH is a homeomorphism"
+  },
+  {
+   "project": "FLT",
+   "id": "Homeomorph.restrictedProductPi",
+   "in_pinned": true,
+   "before": "570 Restricted products (with respect to open subspaces) commute with finite products. In other words, if MATH runs through a finite set MATH and MATH runs through an arbitrary set MATH , and if MATH are topological spaces equipped with open subspaces MATH , then the obvious bijection MATH is a homeomorphism",
+   "after": "Restricted products (with respect to open subspaces) commute with finite products. In other words, if MATH runs through a finite set MATH and MATH runs through an arbitrary set MATH , and if MATH are topological spaces equipped with open subspaces MATH , then the obvious bijection MATH is a homeomorphism"
+  },
+  {
+   "project": "FLT",
+   "id": "Homeomorph.restrictedProductProd",
+   "in_pinned": true,
+   "before": "568 If MATH is a family of topological spaces equipped with open subsets MATH , and if MATH is a family of topological spaces equipped with open subsets MATH , and if we equip MATH with the open subset MATH , then the natural bijection MATH is a homeomorphism",
+   "after": "If MATH is a family of topological spaces equipped with open subsets MATH , and if MATH is a family of topological spaces equipped with open subsets MATH , and if we equip MATH with the open subset MATH , then the natural bijection MATH is a homeomorphism"
+  },
+  {
+   "project": "FLT",
+   "id": "IsDedekindDomain.FiniteAdeleRing.baseChangeAlgEquiv",
+   "in_pinned": true,
+   "before": "243 This natural map MATH is an isomorphism",
+   "after": "This natural map MATH is an isomorphism"
+  },
+  {
+   "project": "FLT",
+   "id": "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology",
+   "in_pinned": true,
+   "before": "326 Giving MATH the MATH -algebra structure coming from the natural map MATH , the MATH -adic topology on MATH is the MATH -module topology",
+   "after": "Giving MATH the MATH -algebra structure coming from the natural map MATH , the MATH -adic topology on MATH is the MATH -module topology"
+  },
+  {
+   "project": "FLT",
+   "id": "IsSimpleRing.mulLeft_det_eq_mulRight_det",
+   "in_pinned": true,
+   "before": "518 Say MATH is a finite-dimensional central simple algebra over a field MATH , and MATH . Let MATH be the MATH -linear mapping MATH to MATH and let MATH be the MATH -linear map sending MATH to MATH . Then MATH",
+   "after": "Say MATH is a finite-dimensional central simple algebra over a field MATH , and MATH . Let MATH be the MATH -linear mapping MATH to MATH and let MATH be the MATH -linear map sending MATH to MATH . Then MATH"
+  },
+  {
+   "project": "FLT",
+   "id": "MeasureTheory.addEquivAddHaarChar_eq_ringHaarChar_det,\n    MeasureTheory.addEquivAddHaarChar_eq_ringHaarChar_det_of_existsListTransvecEtc",
+   "in_pinned": true,
+   "before": "517 Assume that there's an MATH -basis for MATH such that MATH is a product of elementary and diagonal matrices (note that this is automatic if MATH is a field and mathlib has this). Then MATH , where MATH is the determinant of MATH as an MATH -linear map",
+   "after": "Assume that there's an MATH -basis for MATH such that MATH is a product of elementary and diagonal matrices (note that this is automatic if MATH is a field and mathlib has this). Then MATH , where MATH is the determinant of MATH as an MATH -linear map"
+  },
+  {
+   "project": "FLT",
+   "id": "MeasureTheory.ringHaarChar_continuous",
+   "in_pinned": true,
+   "before": "516 The function MATH is continuous",
+   "after": "The function MATH is continuous"
+  },
+  {
+   "project": "FLT",
+   "id": "MeasureTheory.ringHaarChar_mul_integral",
+   "in_pinned": true,
+   "before": "514 If MATH is a Borel measurable function and MATH then MATH",
+   "after": "If MATH is a Borel measurable function and MATH then MATH"
+  },
+  {
+   "project": "FLT",
+   "id": "MeasureTheory.ringHaarChar_mul_volume",
+   "in_pinned": true,
+   "before": "515 If MATH is a Borel subset of MATH and MATH then MATH",
+   "after": "If MATH is a Borel subset of MATH and MATH then MATH"
+  },
+  {
+   "project": "FLT",
+   "id": "MeasureTheory.ringHaarChar_restrictedProduct",
+   "in_pinned": true,
+   "before": "554 If MATH then MATH",
+   "after": null
+  },
+  {
+   "project": "FLT",
+   "id": "NumberField.AdeleRing.locallyCompactSpace",
+   "in_pinned": true,
+   "before": "253 The adeles of a number field are locally compact",
+   "after": "The adeles of a number field are locally compact"
+  },
+  {
+   "project": "FLT",
+   "id": "NumberField.instCompactSpaceAdicCompletionIntegers",
+   "in_pinned": true,
+   "before": "451 If MATH is a number field and MATH is a nonzero prime ideal of the integers of MATH , then the integers of MATH is a compact open subgroup",
+   "after": "If MATH is a number field and MATH is a nonzero prime ideal of the integers of MATH , then the integers of MATH is a compact open subgroup"
+  },
+  {
+   "project": "FLT",
+   "id": "QuotientGroup.mk_image_finite_of_compact_of_open",
+   "in_pinned": true,
+   "before": "563 If MATH and MATH are compact subgroups of a topological group MATH , if MATH is also open, and if MATH , then the double coset space MATH is a finite union of left cosets MATH",
+   "after": "If MATH and MATH are compact subgroups of a topological group MATH , if MATH is also open, and if MATH , then the double coset space MATH is a finite union of left cosets MATH"
+  },
+  {
+   "project": "FLT",
+   "id": "Submonoid.units_isOpen",
+   "in_pinned": true,
+   "before": "587 If MATH is a topological monoid and MATH is an open submonoid, then the units MATH of MATH are naturally an open subgroup of MATH",
+   "after": "If MATH is a topological monoid and MATH is an open submonoid, then the units MATH of MATH are naturally an open subgroup of MATH"
+  },
+  {
+   "project": "FLT",
+   "id": "Topology.IsOpenEmbedding.isHaarMeasure_comap",
+   "in_pinned": true,
+   "before": "507 Let MATH and MATH be locally compact topological groups and let MATH be both a group homomorphism and open embedding. The pullback along MATH of a Haar measure on MATH is a Haar measure on MATH",
+   "after": "Let MATH and MATH be locally compact topological groups and let MATH be both a group homomorphism and open embedding. The pullback along MATH of a Haar measure on MATH is a Haar measure on MATH"
+  },
+  {
+   "project": "FLT",
+   "id": "Topology.IsOpenEmbedding.regular_comap",
+   "in_pinned": true,
+   "before": "513 The pullback of a regular Borel measure along an open embedding is a regular Borel measure",
+   "after": "The pullback of a regular Borel measure along an open embedding is a regular Borel measure"
+  },
+  {
+   "project": "con-nf",
+   "id": "def:Atom",
+   "in_pinned": true,
+   "before": "atom. An atom is a pair ( a = (L, i) : ). This should be formalised as a structure, not as a definition. We should not use the projections of atoms unless absolutely necessary. The type of all atoms is denoted ( ), and ( # = # ). We write ( (-)^ : ) for the operation ( (L, i) L ). This must be a notation typeclass. We write ( (L) a a^ = L ) for the litter set of ( L ). Maybe revise this name?",
+   "after": "atom. An atom is a pair ( a = (L, i) : ). The type of all atoms is denoted ( ), and ( # = # ). We write ( (-)^ : ) for the operation ( (L, i) L ). We write ( (L) a a^ = L ) for the litter set of ( L )"
+  },
+  {
+   "project": "con-nf",
+   "id": "def:BaseAction",
+   "in_pinned": true,
+   "before": "A base action is a pair ( = ( ^ , ^ ) ) such that ( ^ ) and ( ^ ) are relations of atoms and near-litters respectively ( REF ), such that itemize ( ^ ) and ( ^ ) are defined on small sets; ( ^ ) is one-to-one; if ( (a_1, a_2) ^ ) and ( (N_1, N_2) ^ ), then ( a_1 N_1 ) if and only if ( a_2 N_2 ); if ( (N_1, N_3), (N_2, N_4) ^ ), then ( N_1^ = N_2^ ) if and only if ( N_3^ = N_4^ ); for each ( (N_1, N_3), (N_2, N_4) ^ ), MATH itemize Note that these conditions imply that ( ^ ) is one-to-one. We define the one-to-one relation ( ^ ) by the constructor MATH The partial order on base actions is defined by ( ) if and only if ( ^ ^ ) and ( ^ = ^ ). We should make utilities for constructing extensions of base actions, reducing the proof obligations of showing that these are base actions (e.g. removing the last two bullet points and not needing to prove results we already know about ( )). The inverse of ( ) is ( (( ^ )^ -1 , ( ^ )^ -1 ) ). They act on base supports in the natural way",
+   "after": "A base action is a pair ( = ( ^ , ^ ) ) such that ( ^ ) and ( ^ ) are relations of atoms and near-litters respectively ( REF ), such that itemize ( ^ ) and ( ^ ) are defined on small sets; ( ^ ) is one-to-one; if ( (a_1, a_2) ^ ) and ( (N_1, N_2) ^ ), then ( a_1 N_1 ) if and only if ( a_2 N_2 ); if ( (N_1, N_3), (N_2, N_4) ^ ), then ( N_1^ = N_2^ ) if and only if ( N_3^ = N_4^ ); for each ( (N_1, N_3), (N_2, N_4) ^ ), MATH itemize Note that these conditions imply that ( ^ ) is one-to-one. We define the one-to-one relation ( ^ ) by the constructor MATH The partial order on base actions is defined by ( ) if and only if ( ^ ^ ) and ( ^ = ^ ). The inverse of ( ) is ( (( ^ )^ -1 , ( ^ )^ -1 ) ). They act on base supports in the natural way"
+  },
+  {
+   "project": "con-nf",
+   "id": "def:BasePerm",
+   "in_pinned": true,
+   "before": "base permutation. A base permutation is a pair ( = ( ^ , ^ ) ), where ( ^ ) is a permutation ( ) and ( ^ ) is a permutation ( ), such that MATH Base permutations have a natural group structure, they act on atoms by ( ^ ), they act on litters by ( ^ ), and they act on near-litters by We need to emphasise these properties, rather than emphasising the real definition ( (N) = ( (N^ ), [N]) ). MATH Base permutations are determined by their action on atoms. We should avoid directly referencing ( ^ ) and ( ^ ) whenever possible",
+   "after": "base permutation. A base permutation is a pair ( = ( ^ , ^ ) ), where ( ^ ) is a permutation ( ) and ( ^ ) is a permutation ( ), such that MATH Base permutations have a natural group structure, they act on atoms by ( ^ ), they act on litters by ( ^ ), and they act on near-litters by MATH Base permutations are determined by their action on atoms. We should avoid directly referencing ( ^ ) and ( ^ ) whenever possible"
+  },
+  {
+   "project": "con-nf",
+   "id": "def:Enumeration",
+   "in_pinned": true,
+   "before": "enumeration. Let ( ) be a type. An enumeration of ( ) is a pair ( E = (i, f) ) where ( i : ) and ( f ) is a partial function ( ), such that all domain elements of ( f ) are strictly less than ( i ). This should be encoded as a coinjective relation ( ); see REF . If ( x : ), we write ( x E ) for ( x f ). The set ( y y E ), which we may also loosely call ( E ), is small. We will write ( ) for the empty enumeration ( (0, ) ). If ( g : ), then ( g ) lifts to a direct image function mapping enumerations of ( ) to enumerations of ( ): MATH Thus, ( x g(E) x g[E] ). In the same way, groups that act on ( ) also act on enumerations of ( ). Actually, we should probably implement this using the inverse image not the direct image for better definitional equalities. If ( g : ) is injective, then ( g ) lifts to an inverse image function mapping enumerations of ( ) to enumerations of ( ): MATH This operation may cause the domain of ( f ) to shrink, but we will keep ( i ) the same. If ( E = (i, e) ) and ( F = (j, f) ) are enumerations of ( ), we define their concatenation by MATH This operation commutes with the others: ( x E + F x E x F ), ( g[E + F] = g[E] + g[F] ), and ( g^ -1 [E + F] = g^ -1 [E] + g^ -1 [F] ). We define a partial order on enumerations by setting ( (i, e) (j, f) ) if and only if ( f ) extends ( e ) as a partial function. We obtain various corollaries, such as ( E F g(E) g(F) ) and ( E E + F ). Every small subset of ( ) is the range of some enumeration of ( ). If ( # # ), then there are at most ( # )-many enumerations of ( ): enumerations are determined by an element of ( ) and a small subset of ( ). If ( # < # ), then there are strictly less than ( # )-many enumerations of ( ): use the same reasoning and apply REF",
+   "after": "enumeration. Let ( ) be a type. An enumeration of ( ) is a pair ( E = (i, f) ) where ( i : ) and ( f ) is a partial function ( ), such that all domain elements of ( f ) are strictly less than ( i ). If ( x : ), we write ( x E ) for ( x f ). The set ( y y E ), which we may also loosely call ( E ), is small. We will write ( ) for the empty enumeration ( (0, ) ). If ( g : ), then ( g ) lifts to a direct image function mapping enumerations of ( ) to enumerations of ( ): MATH Thus, ( x g(E) x g[E] ). In the same way, groups that act on ( ) also act on enumerations of ( ). If ( g : ) is injective, then ( g ) lifts to an inverse image function mapping enumerations of ( ) to enumerations of ( ): MATH This operation may cause the domain of ( f ) to shrink, but we will keep ( i ) the same. If ( E = (i, e) ) and ( F = (j, f) ) are enumerations of ( ), we define their concatenation by MATH This operation commutes with the others: ( x E + F x E x F ), ( g[E + F] = g[E] + g[F] ), and ( g^ -1 [E + F] = g^ -1 [E] + g^ -1 [F] ). We define a partial order on enumerations by setting ( (i, e) (j, f) ) if and only if ( f ) extends ( e ) as a partial function. We obtain various corollaries, such as ( E F g(E) g(F) ) and ( E E + F ). Every small subset of ( ) is the range of some enumeration of ( ). If ( # # ), then there are at most ( # )-many enumerations of ( ): enumerations are determined by an element of ( ) and a small subset of ( ). If ( # < # ), then there are strictly less than ( # )-many enumerations of ( ): use the same reasoning and apply REF"
+  },
+  {
+   "project": "con-nf",
+   "id": "def:Inflexible",
+   "in_pinned": true,
+   "before": "Let ( A ) be a ( )-extended type index. A litter ( L ) is ( A )-inflexible if there is an inflexible ( )-path ( I ) such that ( A = ((A_I)_ _I )_ ) and ( L = f_ _I, _I (t) ) for some ( t : _ _I ). The coderivative operation works in the obvious way. A litter can be ( A )-inflexible in at most one way. We should make ( A )-inflexibility into a subsingleton structure. We say that a ( L ) is ( A )-flexible if it is not ( A )-inflexible. This is not data, but a proposition. If ( L ) is ( B_A )-flexible, then ( L ) is ( A )-flexible",
+   "after": "Let ( A ) be a ( )-extended type index. A litter ( L ) is ( A )-inflexible if there is an inflexible ( )-path ( I ) such that ( A = ((A_I)_ _I )_ ) and ( L = f_ _I, _I (t) ) for some ( t : _ _I ). The coderivative operation works in the obvious way. A litter can be ( A )-inflexible in at most one way. We say that a ( L ) is ( A )-flexible if it is not ( A )-inflexible. If ( L ) is ( B_A )-flexible, then ( L ) is ( A )-flexible"
+  },
+  {
+   "project": "con-nf",
+   "id": "def:ModelData",
+   "in_pinned": true,
+   "before": "model data. Let ( ) be a type index. Model data at type ( ) consists of: A type theory problem with exporting this data is that under different assumptions, things like different spellings of ( _ ) might require case splitting on ( ) before they become defeq (e.g. see the old version of Model/FOA.lean). There doesn't seem to be an easy way around this. itemize a ( _ ) called the type of tangled sets or t-sets, which will be our type of model elements at level ( ), with an embedding ( U_ : _ _ ); a group ( _ ) called the type of allowable permutations, with a ( StrPermClass_ ) instance and a specified action on ( _ ), itemize such that itemize if ( : _ ) and ( x : _ ), then ( (U_ (x)) = U_ ( (x)) ); every t-set of type ( ) has an ( )-support ( REF ) for its action under the ( )-allowable permutations. itemize",
+   "after": "model data. Let ( ) be a type index. Model data at type ( ) consists of: itemize a ( _ ) called the type of tangled sets or t-sets, which will be our type of model elements at level ( ), with an embedding ( U_ : _ _ ); a group ( _ ) called the type of allowable permutations, with a ( StrPermClass_ ) instance and a specified action on ( _ ), itemize such that itemize if ( : _ ) and ( x : _ ), then ( (U_ (x)) = U_ ( (x)) ); every t-set of type ( ) has an ( )-support ( REF ) for its action under the ( )-allowable permutations. itemize"
+  },
+  {
+   "project": "con-nf",
+   "id": "def:NearLitter",
+   "in_pinned": true,
+   "before": "near-litter. A near-litter is a pair ( N = (L, s) : ) such that ( s (L) ). Like with atoms, this should be a structure. We should create an actual constructor, rather than using the ( - ) syntax. We write ( (-)^ : ) for the operation ( (L, s) L ). We write ( a N ) for ( a s ), where ( N = (L, s) ). Near-litters satisfy extensionality: there is at most one choice of ( L ) for each ( s ). Each near-litter has size ( # ) when treated as a set of atoms. The type of all near-litters is denoted ( ), and ( # = # ) (there are ( # ) litters, and ( # ) small sets of atoms by REF ; the latter observation should be its own lemma). We have ( M N ) if and only if ( M^ = N^ ). If ( M^ = N^ ), then ( M N ) is small and ( M N ) has size ( # ). If ( M^ N^ ), then ( M N ) has size ( # ) and ( M N ) is small",
+   "after": "near-litter. A near-litter is a pair ( N = (L, s) : ) such that ( s (L) ). We write ( (-)^ : ) for the operation ( (L, s) L ). We write ( a N ) for ( a s ), where ( N = (L, s) ). Near-litters satisfy extensionality: there is at most one choice of ( L ) for each ( s ). Each near-litter has size ( # ) when treated as a set of atoms. The type of all near-litters is denoted ( ), and ( # = # ) (there are ( # ) litters, and ( # ) small sets of atoms by REF ; the latter observation should be its own lemma). We have ( M N ) if and only if ( M^ = N^ ). If ( M^ = N^ ), then ( M N ) is small and ( M N ) has size ( # ). If ( M^ N^ ), then ( M N ) has size ( # ) and ( M N ) is small"
+  },
+  {
+   "project": "con-nf",
+   "id": "def:StrApprox.Approximates",
+   "in_pinned": true,
+   "before": "approximates. We say that a ( )-approximation ( ) approximates a ( )-allowable permutation ( ) if ( _A^ _A^ ) and ( _A^ _A^ ) for each path ( A : ). If ( ) approximates ( ) then ( ^n ) approximates ( ^n ) for each ( n : Z ). We should define what it means for a base approximation to approximate a near-litter permutation, and define this in terms of that. A ( )-approximation ( ) exactly approximates a ( )-allowable permutation ( ) if ( ) approximates ( ), and in addition, if ( a ) is an atom and ( A : ), then ( a _A^ ) implies ( (a)^ = (a^ ) ) and ( ^ -1 (a)^ = ^ -1 (a^ ) )",
+   "after": "approximates. We say that a ( )-approximation ( ) approximates a ( )-allowable permutation ( ) if ( _A^ _A^ ) and ( _A^ _A^ ) for each path ( A : ). If ( ) approximates ( ) then ( ^n ) approximates ( ^n ) for each ( n : Z ). A ( )-approximation ( ) exactly approximates a ( )-allowable permutation ( ) if ( ) approximates ( ), and in addition, if ( a ) is an atom and ( A : ), then ( a _A^ ) implies ( (a)^ = (a^ ) ) and ( ^ -1 (a)^ = ^ -1 (a^ ) )"
+  },
+  {
+   "project": "con-nf",
+   "id": "prop:StrApprox.addOrbit",
+   "in_pinned": true,
+   "before": "adding orbits coherently. Suppose that ( ) is an approximation and ( L : Z ) is a function satisfying the hypotheses of REF . Let ( ) be the extension produced by the structural version of this result. We need the extension exactly as produced (as data), not an arbitrary extension satisfying the conclusion of the proposition. If ( ) is coherent, and is additionally coherent at ( (L(n), L(n+1)) ) for each integer ( n ), then ( ) is coherent",
+   "after": "adding orbits coherently. Suppose that ( ) is an approximation and ( L : Z ) is a function satisfying the hypotheses of REF . Let ( ) be the extension produced by the structural version of this result. If ( ) is coherent, and is additionally coherent at ( (L(n), L(n+1)) ) for each integer ( n ), then ( ) is coherent"
+  },
+  {
+   "project": "con-nf",
+   "id": "prop:fuzz",
+   "in_pinned": true,
+   "before": "fuzz maps. Let ( ) be a type index with model data, and suppose that ( _ ) has a position function. Let ( ) be any proper type index not equal to ( ). Then there is an injective fuzz map ( f_ , : _ ) such that ( (t) < (f_ , (t)) ), and the different ( f_ , ) all have disjoint ranges. In particular, for any near-litter ( N ) with ( N^ = f_ , (t) ), we have ( (t) < (N) ), and additionally, for any atom ( a ) with ( a^ = f_ , (t) ), we have ( (t) < (a) ). We might want to encapsulate atoms and near-litters somehow. We could make a typeclass, or write theorems in terms of the coproduct ( )",
+   "after": "fuzz maps. Let ( ) be a type index with model data, and suppose that ( _ ) has a position function. Let ( ) be any proper type index not equal to ( ). Then there is an injective fuzz map ( f_ , : _ ) such that ( (t) < (f_ , (t)) ), and the different ( f_ , ) all have disjoint ranges. In particular, for any near-litter ( N ) with ( N^ = f_ , (t) ), we have ( (t) < (N) ), and additionally, for any atom ( a ) with ( a^ = f_ , (t) ), we have ( (t) < (a) )"
+  }
+ ]
+}

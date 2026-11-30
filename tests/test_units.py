@@ -328,6 +328,41 @@ The sum $a+b$ is continuous.
         self.assertIn("y", got)
 
 
+class LatexMarkup(unittest.TestCase):
+    """mathgraph-cxh.4: blueprint markup that is not statement prose."""
+
+    def test_mathlibok_counts_as_formalized(self):
+        """An author-certified "already in mathlib" is as formalized as
+        \\leanok; before, only \\leanok was read and these came out false."""
+        src = (r"\begin{lemma}\label{m}\lean{Foo.bar}\mathlibok A lemma.\end{lemma}"
+               r"\begin{lemma}\label{l}\leanok B lemma.\end{lemma}"
+               r"\begin{lemma}\label{n} C lemma.\end{lemma}")
+        bs = parse(src)
+        self.assertEqual([(b.lean_ok, b.in_mathlib) for b in bs],
+                         [(False, True), (True, False), (False, False)])
+        nodes = {n["id"]: n for n in build_graph(bs)["nodes"]}
+        self.assertEqual({i: (n["formalized"], n["in_mathlib"]) for i, n in nodes.items()},
+                         {"m": (True, True), "l": (True, False), "n": (False, False)})
+        self.assertNotIn("mathlibok", bs[0].text)
+
+    def test_non_prose_macros_drop_their_arguments(self):
+        """The generic rule drops a macro's name but keeps its argument, which
+        put FLT's \\discussion{451} issue numbers at the head of pair text."""
+        src = (r"\begin{theorem}\label{t}\lean{X}\discussion{451}\notready"
+               r" The adeles are locally compact\footnote[2]{See \cite{a}, {nested} 77.}"
+               r" (cf.\ \href{https://x.org/{a}}{the link} and \url{https://y.org})."
+               r"\end{theorem}"
+               r"\begin{proof}\proves{t} Trivial.\end{proof}")
+        thm, prf = parse(src)
+        self.assertEqual(thm.text, "The adeles are locally compact (cf. and ).")
+        self.assertEqual(prf.text, "Trivial.")
+
+    def test_dropped_macro_name_must_match_whole(self):
+        """\\urlfoo is not \\url: only exact macro names lose their arguments."""
+        self.assertEqual(parse(r"\begin{lemma}\label{u}\urlfoo{kept} word\end{lemma}")[0].text,
+                         "kept word")
+
+
 class Graph(unittest.TestCase):
     def setUp(self):
         self.g = build_graph(parse(Latex.SRC))
@@ -395,6 +430,60 @@ class Project(unittest.TestCase):
 
     def test_a_label_used_twice_is_reported(self):
         self.assertEqual(self.twice["summary"]["duplicate_ids"], ["a"])
+
+
+class Labels(unittest.TestCase):
+    r"""mathgraph-cxh.2: every \label names its block, refs resolve through it."""
+    SRC = r"""
+\begin{lemma}\label{lem:a} A. \end{lemma}
+\begin{theorem}\label{thm:b}
+  B holds with
+  \begin{equation}\label{eq:b} x = y \end{equation}
+\end{theorem}
+\begin{proof}
+  First
+  \begin{equation}\label{lhs-to-bound} u \le v \end{equation}
+  and \eqref{lhs-to-bound} again.
+  \begin{claim}\label{cl:inner} C. \end{claim}
+  \begin{proof} by \ref{lem:a} \end{proof}
+  Hence by \eqref{eq:b} and \ref{cl:inner}, \ref{lem:a}.
+\end{proof}
+\begin{theorem}\label{thm:c} uses \eqref{eq:b} and \eqref{lhs-to-bound}. \end{theorem}
+"""
+
+    def setUp(self):
+        self.blocks = parse(self.SRC)
+        self.by_id = {b.id: b for b in self.blocks}
+        self.g = build_graph(self.blocks)
+        self.dep = {(e["src"], e["dst"]) for e in self.g["edges"] if e["type"] == "depends_on"}
+        (self.outer,) = [b for b in self.blocks if b.kind == "proof" and b.proof_of == "thm:b"]
+
+    def test_inner_equation_does_not_name_the_proof(self):
+        """A proof used to take the label of the first equation in it."""
+        self.assertTrue(self.outer.id.startswith("proof:"))
+        self.assertEqual(self.outer.label, "")
+        self.assertIn("lhs-to-bound", self.outer.labels)
+
+    def test_nested_proof_does_not_end_the_outer_one(self):
+        r"""Refs after an inner \end{proof} belong to the outer proof, and the
+        outer proof does not take the inner claim's label."""
+        self.assertIn("eq:b", self.outer.refs)
+        self.assertNotIn("cl:inner", self.outer.labels)
+        self.assertIn((self.outer.id, "cl:inner"), self.dep)
+        self.assertIn((self.outer.id, "lem:a"), self.dep)
+        inner = [b for b in self.blocks if b.kind == "proof" and b is not self.outer]
+        self.assertEqual([b.proof_of for b in inner], ["cl:inner"])
+
+    def test_refs_resolve_through_every_label(self):
+        self.assertIn((self.outer.id, "thm:b"), self.dep)       # via eq:b
+        self.assertIn(("thm:c", "thm:b"), self.dep)
+        self.assertIn(("thm:c", self.outer.id), self.dep)     # via lhs-to-bound
+        self.assertEqual(self.g["dangling_refs"], [])
+
+    def test_no_self_loops_and_one_edge_per_pair(self):
+        self.assertFalse([e for e in self.g["edges"] if e["src"] == e["dst"]])
+        pairs = [(e["src"], e["dst"]) for e in self.g["edges"] if e["type"] == "depends_on"]
+        self.assertEqual(len(pairs), len(set(pairs)))
 
 
 class ExplicitAdditiveName(unittest.TestCase):

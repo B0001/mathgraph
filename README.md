@@ -51,7 +51,7 @@ LaTeX paper ──▶ latex   ────────────────�
 | `setup_cmd.py` | `mathgraph setup`: resumable corpus bootstrap |
 | `leanast.py` | ingest for real elaborated Lean types (optional path) |
 | `latex.py` | theorem environments, `\label`/`\ref`, and `leanblueprint` `\uses`/`\lean` markup |
-| `graph.py` | assembles the DAG; keeps authored edges distinguishable from inferred ones |
+| `graph.py` | assembles the dependency graph; keeps authored edges distinguishable from inferred ones |
 | `evaluate.py` | docstring benchmark with a genuine negative arm |
 | `bench_pfr.py` | real-paper benchmark against Tao's PFR blueprint |
 
@@ -858,15 +858,36 @@ same change moved both by roughly the same factor.
 
 ### What does work, exactly
 
-Run over the whole 406-block PFR blueprint against mathlib alone:
+Run over the whole 406-block PFR blueprint against mathlib alone
+(`mathgraph graph mathgraph-data/blueprints/pfr/blueprint/src/chapter/*.tex`):
 
 ```
 nodes 406 · claims 218 · proofs 188
-internal edges 746 · dangling refs 30
+internal edges 744 · dangling refs 1
 alignment: 183 unmatched · 12 ambiguous · 0 matched · 23 not attempted
 ```
 
-The internal graph is exact. The alignment correctly reports that essentially
+The internal graph is exact in one specific sense: it contains no invented
+edges. Every edge is a `\ref`/`\eqref`/`\uses` the authors wrote (or a proof
+following its statement), resolved through the block that holds the
+`\label`. A ref to an equation inside a proof is an edge to that proof. A block
+citing its own label is not an edge, and several refs from one block to
+another count once. Exact does **not** mean complete: a dependency the authors
+never wrote down is not here (recall is mathgraph-cxh.5's question). Authored
+refs can also form cycles. On Carleson a lemma cites a hypothesis equation
+stated inside the theorem it is used to prove, so the graph is not guaranteed
+to be a DAG.
+
+Until mathgraph-cxh.2 this block read `746 internal edges · 30 dangling`. It
+was inflated by 11 self-loops: a proof was named after the first equation
+inside it, e.g. `lhs-to-bound`. It was deflated by 29 "dangling" refs that
+were really labels inside parsed blocks, which hid, among others, the
+proof-level dependency on `more-random` (torsion.tex). The one remaining
+dangling ref, `delta-t1t2t3-def`, is an equation in running prose outside any
+block. The alignment line is unchanged: claim ids, titles and texts are
+identical before and after the fix.
+
+The alignment correctly reports that essentially
 none of this paper is in mathlib — which is true, and is the honest shape of
 the paper-to-library gap for current research mathematics.
 

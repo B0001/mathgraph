@@ -3,7 +3,10 @@
 Two kinds of edge, and they are not the same kind of claim:
 
   depends_on   paper statement -> paper statement. Read directly off
-               `\\label`/`\\ref`/`\\uses`. Exact; no inference.
+               `\\label`/`\\ref`/`\\uses`. Exact in the sense of no
+               invented edges: a ref resolves through the block that owns its
+               \\label (an equation label inside a proof names that proof),
+               and a block citing its own label is not an edge.
   aligns_to    paper statement -> library declaration. A retrieval guess,
                always carrying its status and score.
 
@@ -23,7 +26,12 @@ from .latex import Block
 
 def build_graph(blocks: list[Block], aligner: Aligner | None = None,
                 topk: int = 5) -> dict:
-    ids = {b.id for b in blocks}
+    owner = {}                        # every \label -> the block it sits in
+    for b in blocks:
+        for lab in b.labels:
+            owner.setdefault(lab, b.id)
+    for b in blocks:
+        owner.setdefault(b.id, b.id)
     nodes, edges = [], []
     dangling = []
 
@@ -38,7 +46,8 @@ def build_graph(blocks: list[Block], aligner: Aligner | None = None,
             "line": b.line,
             "text": b.text,
             "authored_lean": b.declared_lean,
-            "formalized": b.lean_ok,
+            "in_mathlib": b.in_mathlib,
+            "formalized": b.lean_ok or b.in_mathlib,
         }
         if aligner is not None and b.kind in ("theorem", "definition") \
                 and len(b.text.split()) >= 4:
@@ -48,13 +57,16 @@ def build_graph(blocks: list[Block], aligner: Aligner | None = None,
 
         if b.proof_of:
             edges.append({"src": b.id, "dst": b.proof_of, "type": "proves"})
+        deps: dict[str, str] = {}
         for target in sorted(set(b.uses) | set(b.refs)):
-            if target in ids:
-                edges.append({"src": b.id, "dst": target,
-                              "type": "depends_on",
-                              "source": "uses" if target in b.uses else "ref"})
-            else:
+            dst = owner.get(target)
+            if dst is None:
                 dangling.append({"src": b.id, "dst": target})
+            elif dst != b.id:
+                if target in b.uses or dst not in deps:
+                    deps[dst] = "uses" if target in b.uses else "ref"
+        for dst, how in deps.items():
+            edges.append({"src": b.id, "dst": dst, "type": "depends_on", "source": how})
 
     return {"nodes": nodes, "edges": edges, "dangling_refs": dangling,
             "summary": summarize(nodes, edges, dangling)}

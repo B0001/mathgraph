@@ -28,6 +28,16 @@ SECTION_RE = re.compile(r"\\(?:sub){0,2}section\*?\{([^}]*)\}")
 USES_RE = re.compile(r"\\uses\{([^}]*)\}")
 LEAN_RE = re.compile(r"\\lean\{([^}]*)\}")
 LEANOK_RE = re.compile(r"\\leanok\b")
+# \mathlibok: the author certifies the statement is already in mathlib, so it
+# counts as formalized just as \leanok does.
+MATHLIBOK_RE = re.compile(r"\\mathlibok\b")
+# Macros whose arguments are not statement prose (GitHub issue numbers, proof
+# targets, links, footnotes): dropped together with their arguments, where the
+# generic rule below would drop only the name and leak the argument into text.
+# name -> number of mandatory {...} arguments (\footnote[n] also takes [..]).
+DROP_WITH_ARGS = {"discussion": 1, "proves": 1, "notready": 0, "url": 1,
+                  "href": 2, "footnote": 1}
+_DROP_RE = re.compile(r"\\(" + "|".join(DROP_WITH_ARGS) + r")(?![a-zA-Z@])\*?")
 
 
 @dataclass
@@ -36,7 +46,8 @@ class Block:
     env: str
     kind: str                     # theorem | definition | proof | other
     title: str = ""
-    label: str = ""
+    label: str = ""               # the label that names the block (its id), or ""
+    labels: list = field(default_factory=list)  # every \label this block owns, innermost wins
     text: str = ""
     refs: list = field(default_factory=list)
     cites: list = field(default_factory=list)
@@ -47,6 +58,7 @@ class Block:
     uses: list = field(default_factory=list)
     declared_lean: list = field(default_factory=list)
     lean_ok: bool = False
+    in_mathlib: bool = False      # \mathlibok
     file: str = ""                # set by read_project; `line` is within it
 
     def to_json(self) -> dict:
@@ -81,6 +93,42 @@ MATH_PATTERNS = [
 ]
 
 
+# Labels inside these name an equation or a nested statement, never the block
+# that contains them, so they cannot be its id.
+MATH_ENVS = {"equation", "align", "alignat", "gather", "multline", "flalign",
+             "eqnarray", "subequations", "split", "aligned", "gathered", "cases"}
+
+
+def _match_end(src: str, env: str, pos: int):
+    """The `\\end{env}` closing a `\\begin{env}` that ends at `pos`, counting
+    nested `\\begin{env}`s (starred or not) so an inner proof does not close
+    the outer one. None if unbalanced."""
+    tok = re.compile(r"\\(begin|end)\{" + re.escape(env) + r"\*?\}")
+    depth = 1
+    for t in tok.finditer(src, pos):
+        depth += 1 if t.group(1) == "begin" else -1
+        if depth == 0:
+            return t
+    return None
+
+
+def _mask_nested(body: str, envs: set) -> str:
+    """`body` with every nested environment named in `envs` blanked out."""
+    out, keep, i = [], 0, 0
+    beg = re.compile(r"\\begin\{([^}]+?)\*?\}")
+    while (m := beg.search(body, i)):
+        if m.group(1) not in envs:
+            i = m.end()
+            continue
+        out.append(body[keep:m.start()])
+        e = _match_end(body, m.group(1), m.end())
+        if not e:
+            return " ".join(out)
+        keep = i = e.end()
+    out.append(body[keep:])
+    return " ".join(out)
+
+
 def extract_math(text: str) -> list[str]:
     out = []
     for pat in MATH_PATTERNS:
@@ -96,7 +144,46 @@ def _flatten_math(text: str) -> str:
     return text
 
 
+def _skip_group(text: str, i: int, open_: str, close: str) -> int:
+    """Index just past the balanced `open_`...`close` group starting at `i`
+    (after whitespace), or `i` unchanged if there is none there."""
+    j = i
+    while j < len(text) and text[j] in " \t\n":
+        j += 1
+    if j >= len(text) or text[j] != open_:
+        return i
+    depth = 0
+    while j < len(text):
+        c = text[j]
+        if c == "\\":
+            j += 2
+            continue
+        depth += (c == open_) - (c == close)
+        j += 1
+        if depth == 0:
+            return j
+    return len(text)            # unbalanced: drop to the end rather than leak
+
+
+def _drop_macros(text: str) -> str:
+    out, pos = [], 0
+    for m in _DROP_RE.finditer(text):
+        if m.start() < pos:     # inside an argument already dropped
+            continue
+        out.append(text[pos:m.start()])
+        j = m.end()
+        if m.group(1) == "footnote":
+            j = _skip_group(text, j, "[", "]")
+        for _ in range(DROP_WITH_ARGS[m.group(1)]):
+            j = _skip_group(text, j, "{", "}")
+        out.append(" ")
+        pos = j
+    out.append(text[pos:])
+    return "".join(out)
+
+
 def _clean(text: str) -> str:
+    text = _drop_macros(text)
     text = _flatten_math(text)
     text = LABEL_RE.sub(" ", text)
     text = CITE_RE.sub(" ", text)
@@ -145,10 +232,11 @@ def parse(src: str, envs: dict | None = None, start: int = 0) -> list[Block]:
     n = start
     last_theorem: str | None = None
 
+    spans: list[tuple[int, int]] = []
+
     for m in pat.finditer(src):
         env = m.group(1)
-        endpat = re.compile(r"\\end\{" + re.escape(env) + r"\*?\}")
-        e = endpat.search(src, m.end())
+        e = _match_end(src, env, m.end())
         if not e:
             continue
         body = src[m.end(): e.start()]
@@ -164,7 +252,7 @@ def parse(src: str, envs: dict | None = None, start: int = 0) -> list[Block]:
             title = _clean(b[1:j])
             body = b[j + 1:]
 
-        labels = LABEL_RE.findall(body)
+        labels = LABEL_RE.findall(_mask_nested(body, known | MATH_ENVS))
         n += 1
         if env == "proof":
             kind = "proof"
@@ -190,12 +278,26 @@ def parse(src: str, envs: dict | None = None, start: int = 0) -> list[Block]:
             declared_lean=sorted({u.strip() for grp in LEAN_RE.findall(body)
                                   for u in grp.split(",") if u.strip()}),
             lean_ok=bool(LEANOK_RE.search(body)),
+            in_mathlib=bool(MATHLIBOK_RE.search(body)),
         )
         if kind == "proof" and last_theorem:
             blk.proof_of = last_theorem
         if kind in ("theorem", "definition"):
             last_theorem = bid
         blocks.append(blk)
+        spans.append((m.start(), e.end()))
+
+    # every \label belongs to the innermost block around it; blocks start in
+    # order, so the last enclosing one is the innermost
+    for lm in LABEL_RE.finditer(src):
+        owner = None
+        for k, (a, z) in enumerate(spans):
+            if a > lm.start():
+                break
+            if lm.start() < z:
+                owner = k
+        if owner is not None and lm.group(1) not in blocks[owner].labels:
+            blocks[owner].labels.append(lm.group(1))
 
     return blocks
 
