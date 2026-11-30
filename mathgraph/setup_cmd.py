@@ -11,6 +11,7 @@ the clone.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shlex
@@ -32,8 +33,47 @@ BLUEPRINTS = [
 ]
 
 
-def needs_build(idx_dir: str, truth_size: int) -> bool:
+def inputs_hash(paths) -> str:
+    """A digest of the files an index is built from, recorded in its meta.json.
+
+    Order-insensitive within a file (the scans walk the filesystem, whose
+    directory order is not promised to be stable) but sensitive to which file a
+    line came from and to a file being absent: idx_full built while the PFR
+    clone was unavailable must not look current once pfr.jsonl exists.
+    """
+    h = hashlib.sha256()
+    for p in paths:
+        h.update(os.path.basename(p).encode() + b"\0")
+        if not os.path.exists(p):
+            h.update(b"<missing>\0")
+            continue
+        with open(p, "rb") as fh:
+            lines = sorted(hashlib.sha256(ln).digest() for ln in fh)
+        h.update(len(lines).to_bytes(8, "big"))
+        for d in lines:
+            h.update(d)
+    return h.hexdigest()
+
+
+def _stamp_inputs(idx_dir: str, digest: str) -> None:
+    p = os.path.join(idx_dir, "meta.json")
+    with open(p, encoding="utf-8") as fh:
+        meta = json.load(fh)
+    meta["inputs_sha256"] = digest
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(meta, fh, indent=2)
+    os.replace(tmp, p)
+
+
+def needs_build(idx_dir: str, truth_size: int,
+                inputs: str | None = None) -> bool:
     """Is this index missing, or built against a different ground truth?
+
+    `inputs`, when given, is the `inputs_hash` of the files the index would be
+    built from now; an index whose recorded hash differs (or that has none) is
+    stale. Without this, an idx_full built while the PFR clone was unavailable
+    -- mathlib alone -- was never rebuilt once PFR arrived.
 
     Every stage of the bootstrap skips its own output if present, which is what
     makes it resumable and is also what used to make an index built before
@@ -63,19 +103,52 @@ def needs_build(idx_dir: str, truth_size: int) -> bool:
         meta = json.load(fh)
     if meta.get("index_version", 1) != INDEX_VERSION:
         return True           # built by a builder that produced something else
+    if inputs is not None and meta.get("inputs_sha256") != inputs:
+        return True           # built from different input files
     if not truth_size:
         return False          # laptop path: no ground truth to be stale against
     return meta.get("ground_truth_decls", 0) != truth_size
 
 
 def _run(cmd, cwd=None, timeout=1800):
-    return subprocess.run(cmd, cwd=cwd, timeout=timeout,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                          text=True)
+    """Never raises for a failed or hung command: callers check returncode.
+
+    A timeout used to escape as TimeoutExpired, past the cleanup that would
+    have removed the half-written checkout.
+    """
+    try:
+        return subprocess.run(cmd, cwd=cwd, timeout=timeout,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True)
+    except subprocess.TimeoutExpired as e:
+        out = e.output or ""
+        if isinstance(out, bytes):
+            out = out.decode("utf-8", "replace")
+        return subprocess.CompletedProcess(
+            cmd, 124, out + f"\ntimed out after {timeout}s: {shlex.join(cmd)}")
+    except OSError as e:
+        return subprocess.CompletedProcess(cmd, 127, f"{cmd[0]}: {e}")
 
 
 def _log(msg):
     print(f"[mathgraph] {msg}", flush=True)
+
+
+def _fresh_partial(dest: str) -> str:
+    """The scratch directory a checkout is built in before being moved to
+    `dest`. Existence of `dest` then means the checkout completed; an
+    interrupted run leaves only the .partial, which the next run discards."""
+    partial = dest + ".partial"
+    shutil.rmtree(partial, ignore_errors=True)
+    return partial
+
+
+def _publish(partial: str, dest: str) -> None:
+    # `dest` can only be a leftover from before checkouts were staged (the
+    # caller has already decided it is incomplete), so it goes.
+    if os.path.lexists(dest):
+        shutil.rmtree(dest, ignore_errors=True)
+    os.replace(partial, dest)
 
 
 def clone_mathlib(root: str) -> str:
@@ -84,13 +157,18 @@ def clone_mathlib(root: str) -> str:
         _log("mathlib4 present, skipping clone")
         return dest
     _log("cloning mathlib4 (sparse, blobless -- a few minutes)")
+    partial = _fresh_partial(dest)
     r = _run(["git", "clone", "--depth", "1", "--filter=blob:none",
-              "--sparse", MATHLIB_URL, dest])
+              "--sparse", MATHLIB_URL, partial])
     if r.returncode:
+        shutil.rmtree(partial, ignore_errors=True)
         raise SystemExit(f"clone failed:\n{r.stdout[-2000:]}")
-    r = _run(["git", "sparse-checkout", "set", "Mathlib"], cwd=dest)
+    # This is the step that downloads the blobs, so the likeliest to fail.
+    r = _run(["git", "sparse-checkout", "set", "Mathlib"], cwd=partial)
     if r.returncode:
+        shutil.rmtree(partial, ignore_errors=True)
         raise SystemExit(f"sparse-checkout failed:\n{r.stdout[-2000:]}")
+    _publish(partial, dest)
     return dest
 
 
@@ -103,10 +181,13 @@ def clone_blueprints(root: str) -> str:
         if os.path.isdir(dest):
             continue
         _log(f"cloning {name}")
-        r = _run(["git", "clone", "--depth", "1", url, dest], timeout=900)
+        partial = _fresh_partial(dest)
+        r = _run(["git", "clone", "--depth", "1", url, partial], timeout=900)
         if r.returncode:
             _log(f"  skipped ({name} unavailable)")
-            shutil.rmtree(dest, ignore_errors=True)
+            shutil.rmtree(partial, ignore_errors=True)
+            continue
+        _publish(partial, dest)
     return bp
 
 
@@ -134,6 +215,8 @@ def build_all(root: str, bp_dir: str, mathlib_dir: str) -> dict:
     if os.path.isdir(pfr_dir):
         _log("scanning PFR declarations (evaluation set)")
         write_index(os.path.join(pfr_dir, "PFR"), pfr_raw)
+    elif os.path.exists(pfr_raw):
+        os.unlink(pfr_raw)    # a scan of a checkout that is no longer there
 
     # The pairs are the exception, and the reason is calibration rather than
     # cost: every threshold in cli.py is fitted against these 439, so silently
@@ -143,7 +226,8 @@ def build_all(root: str, bp_dir: str, mathlib_dir: str) -> dict:
     decls_path = os.path.join(art, "blueprint_decls.jsonl")
     _log("harvesting paper-prose/declaration pairs (PFR excluded)")
     roots = [os.path.join(bp_dir, d) for d in sorted(os.listdir(bp_dir))
-             if os.path.isdir(os.path.join(bp_dir, d))]
+             if os.path.isdir(os.path.join(bp_dir, d))
+             and not d.endswith(".partial")]
     pairs, decls = harvest(roots, exclude={"pfr"})
     if os.path.exists(pairs_path):
         _log(f"  pairs are pinned ({len(pairs)} harvested, keeping the file); "
@@ -179,31 +263,39 @@ def build_all(root: str, bp_dir: str, mathlib_dir: str) -> dict:
     else:
         _log("no elaborated corpus: to_additive names will be unvalidated")
 
-    stale = [n for n in ("idx_mathlib", "idx_full", "idx_blueprint")
+    # Each index with the files it is built from. The hash of those files is
+    # recorded beside the index, so an index built from a different set --
+    # idx_full from mathlib alone because the PFR clone failed that run --
+    # is rebuilt rather than trusted.
+    plan = [
+        ("idx_mathlib", [mathlib_raw],
+         "mathlib only (absent-arm reference corpus)"),
+        ("idx_full", [mathlib_raw, pfr_raw],
+         "mathlib + PFR (present-arm reference corpus)"),
+        ("idx_blueprint", [mathlib_raw, decls_path],
+         "mathlib + blueprints (validation corpus)"),
+    ]
+    digests = {name: inputs_hash(parts) for name, parts, _ in plan}
+
+    stale = [n for n, _, _ in plan
              if os.path.exists(os.path.join(art, n, "index.pkl.gz"))
-             and needs_build(os.path.join(art, n), n_truth)]
+             and needs_build(os.path.join(art, n), n_truth, digests[n])]
     if stale:
-        _log(f"{', '.join(stale)}: built by an older builder or against a "
-             f"different ground truth -- rebuilding")
+        _log(f"{', '.join(stale)}: built by an older builder, against a "
+             f"different ground truth, or from different inputs -- rebuilding")
 
-    idx_mathlib = os.path.join(art, "idx_mathlib")
-    if needs_build(idx_mathlib, n_truth):
-        _log("building index: mathlib only (absent-arm reference corpus)")
-        meta["idx_mathlib"] = build(mathlib_raw, idx_mathlib, truth=truth)
-
-    idx_full = os.path.join(art, "idx_full")
-    if needs_build(idx_full, n_truth):
-        _log("building index: mathlib + PFR (present-arm reference corpus)")
-        combined = _combine([mathlib_raw, pfr_raw], os.path.join(art, "_full.jsonl"))
-        meta["idx_full"] = build(combined, idx_full, truth=truth)
-        os.unlink(combined)
-
-    idx_bp = os.path.join(art, "idx_blueprint")
-    if needs_build(idx_bp, n_truth):
-        _log("building index: mathlib + blueprints (validation corpus)")
-        combined = _combine([mathlib_raw, decls_path], os.path.join(art, "_bp.jsonl"))
-        meta["idx_blueprint"] = build(combined, idx_bp, truth=truth)
-        os.unlink(combined)
+    for name, parts, what in plan:
+        out = os.path.join(art, name)
+        if not needs_build(out, n_truth, digests[name]):
+            continue
+        _log(f"building index: {what}")
+        if len(parts) == 1:
+            meta[name] = build(parts[0], out, truth=truth)
+        else:
+            combined = _combine(parts, os.path.join(art, f"_{name}.jsonl"))
+            meta[name] = build(combined, out, truth=truth)
+            os.unlink(combined)
+        _stamp_inputs(out, digests[name])
 
     return meta
 

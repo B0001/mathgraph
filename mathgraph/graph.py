@@ -32,6 +32,11 @@ def build_graph(blocks: list[Block], aligner: Aligner | None = None,
             owner.setdefault(lab, b.id)
     for b in blocks:
         owner.setdefault(b.id, b.id)
+    by_lean = {}                      # \lean name -> its statement, for \proves
+    for b in blocks:
+        if b.kind != "proof":
+            for decl in b.declared_lean:
+                by_lean.setdefault(decl, b.id)
     nodes, edges = [], []
     dangling = []
 
@@ -56,7 +61,12 @@ def build_graph(blocks: list[Block], aligner: Aligner | None = None,
         nodes.append(node)
 
         if b.proof_of:
-            edges.append({"src": b.id, "dst": b.proof_of, "type": "proves"})
+            dst = owner.get(b.proof_of) or by_lean.get(b.proof_of)
+            if dst is None:
+                dangling.append({"src": b.id, "dst": b.proof_of})
+            else:
+                edges.append({"src": b.id, "dst": dst, "type": "proves",
+                              "source": b.proof_of_source or "adjacent"})
         deps: dict[str, str] = {}
         for target in sorted(set(b.uses) | set(b.refs)):
             dst = owner.get(target)

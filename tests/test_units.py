@@ -13,8 +13,10 @@ algorithms were chosen for.
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -379,8 +381,38 @@ class Graph(unittest.TestCase):
         self.assertEqual([e["source"] for e in dep], ["uses"])
 
     def test_proof_is_linked_to_its_theorem(self):
-        self.assertIn({"src": "proof:2", "dst": "thm:a", "type": "proves"},
-                      self.g["edges"])
+        self.assertIn({"src": "proof:2", "dst": "thm:a", "type": "proves",
+                       "source": "adjacent"}, self.g["edges"])
+
+    def test_deferred_proof_is_linked_to_what_it_names(self):
+        r"""mathgraph-cxh.3: a proof after an unrelated statement proves what
+        its \proves{} or its "[Proof of \Cref{..}]" title names, and the
+        title's refs are kept. Adjacency is only the fallback."""
+        src = r"""
+\begin{theorem}\label{main} M. \end{theorem}
+\begin{lemma}\label{aux}\label{aux2} A. \end{lemma}
+\begin{proof} by adjacency \end{proof}
+\begin{proof}[Proof of \Cref{main}] \leanok \proves{main} via \ref{aux}. \end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}] deferred, no proves \end{proof}
+\begin{proof}[Proof of \cref{aux2}] secondary label \end{proof}
+\begin{proof}\proves{elsewhere} in another chapter \end{proof}
+\begin{proof}[Proof of \ref{main} and \ref{aux}] ambiguous title \end{proof}
+\begin{theorem}\lean{Foo.bar}\label{fd} F. \end{theorem}
+\begin{lemma}\label{z} Z. \end{lemma}
+\begin{proof}\proves{Foo.bar} names the lean decl, as FLT does once \end{proof}
+"""
+        bs = parse(src)
+        proofs = [b for b in bs if b.kind == "proof"]
+        self.assertEqual([(p.proof_of, p.proof_of_source) for p in proofs],
+                         [("aux", "adjacent"), ("main", "proves"), ("main", "title"),
+                          ("aux", "title"), ("elsewhere", "proves"), ("aux", "adjacent"),
+                          ("fd", "proves")])
+        self.assertEqual(proofs[1].refs, ["aux", "main"])        # \Cref in the title kept
+        g = build_graph(bs)
+        proves = [(e["src"], e["dst"], e["source"]) for e in g["edges"] if e["type"] == "proves"]
+        self.assertEqual(proves, [(p.id, p.proof_of, p.proof_of_source)
+                                  for p in proofs if p.proof_of != "elsewhere"])
+        self.assertIn({"src": proofs[4].id, "dst": "elsewhere"}, g["dangling_refs"])
 
     def test_alignment_is_absent_without_an_aligner(self):
         """`graph --no-align` must produce pure authored structure: no
@@ -419,8 +451,8 @@ class Project(unittest.TestCase):
     def test_a_preamble_newtheorem_applies_to_every_file(self):
         (meta,) = [n for n in self.g["nodes"] if n["env"] == "metatheorem"]
         self.assertEqual(meta["kind"], "theorem")
-        self.assertIn({"src": self.proofs[-1]["id"], "dst": meta["id"], "type": "proves"},
-                      self.g["edges"])
+        self.assertIn({"src": self.proofs[-1]["id"], "dst": meta["id"], "type": "proves",
+                       "source": "adjacent"}, self.g["edges"])
 
     def test_no_file_inherits_the_last_ones_section_or_statement(self):
         """Files usually arrive in glob order, not \\input order."""
@@ -528,7 +560,7 @@ class CliSmoke(unittest.TestCase):
         self.assertEqual((by_id["thm:b"]["env"], by_id["thm:b"]["kind"]), ("claim", "theorem"))
         (pb,) = [n["id"] for n in self.graph["nodes"]
                  if n["kind"] == "proof" and n["file"].endswith("b.tex")]
-        self.assertIn({"src": pb, "dst": "thm:b", "type": "proves"}, self.graph["edges"])
+        self.assertIn({"src": pb, "dst": "thm:b", "type": "proves", "source": "adjacent"}, self.graph["edges"])
         self.assertIn({"src": "thm:b", "dst": "thm:a", "type": "depends_on", "source": "uses"},
                       self.graph["edges"])
 
@@ -705,6 +737,178 @@ class NeedsBuild(unittest.TestCase):
     def test_index_built_against_this_ground_truth_is_done(self):
         self._meta(ground_truth_decls=464208)
         self.assertFalse(needs_build(self.idx, 464208))
+
+
+    def test_index_built_from_different_inputs_is_stale(self):
+        """mathgraph-431.9: idx_full built while the PFR clone was unavailable
+        is mathlib alone, and must be rebuilt once pfr.jsonl exists."""
+        from mathgraph.setup_cmd import inputs_hash
+        ml = os.path.join(self.d, "mathlib.jsonl")
+        pfr = os.path.join(self.d, "pfr.jsonl")
+        with open(ml, "w") as fh:
+            fh.write('{"name": "a"}\n{"name": "b"}\n')
+        without_pfr = inputs_hash([ml, pfr])
+        self._meta(ground_truth_decls=0, inputs_sha256=without_pfr)
+        self.assertFalse(needs_build(self.idx, 0, without_pfr))
+        with open(pfr, "w") as fh:
+            fh.write('{"name": "PFR.x"}\n')
+        with_pfr = inputs_hash([ml, pfr])
+        self.assertNotEqual(with_pfr, without_pfr)
+        self.assertTrue(needs_build(self.idx, 0, with_pfr))
+        # changed contents, not just presence
+        with open(pfr, "w") as fh:
+            fh.write('{"name": "PFR.y"}\n')
+        self.assertNotEqual(inputs_hash([ml, pfr]), with_pfr)
+
+    def test_inputs_hash_ignores_scan_order_but_not_file_assignment(self):
+        from mathgraph.setup_cmd import inputs_hash
+        a = os.path.join(self.d, "a.jsonl")
+        b = os.path.join(self.d, "b.jsonl")
+        with open(a, "w") as fh:
+            fh.write("1\n2\n")
+        with open(b, "w") as fh:
+            fh.write("3\n")
+        h = inputs_hash([a, b])
+        with open(a, "w") as fh:
+            fh.write("2\n1\n")
+        self.assertEqual(inputs_hash([a, b]), h)
+        with open(a, "w") as fh:
+            fh.write("1\n")
+        with open(b, "w") as fh:
+            fh.write("2\n3\n")
+        self.assertNotEqual(inputs_hash([a, b]), h)
+
+    def test_index_with_no_recorded_inputs_is_stale_when_inputs_known(self):
+        """Built before the hash was recorded: nothing says what it was built
+        from, which is exactly the case that hid the mathlib-only idx_full."""
+        self._meta(ground_truth_decls=0)
+        self.assertTrue(needs_build(self.idx, 0, "abc"))
+        self.assertFalse(needs_build(self.idx, 0))
+
+
+class BuildAllRebuildsOnChangedInputs(unittest.TestCase):
+    """mathgraph-431.9: the first run's PFR clone fails, so idx_full is
+    mathlib alone; the next run has PFR and must rebuild idx_full (only)."""
+
+    def test_pfr_arriving_rebuilds_idx_full(self):
+        from mathgraph import setup_cmd, leanscan, harvest, index
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        bp = os.path.join(d, "blueprints")
+        os.makedirs(bp)
+        built = []
+
+        def fake_scan(src, out):
+            with open(out, "w") as fh:
+                fh.write(json.dumps({"name": src}) + "\n")
+            return 1
+
+        def fake_build(raw, out, truth=None):
+            built.append(os.path.basename(out))
+            os.makedirs(out, exist_ok=True)
+            open(os.path.join(out, "index.pkl.gz"), "w").close()
+            with open(os.path.join(out, "meta.json"), "w") as fh:
+                json.dump({"index_version": INDEX_VERSION,
+                           "ground_truth_decls": 0}, fh)
+            return {}
+
+        with mock.patch.object(leanscan, "write_index", fake_scan), \
+                mock.patch.object(harvest, "harvest", return_value=([], [])), \
+                mock.patch.object(index, "build", fake_build), \
+                mock.patch.object(index, "find_ground_truth", return_value=None), \
+                mock.patch.object(setup_cmd, "_log"):
+            setup_cmd.build_all(d, bp, os.path.join(d, "mathlib4"))
+            self.assertEqual(sorted(built), ["idx_blueprint", "idx_full", "idx_mathlib"])
+            built.clear()
+            setup_cmd.build_all(d, bp, os.path.join(d, "mathlib4"))
+            self.assertEqual(built, [])             # nothing changed
+            os.makedirs(os.path.join(bp, "pfr"))    # the clone succeeds this time
+            setup_cmd.build_all(d, bp, os.path.join(d, "mathlib4"))
+            self.assertEqual(built, ["idx_full"])
+
+
+@unittest.skipUnless(shutil.which("git"), "needs git")
+class InterruptedClone(unittest.TestCase):
+    """mathgraph-431.9: resumability used to check that files existed, not
+    that a step completed, so an interrupted clone wedged every rerun."""
+
+    def setUp(self):
+        from mathgraph import setup_cmd
+        self.setup_cmd = setup_cmd
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, ignore_errors=True)
+        src = os.path.join(self.d, "src")
+        os.makedirs(os.path.join(src, "Mathlib"))
+        with open(os.path.join(src, "Mathlib", "A.lean"), "w") as fh:
+            fh.write("theorem a : True := trivial\n")
+        with open(os.path.join(src, "README"), "w") as fh:
+            fh.write("x\n")
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        for cmd in (["git", "init", "-q"], ["git", "add", "-A"],
+                    ["git", "commit", "-q", "-m", "init"]):
+            subprocess.run(cmd, cwd=src, env=env, check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.url = "file://" + src
+        self.root = os.path.join(self.d, "data")
+        os.makedirs(self.root)
+        p = mock.patch.object(setup_cmd, "MATHLIB_URL", self.url)
+        p.start()
+        self.addCleanup(p.stop)
+        q = mock.patch.object(setup_cmd, "_log")
+        q.start()
+        self.addCleanup(q.stop)
+
+    def test_failed_sparse_checkout_recovers_on_rerun(self):
+        sc = self.setup_cmd
+        real = sc._run
+
+        def failing(cmd, cwd=None, timeout=1800):
+            if cmd[:2] == ["git", "sparse-checkout"]:
+                return subprocess.CompletedProcess(cmd, 1, "network down")
+            return real(cmd, cwd=cwd, timeout=timeout)
+
+        with mock.patch.object(sc, "_run", failing):
+            with self.assertRaises(SystemExit):
+                sc.clone_mathlib(self.root)
+        dest = os.path.join(self.root, "mathlib4")
+        self.assertFalse(os.path.exists(dest))
+        dest = sc.clone_mathlib(self.root)
+        self.assertTrue(os.path.isfile(os.path.join(dest, "Mathlib", "A.lean")))
+        self.assertFalse(os.path.exists(dest + ".partial"))
+
+    def test_wedged_layout_from_older_code_recovers(self):
+        """The shape it was found in: mathlib4/ present, no Mathlib/, and a
+        stale .partial from a killed run for good measure."""
+        sc = self.setup_cmd
+        dest = os.path.join(self.root, "mathlib4")
+        os.makedirs(os.path.join(dest, ".git"))
+        os.makedirs(dest + ".partial")
+        sc.clone_mathlib(self.root)
+        self.assertTrue(os.path.isfile(os.path.join(dest, "Mathlib", "A.lean")))
+        self.assertFalse(os.path.exists(dest + ".partial"))
+
+    def test_blueprint_timeout_is_caught_and_not_trusted(self):
+        sc = self.setup_cmd
+
+        def hang(cmd, **kw):
+            os.makedirs(cmd[-1], exist_ok=True)   # half-written checkout
+            raise subprocess.TimeoutExpired(cmd, kw.get("timeout"))
+
+        with mock.patch.object(sc, "BLUEPRINTS", [self.url + "/pfr.git"]), \
+                mock.patch.object(sc.subprocess, "run", hang):
+            bp = sc.clone_blueprints(self.root)
+        self.assertEqual(os.listdir(bp), [])
+
+    def test_blueprint_clone_is_published_whole(self):
+        sc = self.setup_cmd
+        src = self.url[len("file://"):]
+        bare = os.path.join(self.d, "pfr.git")
+        subprocess.run(["git", "clone", "-q", "--bare", src, bare], check=True)
+        with mock.patch.object(sc, "BLUEPRINTS", ["file://" + bare]):
+            bp = sc.clone_blueprints(self.root)
+        self.assertEqual(os.listdir(bp), ["pfr"])
+        self.assertTrue(os.path.isfile(os.path.join(bp, "pfr", "README")))
 
 
 class PrecisionAtCoverageTest(unittest.TestCase):

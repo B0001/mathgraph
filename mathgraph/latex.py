@@ -27,6 +27,8 @@ SECTION_RE = re.compile(r"\\(?:sub){0,2}section\*?\{([^}]*)\}")
 # in some sources. Treated as ground truth when available, never as a guess.
 USES_RE = re.compile(r"\\uses\{([^}]*)\}")
 LEAN_RE = re.compile(r"\\lean\{([^}]*)\}")
+# \proves{X}: the proof's own statement of what it proves; beats adjacency.
+PROVES_RE = re.compile(r"\\proves\{([^}]*)\}")
 LEANOK_RE = re.compile(r"\\leanok\b")
 # \mathlibok: the author certifies the statement is already in mathlib, so it
 # counts as formalized just as \leanok does.
@@ -54,6 +56,7 @@ class Block:
     section: str = ""
     line: int = 0
     proof_of: str = ""
+    proof_of_source: str = ""     # proves | title | adjacent: how proof_of was found
     math: list = field(default_factory=list)   # raw math segments, verbatim
     uses: list = field(default_factory=list)
     declared_lean: list = field(default_factory=list)
@@ -241,7 +244,7 @@ def parse(src: str, envs: dict | None = None, start: int = 0) -> list[Block]:
             continue
         body = src[m.end(): e.start()]
 
-        title = ""
+        title, raw_title = "", ""
         b = body.lstrip()
         if b.startswith("["):
             depth, j = 0, 0
@@ -249,10 +252,12 @@ def parse(src: str, envs: dict | None = None, start: int = 0) -> list[Block]:
                 depth += (ch == "[") - (ch == "]")
                 if depth == 0:
                     break
-            title = _clean(b[1:j])
+            raw_title = b[1:j]
+            title = _clean(raw_title)
             body = b[j + 1:]
 
-        labels = LABEL_RE.findall(_mask_nested(body, known | MATH_ENVS))
+        own = _mask_nested(body, known | MATH_ENVS)
+        labels = LABEL_RE.findall(own)
         n += 1
         if env == "proof":
             kind = "proof"
@@ -266,8 +271,8 @@ def parse(src: str, envs: dict | None = None, start: int = 0) -> list[Block]:
             id=bid, env=env, kind=kind, title=title,
             label=labels[0] if labels else "",
             text=_clean(body),
-            refs=sorted(set(r.strip() for grp in REF_RE.findall(body)
-                            for r in grp.split(","))),
+            refs=sorted(set(r.strip() for grp in REF_RE.findall(raw_title + " " + body)
+                            for r in grp.split(",") if r.strip())),
             cites=sorted(set(c.strip() for grp in CITE_RE.findall(body)
                              for c in grp.split(","))),
             section=section_at(m.start()),
@@ -280,8 +285,19 @@ def parse(src: str, envs: dict | None = None, start: int = 0) -> list[Block]:
             lean_ok=bool(LEANOK_RE.search(body)),
             in_mathlib=bool(MATHLIBOK_RE.search(body)),
         )
-        if kind == "proof" and last_theorem:
-            blk.proof_of = last_theorem
+        if kind == "proof":
+            # deferred proofs are common: an explicit \proves{X}, then a
+            # single ref in "[Proof of \Cref{X}]", and only then adjacency
+            proves = [t.strip() for grp in PROVES_RE.findall(own)
+                      for t in grp.split(",") if t.strip()]
+            in_title = sorted({r.strip() for grp in REF_RE.findall(raw_title)
+                               for r in grp.split(",") if r.strip()})
+            if proves:
+                blk.proof_of, blk.proof_of_source = proves[0], "proves"
+            elif len(in_title) == 1:
+                blk.proof_of, blk.proof_of_source = in_title[0], "title"
+            elif last_theorem:
+                blk.proof_of, blk.proof_of_source = last_theorem, "adjacent"
         if kind in ("theorem", "definition"):
             last_theorem = bid
         blocks.append(blk)
@@ -298,6 +314,23 @@ def parse(src: str, envs: dict | None = None, start: int = 0) -> list[Block]:
                 owner = k
         if owner is not None and lm.group(1) not in blocks[owner].labels:
             blocks[owner].labels.append(lm.group(1))
+
+    # a \proves or title target is a label; name the block that owns it when
+    # that block is in this source (a secondary label is not the block's id).
+    # Targets in another file stay as written; graph.build_graph resolves them.
+    # FLT has a \proves{} naming its statement's \lean declaration rather than
+    # its label, so a \lean name is the fallback.
+    owner_of = {}
+    for b in blocks:
+        for lab in b.labels:
+            owner_of.setdefault(lab, b.id)
+    for b in blocks:
+        if b.kind != "proof":
+            for decl in b.declared_lean:
+                owner_of.setdefault(decl, b.id)
+    for b in blocks:
+        if b.proof_of_source in ("proves", "title"):
+            b.proof_of = owner_of.get(b.proof_of, b.proof_of)
 
     return blocks
 
