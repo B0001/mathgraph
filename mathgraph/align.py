@@ -82,6 +82,7 @@ class Aligner:
         self.rows = art["rows"]
         self.idf = art["idf"]
         self.trans = art["trans"]
+        self.skel_df = art.get("skel_df")   # absent before INDEX_VERSION 4
         self.N = len(self.rows)
         self.max_df = max(50, int(self.N * max_df_frac))
         self.tau_cov = tau_cov

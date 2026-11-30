@@ -34,6 +34,7 @@ import random
 import re
 from collections import Counter, defaultdict
 
+from .structmatch import skel_df
 from .names import (split_name, to_additive_name, parse_to_additive_attr,
                     additive_tokens, explicit_additive_name)
 
@@ -49,7 +50,9 @@ from .names import (split_name, to_additive_name, parse_to_additive_attr,
 #   3  leanscan reads `@[attr] decl ...` written on one line, recovering ~11k
 #      declarations it used to drop and no longer leaking the attribute onto
 #      the declaration that follows
-INDEX_VERSION = 3
+#   4  stores the structural reranker's skeleton DF (`skel_df`); PMI ties
+#      ordered by token, not hash order (mathgraph-431.11, mathgraph-gno)
+INDEX_VERSION = 4
 
 STOP = set("""a an the of to in for on with and or is are be by that this it its as at from
 we if then such let there exists all any some not no non into over under between each
@@ -308,7 +311,7 @@ def translation(rows: list[dict], blocked=frozenset()) -> dict:
         # otherwise ranks one-off coincidences above the real translation
         trans[w].append((t, pmi * (c / (c + 25.0))))
     for w in trans:
-        trans[w].sort(key=lambda x: -x[1])
+        trans[w].sort(key=lambda x: (-x[1], x[0]))   # token breaks ties: no hash order
         del trans[w][12:]
         mx = trans[w][0][1] or 1.0
         trans[w] = [(t, s / mx) for t, s in trans[w]]
@@ -396,6 +399,7 @@ def build(raw_path: str, out_dir: str, holdout_frac: float = 0.0,
         "mod_postings": dict(mod_postings),
         "typ_postings": dict(typ_postings),
         "trans": trans,
+        "skel_df": skel_df(rows),
         "meta": {
             "n_decls": len(rows),
             "n_holdout": len(holdout),

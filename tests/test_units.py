@@ -764,5 +764,28 @@ class LeanRefs(unittest.TestCase):
         self.assertEqual((r["Finset.t"], r["u"]), (set(), {"card_le"}))
 
 
+class IndexDeterminism(unittest.TestCase):
+    def test_pmi_ties_ordered_by_token(self):
+        """mathgraph-gno: equal PMI scores sort by token, not set/hash order."""
+        from mathgraph.index import translation
+        rows = [{"doc": "widget lemma", "tokens": ["zeta", "alpha", "mid"]}
+                for _ in range(6)] + [{"doc": "other thing", "tokens": ["q"]}
+                                      for _ in range(6)]
+        toks = [t for t, _ in translation(rows)["widget"]]
+        self.assertEqual(toks, sorted(toks))
+        self.assertEqual(len(toks), 3)
+
+    def test_precomputed_skel_df_matches_rescan(self):
+        """mathgraph-431.11: the stored skeleton DF gives the rescan's IDF."""
+        from mathgraph.structmatch import StructReranker, skel_df
+        rows = [{"head": "theorem a (x : ℕ) : x + 0 = x"},
+                {"head": "theorem b (s : Set α) : s ⊆ s ∪ t"},
+                {"head": "lemma c (f : α → β) : f ∘ id = f"}]
+        al = type("A", (), {"rows": rows, "skel_df": None})()
+        old = StructReranker(al)._idf
+        al.skel_df = skel_df(rows)
+        self.assertEqual(StructReranker(al)._idf, old)
+
+
 if __name__ == "__main__":
     unittest.main()

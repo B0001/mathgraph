@@ -163,17 +163,24 @@ def match_score(q: Counter, d: Counter, idf) -> float:
     return max(0.0, (hit - pen) / qmass)
 
 
+def skel_df(rows) -> dict[str, int]:
+    """Document frequency of skeleton features over `rows` (no per-row cache)."""
+    df: Counter = Counter()
+    for r in rows:
+        df.update(set(lean_skeleton(r.get("head", ""))))
+    return dict(df)
+
+
 class StructReranker:
     def __init__(self, aligner, lam: float = 0.8, depth: int = 200):
         self.al = aligner
         self.lam = lam
         self.depth = depth
         self._cache: dict[int, Counter] = {}
-        # document frequency of structural features over the whole corpus
+        # document frequency of structural features over the whole corpus;
+        # index.build precomputes it (mathgraph-431.11), older artifacts rescan
         import math as _math
-        df: Counter = Counter()
-        for i in range(len(aligner.rows)):
-            df.update(set(self.doc_skel(i)))
+        df = getattr(aligner, "skel_df", None) or skel_df(aligner.rows)
         N = len(aligner.rows)
         self._idf = {f: _math.log(1 + N / (1 + c)) for f, c in df.items()}
         self._idf_default = _math.log(1 + N)
