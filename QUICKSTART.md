@@ -132,9 +132,9 @@ over the 210 statements before the 5-word filter):
 ```
 
 If those numbers don't reproduce exactly, the corpora have moved on since
-this was measured — mathlib changes daily. That is worth knowing and is
-partly why the benchmark ships frozen in `bench_release/`, which does not
-depend on a live checkout.
+this was measured — mathlib changes daily. That is worth knowing, and it is
+why you can generate a frozen copy that does not depend on a live checkout:
+`uv run python -m mathgraph.freeze_bench '{"out_dir": "bench_release"}'`.
 
 ## Tests
 

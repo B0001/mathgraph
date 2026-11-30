@@ -541,6 +541,31 @@ class VerifyBenchAcceptRates(unittest.TestCase):
                     msg=f"{profile}/{pop} accept_rate moved with patterns wired in")
 
 
+@needs("idx_full", "idx_mathlib")
+class FrozenRelease(unittest.TestCase):
+    """freeze_bench ships the one scorer, the licences, and a card whose
+    figures all come from this run (mathgraph-431.3)."""
+
+    def test_release(self):
+        import tempfile
+        from mathgraph import freeze_bench
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch("builtins.print"):
+            freeze_bench.main(out_dir=d)
+            self.assertEqual(sorted(os.listdir(d)), [
+                "LICENSE.md", "NOTICE.md", "README.md", "scorer.py",
+                "tasks.jsonl"])
+            with open(os.path.join(d, "scorer.py"), encoding="utf-8") as a, \
+                    open(freeze_bench.scorer.__file__, encoding="utf-8") as b:
+                self.assertEqual(a.read(), b.read())
+            with open(os.path.join(d, "README.md"), encoding="utf-8") as fh:
+                card = fh.read()
+        self.assertIn("177 + 170 statements", card)
+        self.assertIn("| always-answer lexical top-1 | 0.095 | 0.186 | 1.00 |",
+                      card)
+        self.assertNotIn("0.074", card)
+
+
 class SkipPolicy(unittest.TestCase):
     """The mechanism above, testable without a corpus: an explicit
     MATHGRAPH_DATA turns every missing-artifact skip into a failure."""

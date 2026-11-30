@@ -1355,9 +1355,11 @@ earlier — now with the held-out arm that shows it was right.
 ## The shipped benchmark
 
 `bench_release/` is not checked into this repo — it's produced on demand by
-running `python -m mathgraph.freeze_bench`, which writes a standalone
-`tasks.jsonl` (one row per statement, each naming its reference corpus), a
-stdlib-only `scorer.py`, and a data card, so the benchmark can be used without
+running `python -m mathgraph.freeze_bench '{"out_dir": "bench_release"}'`
+(a JSON object of keyword arguments, like `bench_pfr`; `pattern` is the
+other), which writes a standalone `tasks.jsonl` (one row per statement, each
+naming its reference corpus), a copy of the stdlib-only `mathgraph/scorer.py`,
+LICENSE.md, NOTICE.md and a data card, so the benchmark can be used without
 cloning anything. Predictions are one JSON line per task, `null` meaning
 abstain; the scorer reports precision, recall, and the absent-arm false-match
 rate side by side so no system can hide behind any one number. Derived from
@@ -1374,10 +1376,14 @@ card templates its `$N_PRES`/`$N_ABS` counts via `string.Template(CARD)
 one release — but they still move with whatever corpus the generator was run
 against, so a count quoted from an older `bench_release/README.md` need not
 match a freshly generated one; check it against that release's own
-`tasks.jsonl`. The Baselines table's `lexical + calibrated abstention` row is
-a different case: it is deliberately left as "see note" rather than computed
-by the script at all (with a footnote on how to reproduce it), not a value
-that has gone stale. Either way, don't trust a number printed inside a
+`tasks.jsonl`. The Baselines table's `always-answer lexical top-1` row is
+computed the same way, at generation time, by scoring the aligner's top-1 for
+every task with the shipped `scorer.py`; it replaces a hardcoded 0.04 / 0.074
+row from the pre-length-normalisation scorer and a dense-encoder row nothing
+in the repo produced (mathgraph-431.3). The `lexical + calibrated abstention`
+row is a different case: it is deliberately left as "see note" rather than
+computed by the script at all (with a footnote on how to reproduce it), not a
+value that has gone stale. Either way, don't trust a number printed inside a
 generated `bench_release/README.md` without checking it against the release
 it came from.
 

@@ -56,3 +56,4 @@ hooks/
 .claude/skills/gc.*
 .claude/skills/.gc-skill-ownership.json
 .beads/dolt-backup*.json
+/bench_release/

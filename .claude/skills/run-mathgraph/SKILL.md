@@ -176,16 +176,15 @@ docker run --rm -v "$PWD/mathgraph-data:/data" mathgraph:0.1.0 bench
   not run from a clean checkout; the code is at commit `2935987`. Use
   `bench_pretrained.py` to score a dense retriever.)
   `mathgraph bench` was never affected by any of this — `cli.cmd_bench`
-  reimplements the PFR benchmark against `idx_full` rather than calling
-  `bench_pfr`. (`freeze_bench.py` has two `def main` lines. The first is
-  inside the `SCORER` string it writes out as `scorer.py`, so only the
-  second is module code.)
+  runs against `idx_full` itself. All of them take their statements from
+  `bench_pfr.blueprint_blocks` (one arm definition: audited relabels,
+  unresolvable names dropped, 5-word filter, counts under `statements`).
 - **`bench_release/` is not checked in** and must be regenerated with
-  `uv run python -m mathgraph.freeze_bench` (see the entry-point gotcha
-  above — it works against a real corpus and writes
-  `bench_release/{tasks.jsonl,scorer.py,README.md}`). README.md and
-  QUICKSTART.md describe it as "ships frozen", which describes the intended
-  release artifact, not something present in a fresh checkout.
+  `uv run python -m mathgraph.freeze_bench '{"out_dir": "bench_release"}'`
+  (a JSON object of keyword arguments, like `bench_pfr`; a bare path is not
+  accepted). It writes `tasks.jsonl`, a copy of `mathgraph/scorer.py`,
+  LICENSE.md, NOTICE.md and a data card whose counts and always-answer row
+  are computed at generation time.
 - **The Docker image contains only `mathgraph/`** — no `tests/`, no
   `.claude/`. The driver and the test suite run on the host.
 - Repo sources are mode 0600; the Dockerfile's `chmod -R a+rX` exists for that
