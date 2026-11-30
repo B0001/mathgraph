@@ -29,23 +29,34 @@ metric moved is the single worst outcome of this session. If you think a hedge
 is now overstated, leave it and argue for the change in your handoff with the
 measurement attached.
 
-## Known baseline — do not mistake this for your own breakage
+## No closing a bead on a red run — there is no "known baseline"
 
-The suite currently has **exactly one pre-existing failure**:
+**You may not close a bead if your final test run ends `FAILED`, for any
+number of failures, for any reason.** "Pre-existing", "documented baseline",
+"not mine", and "corpus drift" are not exceptions. Several past handoffs
+closed beads on `FAILED (failures=1)` by relabelling the failure as the
+baseline; that is the behaviour this rule exists to stop.
 
-```
-FAIL: test_evaluated_on_the_documented_number_of_statements
-AssertionError: 176 != 175   (tests/test_corpus.py:163)
-```
+If a test fails before you have touched anything:
 
-It fails identically inside this container and on the host, so it is real
-drift, not an environment artifact. The README at line ~269 already says the
-present arm is **176** statements "as of the scanner fix below, not the 175
-every table before it reports" — so the *test* is the stale party here, not
-the corpus. Confirm that before acting on it.
+1. Confirm it fails on the unmodified tree (`git stash`, rerun, `git stash
+   pop`) and record the exact failure line.
+2. File **its own bead** for it (`bd create`), with the failure line and what
+   you know about the cause. It does not become the baseline, and it does not
+   get folded into your bead.
+3. Either fix it (under that bead) or leave your own bead open/in progress
+   and say in your handoff that it is blocked on the new bead. Do not close
+   your bead while the suite is red.
 
-**Any failure other than this one is yours and must be fixed before you close
-a bead.**
+Never edit this prompt, a test, or a document to make a red test acceptable
+without fixing the underlying disagreement. A test that asserts a stale
+number (e.g. the old `176 != 175` statement-count assertion in
+`tests/test_corpus.py`) is fixed by deciding which side is right and
+correcting it — not by declaring the failure expected.
+
+CI (`.github/workflows/test.yml`) runs the suite **without** `MATHGRAPH_DATA`,
+so corpus-gated tests skip there. A green CI run is therefore not evidence
+that the corpus tests pass; only your own run with `MATHGRAPH_DATA` set is.
 
 ## First objective — the stale-175 sweep
 
@@ -78,11 +89,17 @@ provenance.
   installed and is not a dependency. The suite is:
 
   ```
-  MATHGRAPH_DATA=/workspace/mathgraph-data uv run python -m unittest discover tests
+  MATHGRAPH_DATA=/workspace/mathgraph-data uv run python -m unittest discover -s tests 2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'
   ```
 
-  Roughly two minutes. `MATHGRAPH_DATA` is required; corpus tests silently
-  skip without it, which will make a broken run look green.
+  Roughly two minutes. Exit status 0 means pass; drop the `| grep ...` to
+  see the output. `MATHGRAPH_DATA` is required: with it set, a missing corpus
+  artifact is a test failure; without it, corpus tests skip and a broken run
+  looks green. The `grep` additionally rejects any skip (unittest prints a
+  bare `OK` only when nothing was skipped; the `expected failures` clause
+  tolerates the known-bug pins from mathgraph-dem.2). In parallel mode your
+  `/workspace` is a git worktree and `mathgraph-data` is gitignored — if it
+  isn't mounted there, this fails, and that is the correct outcome.
 - **If `uv run` fails immediately with `Failed to initialize cache at
   /home/node/.cache/uv ... Permission denied`**, it's a container issue, not
   a repo problem: `/home/node/.cache/uv` and `/home/node/.local/share/uv` are
@@ -95,7 +112,7 @@ provenance.
   ```
   export UV_CACHE_DIR=/tmp/uv-cache UV_PYTHON_INSTALL_DIR=/tmp/uv-python XDG_DATA_HOME=/tmp/xdg-data
   mkdir -p /tmp/uv-cache /tmp/uv-python /tmp/xdg-data
-  MATHGRAPH_DATA=/workspace/mathgraph-data uv run python -m unittest discover tests
+  MATHGRAPH_DATA=/workspace/mathgraph-data uv run python -m unittest discover -s tests 2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'
   ```
 
   `/tmp` isn't a named volume, so this repeats the interpreter + wheel
@@ -108,7 +125,7 @@ provenance.
 
 ## Git policy
 
-Do the work, get the suite to its known-good state, leave the tree **ready to
+Do the work, get the suite fully green (no FAILED, see above), leave the tree **ready to
 commit**. Do not `git commit`, do not `git push`, do not `bd dolt push`. Put
 the exact commands in your handoff and let a human run them.
 

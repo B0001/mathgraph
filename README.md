@@ -38,13 +38,9 @@ LaTeX paper ──▶ latex   ────────────────�
 | `names.py` | name tokenization; reconstruction of `@[to_additive]`-generated declarations |
 | `index.py` | inverted index, IDF, and the learned English→mathlib translation table |
 | `align.py` | three-valued scorer: `matched` / `ambiguous` / `unmatched` |
-| `dense.py` | dual encoder trained contrastively on the docstring corpus |
-| `bench_dense.py` | scores the dense and hybrid retrievers on the same two arms |
 | `harvest.py` | mines paper-prose/declaration pairs from public blueprint projects |
-| `adapt.py` | domain adaptation of the encoder onto paper prose |
 | `freeze_bench.py` | packages the PFR benchmark as a standalone dataset + stdlib scorer |
 | `verify.py` | verification layer: audits an externally proposed alignment |
-| `mathsym.py` | formula symbol extraction; the bag-of-symbols negative result |
 | `structmatch.py` | flat formula skeletons; the reranker that first beat lexical |
 | `treematch.py` | side-aware operator trees |
 | `argmatch.py` | alpha-canonical argument patterns (feeds the verifier) |
@@ -904,6 +900,12 @@ the paper-to-library gap for current research mathematics.
 
 ## The dense retriever, and what it proved
 
+> **Historical: code and pairs at commit `2935987`.** `dense.py` and `bench_dense.py` were deleted
+> after that commit because they could not be re-run from a clean checkout
+> (mathgraph-431.4). The numbers below are a closed negative result; to
+> reproduce them, check out `2935987`. The 1,071 training pairs are still the
+> root `blueprint_pairs.jsonl`.
+
 `dense.py` is a dual encoder trained from scratch on the ~69,000
 docstring/declaration pairs — no pretrained weights (they would not help; the
 vocabulary that matters is `tendsto`, `bdd`, `symm`, and a general-purpose
@@ -950,6 +952,12 @@ equally with a useful one.
 ---
 
 ## Domain adaptation: the corpus hypothesis, tested
+
+> **Historical: code and pairs at commit `2935987`.** `adapt.py` (and the `dense.py` encoder it trains) were deleted
+> after that commit because they could not be re-run from a clean checkout
+> (mathgraph-431.4). The numbers below are a closed negative result; to
+> reproduce them, check out `2935987`. The 1,071 training pairs are still the
+> root `blueprint_pairs.jsonl`.
 
 The dense/lexical split above says the blocker is a distribution mismatch, not
 model capacity. That is a testable claim, so it was tested.
@@ -1024,7 +1032,7 @@ Three routes, in order of expected value:
 ## Structural matching (`structmatch.py`)
 
 The route here went through two measured failures. Bag-of-symbols
-(`mathsym.py`): direct `\leq`→`le` mapping moved recall@1 from 7.4% to 8.0%
+(`mathsym.py`; historical: code at commit `2935987`, deleted since): direct `\leq`→`le` mapping moved recall@1 from 7.4% to 8.0%
 (pre-fix scorer, not re-measured), marginal either way; a learned symbol→token
 PMI table drowned in project-vocabulary
 contamination. The conclusion those forced: the formulas' value is in *what
@@ -1299,7 +1307,7 @@ generated `bench_release/README.md` without checking it against the release
 it came from.
 
 The calibrated abstention layer is model-agnostic and unchanged throughout.
-Any replacement retrieval stage drops into `bench_dense.py` and is scored on
+Any replacement retrieval stage drops into `bench_pretrained.py` and is scored on
 the same two arms against the same author-written ground truth — a real test
 rather than a demo.
 

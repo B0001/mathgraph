@@ -1,4 +1,11 @@
-"""Tests that need a built corpus. Skipped cleanly when there isn't one.
+r"""Tests that need a built corpus.
+
+Without MATHGRAPH_DATA in the environment these skip cleanly when the corpus
+(or one artifact of it) is missing, so a fresh clone stays green. With
+MATHGRAPH_DATA set, a missing artifact is a *failure*, not a skip: setting it
+says "this is a corpus run", and a corpus run that silently skips half its
+tests (wrong path, Lean-less build, a parallel worker whose worktree lacks
+the gitignored mathgraph-data) used to print OK and exit 0.
 
 These pin the calibrated behaviour -- the part that cannot be checked by
 reading the source, because every threshold in `cli.py` is a constant fitted
@@ -8,15 +15,22 @@ failure this file exists to catch.
 
 Run with a corpus present:
 
-    MATHGRAPH_DATA=./mathgraph-data python -m unittest discover tests
+    MATHGRAPH_DATA=./mathgraph-data uv run python -m unittest discover -s tests \
+        2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'
+
+The `grep` makes the exit status skip-intolerant for the whole suite:
+unittest prints `OK (skipped=N)` whenever anything skipped. The `expected
+failures` clause only tolerates the mathgraph-dem.2 pins in test_units.py.
 
 Roughly a minute, dominated by the benchmark.
 """
 
+import functools
 import glob
 import json
 import os
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -26,16 +40,60 @@ from mathgraph.index import load
 from mathgraph.latex import parse
 from mathgraph.verify import NONEXISTENT, Verifier
 
-DATA = os.environ.get("MATHGRAPH_DATA", "./mathgraph-data")
+# An explicit MATHGRAPH_DATA makes every skip below a failure (see module
+# docstring). Read at call time so tests can flip it.
+DATA = os.environ.get("MATHGRAPH_DATA") or "./mathgraph-data"
 ART = os.path.join(DATA, "artifacts")
+
+
+def strict():
+    return bool(os.environ.get("MATHGRAPH_DATA"))
+
+
+def missing(reason):
+    """Skip -- or, on an explicit corpus run, fail. Every precondition in this
+    file goes through here; do not call skipTest / raise SkipTest directly."""
+    if strict():
+        raise AssertionError(
+            f"{reason} (MATHGRAPH_DATA={os.environ['MATHGRAPH_DATA']} is set, "
+            f"so a missing corpus artifact is a failure, not a skip)")
+    raise unittest.SkipTest(reason)
 
 
 def _has(name):
     return os.path.exists(os.path.join(ART, name, "index.pkl.gz"))
 
 
-needs = lambda *n: unittest.skipUnless(       # noqa: E731
-    all(_has(x) for x in n), f"corpus {'/'.join(n)} not built")
+def needs(*names):
+    """Require built indices. On a class, checked in setUpClass (before the
+    class's own); on a test method, checked when it runs. Checked lazily, not
+    at import, so the reason reaches the runner as a skip or a failure."""
+    reason = f"corpus {'/'.join(names)} not built under {ART}"
+
+    def check():
+        if not all(_has(x) for x in names):
+            missing(reason)
+
+    def deco(obj):
+        if isinstance(obj, type):
+            inner = obj.__dict__.get("setUpClass")
+            inner = inner.__func__ if inner is not None else None
+
+            def setUpClass(cls):
+                check()
+                if inner is not None:
+                    inner(cls)
+                else:
+                    super(obj, cls).setUpClass()
+            obj.setUpClass = classmethod(setUpClass)
+            return obj
+
+        @functools.wraps(obj)
+        def wrapper(*a, **kw):
+            check()
+            return obj(*a, **kw)
+        return wrapper
+    return deco
 
 _cache = {}
 
@@ -70,7 +128,6 @@ def bp_pairs():
         return [json.loads(l) for l in fh]
 
 
-@needs("idx_full", "idx_elaborated")
 class CoverageIsAFraction(unittest.TestCase):
     """`coverage` is the abstention statistic: `align` returns UNMATCHED below
     tau_cov. It is only meaningful if it is a fraction of the query's available
@@ -88,30 +145,41 @@ class CoverageIsAFraction(unittest.TestCase):
 
     def _queries(self):
         qs = [(p["text"], p.get("title", "")) for p in bp_pairs()[:150]]
-        return qs or [("a compact subset of a Hausdorff space is closed", "")]
+        if not qs:
+            missing("blueprint_pairs.jsonl not present")
+        return qs
 
-    def test_bounded_at_every_type_weight(self):
-        for corpus in ("idx_full", "idx_elaborated"):
-            for tw in (0.0, 0.15, 1.0, 2.0):
-                al = aligner(corpus, typ_weight=tw)
-                worst = max(al.align(t, topk=5, title=ti).coverage
-                            for t, ti in self._queries())
-                self.assertLessEqual(
-                    worst, 1.0 + 1e-9,
-                    f"{corpus} typ_weight={tw}: coverage {worst:.4f} exceeds 1; "
-                    f"`mass` is no longer an upper bound on `raw`")
+    def _bounded_at_every_type_weight(self, corpus):
+        qs = self._queries()
+        for tw in (0.0, 0.15, 1.0, 2.0):
+            al = aligner(corpus, typ_weight=tw)
+            worst = max(al.align(t, topk=5, title=ti).coverage for t, ti in qs)
+            self.assertLessEqual(
+                worst, 1.0 + 1e-9,
+                f"{corpus} typ_weight={tw}: coverage {worst:.4f} exceeds 1; "
+                f"`mass` is no longer an upper bound on `raw`")
 
+    @needs("idx_full")
+    def test_bounded_at_every_type_weight_full(self):
+        self._bounded_at_every_type_weight("idx_full")
+
+    @needs("idx_elaborated")
+    def test_bounded_at_every_type_weight_elaborated(self):
+        self._bounded_at_every_type_weight("idx_elaborated")
+
+    @needs("idx_full")
     def test_never_negative(self):
         al = aligner("idx_full")
         for t, ti in self._queries():
             self.assertGreaterEqual(al.align(t, topk=5, title=ti).coverage, 0.0)
 
+    @needs("idx_elaborated")
     def test_the_regression_case_specifically(self):
         """{equiv, bg}: `bg` exists only in the type field with IDF 12.35,
         `equiv` is an ordinary name token. This is the constructed witness."""
         al = aligner("idx_elaborated")
         if "bg" not in al.typpost or "equiv" not in al.post:
-            self.skipTest("witness tokens absent from this corpus build")
+            missing("witness tokens absent from this corpus build")
         res = al._score({"equiv": 1.0, "bg": 1.0}, 10)
         self.assertNotEqual(len(res), 3, "expected a scored result")
         _ids, _sc, mass, rawtop = res
@@ -141,7 +209,7 @@ class Benchmark(unittest.TestCase):
         known = {r["name"] for r in al.rows}
         blocks = pfr_blocks()
         if not blocks:
-            raise unittest.SkipTest("PFR blueprint sources not present")
+            missing("PFR blueprint sources not present")
         rr = StructReranker(al, lam=0.9, depth=10000)
         cls.got = {}
         for label, lam in (("lexical", 0.0), ("+structural", 0.9)):
@@ -185,7 +253,7 @@ class Abstention(unittest.TestCase):
     def setUpClass(cls):
         cls.blocks = pfr_blocks()
         if not cls.blocks:
-            raise unittest.SkipTest("PFR blueprint sources not present")
+            missing("PFR blueprint sources not present")
         cls.al = aligner("idx_mathlib", **GRAPH_THRESHOLDS)
         cls.known = {r["name"] for r in cls.al.rows}
 
@@ -221,7 +289,7 @@ class Abstention(unittest.TestCase):
         absent from a mathlib-only index has no correct answer but abstain."""
         pairs = bp_pairs()
         if not pairs:
-            self.skipTest("blueprint_pairs.jsonl not present")
+            missing("blueprint_pairs.jsonl not present")
         false = []
         n = 0
         for p in pairs:
@@ -329,7 +397,7 @@ class VerifierProfiles(unittest.TestCase):
         pairs = [p for p in bp_pairs()
                  if any(t in known for t in p["targets"])][:120]
         if not pairs:
-            raise unittest.SkipTest("no blueprint pairs resolvable")
+            missing("no blueprint pairs resolvable")
         cls.acc = {}
         for name, kw in VERIFY_PROFILES.items():
             V = Verifier(al, **kw)
@@ -373,7 +441,7 @@ class LexicalPoolAndCombinedCalibration(unittest.TestCase):
                                          combined_precision_sweep)
         blocks = pfr_blocks()
         if not blocks:
-            raise unittest.SkipTest("PFR blueprint sources not present")
+            missing("PFR blueprint sources not present")
         al_full = aligner("idx_full")
         al_mathlib = aligner("idx_mathlib")
         cls.present = arm_present(al_full, blocks)
@@ -414,7 +482,7 @@ class VerifyBenchAcceptRates(unittest.TestCase):
         from mathgraph.verify import Verifier, evaluate
         blocks = pfr_blocks()
         if not blocks:
-            raise unittest.SkipTest("PFR blueprint sources not present")
+            missing("PFR blueprint sources not present")
         al = aligner("idx_full")
         known = {r["name"] for r in al.rows}
         no_pat, with_pat = [], []
@@ -490,6 +558,79 @@ class VerifyBenchAcceptRates(unittest.TestCase):
                     self.with_pat[profile][pop]["accept_rate"],
                     self.no_pat[profile][pop]["accept_rate"], delta=self.DELTA,
                     msg=f"{profile}/{pop} accept_rate moved with patterns wired in")
+
+
+class SkipPolicy(unittest.TestCase):
+    """The mechanism above, testable without a corpus: an explicit
+    MATHGRAPH_DATA turns every missing-artifact skip into a failure."""
+
+    def _run(self, case, env):
+        with mock.patch.dict(os.environ, env, clear=False):
+            if "MATHGRAPH_DATA" not in env:
+                os.environ.pop("MATHGRAPH_DATA", None)
+            res = unittest.TestResult()
+            unittest.TestSuite([case]).run(res)
+        return res
+
+    def _cls(self):
+        @needs("idx_definitely_not_built")
+        class C(unittest.TestCase):
+            ran = []
+
+            @classmethod
+            def setUpClass(cls):
+                cls.ran.append("setUpClass")
+
+            def test_x(self):
+                self.ran.append("test_x")
+        return C
+
+    def test_missing_skips_without_explicit_data(self):
+        with mock.patch.dict(os.environ):
+            os.environ.pop("MATHGRAPH_DATA", None)
+            with self.assertRaises(unittest.SkipTest):
+                missing("x")
+            os.environ["MATHGRAPH_DATA"] = ""      # empty counts as unset
+            with self.assertRaises(unittest.SkipTest):
+                missing("x")
+
+    def test_missing_fails_with_explicit_data(self):
+        with mock.patch.dict(os.environ, {"MATHGRAPH_DATA": "/nonexistent"}):
+            with self.assertRaises(AssertionError):
+                missing("x")
+
+    def test_class_needs_skips_without_explicit_data(self):
+        C = self._cls()
+        res = self._run(C("test_x"), {})
+        self.assertTrue(res.wasSuccessful())
+        self.assertEqual(len(res.skipped), 1)
+        self.assertEqual(C.ran, [])
+
+    def test_class_needs_fails_with_explicit_data(self):
+        C = self._cls()
+        res = self._run(C("test_x"), {"MATHGRAPH_DATA": "/nonexistent"})
+        self.assertFalse(res.wasSuccessful())
+        self.assertEqual(res.skipped, [])
+        self.assertEqual(C.ran, [], "class setUpClass ran despite missing index")
+
+    def test_method_needs_fails_with_explicit_data(self):
+        class C(unittest.TestCase):
+            @needs("idx_definitely_not_built")
+            def test_x(self):
+                pass
+        res = self._run(C("test_x"), {"MATHGRAPH_DATA": "/nonexistent"})
+        self.assertEqual(len(res.failures), 1)
+        self.assertEqual(res.skipped, [])
+        res = self._run(C("test_x"), {})
+        self.assertEqual(len(res.skipped), 1)
+        self.assertTrue(res.wasSuccessful())
+
+    def test_needs_class_without_own_setUpClass(self):
+        @needs("idx_definitely_not_built")
+        class C(unittest.TestCase):
+            def test_x(self):
+                pass
+        self.assertEqual(len(self._run(C("test_x"), {}).skipped), 1)
 
 
 if __name__ == "__main__":

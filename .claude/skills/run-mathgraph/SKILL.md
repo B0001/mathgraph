@@ -110,11 +110,14 @@ uv run mathgraph bench                                  # 18.5s
 ## Test
 
 ```bash
-uv run python -m unittest discover tests
+uv run python -m unittest discover -s tests          # unit tests; corpus tests skip
+MATHGRAPH_DATA=./mathgraph-data \
+  uv run python -m unittest discover -s tests 2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'   # corpus run
 ```
 
-62 tests, 103s with the corpus present. Without it: 0.002s, 14 skipped, still
-`OK`. **`python -m unittest discover tests` without `uv run` fails on this
+Without `MATHGRAPH_DATA` the corpus tests skip and the run still prints `OK
+(skipped=N)`. With it set, a missing artifact fails instead of skipping, and
+the `grep` (exit status is the verdict) rejects any remaining skip. **`python -m unittest discover tests` without `uv run` fails on this
 machine** — the ambient miniconda python raises `ImportError: Error importing
 numpy`. QUICKSTART.md gives the bare form; it does not work here.
 
@@ -151,9 +154,6 @@ docker build -t mathgraph:0.1.0 .
 docker run --rm -v "$PWD/mathgraph-data:/data" mathgraph:0.1.0 bench
 ```
 
-`kubectl kustomize k8s/overlays/dev` renders. Nothing here was applied to a
-cluster.
-
 ## Gotchas
 
 - **The checked-in corpus is stale relative to HEAD, and it is stale in
@@ -180,21 +180,18 @@ cluster.
   It is the corpus where `"a compact set in a Hausdorff space is closed"`
   actually returns `IsCompact.isClosed` at rank 1, so it is worth the load —
   once, through the driver, not per CLI call.
-- **Fixed (mathgraph-2pj, mathgraph-dgd): `freeze_bench.py`, `bench_pfr.py`,
-  `bench_dense.py` and `adapt.py` used to default to index names nothing
-  builds (`idx_deploy`, `idx_mathlib_only`) with no `MATHGRAPH_DATA/artifacts`
-  path prefix. All four now default to the real names (`idx_full`,
-  `idx_mathlib`), resolved through `MATHGRAPH_DATA` the same way `cli.py`'s
-  `_art()` helper does. `python -m mathgraph.freeze_bench`,
-  `python -m mathgraph.bench_pfr`, `python -m mathgraph.adapt` and
-  `python -m mathgraph.bench_dense` all load an index successfully now (no
-  symlink workaround needed). Two things this did *not* fix, both still real:
-  `bench_pfr.py`/`bench_dense.py`'s default blueprint `pattern` is
+- **Fixed (mathgraph-2pj, mathgraph-dgd): `freeze_bench.py` and `bench_pfr.py`
+  used to default to index names nothing builds (`idx_deploy`,
+  `idx_mathlib_only`) with no `MATHGRAPH_DATA/artifacts` path prefix. Both
+  now default to the real names (`idx_full`, `idx_mathlib`), resolved through
+  `MATHGRAPH_DATA` the same way `cli.py`'s `_art()` helper does. Still real:
+  `bench_pfr.py`'s default blueprint `pattern` is
   `/home/claude/pfr/blueprint/src/chapter/*.tex`, which does not exist in
   this container — pass an explicit `pattern` under
-  `$MATHGRAPH_DATA/blueprints/pfr/...`. And `bench_dense.py`'s default
-  `encoder="dense_mathlib.pkl.gz"` is not produced by anything in this repo
-  — pass an explicit path to an encoder you trained with `adapt.py`.
+  `$MATHGRAPH_DATA/blueprints/pfr/...`. (`dense.py`, `bench_dense.py`,
+  `adapt.py` and `mathsym.py` were deleted in mathgraph-431.4 — they could
+  not run from a clean checkout; the code is at commit `2935987`. Use
+  `bench_pretrained.py` to score a dense retriever.)
   `mathgraph bench` was never affected by any of this — `cli.cmd_bench`
   reimplements the PFR benchmark against `idx_full` rather than calling
   `bench_pfr`. Unrelated and still open: `freeze_bench.py` defines `main`
@@ -219,6 +216,5 @@ cluster.
 | `missing index .../idx_mathlib` (CLI) or `!! no index at ...` (driver) | corpus absent — `uv run mathgraph setup` (~5-10 min, ~600 MB), or set `MATHGRAPH_DATA` to a populated one (or `uv run mathgraph --data-dir X setup`; the flag goes before the command). `graph --no-align` needs no corpus. |
 | `argument --corpus: invalid choice` | see the hardcoded-choices gotcha — use the driver, or add the name to `CORPORA` in `cli.py`. |
 | `bench` numbers drift from those above | the corpora moved; mathlib changes daily. There is no frozen fallback — see the `bench_release` gotcha. |
-| `FileNotFoundError: '.../chapter/*.tex'` from `bench_pfr.py`/`bench_dense.py` | the default `pattern` points at `/home/claude/pfr/...`, which doesn't exist here — pass an explicit `pattern` under `$MATHGRAPH_DATA/blueprints/pfr/...`. |
-| `FileNotFoundError: 'dense_mathlib.pkl.gz'` from `bench_dense.py` | nothing in this repo produces that file by default — train one with `adapt.py` and pass its path as `encoder`. |
+| `FileNotFoundError: '.../chapter/*.tex'` from `bench_pfr.py` | the default `pattern` points at `/home/claude/pfr/...`, which doesn't exist here — pass an explicit `pattern` under `$MATHGRAPH_DATA/blueprints/pfr/...`. |
 | `dot: command not found` | graphviz isn't installed; the `.dot` file was still written. |

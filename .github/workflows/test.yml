@@ -1,0 +1,10 @@
+name: test
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # No MATHGRAPH_DATA here: corpus-gated tests skip; this covers the unit and smoke tests.
+      - run: uv run --locked python -m unittest discover -s tests

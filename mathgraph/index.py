@@ -431,9 +431,32 @@ def build(raw_path: str, out_dir: str, holdout_frac: float = 0.0,
     return art["meta"]
 
 
+class RestrictedUnpickler(pickle.Unpickler):
+    """An unpickler that resolves no globals except the `(module, name)` pairs
+    in `allow`. Index artifacts are pure builtins (dicts, lists, sets, str,
+    numbers), which pickle encodes without any GLOBAL lookup, so refusing every
+    lookup costs nothing and stops a planted index.pkl.gz from running code via
+    REDUCE/BUILD on an arbitrary callable (mathgraph-431.10)."""
+
+    def __init__(self, fh, allow=frozenset()):
+        super().__init__(fh)
+        self._allow = frozenset(allow)
+
+    def find_class(self, module, name):
+        if (module, name) in self._allow:
+            return super().find_class(module, name)
+        raise pickle.UnpicklingError(
+            f"refusing to load global {module}.{name} from an artifact pickle")
+
+
+def safe_load(fh, allow=frozenset()):
+    """`pickle.load` through `RestrictedUnpickler`."""
+    return RestrictedUnpickler(fh, allow).load()
+
+
 def load(out_dir: str) -> dict:
     with gzip.open(os.path.join(out_dir, "index.pkl.gz"), "rb") as fh:
-        return pickle.load(fh)
+        return safe_load(fh)
 
 
 if __name__ == "__main__":

@@ -133,14 +133,17 @@ depend on a live checkout.
 ## Tests
 
 ```bash
-python -m unittest discover tests              # pure logic, ~2ms
+python -m unittest discover -s tests           # pure logic, ~2s
 MATHGRAPH_DATA=./mathgraph-data \
-  python -m unittest discover tests            # + calibration, ~100s
+  python -m unittest discover -s tests 2>&1 \
+  | grep -qxE 'OK( \(expected failures=[0-9]+\))?'   # + calibration, ~100s
 ```
 
 Stdlib `unittest`, no test dependency to install. The corpus-dependent tests
 skip themselves when there is no corpus, so the first form works on a fresh
-clone.
+clone. Setting `MATHGRAPH_DATA` declares a corpus run: any missing artifact
+then fails rather than skips, and the `grep` makes the exit status reject any
+skip at all (unittest prints a bare `OK` only when nothing was skipped).
 
 They pin *behaviour*, not the constants — asserting `typ_weight == 0.15` would
 only restate the source. What they hold down is the properties those constants

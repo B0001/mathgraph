@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 #
-# Batch image for mathgraph. Runs as Kubernetes Jobs, not a service: `setup`
-# populates the corpus PVC once, then `bench`/`query`/`graph` read it.
+# Batch image for mathgraph. Runs as one-shot commands, not a service: `setup`
+# populates the corpus volume once, then `bench`/`query`/`graph` read it.
 #
 #   docker build -t mathgraph:0.1.0 .
 #   docker run --rm -v "$PWD/mathgraph-data:/data" mathgraph:0.1.0 bench
@@ -73,12 +73,11 @@ ENV OMP_NUM_THREADS=1 \
     OPENBLAS_NUM_THREADS=1 \
     MKL_NUM_THREADS=1
 
-# git refuses to operate without a writable HOME for its config; the root
-# filesystem is read-only at runtime, so point it at the /tmp emptyDir.
+# git refuses to operate without a writable HOME for its config, and the
+# runtime user has no home directory, so point it at /tmp.
 ENV HOME=/tmp
 
-# Non-root. Kubernetes pins runAsUser/fsGroup to this same 10001 so the corpus
-# PVC is writable; keep the two in sync.
+# Non-root. A mounted corpus volume must be writable by uid 10001 for `setup`.
 RUN groupadd --gid 10001 app \
     && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin app
 

@@ -536,6 +536,13 @@ class CliSmoke(unittest.TestCase):
         self.assertEqual(self.index[0], 0)
         self.assertEqual(json.loads(self.index[1])["n_decls"], len(self.names))
 
+    def test_built_index_loads_through_restricted_unpickler(self):
+        """mathgraph-431.10: a freshly built index.pkl.gz uses no globals, so
+        the restricted `index.load` still reads it."""
+        from mathgraph.index import load
+        art = load(os.path.join(self.dir.name, "artifacts", "idx_mathlib"))
+        self.assertEqual(len(art["rows"]), len(self.names))
+
     def test_scan_qualifies_by_namespace(self):
         self.assertIn("Foo.even_add_even", self.names)
 
@@ -1151,6 +1158,64 @@ class CorruptMatchesLinearScan(unittest.TestCase):
                 self.assertEqual(corrupt(a, rows, name2id, g, mode),
                                  self._old(b, rows, name2id, g, mode),
                                  f"{mode} {g}")
+
+
+_UNPICKLE_CALLS = []
+
+
+def _unpickle_side_effect(*args):
+    _UNPICKLE_CALLS.append(args)
+
+
+class _Planted:
+    """Pickles as a call to `_unpickle_side_effect` -- the shape of an
+    `os.system` payload, without the payload."""
+    def __reduce__(self):
+        return (_unpickle_side_effect, ("ran",))
+
+
+class RestrictedUnpickle(unittest.TestCase):
+    """mathgraph-431.10: artifact pickles may not resolve globals."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        _UNPICKLE_CALLS.clear()
+
+    def _write_index(self, obj):
+        import gzip
+        import pickle
+        with gzip.open(os.path.join(self.dir.name, "index.pkl.gz"), "wb") as fh:
+            pickle.dump(obj, fh, protocol=4)
+
+    def test_index_refuses_global(self):
+        import pickle
+        from mathgraph.index import load
+        self._write_index({"rows": [_Planted()]})
+        with self.assertRaises(pickle.UnpicklingError):
+            load(self.dir.name)
+        self.assertEqual(_UNPICKLE_CALLS, [])
+
+    def test_index_refuses_builtin_global(self):
+        """Even `builtins` names are refused: eval/exec live there."""
+        import pickle
+        from mathgraph.index import load
+        import gzip
+        # GLOBAL builtins.eval, then REDUCE on ("1",)
+        raw = b"\x80\x04cbuiltins\neval\n(V1\ntR."
+        with gzip.open(os.path.join(self.dir.name, "index.pkl.gz"), "wb") as fh:
+            fh.write(raw)
+        with self.assertRaises(pickle.UnpicklingError):
+            load(self.dir.name)
+
+    def test_index_builtins_round_trip(self):
+        from mathgraph.index import load
+        art = {"rows": [{"name": "a", "tokens": ["x", "y"]}], "df": {"x": 1},
+               "s": {1, 2}, "f": frozenset({3}), "t": (1.5, None, True),
+               "b": b"\x00"}
+        self._write_index(art)
+        self.assertEqual(load(self.dir.name), art)
+
 
 
 if __name__ == "__main__":

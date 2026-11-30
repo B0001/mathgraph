@@ -1,31 +1,15 @@
-# Keep the build context small. This file is load-bearing: mathgraph-data/ is
-# ~8GB of cloned Lean repos, and without excluding it every `docker build`
-# would upload all of it to the daemon before running a single instruction.
+# Allowlist: exclude everything, then re-include only what the Dockerfile
+# COPYs. A denylist kept missing things (mathgraph-data/ is ~8GB of cloned Lean
+# repos; root uv/python caches add hundreds of MB), and everything not excluded
+# is uploaded to the daemon before the first instruction runs.
+*
+!mathgraph/
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE.md
 
-mathgraph-data
-
-.git
-.gitignore
-.venv
-__pycache__
+# Re-included trees still must not carry bytecode or build debris.
 **/__pycache__
-*.pyc
-*.egg-info
+**/*.pyc
 **/*.egg-info
-
-# Test/lint caches
-.pytest_cache
-.ruff_cache
-
-# Not runtime inputs.
-tests
-lean
-*.jsonl
-QUICKSTART.md
-LICENSE.md
-.claude
-
-# Editor/OS noise
-.DS_Store
-.idea
-.vscode

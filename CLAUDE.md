@@ -61,13 +61,23 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 
 ## Build & Test
 
-_Add your build and test commands here_
+Stdlib `unittest` via `uv run` (pytest is not installed; bare `python`
+lacks numpy on some hosts).
 
 ```bash
-# Example:
-# npm install
-# npm test
+# Unit tests only (no corpus): corpus tests skip, prints "OK (skipped=N ...)"
+uv run python -m unittest discover -s tests
+
+# Corpus run -- skip-intolerant. Exit 0 only if nothing failed AND nothing skipped.
+MATHGRAPH_DATA=./mathgraph-data \
+  uv run python -m unittest discover -s tests 2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'
 ```
+
+Setting `MATHGRAPH_DATA` explicitly turns every missing-artifact skip in
+`tests/test_corpus.py` into a failure. The `grep` catches any other skip; its
+`expected failures` clause tolerates the `@expectedFailure` pins for
+mathgraph-dem.2 (tighten to `grep -qx OK` once those are gone). Never report
+a corpus run as passing from `OK (skipped=N)`.
 
 ## Architecture Overview
 

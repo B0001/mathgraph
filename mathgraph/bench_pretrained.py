@@ -1,7 +1,7 @@
 """Score pretrained dense encoders on the PFR blueprint's two arms, reported as
 precision at coverage (mathgraph-br3).
 
-Same protocol as bench_dense: the same blueprint blocks, the present arm
+Same protocol as the deleted bench_dense (commit 2935987): the same blueprint blocks, the present arm
 against idx_full, and the absent arm against idx_mathlib, where no correct
 answer exists. The difference is the question asked. Instead of recall@k,
 this asks: if the system answers only when its top-1 score clears a
@@ -103,7 +103,7 @@ def main(model_name: str) -> dict:
         for arm, mask in (("present", None), ("absent", in_mathlib)):
             gold = [g for g in b.declared_lean if g in (full_names if arm == "present" else mathlib_names)]
             if (arm == "present" and not gold) or (arm == "absent" and gold):
-                continue  # same arm filters as bench_dense.run_arm
+                continue  # same arm filters as the deleted bench_dense.run_arm
             sc = np.where(mask, s, -np.inf) if mask is not None else s
             top2 = np.argpartition(-sc, 1)[:2]
             top2 = top2[np.argsort(-sc[top2])]
