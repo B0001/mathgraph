@@ -28,6 +28,7 @@ case "$GC_BEAD_ID" in
   mathgraph-33z) DATA="r2/clones artifacts/idx_mathlib" ;;
   mathgraph-6ns) DATA="artifacts timesplit-xfit lfo mathlib4-nov mathlib4" ;;
   mathgraph-cxh.*) DATA="blueprints/pfr blueprints/carleson blueprints/FLT blueprints/con-nf" ;;
+  mathgraph-juw.*) DATA="blueprints" ;;
   *)             DATA="" ;;
 esac
 
