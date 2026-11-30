@@ -1,5 +1,8 @@
 # Agent Instructions
 
+Project rules (test commands, the provenance rule for documented numbers): see
+[CLAUDE.md](CLAUDE.md).
+
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
 
 > **Architecture in one line:** Issues live in a local Dolt database

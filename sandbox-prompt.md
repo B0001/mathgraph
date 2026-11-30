@@ -5,9 +5,12 @@ unsure whether there is work left.
 ## The standard everything is held to
 
 This repo's `README.md` publishes **negative results with hard numbers** —
-100% correct abstention, 18.2% recall@1, "best achievable precision ~67% on 3
-answers out of 349", "neither benchmark admits an operating point where the
-alignment is trustworthy". Someone deciding whether to trust this tool reads
+100% correct abstention, 18.2% recall@1, "maximum achievable precision is
+~15% on the library benchmark and 100% on 3 answers out of 350 on the paper
+benchmark", "neither benchmark admits an operating point where the alignment
+is trustworthy" (all quoted from `README.md` — re-read it rather than trusting
+this list; the earlier "~67% on 349" figure was retracted there because no
+script reproduced it). Someone deciding whether to trust this tool reads
 those numbers and asks: *does the code actually produce this?*
 
 **A number in a document is only allowed to exist if the code produces it or
@@ -50,38 +53,31 @@ If a test fails before you have touched anything:
 
 Never edit this prompt, a test, or a document to make a red test acceptable
 without fixing the underlying disagreement. A test that asserts a stale
-number (e.g. the old `176 != 175` statement-count assertion in
-`tests/test_corpus.py`) is fixed by deciding which side is right and
-correcting it — not by declaring the failure expected.
+number is fixed by deciding which side is right and correcting it — not by
+declaring the failure expected. (Precedent: the `176 != 175` statement-count
+assertion in `tests/test_corpus.py`, resolved in mathgraph-3gu by checking
+which side the code produced.)
 
 CI (`.github/workflows/test.yml`) runs the suite **without** `MATHGRAPH_DATA`,
 so corpus-gated tests skip there. A green CI run is therefore not evidence
 that the corpus tests pass; only your own run with `MATHGRAPH_DATA` set is.
 
-## First objective — the stale-175 sweep
+## Where the work is
 
-`175` appears in several places and they are **not all wrong**. Some are
-correctly labelled history and must be left alone:
+There is no standing objective in this prompt. The earlier stale-175 sweep is
+done (mathgraph-3gu). The documented-figure sweep it led to is tracked in
+beads. Work comes from `bd ready`. Start with the open beads, and when the
+queue is empty, triage: compare `README.md` and `QUICKSTART.md` figures
+against the code that produces them, and file a bead for each disagreement.
 
-- `tests/test_corpus.py:163` — the assertion above.
-- `README.md:930` — a table explicitly labelled "n=175, pre-scanner-fix
-  corpus". Legitimately historical.
-- `README.md:1030`, `README.md:1105` — "175 statements × 5 proposal
-  populations" and the frozen `bench_release/` description. Check whether each
-  describes current output or a frozen past artifact.
-- `QUICKSTART.md:104-105` — `{"n": 175, ...}` in sample output. Does the
-  command shown actually print that today?
-
-The work is to determine, per occurrence, whether it is current-output-that-
-drifted or correctly-labelled-history, and fix only the first kind. **Changing
-a correctly-labelled historical number is a regression**, because it destroys
-the like-for-like comparison the README is careful to preserve. Where a number
-is historical but not clearly labelled as such, the fix is to label it.
-
-When that is done, keep going: sweep the rest of the documented figures in
-`README.md` and `QUICKSTART.md` the same way — for each, either point at the
-command that regenerates it, or mark it as a frozen measurement with its
-provenance.
+The rule for any figure you touch: decide whether it is
+current-output-that-drifted or correctly-labelled history, and fix only the
+first kind. **Changing a correctly-labelled historical number is a
+regression**, because it destroys the like-for-like comparison the README is
+careful to preserve (e.g. the README's tables labelled "n=175,
+pre-scanner-fix corpus"). Where a number is historical but not clearly
+labelled, label it. Where it is current, point at the command that
+regenerates it.
 
 ## Environment
 
@@ -92,7 +88,7 @@ provenance.
   MATHGRAPH_DATA=/workspace/mathgraph-data uv run python -m unittest discover -s tests 2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'
   ```
 
-  Roughly two minutes. Exit status 0 means pass; drop the `| grep ...` to
+  Roughly four minutes. Exit status 0 means pass; drop the `| grep ...` to
   see the output. `MATHGRAPH_DATA` is required: with it set, a missing corpus
   artifact is a test failure; without it, corpus tests skip and a broken run
   looks green. The `grep` additionally rejects any skip (unittest prints a
@@ -103,10 +99,8 @@ provenance.
 - **If `uv run` fails immediately with `Failed to initialize cache at
   /home/node/.cache/uv ... Permission denied`**, it's a container issue, not
   a repo problem: `/home/node/.cache/uv` and `/home/node/.local/share/uv` are
-  owned by `root`, not the `node` user the session actually runs as. This is
-  fixed at the host level as of mathgraph-ehl (`sandbox.sh` chowns the uv
-  volumes to uid 1000 before dispatching), so you should not hit it. If you
-  somehow do, point uv at writable scratch space to unblock yourself and file
+  owned by `root`, not the `node` user the session actually runs as. You
+  should not hit it. If you do, point uv at writable scratch space to unblock yourself and file
   a bead:
 
   ```

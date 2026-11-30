@@ -9,7 +9,7 @@ A Python CLI, no GUI and no server. Retrieval is numpy-only; the corpus is
 ~1 GB of pre-built indices under `mathgraph-data/`.
 
 The cost that shapes everything: **loading an index takes 4s (`idx_mathlib`)
-to 21s and 2.7 GB (`idx_elaborated`), and the CLI pays it per invocation.**
+to ~20s and 2.7 GB (`idx_elaborated`), and the CLI pays it per invocation.**
 Five probes through `uv run mathgraph` is a minute of pickle. So the agent
 path is `driver.py`, which loads once and reads probes from stdin.
 
@@ -100,12 +100,11 @@ uv run mathgraph graph mathgraph-data/blueprints/pfr/blueprint/src/chapter/*.tex
 uv run mathgraph bench                                  # 18.5s
 ```
 
-`bench` reproduces the documented numbers exactly on the corpus as it stands:
-
-```json
-{"lexical":     {"n": 175, "recall@1": 0.189, "recall@5": 0.32},
- "+structural": {"n": 175, "recall@1": 0.2,   "recall@5": 0.389}}
-```
+Compare `bench` output against the expected block in QUICKSTART.md
+("Reproduce the benchmark") and the present-arm table in README.md
+(Benchmarks). Those are the canonical figures, and this skill doesn't copy
+them. If they disagree with your run, follow the provenance rule in CLAUDE.md:
+fix the code or the document.
 
 ## Test
 
@@ -115,6 +114,7 @@ MATHGRAPH_DATA=./mathgraph-data \
   uv run python -m unittest discover -s tests 2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'   # corpus run
 ```
 
+The unit-only form takes seconds; the corpus run takes about four minutes.
 Without `MATHGRAPH_DATA` the corpus tests skip and the run still prints `OK
 (skipped=N)`. With it set, a missing artifact fails instead of skipping, and
 the `grep` (exit status is the verdict) rejects any remaining skip. **`python -m unittest discover tests` without `uv run` fails on this
@@ -133,17 +133,10 @@ uv run mathgraph index mathgraph-data/artifacts/mathlib.jsonl \
 ```
 
 It picks up `artifacts/mathlib_elab.jsonl` as ground truth automatically
-(`index.find_ground_truth`). Output on this corpus:
-
-```json
-{"n_decls": 238592,
- "provenance": {"source": 230742,
-                "to_additive:inferred:validated": 6986,
-                "to_additive:explicit:validated": 864},
- "to_additive": {"inferred:dropped": 2863, "explicit:dropped": 153,
-                 "inferred:untranslatable": 2819},
- "ground_truth_decls": 464208}
-```
+(`index.find_ground_truth`). The output reports `n_decls`, a `provenance`
+histogram (`source`, `to_additive:{inferred,explicit}:validated`), the
+`to_additive` drop/untranslatable counts, and `ground_truth_decls`. Compare it
+with `prov` on the existing index rather than against numbers written here.
 
 ## Docker
 
@@ -156,15 +149,6 @@ docker run --rm -v "$PWD/mathgraph-data:/data" mathgraph:0.1.0 bench
 
 ## Gotchas
 
-- **The checked-in corpus is stale relative to HEAD, and it is stale in
-  exactly the way this branch is about.** `prov` on the shipped `idx_mathlib`
-  returns two-component provenance (`to_additive:inferred`, 9847 rows) and
-  contains `Filter.le_zero_iff` — a name mathlib never generates. After the
-  22s rebuild above: three-component (`to_additive:inferred:validated`, 6986),
-  `Filter.le_zero_iff` gone, 3,016 inventions dropped. Also `Finset.sum_congr`
-  goes from `typ_tokens: []` to populated. **Run `prov` before drawing any
-  conclusion about `to_additive` or the third field**, or you will measure the
-  July index against August code.
 - **`--corpus` is a hardcoded `choices=` list** (`mathgraph/cli.py:54`). A
   freshly built index under any other name cannot be passed to the CLI at
   all — `invalid choice`. The driver's `load` takes any directory name, which
@@ -172,19 +156,18 @@ docker run --rm -v "$PWD/mathgraph-data:/data" mathgraph:0.1.0 bench
 - **`verify` exits 1 for everything except `verified`.** QUICKSTART's own
   showcase example (`Continuous.add`) returns `rejected` and exits 1 — that is
   the calibration working, not a broken install. Do not wrap it in `set -e`.
-- **`graph` on PFR reports no `matched` at all** — 184 unmatched, 23
-  not_attempted, 11 ambiguous out of 218 claims. That is the abstention this
+- **`graph` on PFR reports no `matched` at all.** Every claim is
+  `unmatched`, `not_attempted` or `ambiguous`. That is the abstention this
   tool exists for. A build that starts reporting `matched` here has had its
-  thresholds loosened.
-- **`idx_elaborated` costs 21s and 2.7 GB resident per load** (464,208 rows).
+  thresholds loosened. (`smoke` is looser: it only checks that `matched` is
+  under a quarter of `unmatched`.)
+- **`idx_elaborated` costs ~20s and 2.7 GB resident per load** (464,208 rows).
   It is the corpus where `"a compact set in a Hausdorff space is closed"`
   actually returns `IsCompact.isClosed` at rank 1, so it is worth the load —
   once, through the driver, not per CLI call.
-- **Fixed (mathgraph-2pj, mathgraph-dgd): `freeze_bench.py` and `bench_pfr.py`
-  used to default to index names nothing builds (`idx_deploy`,
-  `idx_mathlib_only`) with no `MATHGRAPH_DATA/artifacts` path prefix. Both
-  now default to the real names (`idx_full`, `idx_mathlib`), resolved through
-  `MATHGRAPH_DATA` the same way `cli.py`'s `_art()` helper does. Still real:
+- **`freeze_bench.py` and `bench_pfr.py` default to `idx_full` /
+  `idx_mathlib`**, resolved through `MATHGRAPH_DATA` the same way `cli.py`'s
+  `_art()` helper does (mathgraph-2pj, mathgraph-dgd). Still real:
   `bench_pfr.py`'s default blueprint `pattern` is
   `/home/claude/pfr/blueprint/src/chapter/*.tex`, which does not exist in
   this container — pass an explicit `pattern` under
@@ -194,12 +177,12 @@ docker run --rm -v "$PWD/mathgraph-data:/data" mathgraph:0.1.0 bench
   `bench_pretrained.py` to score a dense retriever.)
   `mathgraph bench` was never affected by any of this — `cli.cmd_bench`
   reimplements the PFR benchmark against `idx_full` rather than calling
-  `bench_pfr`. Unrelated and still open: `freeze_bench.py` defines `main`
-  twice (lines 34 and 144); the second shadows the first and is the one
-  that actually runs.
+  `bench_pfr`. (`freeze_bench.py` has two `def main` lines. The first is
+  inside the `SCORER` string it writes out as `scorer.py`, so only the
+  second is module code.)
 - **`bench_release/` is not checked in** and must be regenerated with
-  `python -m mathgraph.freeze_bench` (see the fixed-entry-points gotcha
-  above — this now works against a real corpus and writes
+  `uv run python -m mathgraph.freeze_bench` (see the entry-point gotcha
+  above — it works against a real corpus and writes
   `bench_release/{tasks.jsonl,scorer.py,README.md}`). README.md and
   QUICKSTART.md describe it as "ships frozen", which describes the intended
   release artifact, not something present in a fresh checkout.
@@ -215,6 +198,6 @@ docker run --rm -v "$PWD/mathgraph-data:/data" mathgraph:0.1.0 bench
 | `ImportError: Error importing numpy: you should not try to import numpy from its source directory` | you ran bare `python`. Prefix `uv run`. |
 | `missing index .../idx_mathlib` (CLI) or `!! no index at ...` (driver) | corpus absent — `uv run mathgraph setup` (~5-10 min, ~600 MB), or set `MATHGRAPH_DATA` to a populated one (or `uv run mathgraph --data-dir X setup`; the flag goes before the command). `graph --no-align` needs no corpus. |
 | `argument --corpus: invalid choice` | see the hardcoded-choices gotcha — use the driver, or add the name to `CORPORA` in `cli.py`. |
-| `bench` numbers drift from those above | the corpora moved; mathlib changes daily. There is no frozen fallback — see the `bench_release` gotcha. |
-| `FileNotFoundError: '.../chapter/*.tex'` from `bench_pfr.py` | the default `pattern` points at `/home/claude/pfr/...`, which doesn't exist here — pass an explicit `pattern` under `$MATHGRAPH_DATA/blueprints/pfr/...`. |
+| `bench` numbers drift from QUICKSTART/README | the corpora moved; mathlib changes daily. There is no frozen fallback — see the `bench_release` gotcha. |
+| `ZeroDivisionError` from `bench_pfr.py` | the default `pattern` points at `/home/claude/pfr/...`, which doesn't exist here; the glob matches no files, so the arms divide by zero blocks — pass an explicit `pattern` under `$MATHGRAPH_DATA/blueprints/pfr/...`. |
 | `dot: command not found` | graphviz isn't installed; the `.dot` file was still written. |

@@ -133,13 +133,14 @@ depend on a live checkout.
 ## Tests
 
 ```bash
-python -m unittest discover -s tests           # pure logic, ~2s
+uv run python -m unittest discover -s tests     # pure logic, seconds
 MATHGRAPH_DATA=./mathgraph-data \
-  python -m unittest discover -s tests 2>&1 \
-  | grep -qxE 'OK( \(expected failures=[0-9]+\))?'   # + calibration, ~100s
+  uv run python -m unittest discover -s tests 2>&1 \
+  | grep -qxE 'OK( \(expected failures=[0-9]+\))?'   # + calibration, ~4 min
 ```
 
-Stdlib `unittest`, no test dependency to install. The corpus-dependent tests
+Stdlib `unittest`, no test dependency to install. Run it through `uv run`:
+a bare `python` may be a different interpreter without numpy. The corpus-dependent tests
 skip themselves when there is no corpus, so the first form works on a fresh
 clone. Setting `MATHGRAPH_DATA` declares a corpus run: any missing artifact
 then fails rather than skips, and the `grep` makes the exit status reject any

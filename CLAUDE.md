@@ -65,10 +65,10 @@ Stdlib `unittest` via `uv run` (pytest is not installed; bare `python`
 lacks numpy on some hosts).
 
 ```bash
-# Unit tests only (no corpus): corpus tests skip, prints "OK (skipped=N ...)"
+# Unit tests only (no corpus, seconds): corpus tests skip, prints "OK (skipped=N ...)"
 uv run python -m unittest discover -s tests
 
-# Corpus run -- skip-intolerant. Exit 0 only if nothing failed AND nothing skipped.
+# Corpus run (~4 min) -- skip-intolerant. Exit 0 only if nothing failed AND nothing skipped.
 MATHGRAPH_DATA=./mathgraph-data \
   uv run python -m unittest discover -s tests 2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'
 ```
@@ -79,10 +79,30 @@ Setting `MATHGRAPH_DATA` explicitly turns every missing-artifact skip in
 mathgraph-dem.2 (tighten to `grep -qx OK` once those are gone). Never report
 a corpus run as passing from `OK (skipped=N)`.
 
+CI (`.github/workflows/test.yml`) runs without `MATHGRAPH_DATA`, so a green CI
+run says nothing about the corpus tests.
+
 ## Architecture Overview
 
-_Add a brief overview of your project architecture_
+Python CLI (`mathgraph/`, numpy only) that extracts a LaTeX paper's dependency
+graph and aligns statements to mathlib4, abstaining when unsure. The corpus
+(indices, scanned mathlib) lives in gitignored `mathgraph-data/`, built by
+`uv run mathgraph setup`. README.md's pipeline table maps modules to stages.
+To run, query, benchmark, or probe it, use the `run-mathgraph` skill
+(`.claude/skills/run-mathgraph/SKILL.md`). Its `driver.py` loads an index
+once for many probes.
 
 ## Conventions & Patterns
 
-_Add your project-specific conventions here_
+- **Provenance rule: a number in a document may exist only if the code
+  produces it or the document says where it came from.** When a documented
+  figure and the code disagree, fix the code or fix the document. Never
+  quietly delete or blur the number.
+- Keep the README's negative conclusions (no trustworthy operating point;
+  output is a ranked candidate list for a human) unless a new measurement
+  justifies changing them. If a metric moves, report the new number; don't
+  upgrade the conclusion.
+- Label historical figures as history (e.g. "n=175, pre-scanner-fix") rather
+  than updating them. Changing them breaks like-for-like comparisons.
+- Don't paste command output into instruction files as "expected". Point at
+  the README section or command that regenerates it.
