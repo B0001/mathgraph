@@ -29,12 +29,12 @@ from __future__ import annotations
 import json
 import math
 import os
-import pickle
 import random
 import re
 from collections import Counter, defaultdict
 from functools import lru_cache
 
+from .index import safe_load   # scans.pkl is pure builtins (mathgraph-vzi)
 from .leanscan import _IDENT
 from .names import _CAMEL, split_name
 from .timesplit import (_ALIAS_TARGET, _DEP_TARGET, ARMS, _jsonl, _rate, halves, path_of,
@@ -154,7 +154,7 @@ def post_pin(sc: dict) -> list[dict]:
 
 def _scans(snap: str) -> dict:
     with open(os.path.join(snap, "scans.pkl"), "rb") as fh:
-        return pickle.load(fh)
+        return safe_load(fh)
 
 
 def plan(snap: str, data: str, nov: str, out: str) -> dict:

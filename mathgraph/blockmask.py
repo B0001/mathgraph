@@ -36,6 +36,7 @@ import random
 import time
 from collections import Counter, defaultdict
 
+from .index import safe_load
 from .lfo import Families, post_pin
 from .timesplit import _jsonl, _rate, clean_doc, fit_threshold, halves, row_text, scan
 
@@ -258,7 +259,7 @@ def plan(data: str, out: str, nov: str) -> dict:
     cache = os.path.join(out, "scans.pkl")
     if os.path.exists(cache):
         with open(cache, "rb") as fh:
-            sc = pickle.load(fh)
+            sc = safe_load(fh)
     else:
         sc = {"pin": scan(os.path.join(data, "mathlib4")), "nov": scan(nov)}
         with open(cache, "wb") as fh:
@@ -354,7 +355,7 @@ def run_dense(data: str, out: str, prereg: str = PREREG) -> dict:
     prefix = next((p for k, p in QUERY_PREFIX.items() if MODEL.startswith(k)), "")
     pl = _jsonl(os.path.join(out, "plan.jsonl"))
     with open(os.path.join(out, "scans.pkl"), "rb") as fh:
-        new = post_pin(pickle.load(fh))
+        new = post_pin(safe_load(fh))
 
     published = {(r["arm"], r["name"]): r for r in _jsonl(os.path.join(xf, "dense.jsonl"))}
     pos = sorted(n for (a, n) in published if a == "positive")
