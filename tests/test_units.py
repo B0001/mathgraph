@@ -432,6 +432,124 @@ class Project(unittest.TestCase):
         self.assertEqual(self.twice["summary"]["duplicate_ids"], ["a"])
 
 
+class CliSmoke(unittest.TestCase):
+    """mathgraph-ltq.1: scan -> index -> query -> verify -> graph through
+    `cli.main` on a tiny tempdir fixture, no corpus needed. Every command's
+    exit code and output is checked, so a break anywhere in the published
+    path fails here in well under a second."""
+    LEAN = ("namespace Foo\n\n"
+            "/-- The sum of two even numbers is even. -/\n"
+            "theorem even_add_even (a b : Nat) (ha : Even a) (hb : Even b) : Even (a + b) := sorry\n\n"
+            "/-- Every prime number greater than two is odd. -/\n"
+            "public theorem pub_thm (p : Nat) (hp : p.Prime) (h : 2 < p) : Odd p := sorry\n\n"
+            "/-- A rooted lemma about bars. -/\n"
+            "theorem _root_.Bar.rooted : True := trivial\n\n"
+            "end Foo\n")
+    # b.tex uses the `claim` environment a.tex declares.
+    TEX = {"a.tex": "\\newtheorem{claim}{Claim}\n"
+                    "\\begin{theorem}\\label{thm:a} The sum of two even numbers is even. \\end{theorem}\n"
+                    "\\begin{proof} x \\end{proof}\n",
+           "b.tex": "\\begin{claim}\\label{thm:b}\\uses{thm:a} Every prime number greater than two is odd. \\end{claim}\n"
+                    "\\begin{proof} y \\end{proof}\n"}
+
+    @classmethod
+    def run_cli(cls, *argv):
+        import contextlib
+        import io
+        from mathgraph import cli
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli.main(["--data-dir", cls.dir.name, *argv])
+        return rc, buf.getvalue()
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = tempfile.TemporaryDirectory()
+        d = cls.dir.name
+        src = os.path.join(d, "Proj")
+        art = os.path.join(d, "artifacts")
+        os.makedirs(src)
+        os.makedirs(art)
+        with open(os.path.join(src, "Basic.lean"), "w", encoding="utf-8") as fh:
+            fh.write(cls.LEAN)
+        tex = []
+        for name, body in cls.TEX.items():
+            tex.append(os.path.join(d, name))
+            with open(tex[-1], "w", encoding="utf-8") as fh:
+                fh.write(body)
+        raw = os.path.join(art, "mathlib.jsonl")
+
+        cls.scan = cls.run_cli("scan", src, raw)
+        with open(raw, encoding="utf-8") as fh:
+            cls.names = [json.loads(line)["name"] for line in fh]
+        cls.index = cls.run_cli("index", raw, os.path.join(art, "idx_mathlib"))
+        cls.query = cls.run_cli("query", "The sum of two even numbers is even")
+        cls.verify_ok = cls.run_cli("verify", "The sum of two even numbers is even",
+                                    "Foo.even_add_even")
+        cls.verify_pub = cls.run_cli("verify", "Every prime number greater than two is odd",
+                                     "Foo.pub_thm")
+        gj = os.path.join(d, "g.json")
+        cls.graph_run = cls.run_cli("graph", "--json", gj, *tex)
+        with open(gj, encoding="utf-8") as fh:
+            cls.graph = json.load(fh)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.dir.cleanup()
+
+    def test_scan_and_index_succeed(self):
+        self.assertEqual(self.scan[0], 0)
+        self.assertIn(f"{len(self.names)} declarations", self.scan[1])
+        self.assertEqual(self.index[0], 0)
+        self.assertEqual(json.loads(self.index[1])["n_decls"], len(self.names))
+
+    def test_scan_qualifies_by_namespace(self):
+        self.assertIn("Foo.even_add_even", self.names)
+
+    def test_query_top1(self):
+        rc, out = self.query
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.loads(out)["candidates"][0]["name"], "Foo.even_add_even")
+
+    def test_verify_accepts_the_right_declaration(self):
+        rc, out = self.verify_ok
+        self.assertEqual((rc, json.loads(out)["status"]), (0, "verified"))
+
+    def test_graph_ids_are_unique(self):
+        self.assertEqual(self.graph_run[0], 0)
+        ids = [n["id"] for n in self.graph["nodes"]]
+        self.assertEqual(len(ids), 4)
+        self.assertEqual(len(set(ids)), len(ids), ids)
+        self.assertEqual(self.graph["summary"]["duplicate_ids"], [])
+
+    def test_graph_honours_newtheorem_from_another_file(self):
+        by_id = {n["id"]: n for n in self.graph["nodes"]}
+        self.assertEqual((by_id["thm:b"]["env"], by_id["thm:b"]["kind"]), ("claim", "theorem"))
+        (pb,) = [n["id"] for n in self.graph["nodes"]
+                 if n["kind"] == "proof" and n["file"].endswith("b.tex")]
+        self.assertIn({"src": pb, "dst": "thm:b", "type": "proves"}, self.graph["edges"])
+        self.assertIn({"src": "thm:b", "dst": "thm:a", "type": "depends_on", "source": "uses"},
+                      self.graph["edges"])
+
+    def test_graph_aligns_against_the_built_index(self):
+        a = {n["id"]: n for n in self.graph["nodes"]}["thm:a"]["alignment"]
+        self.assertEqual((a["status"], a["candidates"][0]["name"]),
+                         ("matched", "Foo.even_add_even"))
+
+    @unittest.expectedFailure   # mathgraph-dem.2: `public` is not a known modifier
+    def test_scan_finds_public_theorem(self):
+        self.assertIn("Foo.pub_thm", self.names)
+
+    @unittest.expectedFailure   # mathgraph-dem.2: so verify calls it nonexistent
+    def test_verify_finds_public_theorem(self):
+        self.assertNotEqual(json.loads(self.verify_pub[1])["status"], "nonexistent")
+
+    @unittest.expectedFailure   # mathgraph-dem.2: scanned as Foo._root_.Bar.rooted
+    def test_scan_root_escapes_namespace(self):
+        self.assertIn("Bar.rooted", self.names)
+        self.assertFalse(any("_root_" in n for n in self.names), self.names)
+
+
 class Labels(unittest.TestCase):
     r"""mathgraph-cxh.2: every \label names its block, refs resolve through it."""
     SRC = r"""
