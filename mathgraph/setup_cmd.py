@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -220,6 +221,6 @@ def main(args) -> int:
     _log(f"done in {time.time() - t0:.0f}s")
     print(json.dumps(meta, indent=2))
     print(f"\nartifacts: {cfg['artifacts']}")
-    print("try:  mathgraph query --data-dir %s \"a compact subset of a "
-          "Hausdorff space is closed\"" % root)
+    print("try:  mathgraph --data-dir %s query \"a compact subset of a "
+          "Hausdorff space is closed\"" % shlex.quote(root))
     return 0

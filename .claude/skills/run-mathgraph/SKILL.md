@@ -216,7 +216,7 @@ cluster.
 | symptom | fix |
 |---|---|
 | `ImportError: Error importing numpy: you should not try to import numpy from its source directory` | you ran bare `python`. Prefix `uv run`. |
-| `missing index .../idx_mathlib` (CLI) or `!! no index at ...` (driver) | corpus absent — `uv run mathgraph setup` (~5-10 min, ~600 MB), or set `MATHGRAPH_DATA` to a populated one. |
+| `missing index .../idx_mathlib` (CLI) or `!! no index at ...` (driver) | corpus absent — `uv run mathgraph setup` (~5-10 min, ~600 MB), or set `MATHGRAPH_DATA` to a populated one (or `uv run mathgraph --data-dir X setup`; the flag goes before the command). `graph --no-align` needs no corpus. |
 | `argument --corpus: invalid choice` | see the hardcoded-choices gotcha — use the driver, or add the name to `CORPORA` in `cli.py`. |
 | `bench` numbers drift from those above | the corpora moved; mathlib changes daily. There is no frozen fallback — see the `bench_release` gotcha. |
 | `FileNotFoundError: '.../chapter/*.tex'` from `bench_pfr.py`/`bench_dense.py` | the default `pattern` points at `/home/claude/pfr/...`, which doesn't exist here — pass an explicit `pattern` under `$MATHGRAPH_DATA/blueprints/pfr/...`. |

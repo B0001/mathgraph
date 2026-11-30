@@ -39,6 +39,9 @@ export MATHGRAPH_DATA=~/corpora/mathgraph
 uv run mathgraph setup
 ```
 
+or pass `--data-dir` explicitly. It is a top-level option, so it goes
+*before* the command: `uv run mathgraph --data-dir ~/corpora/mathgraph setup`.
+
 ## The three things it does
 
 **Rank candidate declarations for an informal statement.** Pass the formulas
@@ -62,8 +65,9 @@ uv run mathgraph verify "the sum of two continuous functions is continuous" \
   Continuous.add --profile permissive
 ```
 
-Exit code is 0 for `verified`, 1 otherwise, so it drops into a shell
-pipeline. `rejected` and `verified` are calibrated, not exact, and the
+Exit code is 0 for `verified`, 1 for `rejected`, 3 for `nonexistent`, and 4
+when it could not decide at all (missing index, internal error), so it drops
+into a shell pipeline without mistaking a broken install for a rejection. `rejected` and `verified` are calibrated, not exact, and the
 `reasons` field says which threshold decided it.
 
 `nonexistent` is sound; whether it is also complete depends on how you built
@@ -99,6 +103,14 @@ twice (DOT and any reader by id would merge those nodes).
 uv run mathgraph graph paper/*.tex --json g.json --dot g.dot
 dot -Tsvg g.dot -o g.svg
 ```
+
+This needs no corpus if you add `--no-align`: the graph is extracted offline
+in under a second and every node is left unaligned. Without it, `graph` also
+tries to align each node to mathlib and needs `setup` to have run.
+
+`\input`/`\include` are not followed, so pass the files a `main.tex` pulls in
+(`chapter/*.tex`), not `main.tex` itself. A run that parses no theorem-like
+block at all says so on stderr and exits 4 rather than printing an empty graph.
 
 ## Reproduce the benchmark
 

@@ -52,6 +52,10 @@ ART = os.path.join(os.path.abspath(DATA), "artifacts")
 STATE = {"corpus": None, "al": None, "rr": None, "byname": None, "truth": None}
 
 
+class ProbeError(Exception):
+    """A probe that cannot run. Reported as `!! message`; the session lives on."""
+
+
 def out(obj):
     print(json.dumps(obj, indent=2, ensure_ascii=False), flush=True)
 
@@ -60,8 +64,10 @@ def do_load(corpus="idx_mathlib"):
     t = time.time()
     d = os.path.join(ART, corpus)
     if not os.path.exists(os.path.join(d, "index.pkl.gz")):
-        raise SystemExit(f"!! no index at {d}\n"
-                         f"!! run:  uv run mathgraph setup --data-dir {DATA}")
+        # Not SystemExit: the stdin loop catches Exception, and a bad
+        # `load` probe must not end the session.
+        raise ProbeError(f"no index at {d} -- run:  uv run mathgraph "
+                         f"--data-dir {DATA} setup")
     art = load(d)
     al = Aligner(art, tau_cov=0.0, delta_margin=0.0, **C.LEX)
     STATE.update(corpus=corpus, al=al,
@@ -166,8 +172,8 @@ def do_smoke():
 
     try:
         do_load()
-    except SystemExit as e:                  # the logic checks above still ran
-        print(f"{e}\nSKIP  every corpus check", flush=True)
+    except ProbeError as e:                  # the logic checks above still ran
+        print(f"!! {e}\nSKIP  every corpus check", flush=True)
         return 1 if bad else 0
     al = STATE["al"]
     check("index has rows", len(al.rows) > 100000, len(al.rows))
@@ -239,6 +245,8 @@ def main():
             break
         try:
             dispatch(line)
+        except ProbeError as e:
+            print(f"!! {e}", flush=True)
         except Exception as e:                       # a bad probe must not
             print(f"!! {type(e).__name__}: {e}", flush=True)   # kill the load
     return 0

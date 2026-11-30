@@ -74,8 +74,15 @@ uv run mathgraph bench                       # reproduce the PFR numbers
 uv run mathgraph elaborate --mathlib ...     # optional: real Lean types
 ```
 
-`verify` exits 0 on `verified`, 1 otherwise, so it composes in a shell
-pipeline. Runtime dependency is numpy alone; the corpora are fetched locally
+`graph --no-align` skips the alignment step and needs no corpus at all: it
+extracts the paper's authored dependency graph offline in under a second, so
+it works before (or without) `setup`. `--data-dir` is a top-level option and
+goes before the command: `mathgraph --data-dir X setup`.
+
+`verify` exits 0 on `verified`, 1 on `rejected`, 3 on `nonexistent` and 4 on
+an error (missing index, internal failure), so it composes in a shell
+pipeline; 2 is a usage error. Every command reports errors as one line on
+stderr and exits 4. Runtime dependency is numpy alone; the corpora are fetched locally
 and never packaged.
 
 ---

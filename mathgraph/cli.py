@@ -8,7 +8,19 @@
     mathgraph bench                     reproduce the PFR benchmark
     mathgraph elaborate                 [optional] use real Lean types
 
-All commands take --data-dir (default ./mathgraph-data, or $MATHGRAPH_DATA).
+--data-dir (default ./mathgraph-data, or $MATHGRAPH_DATA) is a top-level
+option and goes before the command:  mathgraph --data-dir X setup
+
+`graph --no-align` needs no corpus: it extracts the authored dependency graph
+offline, without aligning nodes to mathlib.
+
+Exit codes:
+    0  success (`verify`: verified)
+    1  `verify`: rejected
+    2  usage error (bad arguments)
+    3  `verify`: nonexistent -- the proposed declaration is not in the index
+    4  error -- missing index, unreadable/unwritable file, nothing parsed,
+       or an internal failure (set MATHGRAPH_DEBUG=1 for the traceback)
 """
 
 from __future__ import annotations
@@ -16,6 +28,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import shlex
 import sys
 
 DEFAULT_DATA = os.environ.get("MATHGRAPH_DATA", "./mathgraph-data")
@@ -64,14 +78,27 @@ VERIFY_PROFILES = {
     "balanced": dict(tau_abs=0.0451, tau_rel=0.9268),
     "permissive": dict(tau_abs=0.0554, tau_rel=0.7059),
 }
+EXIT_OK = 0
+EXIT_REJECTED = 1
+EXIT_USAGE = 2            # argparse's own
+EXIT_NONEXISTENT = 3
+EXIT_ERROR = 4
+
+
+class CLIError(Exception):
+    """An expected failure: reported as one line on stderr, exit EXIT_ERROR."""
+
+
 CORPORA = ["idx_mathlib", "idx_full", "idx_blueprint", "idx_elaborated"]
 
 
 def _art(args, name: str) -> str:
     p = os.path.join(os.path.abspath(args.data_dir), "artifacts", name)
     if not os.path.exists(os.path.join(p, "index.pkl.gz")):
-        raise SystemExit(f"missing index {p}\n"
-                         f"run:  mathgraph setup --data-dir {args.data_dir}")
+        raise CLIError(
+            f"missing index {p} -- run: mathgraph --data-dir "
+            f"{shlex.quote(args.data_dir)} setup  (or `mathgraph graph "
+            f"--no-align ...`, which needs no corpus)")
     return p
 
 
@@ -119,23 +146,62 @@ def cmd_verify(args):
     v = V.verify(args.text, args.proposal, args.title or "",
                  math_segments=args.math or [])
     print(json.dumps(v.to_json(), indent=2, ensure_ascii=False))
-    return 0 if v.status == "verified" else 1
+    from .verify import NONEXISTENT, VERIFIED
+    if v.status == VERIFIED:
+        return EXIT_OK
+    return EXIT_NONEXISTENT if v.status == NONEXISTENT else EXIT_REJECTED
+
+
+_INPUT_RE = re.compile(r"\\(?:input|include|subfile)\s*\{")
+
+
+def _empty_graph_message(paths) -> str:
+    msg = f"no theorem-like blocks parsed from {len(paths)} file(s)"
+    for p in paths:
+        try:
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                if _INPUT_RE.search(fh.read()):
+                    return (f"{msg}; {p} pulls in other files with "
+                            f"\\input/\\include, which are not followed -- "
+                            f"pass those files instead (e.g. chapter/*.tex)")
+        except OSError:
+            pass
+    return msg
+
+
+def _write(path: str, text: str):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
 
 
 def cmd_graph(args):
     from .latex import read_project
     from .graph import build_graph, to_dot, to_json
-    blocks = read_project(args.tex)
+    # Fail on an unwritable output before paying for the index load.
+    for out in (args.json, args.dot):
+        if out and not os.path.isdir(os.path.dirname(out) or "."):
+            raise CLIError(f"cannot write {out}: no such directory "
+                           f"{os.path.dirname(out)}")
+    try:
+        blocks = read_project(args.tex)
+    except OSError as e:
+        raise CLIError(f"cannot read {e.filename}: {e.strerror}") from e
+    if not blocks:
+        raise CLIError(_empty_graph_message(args.tex))
     al = None if args.no_align else _aligner(args, args.corpus,
                                              **GRAPH_THRESHOLDS)
     g = build_graph(blocks, al)
     print(json.dumps(g["summary"], indent=2))
-    if args.json:
-        open(args.json, "w", encoding="utf-8").write(to_json(g))
-        print(f"graph -> {args.json}")
-    if args.dot:
-        open(args.dot, "w", encoding="utf-8").write(to_dot(g))
-        print(f"dot   -> {args.dot}  (render: dot -Tsvg {args.dot} -o g.svg)")
+    try:
+        if args.json:
+            _write(args.json, to_json(g))
+            print(f"graph -> {args.json}")
+        if args.dot:
+            _write(args.dot, to_dot(g))
+            print(f"dot   -> {args.dot}  (render: dot -Tsvg {args.dot} "
+                  f"-o g.svg)")
+    except OSError as e:
+        raise CLIError(f"cannot write {e.filename}: {e.strerror}") from e
 
 
 def cmd_bench(args):
@@ -149,7 +215,9 @@ def cmd_bench(args):
                        "blueprint", "src", "chapter", "*.tex")
     files = sorted(glob.glob(pat))
     if not files:
-        raise SystemExit(f"no PFR blueprint sources at {pat}")
+        raise CLIError(f"no PFR blueprint sources at {pat} -- run: "
+                       f"mathgraph --data-dir {shlex.quote(args.data_dir)} "
+                       f"setup")
     blocks = []
     for f in files:
         blocks.extend(parse(open(f, encoding="utf-8").read()))
@@ -202,7 +270,9 @@ def cmd_verify_bench(args):
                        "blueprint", "src", "chapter", "*.tex")
     files = sorted(glob.glob(pat))
     if not files:
-        raise SystemExit(f"no PFR blueprint sources at {pat}")
+        raise CLIError(f"no PFR blueprint sources at {pat} -- run: "
+                       f"mathgraph --data-dir {shlex.quote(args.data_dir)} "
+                       f"setup")
     blocks = []
     for f in files:
         blocks.extend(parse(open(f, encoding="utf-8").read()))
@@ -310,7 +380,9 @@ def main(argv=None):
     s.add_argument("tex", nargs="+")
     s.add_argument("--dot")
     s.add_argument("--json")
-    s.add_argument("--no-align", action="store_true")
+    s.add_argument("--no-align", action="store_true",
+                   help="skip alignment to mathlib: extract the authored "
+                        "graph only, offline, no corpus or index needed")
     s.add_argument("--corpus", default="idx_mathlib", choices=CORPORA)
     s.set_defaults(fn=cmd_graph)
 
@@ -345,7 +417,17 @@ def main(argv=None):
     s.set_defaults(fn=cmd_index)
 
     args = p.parse_args(argv)
-    return args.fn(args) or 0
+    try:
+        return args.fn(args) or EXIT_OK
+    except CLIError as e:
+        print(f"mathgraph: error: {e}", file=sys.stderr)
+        return EXIT_ERROR
+    except Exception as e:
+        if os.environ.get("MATHGRAPH_DEBUG"):
+            raise
+        print(f"mathgraph: internal error: {type(e).__name__}: {e}  "
+              f"(MATHGRAPH_DEBUG=1 for the traceback)", file=sys.stderr)
+        return EXIT_ERROR
 
 
 if __name__ == "__main__":
