@@ -87,7 +87,7 @@ def do_query(text, rerank=True):
     al = need()
     if rerank:
         names, scored = STATE["rr"].rank(text, "", [], topk=5)
-        rows = [{"name": n, "score": round(s, 4), "structural": round(t, 4),
+        rows = [{"name": n, "rel_score": round(s, 4), "structural": round(t, 4),
                  "provenance": al.rows[i].get("provenance", "source")}
                 for n, (s, i, t) in zip(names, scored)]
     else:

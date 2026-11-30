@@ -70,6 +70,16 @@ uv run mathgraph bench                       # reproduce the PFR numbers
 uv run mathgraph elaborate --mathlib ...     # optional: real Lean types
 ```
 
+`query` prints a `status` (matched / ambiguous / unmatched, from the lexical
+aligner at the graph thresholds) with raw `coverage` and `margin`, then the
+ranked list. With the default structural reranker each candidate's
+`rel_score` is relative to the top hit, so rank 1 is ~1.0 by construction: it
+is not a confidence. The status is the abstention signal, and it is weak:
+words the index has never seen drop out of the query, so
+`query "purple elephants dance quietly under bridges"` comes back
+`ambiguous` (coverage 0.566) on `SimpleGraph.IsBridge` rather than
+`unmatched`.
+
 `graph --no-align` skips the alignment step and needs no corpus at all: it
 extracts the paper's authored dependency graph offline in under a second, so
 it works before (or without) `setup`. `--data-dir` is a top-level option and

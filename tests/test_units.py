@@ -551,6 +551,15 @@ class CliSmoke(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(json.loads(out)["candidates"][0]["name"], "Foo.even_add_even")
 
+    def test_query_reports_status_and_labels_relative_score(self):
+        """mathgraph-431.7: the ranked list carries an abstention status, and
+        the struct reranker's top-relative score is not called `score`."""
+        q = json.loads(self.query[1])
+        self.assertIn(q["status"], ("matched", "ambiguous", "unmatched"))
+        self.assertIn("coverage", q)
+        self.assertIn("rel_score", q["candidates"][0])
+        self.assertNotIn("score", q["candidates"][0])
+
     def test_verify_accepts_the_right_declaration(self):
         rc, out = self.verify_ok
         self.assertEqual((rc, json.loads(out)["status"]), (0, "verified"))

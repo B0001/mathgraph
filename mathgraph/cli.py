@@ -124,18 +124,23 @@ def _reranker(al, mode: str):
 
 
 def cmd_query(args):
-    al = _aligner(args, args.corpus)
+    # Thresholds only decide `status`; the ranking is the same at any value.
+    al = _aligner(args, args.corpus, **GRAPH_THRESHOLDS)
+    a = al.align(args.text, topk=args.topk, title=args.title or "")
     rr = _reranker(al, args.rerank)
     if rr is not None:
         names, scored = rr.rank(args.text, args.title or "", args.math or [],
                                 topk=args.topk)
-        rows = [{"name": n, "score": round(s, 4), "structural": round(t, 4),
+        # relative to the top hit, so rank 1 is ~1.0 by construction: not a confidence
+        rows = [{"name": n, "rel_score": round(s, 4), "structural": round(t, 4),
                  "module": al.rows[i]["module"]}
                 for n, (s, i, t) in zip(names, scored)]
     else:
-        a = al.align(args.text, topk=args.topk, title=args.title or "")
         rows = [c.to_json() for c in a.candidates]
-    print(json.dumps({"query": args.text, "corpus": args.corpus,
+    # status/coverage/margin come from the lexical aligner at the graph
+    # thresholds (mathgraph-431.7): the ranked list alone never abstains.
+    print(json.dumps({"query": args.text, "corpus": args.corpus, "status": a.status,
+                      "coverage": round(a.coverage, 4), "margin": round(a.margin, 4),
                       "candidates": rows}, indent=2, ensure_ascii=False))
 
 
