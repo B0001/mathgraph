@@ -1,0 +1,42 @@
+{
+  "bead": "mathgraph-em8",
+  "index": "idx_mathlib",
+  "index_meta": {
+    "n_decls": 250171,
+    "index_version": 3
+  },
+  "queries": 283,
+  "by_project": {
+    "FLT": 15,
+    "LeanAPAP": 1,
+    "carleson": 8,
+    "equational_theories": 1,
+    "pfr": 9,
+    "brownian-motion": 180,
+    "infinity-cosmos": 28,
+    "BonnAnalysis": 6,
+    "GibbsMeasure": 8,
+    "flt-regular": 17,
+    "sphere-eversion": 10
+  },
+  "mathlibok": 183,
+  "multi_gold": 12,
+  "also_in_blueprint_pairs": 1,
+  "repos": {
+    "FLT": "r2/clones/FLT",
+    "LeanAPAP": "r2/clones/LeanAPAP",
+    "carleson": "r2/clones/carleson",
+    "con-nf": "r2/clones/con-nf",
+    "equational_theories": "r2/clones/equational_theories",
+    "pfr": "r2/clones/pfr",
+    "PrimeNumberTheoremAnd": "r3/fresh-clones/AlexKontorovich__PrimeNumberTheoremAnd",
+    "brownian-motion": "r3/fresh-clones/RemyDegenne__brownian-motion",
+    "exponential-ramsey": "r3/fresh-clones/b-mehta__exponential-ramsey",
+    "unit-fractions": "r3/fresh-clones/b-mehta__unit-fractions",
+    "infinity-cosmos": "r3/fresh-clones/emilyriehl__infinity-cosmos",
+    "BonnAnalysis": "r3/fresh-clones/fpvandoorn__BonnAnalysis",
+    "GibbsMeasure": "r3/fresh-clones/james18lpc__GibbsMeasure",
+    "flt-regular": "r3/fresh-clones/leanprover-community__flt-regular",
+    "sphere-eversion": "r3/fresh-clones/leanprover-community__sphere-eversion"
+  }
+}
