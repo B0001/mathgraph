@@ -222,11 +222,16 @@ def main(deploy="idx_full", mathlib_only="idx_mathlib",
     art_dir = os.path.join(os.environ.get("MATHGRAPH_DATA", "./mathgraph-data"), "artifacts")
     al = Aligner(load(os.path.join(art_dir, deploy)), **kw)
     blocks, _, counts = blueprint_blocks(pattern, {r["name"] for r in al.rows})
-    out = {"statements": counts}
-    out["present"] = arm_present(al, blocks)
-    out["lexical_pool"] = lexical_pool_stats(al, blocks)
     al2 = Aligner(load(os.path.join(art_dir, mathlib_only)), **kw)
-    out["absent"] = arm_absent(al2, blocks)
+    return {"statements": counts, **run(al, al2, blocks)}
+
+
+def run(al, al2, blocks) -> dict:
+    """Everything `main` prints after loading: `al` over the deployed index
+    (present arm), `al2` over mathlib alone (absent arm)."""
+    out = {"present": arm_present(al, blocks),
+           "lexical_pool": lexical_pool_stats(al, blocks),
+           "absent": arm_absent(al2, blocks)}
     out["combined_calibration"] = combined_precision_sweep(out["present"], out["absent"])
     del out["present"]["records"], out["absent"]["records"]
     return out

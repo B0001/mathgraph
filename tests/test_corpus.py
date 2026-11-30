@@ -196,34 +196,20 @@ class Benchmark(unittest.TestCase):
 
     DELTA = 0.01
     EXPECTED = {"lexical": (0.181, 0.316), "+structural": (0.192, 0.379)}
+    # README "Present arm": recall over all 210 statements with indexed gold
+    EXPECTED_ALL = {"lexical": (0.171, 0.295), "+structural": (0.186, 0.367)}
 
     @classmethod
     def setUpClass(cls):
-        from mathgraph.structmatch import StructReranker
-        al = aligner("idx_full")
-        known = {r["name"] for r in al.rows}
-        blocks = pfr_blocks()[0]
+        from mathgraph.cli import bench
+        blocks, short, _ = pfr_blocks()
         if not blocks:
             missing("PFR blueprint sources not present")
-        rr = StructReranker(al, lam=0.9, depth=10000)
-        cls.got = {}
-        for label, lam in (("lexical", 0.0), ("+structural", 0.9)):
-            rr.lam = lam
-            h1 = h5 = n = 0
-            for b in blocks:
-                gold = [g for g in b.declared_lean if g in known]
-                if not gold:
-                    continue
-                n += 1
-                names, _ = rr.rank(b.text, b.title, b.math, topk=5)
-                if names and names[0] in gold:
-                    h1 += 1
-                if set(names) & set(gold):
-                    h5 += 1
-            cls.got[label] = (h1 / n, h5 / n, n)
+        cls.got = bench(aligner("idx_full"), blocks, short)
 
     def test_evaluated_on_the_documented_number_of_statements(self):
-        self.assertEqual(self.got["lexical"][2], 177)
+        self.assertEqual(self.got["lexical"]["n"], 177)
+        self.assertEqual(self.got["lexical"]["all_indexed_gold"]["n"], 210)
 
     def test_arm_definition_counts(self):
         """README "The real one": 212 annotated, 2 relabelled, 2 dropped as
@@ -238,16 +224,20 @@ class Benchmark(unittest.TestCase):
         self.assertNotIn("bsg", ids)
 
     def test_recall_matches_published(self):
-        for label, (r1, r5) in self.EXPECTED.items():
-            g1, g5, _ = self.got[label]
-            self.assertAlmostEqual(g1, r1, delta=self.DELTA,
-                                   msg=f"{label} recall@1 {g1:.3f} vs {r1}")
-            self.assertAlmostEqual(g5, r5, delta=self.DELTA,
-                                   msg=f"{label} recall@5 {g5:.3f} vs {r5}")
+        for exp, sub in ((self.EXPECTED, lambda g: g),
+                         (self.EXPECTED_ALL, lambda g: g["all_indexed_gold"])):
+            for label, (r1, r5) in exp.items():
+                g = sub(self.got[label])
+                g1, g5 = g["recall@1"], g["recall@5"]
+                self.assertAlmostEqual(g1, r1, delta=self.DELTA,
+                                       msg=f"{label} recall@1 {g1:.3f} vs {r1}")
+                self.assertAlmostEqual(g5, r5, delta=self.DELTA,
+                                       msg=f"{label} recall@5 {g5:.3f} vs {r5}")
 
     def test_structural_reranking_beats_lexical_at_recall5(self):
         """The claim the structural matcher exists to support."""
-        self.assertGreater(self.got["+structural"][1], self.got["lexical"][1])
+        self.assertGreater(self.got["+structural"]["recall@5"],
+                           self.got["lexical"]["recall@5"])
 
 
 @needs("idx_full", "idx_mathlib")
@@ -443,18 +433,12 @@ class LexicalPoolAndCombinedCalibration(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from mathgraph.bench_pfr import (arm_present, arm_absent,
-                                         lexical_pool_stats,
-                                         combined_precision_sweep)
+        from mathgraph.bench_pfr import run
         blocks = pfr_blocks()[0]
         if not blocks:
             missing("PFR blueprint sources not present")
-        al_full = aligner("idx_full")
-        al_mathlib = aligner("idx_mathlib")
-        cls.present = arm_present(al_full, blocks)
-        cls.pool = lexical_pool_stats(al_full, blocks)
-        cls.absent = arm_absent(al_mathlib, blocks)
-        cls.combined = combined_precision_sweep(cls.present, cls.absent)
+        out = run(aligner("idx_full"), aligner("idx_mathlib"), blocks)
+        cls.pool, cls.combined = out["lexical_pool"], out["combined_calibration"]
 
     def test_lexical_pool_reach_and_rank(self):
         self.assertEqual(self.pool["n"], 177)
@@ -486,24 +470,14 @@ class VerifyBenchAcceptRates(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from mathgraph.verify import Verifier, evaluate
+        from mathgraph.cli import verify_bench
         blocks = pfr_blocks()[0]
         if not blocks:
             missing("PFR blueprint sources not present")
         al = aligner("idx_full")
-        known = {r["name"] for r in al.rows}
-        no_pat, with_pat = [], []
-        for b in blocks:
-            gold = [g for g in b.declared_lean if g in known]
-            if gold:
-                no_pat.append((b.text, b.title, gold[0]))
-                with_pat.append((b.text, b.title, gold[0], b.math))
-        cls.n = len(no_pat)
-        cls.no_pat, cls.with_pat = {}, {}
-        for profile in ("permissive", "precise"):
-            V = Verifier(al, **VERIFY_PROFILES[profile])
-            cls.no_pat[profile] = evaluate(V, no_pat, seed=0)
-            cls.with_pat[profile] = evaluate(V, with_pat, seed=0)
+        cls.no_pat = verify_bench(al, blocks)
+        cls.with_pat = verify_bench(al, blocks, patterns=True)
+        cls.n = cls.no_pat["n"]
 
     def test_evaluated_on_the_documented_number_of_statements(self):
         self.assertEqual(self.n, 177)

@@ -230,19 +230,18 @@ def _recall(hits) -> dict:
             "recall@5": round(sum(h5 for _, h5 in hits) / n, 3)}
 
 
-def cmd_bench(args):
-    """Present-arm recall@1/@5. `all_indexed_gold` adds the short
-    (formula-only) statements the arms leave out; `statements` says how many
-    were dropped and relabelled on the way."""
+def bench(al, blocks, short=()) -> dict:
+    """Present-arm recall@1/@5, lexical and +structural, as `mathgraph bench`
+    prints it. `all_indexed_gold` adds the `short` (formula-only) statements
+    the arms leave out."""
     from .structmatch import StructReranker
-    al, blocks, short, counts = _pfr_blocks(args)
     known = {r["name"] for r in al.rows}
     rr = StructReranker(al, lam=0.9, depth=10000)
-    out = {"statements": counts}
+    out = {}
     for label, lam in (("lexical", 0.0), ("+structural", 0.9)):
         rr.lam = lam
         hits = {}
-        for b in blocks + short:
+        for b in [*blocks, *short]:
             gold = [g for g in b.declared_lean if g in known]
             if not gold:
                 continue
@@ -254,36 +253,50 @@ def cmd_bench(args):
                           bool(set(names) & set(gold)))
         out[label] = {**_recall([hits[b.id] for b in blocks if b.id in hits]),
                       "all_indexed_gold": _recall(list(hits.values()))}
-    print(json.dumps(out, indent=2))
+    return out
 
 
-def cmd_verify_bench(args):
-    """Reproduce the verify-layer accept-rate table (README "The verification
-    layer"): corrupt the PFR present-arm gold pairs five ways and measure
-    each shipped profile's accept rate per population.
+def cmd_bench(args):
+    """`statements` says how many were dropped and relabelled on the way."""
+    al, blocks, short, counts = _pfr_blocks(args)
+    print(json.dumps({"statements": counts, **bench(al, blocks, short)},
+                     indent=2))
 
-    `--patterns` additionally wires each statement's LaTeX formulas in as
+
+def verify_bench(al, blocks, patterns=False, seed=0) -> dict:
+    """The verify-layer accept-rate table (README "The verification layer"):
+    corrupt the PFR present-arm gold pairs five ways and measure each shipped
+    profile's accept rate per population.
+
+    `patterns` additionally wires each statement's LaTeX formulas in as
     `math_segments`, so `Verifier.verify`'s formula-pattern accept path can
-    fire (README "Argument identity (argmatch.py)"). Without the flag,
+    fire (README "Argument identity (argmatch.py)"). Without it,
     `math_segments` is never passed and that path is dark -- this is the
     pre-pattern baseline the accept-rate table itself reports."""
     from .verify import Verifier, evaluate
-    al, blocks, _, counts = _pfr_blocks(args)
     known = {r["name"] for r in al.rows}
     gold_pairs = []
     for b in blocks:
         gold = [g for g in b.declared_lean if g in known]
         if gold:
-            if args.patterns:
+            if patterns:
                 gold_pairs.append((b.text, b.title, gold[0], b.math))
             else:
                 gold_pairs.append((b.text, b.title, gold[0]))
 
-    out = {"statements": counts, "n": len(gold_pairs), "patterns": args.patterns}
+    out = {"n": len(gold_pairs), "patterns": patterns}
     for profile in ("permissive", "precise"):
         V = Verifier(al, **VERIFY_PROFILES[profile])
-        out[profile] = evaluate(V, gold_pairs, seed=args.seed)
-    print(json.dumps(out, indent=2))
+        out[profile] = evaluate(V, gold_pairs, seed=seed)
+    return out
+
+
+def cmd_verify_bench(args):
+    """Reproduce the verify-layer accept-rate table; see `verify_bench`."""
+    al, blocks, _, counts = _pfr_blocks(args)
+    print(json.dumps({"statements": counts,
+                      **verify_bench(al, blocks, args.patterns, args.seed)},
+                     indent=2))
 
 
 def cmd_scan(args):
