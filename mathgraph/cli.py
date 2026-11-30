@@ -209,49 +209,51 @@ def cmd_graph(args):
         raise CLIError(f"cannot write {e.filename}: {e.strerror}") from e
 
 
-def cmd_bench(args):
+def _pfr_blocks(args):
+    """(aligner over idx_full, blocks, short, counts) for the PFR benches,
+    from the one arm definition in `bench_pfr.blueprint_blocks`."""
     import glob
-    from .latex import parse
-    from .index import load
-    from .align import Aligner
-    from .structmatch import StructReranker
-
+    from .bench_pfr import blueprint_blocks
     pat = os.path.join(os.path.abspath(args.data_dir), "blueprints", "pfr",
                        "blueprint", "src", "chapter", "*.tex")
-    files = sorted(glob.glob(pat))
-    if not files:
+    if not glob.glob(pat):
         raise CLIError(f"no PFR blueprint sources at {pat} -- run: "
                        f"mathgraph --data-dir {shlex.quote(args.data_dir)} "
                        f"setup")
-    blocks = []
-    for f in files:
-        blocks.extend(parse(open(f, encoding="utf-8").read()))
-    blocks = [b for b in blocks if b.declared_lean and b.kind != "proof"
-              and len(b.text.split()) >= 5]
+    al = _aligner(args, "idx_full")
+    return (al, *blueprint_blocks(pat, {r["name"] for r in al.rows}))
 
-    al = Aligner(load(_art(args, "idx_full")), tau_cov=0.0, delta_margin=0.0,
-                 **LEX)
+
+def _recall(hits) -> dict:
+    n = len(hits)
+    return {"n": n, "recall@1": round(sum(h1 for h1, _ in hits) / n, 3),
+            "recall@5": round(sum(h5 for _, h5 in hits) / n, 3)}
+
+
+def cmd_bench(args):
+    """Present-arm recall@1/@5. `all_indexed_gold` adds the short
+    (formula-only) statements the arms leave out; `statements` says how many
+    were dropped and relabelled on the way."""
+    from .structmatch import StructReranker
+    al, blocks, short, counts = _pfr_blocks(args)
     known = {r["name"] for r in al.rows}
     rr = StructReranker(al, lam=0.9, depth=10000)
-    out = {}
+    out = {"statements": counts}
     for label, lam in (("lexical", 0.0), ("+structural", 0.9)):
         rr.lam = lam
-        h1 = h5 = n = 0
-        for b in blocks:
+        hits = {}
+        for b in blocks + short:
             gold = [g for g in b.declared_lean if g in known]
             if not gold:
                 continue
-            n += 1
             # gate left at the StructReranker default: `bench` has to measure
             # the configuration `query` actually runs, and the blueprint
             # tuning corpus cannot separate gate values (see README).
             names, _ = rr.rank(b.text, b.title, b.math, topk=5)
-            if names and names[0] in gold:
-                h1 += 1
-            if set(names) & set(gold):
-                h5 += 1
-        out[label] = {"n": n, "recall@1": round(h1 / n, 3),
-                      "recall@5": round(h5 / n, 3)}
+            hits[b.id] = (bool(names and names[0] in gold),
+                          bool(set(names) & set(gold)))
+        out[label] = {**_recall([hits[b.id] for b in blocks if b.id in hits]),
+                      "all_indexed_gold": _recall(list(hits.values()))}
     print(json.dumps(out, indent=2))
 
 
@@ -265,27 +267,8 @@ def cmd_verify_bench(args):
     fire (README "Argument identity (argmatch.py)"). Without the flag,
     `math_segments` is never passed and that path is dark -- this is the
     pre-pattern baseline the accept-rate table itself reports."""
-    import glob
-    from .latex import parse
-    from .index import load
-    from .align import Aligner
     from .verify import Verifier, evaluate
-
-    pat = os.path.join(os.path.abspath(args.data_dir), "blueprints", "pfr",
-                       "blueprint", "src", "chapter", "*.tex")
-    files = sorted(glob.glob(pat))
-    if not files:
-        raise CLIError(f"no PFR blueprint sources at {pat} -- run: "
-                       f"mathgraph --data-dir {shlex.quote(args.data_dir)} "
-                       f"setup")
-    blocks = []
-    for f in files:
-        blocks.extend(parse(open(f, encoding="utf-8").read()))
-    blocks = [b for b in blocks if b.declared_lean and b.kind != "proof"
-              and len(b.text.split()) >= 5]
-
-    al = Aligner(load(_art(args, "idx_full")), tau_cov=0.0, delta_margin=0.0,
-                 **LEX)
+    al, blocks, _, counts = _pfr_blocks(args)
     known = {r["name"] for r in al.rows}
     gold_pairs = []
     for b in blocks:
@@ -296,7 +279,7 @@ def cmd_verify_bench(args):
             else:
                 gold_pairs.append((b.text, b.title, gold[0]))
 
-    out = {"n": len(gold_pairs), "patterns": args.patterns}
+    out = {"statements": counts, "n": len(gold_pairs), "patterns": args.patterns}
     for profile in ("permissive", "precise"):
         V = Verifier(al, **VERIFY_PROFILES[profile])
         out[profile] = evaluate(V, gold_pairs, seed=args.seed)

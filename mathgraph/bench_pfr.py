@@ -25,12 +25,54 @@ from .align import Aligner, MATCHED, AMBIGUOUS, UNMATCHED
 from .latex import parse
 
 
-def blueprint_blocks(pattern: str) -> list:
+# Hand-audited gold additions, keyed by blueprint label: mathlib declarations
+# an audit found to state the statement's result, so against mathlib alone the
+# statement is not a negative. Appended to the authors' \lean names, which
+# stay gold. Only these two statements were audited (mathgraph-dr1.4 for
+# cs-bound, the mathgraph-br3 label audit for independent-exist); the other
+# negatives are labelled by exact-name lookup alone.
+AUDITED = {
+    # with s=t=A, u=B it is the blueprint inequality; the authored name,
+    # Finset.card_sq_le_card_mul_addEnergy', resolves in no index
+    "cs-bound": ["Finset.card_sq_le_card_mul_addEnergy"],
+    # the two-variable case of the gold independent_copies_two
+    "independent-exist": ["ProbabilityTheory.indepFun_prod"],
+}
+# Statements under this many words are formula-only once math is flattened
+# ("We have MATH"). They are kept out of the arms, counted as `short`, and
+# `mathgraph bench` scores them separately.
+MIN_WORDS = 5
+
+
+def blueprint_blocks(pattern: str, known) -> tuple[list, list, dict]:
+    """The PFR arms' statements: every annotated non-proof block, with the
+    AUDITED relabels applied. A statement none of whose gold names is in
+    `known` (pass idx_full's names, a superset of idx_mathlib's) is dropped:
+    it has no answer in any index, so it would be scored as a negative by
+    accident. Returns (blocks, short, counts), where `short` holds the
+    resolvable statements under MIN_WORDS words, which are not in `blocks`."""
     out = []
     for f in sorted(glob.glob(pattern)):
-        out.extend(parse(open(f, encoding="utf-8").read()))
-    return [b for b in out if b.declared_lean and b.kind != "proof"
-            and len(b.text.split()) >= 5]
+        with open(f, encoding="utf-8") as fh:
+            out.extend(parse(fh.read()))
+    blocks, short = [], []
+    counts = {"annotated": 0, "relabelled": 0, "unresolved": 0,
+              "min_words": MIN_WORDS}
+    for b in out:
+        if not b.declared_lean or b.kind == "proof":
+            continue
+        counts["annotated"] += 1
+        if b.id in AUDITED:
+            b.declared_lean = b.declared_lean + AUDITED[b.id]
+            counts["relabelled"] += 1
+        if not any(g in known for g in b.declared_lean):
+            counts["unresolved"] += 1
+        elif len(b.text.split()) < MIN_WORDS:
+            short.append(b)
+        else:
+            blocks.append(b)
+    counts.update(short=len(short), kept=len(blocks))
+    return blocks, short, counts
 
 
 def arm_present(al: Aligner, blocks) -> dict:
@@ -44,9 +86,9 @@ def arm_present(al: Aligner, blocks) -> dict:
     MARGIN_TAIL)=10` (align.py) rather than depth=10000, and the two runs of
     `np.argpartition`/`argsort` over different-sized slices are not
     guaranteed to break exact score ties the same way. Measured on the
-    current idx_full corpus (176 present-arm statements): this function gets
-    recall@1=0.188, `mathgraph bench` gets 0.182 -- recall@5 is identical
-    (0.318) at both, consistent with the disagreement being a single
+    current idx_full corpus (177 present-arm statements): this function gets
+    recall@1=0.186, `mathgraph bench` gets 0.181 -- recall@5 is identical
+    (0.316) at both, consistent with the disagreement being a single
     near-tied statement flipping rank 1, not a real difference in ranking
     quality. Treat README's published present-arm recall@1/@5 as the
     canonical numbers; this function's own recall@1 is a byproduct of reusing
@@ -177,10 +219,10 @@ def combined_precision_sweep(present: dict, absent: dict) -> dict:
 
 def main(deploy="idx_full", mathlib_only="idx_mathlib",
          pattern="/home/claude/pfr/blueprint/src/chapter/*.tex", **kw):
-    blocks = blueprint_blocks(pattern)
-    out = {"blocks_with_gold": len(blocks)}
     art_dir = os.path.join(os.environ.get("MATHGRAPH_DATA", "./mathgraph-data"), "artifacts")
     al = Aligner(load(os.path.join(art_dir, deploy)), **kw)
+    blocks, _, counts = blueprint_blocks(pattern, {r["name"] for r in al.rows})
+    out = {"statements": counts}
     out["present"] = arm_present(al, blocks)
     out["lexical_pool"] = lexical_pool_stats(al, blocks)
     al2 = Aligner(load(os.path.join(art_dir, mathlib_only)), **kw)

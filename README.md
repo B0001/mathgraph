@@ -13,7 +13,7 @@ It was measured, on two benchmarks with genuine negative arms. The result is
 in [Benchmarks](#benchmarks) and it is largely negative: abstention is perfect
 on real paper text, retrieval is weak, and **neither benchmark admits an
 operating point where the alignment is trustworthy**. Maximum achievable
-precision is ~15% on the library benchmark and 100% on 3 answers out of 350 on
+precision is ~15% on the library benchmark and 100% on 3 answers out of 347 on
 the paper benchmark (re-measured against the current scorer; see the
 [combined-arm sweep](#benchmarks) below — the previously reported ~67% on 349
 was stale on both counts).
@@ -264,17 +264,32 @@ carrying author-written `\lean{...}` annotations — a gold alignment over
 real paper text, which is the actual task. Docstring retrieval only
 approximates it, and flatters it.
 
-179 annotated statements, split into two arms.
+177 annotated statements, split into two arms. The blueprint annotates 212
+non-proof statements; `bench_pfr.blueprint_blocks`, the one arm definition
+every harness imports, drops 33 formula-only statements under 5 words ("We
+have MATH", all with gold in `idx_full`; `mathgraph bench` scores them
+separately as `all_indexed_gold`) and 2 whose `\lean` names resolve in no
+index (`energy-def`, `bsg`), and applies 2 audited relabels
+(`bench_pfr.AUDITED`: `cs-bound` → `Finset.card_sq_le_card_mul_addEnergy`,
+`independent-exist` → `ProbabilityTheory.indepFun_prod`). Every bench prints
+these counts under `statements`. This was "179" before mathgraph-dr1.4: the
+5-word filter was undisclosed, and the three unresolvable statements were
+scored as negatives — so `cs-bound`, which has a genuine mathlib counterpart,
+sat in the absent arm.
 
-**Absent arm** — only mathlib indexed, so 174 of the 179 statements have no
-correct answer anywhere in the index (5 already have an answer in mathlib
+**Absent arm** — only mathlib indexed, so 170 of the 177 statements have no
+correct answer anywhere in the index (7 already have an answer in mathlib
 alone):
 
 | metric | value |
 |---|---|
 | correct abstention | **100%** |
 | false matches | **0** |
-| status breakdown | 168 unmatched, 6 ambiguous, 0 matched |
+| status breakdown | 164 unmatched, 6 ambiguous, 0 matched |
+
+(174 statements and 168 unmatched before mathgraph-dr1.4 moved the 4
+relabelled or unresolvable statements out of the arm; none had been
+answered.)
 
 This replaces a previously published 170/4 split that no longer reproduces:
 the exact command below (same code, same unchanged `idx_mathlib` artifact,
@@ -288,11 +303,17 @@ statement has a correct answer:
 
 | metric | value | before the length-normalisation fix |
 |---|---|---|
-| recall@1 | **18.2%** | 7.4% |
-| recall@5 | **31.8%** | 20.0% |
+| recall@1 | **18.1%** | 7.4% |
+| recall@5 | **31.6%** | 20.0% |
 
-The present arm is **176** statements as of the scanner fix below, not the 175
-every table before it reports, and recall is measured against a corpus ~11k
+Over all 210 statements with gold in `idx_full` (the 177 plus the 33
+formula-only ones the arms drop) the same command gives 17.1% / 29.5%
+lexical and 18.6% / 36.7% with structural reranking (`all_indexed_gold`).
+
+The present arm is **177** statements: 176 as of the scanner fix below, not
+the 175 every table before it reports, plus `cs-bound`, which joined when
+mathgraph-dr1.4 relabelled it to its mathlib counterpart (18.2% / 31.8% on
+the 176). Recall is measured against a corpus ~11k
 declarations larger. Both effects are that fix, and comparisons across it are
 not like-for-like — see [what the scanner was
 dropping](#the-scanner-was-dropping-11000-declarations).
@@ -303,7 +324,8 @@ column is the old scorer on that same corpus, so the delta is a like-for-like
 comparison. Abstention is unaffected — still zero false matches.
 
 **Calibration sweep over both arms combined.** Best achievable precision is
-**100%, on 3 answers out of 350** (`176` present + `174` absent — an
+**100%, on 3 answers out of 347** (`177` present + `170` absent, 350 before
+mathgraph-dr1.4's relabels and drops — an
 exhaustive threshold sweep treating both PFR arms as one pool, an "answer" is
 any statement clearing the threshold, and it is correct only if it's a
 present-arm statement whose rank-1 candidate is gold; every absent-arm answer
@@ -315,12 +337,12 @@ uv run python -m mathgraph.bench_pfr \
 ```
 
 and read `combined_calibration` off the output. That same JSON also prints
-`present.recall@1` as **0.188**, not the 18.2% above — `bench_pfr.py`'s
+`present.recall@1` as **0.186**, not the 18.1% above — `bench_pfr.py`'s
 `arm_present` scores present-arm recall through `Aligner.align` directly,
 which is a different code path from `cmd_bench`'s `StructReranker` used for
 the published present-arm table, and the two disagree by one statement at the
-rank-1 boundary (recall@5 matches exactly, at 31.8%/0.318 either way). Both
-numbers are real and reproduce; the 18.2% table above is the canonical one.
+rank-1 boundary (recall@5 matches exactly, at 31.6%/0.316 either way). Both
+numbers are real and reproduce; the 18.1% table above is the canonical one.
 See mathgraph-7dw and `arm_present`'s docstring.
 
 This replaces a previously reported "~67%, on 3 answers out of 349" that no
@@ -332,7 +354,7 @@ and the peak the current scorer reaches is higher, not lower — this is a
 re-measurement, not a different methodology chosen to move the number.
 
 There is still no operating point that is both useful and trustworthy: 3
-answers out of 350 is 0.9% coverage, too small a sample for 100% precision to
+answers out of 347 is 0.9% coverage, too small a sample for 100% precision to
 mean anything, and the coverage and margin statistics do not separate correct
 matches from incorrect ones on this input at any threshold that answers more
 than a handful.
@@ -344,29 +366,35 @@ that have *no* counterpart. LeanSearch v2 drops them, Lean Finder reports
 recall only, and TheoremGraph's precision is LLM-judged. So we scored
 pretrained dense encoders on both arms. The protocol was pre-registered in the
 bead before any run: answer iff top-1 cosine clears a threshold, cut at a
-stated coverage of the pooled 350, and count an absent-arm answer as wrong
+stated coverage of the pooled 347 (177 present + 170 absent), and count an absent-arm answer as wrong
 unless a hand audit finds a genuine mathlib counterpart. Wilson 95% intervals:
 
 | encoder | recall@1 | prec @1% | prec @5% | prec @10% | prec @20% |
 |---|---|---|---|---|---|
-| bge-small-en-v1.5 | 26.1% | 4/4 [51, 100] | 61% [39, 80] | **57% [41, 72]** | 37% [27, 49] |
-| bge-base-en-v1.5 | 31.3% | 4/4 [51, 100] | 67% [44, 84] | **57% [41, 72]** | 49% [37, 60] |
+| bge-small-en-v1.5 | 26.0% | 4/4 [51, 100] | 61% [39, 80] | **57% [41, 72]** | 37% [27, 49] |
+| bge-base-en-v1.5 | 31.1% | 4/4 [51, 100] | 67% [44, 84] | **54% [38, 70]** | 48% [36, 59] |
+
+Re-run under mathgraph-dr1.4, which puts the labels in code: bge-base at 10%
+was reported as 20/35 (57% [41, 72]) with the relabel applied by hand, but
+the stored run gave 19/35, and so does the code with the relabel and drops
+applied (pool 347, not 350; recall@1 26.1%→26.0% small and 31.3%→31.1% base;
+bge-base 49%→48% at 20%).
 
 **No: neither reaches 90% precision at 10% coverage. The interval excludes it
-(upper bound 72%).** The margin statistic does no better (51–57% at 10%). Both
-encoders beat this repo's lexical recall@1 (18.2%), and neither makes it
+(upper bounds 72% and 70%).** The margin statistic does no better (51–57% at 10%). Both
+encoders beat this repo's lexical recall@1 (18.1%), and neither makes it
 trustworthy.
 
 Most errors are not on the absent arm. At 10% coverage the absent arm
 contributes 2 (small) and 4 (base) false answers, and the present arm
-contributes 13 and 11 wrong top-1s, mostly a *sibling* PFR declaration (e.g.
+contributes 13 and 12 wrong top-1s, mostly a *sibling* PFR declaration (e.g.
 `torsion_PFR` for "PFR in infinite groups"). So the ceiling is ranking among
 near-duplicates, not abstention.
 
 Label audit: all 5 distinct absent-arm statements answered at 10% by either
 model were checked against mathlib source, and 1 was relabelled. "Existence
 of independent copies" → `ProbabilityTheory.indepFun_prod` is the two-variable
-case of the gold `independent_copies_two`, so it counts as correct. Goursat →
+case of the gold `independent_copies_two`, so it is gold; since mathgraph-dr1.4 it is applied in code (`bench_pfr.AUDITED`), which takes the statement out of the absent arm. Goursat →
 `Subgroup.goursat` (graph of an isomorphism of quotients, not PFR's splitting
 form), Hahn–Banach → `domRestrict_surjective` / `exists_extension_of_le_sublinear`
 (different targets; the second only shares the name), and two
@@ -379,7 +407,7 @@ What this does **not** show:
   is still open.
 - Formulas reach every encoder as `MATH` placeholders (the same input every
   number in this README uses).
-- n=350 is small.
+- n=347 is small.
 
 bge-small ran on CPU and bge-base on Apple MPS.
 Reproduce:
@@ -393,8 +421,9 @@ matching has an intrinsic ceiling on formula-dense prose, and ~29% recall@5 is
 approximately where it sits. The failure is not in the plumbing:
 
 - the lexical stage's pre-rerank pool (`StructReranker`'s shipped `depth=10000`)
-  contains the gold declaration **83.5%** of the time (147 of 176 present-arm
-  statements)
+  contains the gold declaration **83.1%** of the time (147 of 177 present-arm
+  statements; 83.5% of 176 before mathgraph-dr1.4 added `cs-bound`, whose
+  gold the pool misses)
 - when it does, gold sits at **median rank 42** within that pool, out of
   **251,236** declarations in the index overall
 
@@ -406,9 +435,9 @@ added, so there is no way to confirm whether 97%/250 held under the
 then-current scorer and corpus or was already stale when written. Both the
 scorer (see "Length normalisation was backwards" below) and the corpus
 (176 vs the old 175, 251,236 vs the old 242,550 declarations) have changed
-since, and the shift is not a small drift: reach dropped 97%→83.5% while
+since, and the shift is not a small drift: reach dropped 97%→83.1% while
 median rank improved 250→42. So this is now **partly** a retrieval problem,
-not purely a ranking one — 16.5% of present-arm statements never put gold in
+not purely a ranking one — 16.9% of present-arm statements never put gold in
 front of the reranker at all, a revision from the "ranking problem, not a
 retrieval problem" framing this section previously asserted outright.
 
@@ -1091,9 +1120,9 @@ every earlier stage did. So both sides are reduced to a skeleton (relations,
 operators, application heads, relation|head bigrams) and skeleton overlap
 reranks the lexical top-K — reranking, because at the time this was built the
 measured bottleneck looked like ranking, not retrieval. Current numbers (see
-["Why"](#why) above) put the pre-rerank pool's reach at 83.5%, not the 97%
+["Why"](#why) above) put the pre-rerank pool's reach at 83.1%, not the 97%
 originally measured, so that motivation is now only partly true — but
-reranking still measurably helps (recall@5 31.8%→38.1%), so the design stands
+reranking still measurably helps (recall@5 31.6%→37.9%), so the design stands
 on its current results, not the stale ones that motivated it.
 
 Three design decisions, each forced by an off-PFR measurement:
@@ -1122,9 +1151,9 @@ transfer:
 
 +16% / +26% / +24% relative, with the blueprint validation set unchanged
 (the gate keeps the term out where it has nothing to say). On the current
-corpus (n=176, ~11k more declarations) the same two rows are 18.2 / 31.8 and
-**19.3 / 38.1** — the gap the reranker buys is what this table is about, and
-it survives the corpus change at 1.1 / 6.3 points.
+corpus (n=177, ~11k more declarations, cs-bound relabelled) the same two rows are 18.1 / 31.6 and
+**19.2 / 37.9** — the gap the reranker buys is what this table is about, and
+it survives the corpus change at 1.1 / 6.3 points (18.2 / 31.8 and 19.3 / 38.1 at n=176).
 
 These are post-fix numbers. Against the pre-fix baseline the same term gave
 8.0%→10.9% / 20.0%→28.0% / 25.7%→33.7%, a larger *relative* lift — fixing the
@@ -1180,12 +1209,12 @@ canonical form. Two findings and one relocation:
 - **Patterns are too sparse to rerank** (recall aggregates unmoved) —
   and that is the predicted profile, so they were relocated to where sparse-
   but-conclusive is the right shape: the verifier. Reproduce with
-  `uv run mathgraph verify-bench --patterns`, which builds the same 176
+  `uv run mathgraph verify-bench --patterns`, which builds the same 177
   present-arm gold pairs as the table below but also passes each statement's
   LaTeX formulas as `math_segments`, so `Verifier.verify`'s pattern-accept
   path actually fires (added under mathgraph-g8x — before it, no checked-in
   command exercised that path at all: `verify.evaluate`'s gold pairs never
-  carried `math_segments`). Measured fire rate on the current 176-statement
+  carried `math_segments`). Measured fire rate on the current 177-statement
   present arm: 8.5% on correct proposals vs 2.3% on sibling lemmas and 0.0%
   on wrong-namespace, hallucinated, and random ones — a **~3.7:1** likelihood
   ratio against the hardest corruption, not the ~14:1 the previous,
@@ -1195,9 +1224,9 @@ canonical form. Two findings and one relocation:
 
 Wired in as an independent accept path (a firing pattern verifies on its
 own, bypassing the profile's evidence thresholds), the permissive profile's
-operating point moves from accepting 35.8% of correct proposals to
-**42.6%** (precise: 8.5% → 16.5%). This is not free: the sibling
-population's false-accept rate rises alongside it, permissive 9.7% →
+operating point moves from accepting 35.6% of correct proposals to
+**42.4%** (precise: 8.5% → 16.4%). This is not free: the sibling
+population's false-accept rate rises alongside it, permissive 9.6% →
 **11.9%** and precise 1.1% → **3.4%** — the same sparse pattern feature that
 fires on a correct proposal's formula also fires, less often, on a sibling
 lemma from the same module. Every other corrupted population
@@ -1235,7 +1264,7 @@ do not support it), **verified**. Thresholds are calibrated on the non-PFR
 blueprint corpus and transferred to PFR untouched.
 
 Evaluated by corrupting gold proposals the ways proposers actually fail
-(176 PFR present-arm statements × 5 proposal populations). Reproduce with
+(177 PFR present-arm statements × 5 proposal populations). Reproduce with
 `uv run mathgraph verify-bench` — this driver did not exist before
 mathgraph-2zj; `verify.evaluate`, which it wraps, had no caller anywhere in
 the repository and this table was not reproducible from any checked-in
@@ -1243,21 +1272,21 @@ command:
 
 | proposal population | accept rate (permissive) | accept rate (precise) |
 |---|---|---|
-| correct | **35.8%** | 8.5% |
-| sibling lemma, same module | 9.7% | 1.1% |
-| same name, wrong namespace (n=21, not 176 — see below) | 38.1% | 0.0% |
+| correct | **35.6%** | 8.5% |
+| sibling lemma, same module | 9.6% | 1.1% |
+| same name, wrong namespace (n=21, not 177 — see below) | 38.1% | 0.0% |
 | hallucinated name | **0.0%** (100% caught as nonexistent) | 0.0% |
 | random declaration | 0.0% | 0.0% |
 
 This replaces a previously reported 175-statement table (34.9%/6.3%,
 10.3%/1.1%, 33.3%/0.0%, 0.0%/0.0%, 0.6%/0.0%) that predates the present
-arm's move from 175 to 176 statements (see above) and predates
+arm's move from 175 to 176 statements (see above; 177 since mathgraph-dr1.4 relabelled cs-bound, which moved correct 35.8%→35.6% and sibling 9.7%→9.6%, permissive) and predates
 `verify-bench` — no script in this repository reproduced it, so this is a
 genuine re-measurement, not a rounding fix, and not every row moved the same
-direction. **The wrong-namespace row is measured on 21 of the 176
-statements, not all 176**: `corrupt()`'s wrong-namespace mode needs another
+direction. **The wrong-namespace row is measured on 21 of the 177
+statements, not all 177**: `corrupt()`'s wrong-namespace mode needs another
 declaration in the index sharing the gold's last name component, and only 21
-of the 176 gold names have one, so that row carries far less statistical
+of the 177 gold names have one, so that row carries far less statistical
 weight than the other four.
 
 The existence check alone is worth deploying: every fabricated name is caught,
@@ -1337,7 +1366,7 @@ while `scorer.py` is this repo's code under LICENSE.md. Sources, commits and
 licences: NOTICE.md.
 
 Row counts depend on the corpus the generator is run against, and are not
-reproduced here: the present arm has already drifted from 175 to **176**
+reproduced here: the present arm has already drifted from 175 to 176 to **177**
 statements elsewhere in this document (see above). `freeze_bench.py`'s data
 card templates its `$N_PRES`/`$N_ABS` counts via `string.Template(CARD)
 .substitute(N_PRES=n_pres, N_ABS=n_abs)`, using the same counts written to

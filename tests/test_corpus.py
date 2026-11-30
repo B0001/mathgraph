@@ -26,7 +26,6 @@ Roughly a minute, dominated by the benchmark.
 """
 
 import functools
-import glob
 import json
 import os
 import unittest
@@ -37,7 +36,6 @@ import numpy as np
 from mathgraph.align import MATCHED, Aligner
 from mathgraph.cli import GRAPH_THRESHOLDS, LEX, VERIFY_PROFILES
 from mathgraph.index import load
-from mathgraph.latex import parse
 from mathgraph.verify import NONEXISTENT, Verifier
 
 # An explicit MATHGRAPH_DATA makes every skip below a failure (see module
@@ -110,14 +108,11 @@ def aligner(name, **over):
 
 
 def pfr_blocks():
+    """The PFR arms as every harness defines them: (blocks, short, counts)."""
+    from mathgraph.bench_pfr import blueprint_blocks
     pat = os.path.join(DATA, "blueprints", "pfr", "blueprint", "src",
                        "chapter", "*.tex")
-    out = []
-    for f in sorted(glob.glob(pat)):
-        with open(f, encoding="utf-8") as fh:
-            out.extend(parse(fh.read()))
-    return [b for b in out if b.declared_lean and b.kind != "proof"
-            and len(b.text.split()) >= 5]
+    return blueprint_blocks(pat, {r["name"] for r in idx("idx_full")["rows"]})
 
 
 def bp_pairs():
@@ -193,21 +188,21 @@ class Benchmark(unittest.TestCase):
     Tolerance is deliberate. Exact equality catches scorer regressions but
     fires the moment anyone legitimately improves the scorer, which would train
     people to edit the test. A band of one percentage point is wider than the
-    ~0.6pt that a single statement moves at n=176, and narrower than any change
+    ~0.6pt that a single statement moves at n=177, and narrower than any change
     worth reporting. If this fails because you improved something, that is the
     signal to refit GRAPH_THRESHOLDS and VERIFY_PROFILES and update the numbers
     here in the same commit -- not to widen the band.
     """
 
     DELTA = 0.01
-    EXPECTED = {"lexical": (0.182, 0.318), "+structural": (0.193, 0.381)}
+    EXPECTED = {"lexical": (0.181, 0.316), "+structural": (0.192, 0.379)}
 
     @classmethod
     def setUpClass(cls):
         from mathgraph.structmatch import StructReranker
         al = aligner("idx_full")
         known = {r["name"] for r in al.rows}
-        blocks = pfr_blocks()
+        blocks = pfr_blocks()[0]
         if not blocks:
             missing("PFR blueprint sources not present")
         rr = StructReranker(al, lam=0.9, depth=10000)
@@ -228,7 +223,19 @@ class Benchmark(unittest.TestCase):
             cls.got[label] = (h1 / n, h5 / n, n)
 
     def test_evaluated_on_the_documented_number_of_statements(self):
-        self.assertEqual(self.got["lexical"][2], 176)
+        self.assertEqual(self.got["lexical"][2], 177)
+
+    def test_arm_definition_counts(self):
+        """README "The real one": 212 annotated, 2 relabelled, 2 dropped as
+        unresolvable, 33 dropped by the 5-word filter, 177 kept."""
+        blocks, short, counts = pfr_blocks()
+        self.assertEqual(counts, {"annotated": 212, "relabelled": 2,
+                                  "unresolved": 2, "min_words": 5,
+                                  "short": 33, "kept": 177})
+        ids = {b.id for b in blocks}
+        self.assertIn("cs-bound", ids)
+        self.assertNotIn("energy-def", ids)
+        self.assertNotIn("bsg", ids)
 
     def test_recall_matches_published(self):
         for label, (r1, r5) in self.EXPECTED.items():
@@ -243,7 +250,7 @@ class Benchmark(unittest.TestCase):
         self.assertGreater(self.got["+structural"][1], self.got["lexical"][1])
 
 
-@needs("idx_mathlib")
+@needs("idx_full", "idx_mathlib")
 class Abstention(unittest.TestCase):
     """The central calibration claim: on statements whose answer is genuinely
     absent from the index, the aligner says so. Zero false matches is the
@@ -251,7 +258,7 @@ class Abstention(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.blocks = pfr_blocks()
+        cls.blocks = pfr_blocks()[0]
         if not cls.blocks:
             missing("PFR blueprint sources not present")
         cls.al = aligner("idx_mathlib", **GRAPH_THRESHOLDS)
@@ -267,7 +274,7 @@ class Abstention(unittest.TestCase):
             a = self.al.align(b.text, title=b.title, topk=3)
             if a.status == MATCHED:
                 false.append((b.id, a.candidates[0].name, round(a.coverage, 3)))
-        self.assertEqual(n, 174, "PFR absent arm size moved")
+        self.assertEqual(n, 170, "PFR absent arm size moved")
         self.assertEqual(false, [], f"{len(false)}/{n} false matches; "
                                     f"GRAPH_THRESHOLDS need refitting")
 
@@ -425,8 +432,8 @@ class VerifierProfiles(unittest.TestCase):
 @needs("idx_full", "idx_mathlib")
 class LexicalPoolAndCombinedCalibration(unittest.TestCase):
     """Pins `bench_pfr.lexical_pool_stats` and `combined_precision_sweep`
-    (README "Why": 83.5% reach / median rank 42, and the calibration sweep's
-    100% precision on 3 of 350). Neither function had a caller anywhere in
+    (README "Why": 83.1% reach / median rank 42, and the calibration sweep's
+    100% precision on 3 of 347). Neither function had a caller anywhere in
     tests/ before mathgraph-jvx -- only `main()`'s CLI path exercised them,
     which is exactly how the sibling absent-arm 170/4 figure (README:262)
     went stale for hours without anything catching it.
@@ -439,7 +446,7 @@ class LexicalPoolAndCombinedCalibration(unittest.TestCase):
         from mathgraph.bench_pfr import (arm_present, arm_absent,
                                          lexical_pool_stats,
                                          combined_precision_sweep)
-        blocks = pfr_blocks()
+        blocks = pfr_blocks()[0]
         if not blocks:
             missing("PFR blueprint sources not present")
         al_full = aligner("idx_full")
@@ -450,16 +457,16 @@ class LexicalPoolAndCombinedCalibration(unittest.TestCase):
         cls.combined = combined_precision_sweep(cls.present, cls.absent)
 
     def test_lexical_pool_reach_and_rank(self):
-        self.assertEqual(self.pool["n"], 176)
+        self.assertEqual(self.pool["n"], 177)
         self.assertAlmostEqual(
-            self.pool["reach_rate"], 0.835, delta=self.DELTA,
-            msg=f"reach_rate {self.pool['reach_rate']} vs 0.835")
+            self.pool["reach_rate"], 0.831, delta=self.DELTA,
+            msg=f"reach_rate {self.pool['reach_rate']} vs 0.831")
         self.assertEqual(self.pool["median_rank"], 42)
 
     def test_combined_calibration_peak(self):
-        self.assertEqual(self.combined["n_present"], 176)
-        self.assertEqual(self.combined["n_absent"], 174)
-        self.assertEqual(self.combined["n_combined"], 350)
+        self.assertEqual(self.combined["n_present"], 177)
+        self.assertEqual(self.combined["n_absent"], 170)
+        self.assertEqual(self.combined["n_combined"], 347)
         self.assertAlmostEqual(self.combined["precision"], 1.0, delta=self.DELTA)
         self.assertEqual(self.combined["answered"], 3)
         self.assertEqual(self.combined["correct"], 3)
@@ -480,7 +487,7 @@ class VerifyBenchAcceptRates(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from mathgraph.verify import Verifier, evaluate
-        blocks = pfr_blocks()
+        blocks = pfr_blocks()[0]
         if not blocks:
             missing("PFR blueprint sources not present")
         al = aligner("idx_full")
@@ -499,11 +506,11 @@ class VerifyBenchAcceptRates(unittest.TestCase):
             cls.with_pat[profile] = evaluate(V, with_pat, seed=0)
 
     def test_evaluated_on_the_documented_number_of_statements(self):
-        self.assertEqual(self.n, 176)
+        self.assertEqual(self.n, 177)
 
     def test_accept_rates_without_patterns(self):
         expected = {
-            ("permissive", "correct"): 0.358, ("permissive", "sibling"): 0.097,
+            ("permissive", "correct"): 0.356, ("permissive", "sibling"): 0.096,
             ("permissive", "wrong_namespace"): 0.381,
             ("permissive", "hallucinated"): 0.0, ("permissive", "random"): 0.0,
             ("precise", "correct"): 0.085, ("precise", "sibling"): 0.011,
@@ -516,7 +523,7 @@ class VerifyBenchAcceptRates(unittest.TestCase):
                                    msg=f"{profile}/{pop} accept_rate {got} vs {want}")
 
     def test_wrong_namespace_population_size(self):
-        """21 of 176, not all 176 -- corrupt()'s wrong_namespace mode needs a
+        """21 of 177, not all 177 -- corrupt()'s wrong_namespace mode needs a
         same-tail sibling declaration and most gold names don't have one."""
         self.assertEqual(self.no_pat["permissive"]["wrong_namespace"]["n"], 21)
 
@@ -535,8 +542,8 @@ class VerifyBenchAcceptRates(unittest.TestCase):
 
     def test_pattern_path_lifts_accept_and_fire_rate(self):
         expected_accept = {
-            ("permissive", "correct"): 0.426, ("permissive", "sibling"): 0.119,
-            ("precise", "correct"): 0.165, ("precise", "sibling"): 0.034,
+            ("permissive", "correct"): 0.424, ("permissive", "sibling"): 0.119,
+            ("precise", "correct"): 0.164, ("precise", "sibling"): 0.034,
         }
         for (profile, pop), want in expected_accept.items():
             got = self.with_pat[profile][pop]["accept_rate"]

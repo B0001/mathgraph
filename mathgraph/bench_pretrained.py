@@ -94,7 +94,7 @@ def main(model_name: str) -> dict:
     full_names = set(names)
     prefix = next((p for k, p in QUERY_PREFIX.items() if model_name.startswith(k)), "")
 
-    blocks = blueprint_blocks(PATTERN)
+    blocks, _, _ = blueprint_blocks(PATTERN, full_names)
     Q = model.encode([prefix + ". ".join(x for x in (b.title, b.text) if x) for b in blocks],
                      normalize_embeddings=True, convert_to_numpy=True).astype(np.float32)
     recs = []

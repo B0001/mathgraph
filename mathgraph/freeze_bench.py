@@ -148,10 +148,10 @@ def main(out_dir="bench_release", pattern=None):
             os.environ.get("MATHGRAPH_DATA", "./mathgraph-data"),
             "blueprints/pfr/blueprint/src/chapter/*.tex",
         )
-    blocks = blueprint_blocks(pattern)
     art_dir = os.path.join(os.environ.get("MATHGRAPH_DATA", "./mathgraph-data"), "artifacts")
     deploy = {r["name"] for r in load(os.path.join(art_dir, "idx_full"))["rows"]}
     mathlib = {r["name"] for r in load(os.path.join(art_dir, "idx_mathlib"))["rows"]}
+    blocks, _, counts = blueprint_blocks(pattern, deploy)
 
     # The two arms use different reference corpora, so one statement can
     # appear in both: answerable against mathlib+PFR, unanswerable against
@@ -178,7 +178,8 @@ def main(out_dir="bench_release", pattern=None):
     card = string.Template(CARD).substitute(N_PRES=n_pres, N_ABS=n_abs)
     open(os.path.join(out_dir, "scorer.py"), "w").write(SCORER)
     open(os.path.join(out_dir, "README.md"), "w").write(card)
-    print(json.dumps({"present": n_pres, "absent": n_abs, "dir": out_dir}))
+    print(json.dumps({"statements": counts, "present": n_pres, "absent": n_abs,
+                      "dir": out_dir}))
 
 
 if __name__ == "__main__":

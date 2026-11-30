@@ -5,8 +5,8 @@ unsure whether there is work left.
 ## The standard everything is held to
 
 This repo's `README.md` publishes **negative results with hard numbers** —
-100% correct abstention, 18.2% recall@1, "maximum achievable precision is
-~15% on the library benchmark and 100% on 3 answers out of 350 on the paper
+100% correct abstention, 18.1% recall@1, "maximum achievable precision is
+~15% on the library benchmark and 100% on 3 answers out of 347 on the paper
 benchmark", "neither benchmark admits an operating point where the alignment
 is trustworthy" (all quoted from `README.md` — re-read it rather than trusting
 this list; the earlier "~67% on 349" figure was retracted there because no

@@ -120,11 +120,15 @@ block at all says so on stderr and exits 4 rather than printing an empty graph.
 uv run mathgraph bench
 ```
 
-Expected, on the held-out PFR blueprint:
+Expected, on the held-out PFR blueprint (abridged; `statements` says how many
+of the 212 annotated statements were dropped as formula-only or unresolvable
+and how many relabelled, and each arm also reports `all_indexed_gold`, recall
+over the 210 statements before the 5-word filter):
 
 ```json
-{"lexical":     {"n": 176, "recall@1": 0.182, "recall@5": 0.318},
- "+structural": {"n": 176, "recall@1": 0.193, "recall@5": 0.381}}
+{"statements":  {"annotated": 212, "relabelled": 2, "unresolved": 2, "short": 33, "kept": 177},
+ "lexical":     {"n": 177, "recall@1": 0.181, "recall@5": 0.316},
+ "+structural": {"n": 177, "recall@1": 0.192, "recall@5": 0.379}}
 ```
 
 If those numbers don't reproduce exactly, the corpora have moved on since
