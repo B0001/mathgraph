@@ -217,11 +217,16 @@ def combined_precision_sweep(present: dict, absent: dict) -> dict:
             "n_combined": n_combined}
 
 
-def main(deploy="idx_full", mathlib_only="idx_mathlib",
-         pattern="/home/claude/pfr/blueprint/src/chapter/*.tex", **kw):
-    art_dir = os.path.join(os.environ.get("MATHGRAPH_DATA", "./mathgraph-data"), "artifacts")
+def main(deploy="idx_full", mathlib_only="idx_mathlib", pattern=None, **kw):
+    data = os.environ.get("MATHGRAPH_DATA", "./mathgraph-data")
+    art_dir = os.path.join(data, "artifacts")
+    # same default as `mathgraph bench` (cli._pfr_blocks)
+    pattern = pattern or os.path.join(data, "blueprints", "pfr", "blueprint", "src",
+                                      "chapter", "*.tex")
     al = Aligner(load(os.path.join(art_dir, deploy)), **kw)
     blocks, _, counts = blueprint_blocks(pattern, {r["name"] for r in al.rows})
+    if not blocks:
+        raise SystemExit(f"bench_pfr: no PFR statements under {pattern}")
     al2 = Aligner(load(os.path.join(art_dir, mathlib_only)), **kw)
     return {"statements": counts, **run(al, al2, blocks)}
 
