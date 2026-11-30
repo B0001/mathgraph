@@ -1,0 +1,424 @@
+{
+ "bead": "mathgraph-2xr",
+ "heads": {
+  "FLT": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+  "LeanAPAP": "fb5cb9c4f594cbeeb160c715618d13640984c521",
+  "carleson": "f7487cc9da4d1e73f009dc0280cd5b958f3e2c78",
+  "con-nf": "edbce7eb98351870f553cfab6ccb7cab327e4259",
+  "equational_theories": "dbc9a2bf0c939e7c646841e679f0f7fb6cfe4e15",
+  "pfr": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a"
+ },
+ "encoder": "BAAI/bge-small-en-v1.5",
+ "window_days": 90,
+ "grid": [
+  "2022-01",
+  "2026-11"
+ ],
+ "counts": {
+  "genuine_events": 254,
+  "gate_min_events": 250,
+  "inconclusive": false,
+  "at_risk": {
+   "rows": 7873,
+   "positive_rows": 487,
+   "events": 254,
+   "nodes": 912,
+   "snapshots": 181
+  },
+  "by_project": {
+   "FLT": {
+    "rows": 2405,
+    "positive_rows": 9,
+    "events": 5,
+    "nodes": 140,
+    "snapshots": 33,
+    "strata": {
+     "tagged": 3600,
+     "at_risk": 2405,
+     "rename": 2,
+     "mathlib": 32
+    }
+   },
+   "LeanAPAP": {
+    "rows": 460,
+    "positive_rows": 34,
+    "events": 15,
+    "nodes": 37,
+    "snapshots": 41,
+    "strata": {
+     "at_risk": 460,
+     "rename": 3,
+     "already_formalized": 4,
+     "tagged": 1318
+    }
+   },
+   "carleson": {
+    "rows": 849,
+    "positive_rows": 347,
+    "events": 155,
+    "nodes": 422,
+    "snapshots": 14,
+    "strata": {
+     "at_risk": 849,
+     "tagged": 4190,
+     "rename": 1,
+     "mathlib": 14,
+     "already_formalized": 29
+    }
+   },
+   "con-nf": {
+    "rows": 2406,
+    "positive_rows": 38,
+    "events": 38,
+    "nodes": 177,
+    "snapshots": 38,
+    "strata": {
+     "tagged": 1924,
+     "at_risk": 2406,
+     "rename": 5,
+     "already_formalized": 21
+    }
+   },
+   "equational_theories": {
+    "rows": 1552,
+    "positive_rows": 37,
+    "events": 19,
+    "nodes": 99,
+    "snapshots": 23,
+    "strata": {
+     "at_risk": 1552,
+     "tagged": 2907,
+     "already_formalized": 5
+    }
+   },
+   "pfr": {
+    "rows": 201,
+    "positive_rows": 22,
+    "events": 22,
+    "nodes": 37,
+    "snapshots": 32,
+    "strata": {
+     "tagged": 6327,
+     "already_formalized": 19,
+     "at_risk": 201
+    }
+   }
+  },
+  "by_year": {
+   "2022": {
+    "rows": 162,
+    "positive_rows": 3,
+    "events": 3,
+    "nodes": 51,
+    "snapshots": 6
+   },
+   "2023": {
+    "rows": 276,
+    "positive_rows": 32,
+    "events": 15,
+    "nodes": 50,
+    "snapshots": 18
+   },
+   "2024": {
+    "rows": 2094,
+    "positive_rows": 386,
+    "events": 221,
+    "nodes": 748,
+    "snapshots": 53
+   },
+   "2025": {
+    "rows": 3396,
+    "positive_rows": 66,
+    "events": 38,
+    "nodes": 352,
+    "snapshots": 65
+   },
+   "2026": {
+    "rows": 1945,
+    "positive_rows": 0,
+    "events": 0,
+    "nodes": 254,
+    "snapshots": 39
+   }
+  },
+  "strata": {
+   "tagged": 20266,
+   "at_risk": 7873,
+   "rename": 11,
+   "mathlib": 46,
+   "already_formalized": 78
+  },
+  "already_formalized_stratum": {
+   "rows": 78,
+   "nodes": 38,
+   "tagged_within_90d_rows": 49
+  },
+  "ever_tagged": {
+   "rows": 729,
+   "positive_rows": 487,
+   "events": 254,
+   "nodes": 273,
+   "snapshots": 48
+  },
+  "rename_strict_positive_rows": 305,
+  "entry_days_median": 28.1
+ },
+ "primary": {
+  "n_rows": 7873,
+  "n_pos_rows": 487,
+  "models": {
+   "base": {
+    "pooled_lopo_auroc": 0.7362,
+    "project_boot": {
+     "ci95": [
+      0.6085,
+      0.9111
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      0.7075,
+      0.7639
+     ],
+     "skipped": 0
+    }
+   },
+   "full": {
+    "pooled_lopo_auroc": 0.7098,
+    "project_boot": {
+     "ci95": [
+      0.5775,
+      0.9203
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      0.6796,
+      0.739
+     ],
+     "skipped": 0
+    }
+   },
+   "cos_only": {
+    "pooled_lopo_auroc": 0.1635,
+    "project_boot": {
+     "ci95": [
+      0.0899,
+      0.6125
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      0.1349,
+      0.1966
+     ],
+     "skipped": 0
+    }
+   },
+   "base_lex": {
+    "pooled_lopo_auroc": 0.7366,
+    "project_boot": {
+     "ci95": [
+      0.6109,
+      0.9081
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      0.7077,
+      0.7652
+     ],
+     "skipped": 0
+    }
+   },
+   "full_lex": {
+    "pooled_lopo_auroc": 0.7125,
+    "project_boot": {
+     "ci95": [
+      0.5859,
+      0.9149
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      0.6815,
+      0.7415
+     ],
+     "skipped": 0
+    }
+   },
+   "raw_f_cos": {
+    "pooled_lopo_auroc": 0.3691,
+    "project_boot": {
+     "ci95": [
+      0.2653,
+      0.5459
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      0.3283,
+      0.411
+     ],
+     "skipped": 0
+    }
+   }
+  },
+  "per_project": {
+   "base": {
+    "FLT": 0.9402,
+    "LeanAPAP": 0.838,
+    "carleson": 0.3143,
+    "con-nf": 0.9581,
+    "equational_theories": 0.9017,
+    "pfr": 0.9675
+   },
+   "full": {
+    "FLT": 0.9402,
+    "LeanAPAP": 0.8432,
+    "carleson": 0.3227,
+    "con-nf": 0.9597,
+    "equational_theories": 0.8933,
+    "pfr": 0.9695
+   },
+   "cos_only": {
+    "FLT": 0.5173,
+    "LeanAPAP": 0.7731,
+    "carleson": 0.4699,
+    "con-nf": 0.5857,
+    "equational_theories": 0.4417,
+    "pfr": 0.3743
+   },
+   "base_lex": {
+    "FLT": 0.9386,
+    "LeanAPAP": 0.8367,
+    "carleson": 0.3234,
+    "con-nf": 0.9436,
+    "equational_theories": 0.906,
+    "pfr": 0.9705
+   },
+   "full_lex": {
+    "FLT": 0.9381,
+    "LeanAPAP": 0.8459,
+    "carleson": 0.3344,
+    "con-nf": 0.9438,
+    "equational_theories": 0.8917,
+    "pfr": 0.9721
+   },
+   "raw_f_cos": {
+    "FLT": 0.4827,
+    "LeanAPAP": 0.2269,
+    "carleson": 0.5301,
+    "con-nf": 0.4143,
+    "equational_theories": 0.5583,
+    "pfr": 0.6257
+   }
+  },
+  "gain": {
+   "point": -0.0264,
+   "project_boot": {
+    "ci95": [
+     -0.085,
+     0.0408
+    ],
+    "skipped": 0
+   },
+   "node_boot": {
+    "ci95": [
+     -0.0358,
+     -0.0165
+    ],
+    "skipped": 0
+   }
+  },
+  "gain_lex_over_base": 0.0004,
+  "gain_lex_over_full": 0.0027
+ },
+ "kill_test": {
+  "gain_below_0.03": true,
+  "gain_project_ci_includes_0": true,
+  "cos_only_auroc_below_0.65": true,
+  "killed": true,
+  "verdict": "KILL"
+ },
+ "sensitivity": {
+  "ever_tagged": {
+   "n_rows": 729,
+   "n_pos_rows": 487,
+   "gain": {
+    "point": -0.0298,
+    "project_boot": {
+     "ci95": [
+      -0.2649,
+      0.0731
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      -0.068,
+      0.0057
+     ],
+     "skipped": 0
+    }
+   },
+   "cos_only": 0.3962,
+   "full": 0.4419,
+   "base": 0.4716
+  },
+  "rename_strict": {
+   "n_rows": 7568,
+   "n_pos_rows": 182,
+   "gain": {
+    "point": -0.0228,
+    "project_boot": {
+     "ci95": [
+      -0.0431,
+      0.0108
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      -0.0338,
+      -0.0102
+     ],
+     "skipped": 0
+    }
+   },
+   "cos_only": 0.2285,
+   "full": 0.7162,
+   "base": 0.7389
+  },
+  "first_row_per_node": {
+   "n_rows": 912,
+   "n_pos_rows": 172,
+   "gain": {
+    "point": -0.0106,
+    "project_boot": {
+     "ci95": [
+      -0.0393,
+      0.0368
+     ],
+     "skipped": 0
+    },
+    "node_boot": {
+     "ci95": [
+      -0.0244,
+      0.0037
+     ],
+     "skipped": 0
+    }
+   },
+   "cos_only": 0.4032,
+   "full": 0.5021,
+   "base": 0.5127
+  }
+ }
+}
