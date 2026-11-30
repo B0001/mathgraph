@@ -7,10 +7,10 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Collection, Dict, List, Optional, Sequence
 import networkx as nx
 
-from .ablation_harness import build_judson_dag, build_virginia_sol_dag
+from ..recall import collapse
 from .analogy_mapper import map_structural_analogies
 from .gap_detector import detect_missing_prerequisite_bridges
 from .homology_holes import detect_topological_voids
@@ -18,26 +18,31 @@ from .hypothesis_verifier import verify_hypotheses
 from .schema import HypothesisCandidate
 
 
-def load_graph_or_default(graph_path: Optional[str] = None, dag_name: str = 'judson') -> nx.DiGraph:
-    """Load DAG from JSON edge-list file or return canonical benchmark DAG."""
-    if graph_path and Path(graph_path).exists():
-        with open(graph_path, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-        G = nx.DiGraph()
-        if isinstance(data, list):
-            for item in data:
-                if isinstance(item, (list, tuple)) and len(item) >= 2:
-                    G.add_edge(str(item[0]), str(item[1]))
-                elif isinstance(item, dict) and 'source' in item and 'target' in item:
-                    G.add_edge(str(item['source']), str(item['target']))
-        elif isinstance(data, dict) and 'edges' in data:
-            for u, v in data['edges']:
-                G.add_edge(str(u), str(v))
-        return G
+def graph_from_json(g: Dict[str, Any], sources: Optional[Collection[str]] = None) -> nx.DiGraph:
+    """The prerequisite DiGraph of a `mathgraph graph --json` dict.
 
-    if dag_name.lower() in ('virginia', 'virginia_sol', 'sol'):
-        return build_virginia_sol_dag()
-    return build_judson_dag()
+    Collapsed to statements exactly as mathgraph.recall does (proofs credited
+    to the statement they prove). Edges point prerequisite -> dependent: a
+    statement that \\uses or \\refs X gets the edge X -> statement. Only
+    statements touching a kept edge become nodes. `sources` restricts the
+    depends_on edges kept ({"uses"} for a blueprint's authored \\uses graph);
+    None keeps every depends_on edge."""
+    _, edges = collapse(g, set(sources) if sources else None)
+    G = nx.DiGraph()
+    G.add_edges_from((dst, src) for src, dst in sorted(edges))
+    return G
+
+
+def load_graph(graph_path: str, sources: Optional[Collection[str]] = None) -> nx.DiGraph:
+    """Read a `mathgraph graph --json` file (see graph_from_json)."""
+    with open(graph_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+    if not (isinstance(data, dict) and 'nodes' in data and 'edges' in data):
+        raise ValueError(f'{graph_path}: not `mathgraph graph --json` output '
+                         '(expected an object with "nodes" and "edges")')
+    G = graph_from_json(data, sources)
+    G.name = Path(graph_path).stem
+    return G
 
 
 def run_discovery_pipeline(
@@ -81,23 +86,22 @@ def run_discovery_pipeline(
 def publish_hypotheses(
     graph: Optional[nx.DiGraph] = None,
     graph_path: Optional[str] = None,
-    dag_name: str = 'judson',
     out_path: str = 'hypotheses.json',
     top_k: Optional[int] = 50,
     verify: bool = True,
+    sources: Optional[Collection[str]] = None,
 ) -> List[Dict[str, Any]]:
-    """
-    Generate hypotheses, serialize to hypotheses.json, and return serialized records.
-    """
+    """Generate hypotheses for `graph` (or the `mathgraph graph --json` file at
+    `graph_path`), write them to `out_path`, and return the records."""
     if graph is None:
-        graph = load_graph_or_default(graph_path=graph_path, dag_name=dag_name)
+        if not graph_path:
+            raise ValueError('publish_hypotheses needs a graph or a graph_path')
+        graph = load_graph(graph_path, sources)
+    if not nx.is_directed_acyclic_graph(graph):
+        cycle = nx.find_cycle(graph)
+        raise ValueError(f'dependency graph has a cycle: {cycle}')
 
-    candidates = run_discovery_pipeline(
-        graph=graph,
-        verify=verify,
-        top_k=top_k,
-    )
-
+    candidates = run_discovery_pipeline(graph=graph, verify=verify, top_k=top_k)
     records: List[Dict[str, Any]] = [
         {
             'source_node': c.source_node,
@@ -108,33 +112,34 @@ def publish_hypotheses(
         }
         for c in candidates
     ]
-
     out_file = Path(out_path)
     out_file.parent.mkdir(parents=True, exist_ok=True)
     with open(out_file, 'w', encoding='utf-8') as f:
         json.dump(records, f, indent=2)
-
     return records
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    """CLI main entrypoint."""
     parser = argparse.ArgumentParser(description='Publish structural conjectures and hypotheses')
-    parser.add_argument('--graph', type=str, default=None, help='Path to input graph JSON')
-    parser.add_argument('--dag', type=str, default='judson', choices=['judson', 'virginia_sol'], help='Benchmark DAG')
+    parser.add_argument('graph', help="a `mathgraph graph --json` file "
+                        "(e.g. mathgraph graph --no-align --json g.json paper/*.tex)")
+    parser.add_argument('--uses-only', action='store_true',
+                        help='keep only \\uses edges (a blueprint\'s authored graph); default keeps \\ref too')
     parser.add_argument('--out', type=str, default='hypotheses.json', help='Output JSON path')
     parser.add_argument('--top-k', type=int, default=50, help='Max number of hypotheses to output')
     parser.add_argument('--no-verify', dest='verify', action='store_false', help='Skip verification stage')
     args = parser.parse_args(argv)
-
-    results = publish_hypotheses(
-        graph_path=args.graph,
-        dag_name=args.dag,
-        out_path=args.out,
-        top_k=args.top_k,
-        verify=args.verify,
-    )
-
+    try:
+        results = publish_hypotheses(
+            graph_path=args.graph,
+            out_path=args.out,
+            top_k=args.top_k,
+            verify=args.verify,
+            sources={'uses'} if args.uses_only else None,
+        )
+    except (OSError, ValueError) as e:
+        print(f'publish_hypotheses: error: {e}', file=sys.stderr)
+        return 2
     print(f'Successfully published {len(results)} hypotheses to {args.out}')
     return 0
 

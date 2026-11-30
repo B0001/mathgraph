@@ -11,7 +11,6 @@ import networkx as nx
 import numpy as np
 
 from .schema import HypothesisCandidate
-from tests.fixtures.ablation_harness import JUDSON_EDGES, VIRGINIA_SOL_EDGES
 
 
 def _compute_spectral_similarity(G_undir: nx.Graph, nodes: Sequence[str], k_dims: int = 10) -> np.ndarray:
@@ -66,11 +65,11 @@ class GapDetector:
         self.w_spectral = w_spectral
         self.spectral_dims = spectral_dims
 
-        # Canonical prior defaults to Judson + Virginia SOL knowledge base if available
-        if canonical_prior is not None:
-            self.canonical_prior = {(str(u), str(v)) for u, v in canonical_prior}
-        else:
-            self.canonical_prior = set(JUDSON_EDGES) | set(VIRGINIA_SOL_EDGES)
+        # Edges known in advance to be real (each scores +10). Empty by default.
+        # It used to default to the Judson + Virginia SOL edge lists, which
+        # are the test DAGs themselves: on those, the masked edges were in the
+        # prior and Recall@2N measured the leak (mathgraph-juw.1).
+        self.canonical_prior = {(str(u), str(v)) for u, v in (canonical_prior or ())}
 
     def detect_missing_prerequisite_bridges(
         self,
@@ -150,6 +149,7 @@ class GapDetector:
                     # Normalize confidence to [0.0, 1.0] using sigmoid-like scaling
                     confidence = 1.0 / (1.0 + math.exp(-raw_score / 4.0))
                     metadata = {
+                        'raw_score': float(raw_score),
                         'two_hop_overlap': two_hop,
                         'jaccard_similarity': float(jaccard),
                         'spectral_similarity': float(spec_sim),

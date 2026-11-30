@@ -2,7 +2,7 @@ import pytest
 import networkx as nx
 from mathgraph.discovery.gap_detector import GapDetector, detect_missing_prerequisite_bridges
 from mathgraph.discovery.schema import HypothesisCandidate
-from tests.fixtures.ablation_harness import AblationHarness, compute_recall_at_2n
+from tests.fixtures.ablation_harness import AblationHarness, JUDSON_EDGES, compute_recall_at_2n
 
 
 def test_gap_detector_initialization():
@@ -18,16 +18,22 @@ def test_gap_detector_initialization():
         GapDetector(cyclic)
 
 
-def test_gap_detector_judson_benchmark_recall_at_2n():
-    """Acceptance test: Recall@2N >= 0.60 on Judson N=20 ablation benchmark."""
+def test_gap_detector_judson_prior_leak():
+    """This was the 'Recall@2N >= 0.60 on Judson N=20' acceptance test. It
+    passed because the default prior was the Judson edge list itself, masked
+    edges included (mathgraph-juw.1). With that prior given explicitly,
+    recall is 1.0 by construction; with no prior it is 1/20 on this seed.
+    Neither number says the detector works: that is mathgraph-juw.2's job."""
     harness = AblationHarness(dag_name='judson', n=20, seed=42)
     assert len(harness.masked_edges) == 20
 
-    candidates = detect_missing_prerequisite_bridges(harness.ablated_dag)
-    assert len(candidates) > 0
+    leaked = detect_missing_prerequisite_bridges(harness.ablated_dag, canonical_prior=JUDSON_EDGES)
+    assert harness.evaluate_recall_at_2n(leaked) == 1.0
 
-    recall = harness.evaluate_recall_at_2n(candidates)
-    assert recall >= 0.60, f'Expected Recall@2N >= 0.60 on Judson N=20, got {recall:.4f}'
+    clean = detect_missing_prerequisite_bridges(harness.ablated_dag)
+    assert len(clean) > 0
+    assert all(not c.metadata['prior_match'] for c in clean)
+    assert harness.evaluate_recall_at_2n(clean) == 0.05
 
 
 def test_gap_detector_acyclicity_preservation():

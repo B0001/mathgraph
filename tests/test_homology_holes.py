@@ -2,7 +2,7 @@ import pytest
 import networkx as nx
 
 from mathgraph.discovery.homology_holes import HomologyVoidDetector, detect_topological_voids
-from mathgraph.discovery.ablation_harness import build_judson_dag
+from tests.fixtures.ablation_harness import build_judson_dag
 
 
 def test_homology_detector_initialization():

@@ -1,12 +1,10 @@
 """
-Ablation benchmark harness for graph-level hypothesis generation and gap detection.
-Provides canonical Judson Abstract Algebra and Virginia SOL prerequisite DAGs,
-deterministic seeded edge masking with weak connectivity preservation,
-and Recall@2N evaluation.
+Test fixtures for the discovery engine: the Judson Abstract Algebra and
+Virginia SOL prerequisite DAGs. The harness code (masking, Recall@2N) lives in
+mathgraph.discovery.ablation_harness and is re-exported here.
 """
 
-import random
-from typing import Any, Collection, Dict, List, Optional, Sequence, Set, Tuple
+from typing import List, Optional, Tuple
 import networkx as nx
 
 # -----------------------------------------------------------------------------
@@ -270,149 +268,35 @@ def get_virginia_sol_dag() -> nx.DiGraph:
 
 
 # -----------------------------------------------------------------------------
-# Edge Normalization and Masking
+# Harness: the code lives in the package; the fixture only resolves DAG names
 # -----------------------------------------------------------------------------
 
-def _normalize_edge(edge: Any) -> Tuple[str, str]:
-    """Extract (source, target) string tuple from various candidate representations."""
-    if hasattr(edge, 'source_node') and hasattr(edge, 'target_node'):
-        return (str(edge.source_node), str(edge.target_node))
-    if isinstance(edge, (list, tuple)) and len(edge) >= 2:
-        return (str(edge[0]), str(edge[1]))
-    if isinstance(edge, dict) and 'source_node' in edge and 'target_node' in edge:
-        return (str(edge['source_node']), str(edge['target_node']))
-    raise TypeError(f'Cannot normalize edge of type {type(edge)}: {edge}')
+from mathgraph.discovery.ablation_harness import (  # noqa: E402
+    AblationHarness as _PackageHarness,
+    _normalize_edge,
+    compute_recall_at_2n,
+    compute_recall_at_k,
+    mask_prerequisite_edges,
+)
+
+DAGS = {
+    'judson': build_judson_dag, 'abstract_algebra': build_judson_dag,
+    'virginia': build_virginia_sol_dag, 'virginia_sol': build_virginia_sol_dag,
+    'sol': build_virginia_sol_dag,
+}
 
 
-def mask_prerequisite_edges(
-    G: nx.DiGraph,
-    n: int = 20,
-    seed: int = 42
-) -> Tuple[nx.DiGraph, List[Tuple[str, str]]]:
-    """
-    Deterministically mask n prerequisite edges from DAG G while preserving weak connectivity.
+class AblationHarness(_PackageHarness):
+    """The package harness, plus `dag_name` lookup of the fixture DAGs."""
 
-    Args:
-        G: Input directed acyclic graph.
-        n: Number of edges to mask.
-        seed: Random seed for deterministic selection.
-
-    Returns:
-        (G_masked, masked_edges) where G_masked is a copy of G with n edges removed,
-        and masked_edges is the list of (u, v) tuples removed.
-    """
-    if not nx.is_directed_acyclic_graph(G):
-        raise ValueError('Input graph G must be a directed acyclic graph (DAG)')
-    if not nx.is_weakly_connected(G):
-        raise ValueError('Input graph G must be weakly connected')
-    if n < 0:
-        raise ValueError('n must be non-negative')
-    if n == 0:
-        return G.copy(), []
-
-    rng = random.Random(seed)
-    G_masked = G.copy()
-
-    # Deterministic sorting before shuffle guarantees cross-platform reproducibility
-    candidates = sorted(list(G_masked.edges()), key=lambda e: (str(e[0]), str(e[1])))
-    rng.shuffle(candidates)
-
-    masked: List[Tuple[str, str]] = []
-    for u, v in candidates:
-        if len(masked) >= n:
-            break
-        G_masked.remove_edge(u, v)
-        if nx.is_weakly_connected(G_masked):
-            masked.append((str(u), str(v)))
-        else:
-            # Backtrack if removing this edge disconnects the graph
-            G_masked.add_edge(u, v)
-
-    if len(masked) < n:
-        raise ValueError(
-            f'Could only mask {len(masked)} edges while preserving weak connectivity (requested {n})'
-        )
-    return G_masked, masked
-
-
-# -----------------------------------------------------------------------------
-# Evaluation: Recall@2N
-# -----------------------------------------------------------------------------
-
-def compute_recall_at_2n(
-    masked_edges: Sequence[Any],
-    predictions: Sequence[Any],
-    k: Optional[int] = None
-) -> float:
-    """
-    Compute Recall@2N (or Recall@K if k specified) for ranked predictions against masked edges.
-
-    Args:
-        masked_edges: Ground truth masked edges.
-        predictions: Ranked sequence of predicted edges / HypothesisCandidate objects.
-        k: Optional evaluation depth cutoff. Defaults to 2 * len(masked_edges).
-
-    Returns:
-        Recall score in [0.0, 1.0].
-    """
-    if not masked_edges:
-        return 1.0
-
-    target_k = 2 * len(masked_edges) if k is None else k
-    masked_set: Set[Tuple[str, str]] = {_normalize_edge(e) for e in masked_edges}
-    top_k_preds: Set[Tuple[str, str]] = {_normalize_edge(e) for e in predictions[:target_k]}
-
-    hits = len(masked_set & top_k_preds)
-    return float(hits / len(masked_set))
-
-
-def compute_recall_at_k(
-    masked_edges: Sequence[Any],
-    predictions: Sequence[Any],
-    k: int
-) -> float:
-    """Alias for compute_recall_at_2n with explicit k."""
-    return compute_recall_at_2n(masked_edges, predictions, k=k)
-
-
-# -----------------------------------------------------------------------------
-# Ablation Benchmark Harness Class
-# -----------------------------------------------------------------------------
-
-class AblationHarness:
-    """
-    Benchmark harness managing DAG retrieval, edge masking, and Recall evaluation.
-    """
-
-    def __init__(
-        self,
-        dag: Optional[nx.DiGraph] = None,
-        dag_name: str = 'judson',
-        n: int = 20,
-        seed: int = 42
-    ):
-        if dag is not None:
-            self.original_dag = dag.copy()
-            self.dag_name = getattr(dag, 'name', 'custom')
-        elif dag_name.lower() in ('judson', 'abstract_algebra'):
-            self.original_dag = build_judson_dag()
-            self.dag_name = 'judson'
-        elif dag_name.lower() in ('virginia', 'virginia_sol', 'sol'):
-            self.original_dag = build_virginia_sol_dag()
-            self.dag_name = 'virginia_sol'
-        else:
-            raise ValueError(f'Unknown DAG name: {dag_name}. Expected judson or virginia_sol.')
-
-        self.n = n
-        self.seed = seed
-        self.ablated_dag, self.masked_edges = mask_prerequisite_edges(
-            self.original_dag, n=n, seed=seed
-        )
-
-    def evaluate_recall_at_2n(self, predictions: Sequence[Any]) -> float:
-        """Evaluate Recall@2N against the harness masked edges."""
-        return compute_recall_at_2n(self.masked_edges, predictions, k=2 * self.n)
-
-    def evaluate_recall(self, predictions: Sequence[Any], k: Optional[int] = None) -> float:
-        """Evaluate Recall@K (default K=2N)."""
-        return compute_recall_at_2n(self.masked_edges, predictions, k=k)
+    def __init__(self, dag: Optional[nx.DiGraph] = None, dag_name: str = 'judson',
+                 n: int = 20, seed: int = 42):
+        name = None
+        if dag is None:
+            build = DAGS.get(dag_name.lower())
+            if build is None:
+                raise ValueError(f'Unknown DAG name: {dag_name}. Expected judson or virginia_sol.')
+            dag = build()
+            name = 'judson' if build is build_judson_dag else 'virginia_sol'
+        super().__init__(dag, n=n, seed=seed)
+        self.dag_name = name or self.dag_name

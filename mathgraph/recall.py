@@ -66,12 +66,14 @@ def tex_files(root: str) -> list[str]:
     return sorted(glob.glob(os.path.join(root, "**", "*.tex"), recursive=True))
 
 
-def statement_graph(blocks, sources=None) -> tuple[dict, set]:
-    """({statement id: normalized title}, {(src, dst)} between statements).
+def collapse(g: dict, sources=None) -> tuple[dict, set]:
+    """A `build_graph` / `mathgraph graph --json` dict collapsed to statements:
+    ({statement id: normalized title}, {(src, dst)} between statements), where
+    src depends on dst. A proof's edges are credited to the statement it
+    proves, and an edge into a proof is an edge into that proof's statement.
 
     `sources` restricts which depends_on edges count (e.g. {"uses"}); None
     keeps them all."""
-    g = build_graph(blocks)
     kind = {n["id"]: n["kind"] for n in g["nodes"]}
     stmt_of = {e["src"]: e["dst"] for e in g["edges"] if e["type"] == "proves"}
 
@@ -89,6 +91,11 @@ def statement_graph(blocks, sources=None) -> tuple[dict, set]:
     titles = {n["id"]: norm_title(n["title"]) for n in g["nodes"]
               if n["kind"] in CLAIM}
     return titles, edges
+
+
+def statement_graph(blocks, sources=None) -> tuple[dict, set]:
+    """`collapse` of the graph built from `blocks`."""
+    return collapse(build_graph(blocks), sources)
 
 
 def unique_by_title(titles: dict) -> dict:

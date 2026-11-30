@@ -2,8 +2,6 @@
 from .schema import HypothesisCandidate
 from .ablation_harness import (
     AblationHarness,
-    build_judson_dag,
-    build_virginia_sol_dag,
     mask_prerequisite_edges,
     compute_recall_at_2n,
 )
@@ -16,13 +14,11 @@ from .hypothesis_verifier import (
 )
 from .homology_holes import HomologyVoidDetector, detect_topological_voids
 from .analogy_mapper import AnalogyMapper, map_structural_analogies
-from .publish_hypotheses import publish_hypotheses, run_discovery_pipeline
+from .publish_hypotheses import load_graph, publish_hypotheses, run_discovery_pipeline
 
 __all__ = [
     'HypothesisCandidate',
     'AblationHarness',
-    'build_judson_dag',
-    'build_virginia_sol_dag',
     'mask_prerequisite_edges',
     'compute_recall_at_2n',
     'GapDetector',
@@ -35,6 +31,7 @@ __all__ = [
     'detect_topological_voids',
     'AnalogyMapper',
     'map_structural_analogies',
+    'load_graph',
     'publish_hypotheses',
     'run_discovery_pipeline',
 ]
