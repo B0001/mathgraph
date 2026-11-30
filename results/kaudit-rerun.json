@@ -1,0 +1,234 @@
+{
+  "bead": "mathgraph-322",
+  "base": "results/kaudit.json",
+  "max_heartbeats": 2000000,
+  "rerun_checks": 83,
+  "gate_population_timeouts": {
+    "above_tau": {
+      "units": 6,
+      "closed": 0,
+      "still_timeout": 3,
+      "certified": 0
+    },
+    "below_tau": {
+      "units": 59,
+      "closed": 0,
+      "still_timeout": 39,
+      "certified": 0
+    }
+  },
+  "batches": {
+    "check": [
+      {
+        "file": "rerun0.lean",
+        "commands": 42,
+        "completed": true,
+        "reparsed": true
+      },
+      {
+        "file": "rerun1.lean",
+        "commands": 41,
+        "completed": true,
+        "reparsed": true
+      }
+    ],
+    "followup": []
+  },
+  "crashed": {
+    "check": [],
+    "followup": []
+  },
+  "gate": {
+    "checked": {
+      "above_tau": {
+        "k": 8,
+        "n": 394,
+        "rate": 0.0203,
+        "wilson95": [
+          0.0103,
+          0.0395
+        ],
+        "half_width": 0.0146
+      },
+      "below_tau": {
+        "k": 46,
+        "n": 2608,
+        "rate": 0.0176,
+        "wilson95": [
+          0.0132,
+          0.0234
+        ],
+        "half_width": 0.0051
+      },
+      "a_wilson_upper": 0.0395,
+      "a_kill": true,
+      "b_gap": 0.0027,
+      "b_gap_newcombe95": [
+        -0.0089,
+        0.0224
+      ],
+      "b_kill": true,
+      "verbatim_oracle": {
+        "above_tau": {
+          "k": 3,
+          "n": 394,
+          "rate": 0.0076,
+          "wilson95": [
+            0.0026,
+            0.0221
+          ],
+          "half_width": 0.0098
+        },
+        "below_tau": {
+          "k": 21,
+          "n": 2608,
+          "rate": 0.0081,
+          "wilson95": [
+            0.0053,
+            0.0123
+          ],
+          "half_width": 0.0035
+        }
+      },
+      "closed_above_tau": 9,
+      "by_system_arm_above": {
+        "lexical/holdout": {
+          "k": 1,
+          "n": 90,
+          "rate": 0.0111,
+          "wilson95": [
+            0.002,
+            0.0603
+          ],
+          "half_width": 0.0292
+        },
+        "lexical/deletion": {
+          "k": 0,
+          "n": 90,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0409
+          ],
+          "half_width": 0.0205
+        },
+        "bge-small/holdout": {
+          "k": 4,
+          "n": 108,
+          "rate": 0.037,
+          "wilson95": [
+            0.0145,
+            0.0914
+          ],
+          "half_width": 0.0384
+        },
+        "bge-small/deletion": {
+          "k": 3,
+          "n": 106,
+          "rate": 0.0283,
+          "wilson95": [
+            0.0097,
+            0.0799
+          ],
+          "half_width": 0.0351
+        }
+      }
+    },
+    "all_units_unchecked_as_not_certified": {
+      "above_tau": {
+        "k": 8,
+        "n": 420,
+        "rate": 0.019,
+        "wilson95": [
+          0.0097,
+          0.0371
+        ],
+        "half_width": 0.0137
+      },
+      "below_tau": {
+        "k": 46,
+        "n": 2842,
+        "rate": 0.0162,
+        "wilson95": [
+          0.0122,
+          0.0215
+        ],
+        "half_width": 0.0047
+      },
+      "a_wilson_upper": 0.0371,
+      "a_kill": true,
+      "b_gap": 0.0029,
+      "b_gap_newcombe95": [
+        -0.0079,
+        0.0214
+      ],
+      "b_kill": true,
+      "verbatim_oracle": {
+        "above_tau": {
+          "k": 3,
+          "n": 420,
+          "rate": 0.0071,
+          "wilson95": [
+            0.0024,
+            0.0208
+          ],
+          "half_width": 0.0092
+        },
+        "below_tau": {
+          "k": 21,
+          "n": 2842,
+          "rate": 0.0074,
+          "wilson95": [
+            0.0048,
+            0.0113
+          ],
+          "half_width": 0.0032
+        }
+      },
+      "closed_above_tau": 9,
+      "by_system_arm_above": {
+        "lexical/holdout": {
+          "k": 1,
+          "n": 100,
+          "rate": 0.01,
+          "wilson95": [
+            0.0018,
+            0.0545
+          ],
+          "half_width": 0.0264
+        },
+        "lexical/deletion": {
+          "k": 0,
+          "n": 100,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.037
+          ],
+          "half_width": 0.0185
+        },
+        "bge-small/holdout": {
+          "k": 4,
+          "n": 112,
+          "rate": 0.0357,
+          "wilson95": [
+            0.014,
+            0.0882
+          ],
+          "half_width": 0.0371
+        },
+        "bge-small/deletion": {
+          "k": 3,
+          "n": 108,
+          "rate": 0.0278,
+          "wilson95": [
+            0.0095,
+            0.0785
+          ],
+          "half_width": 0.0345
+        }
+      }
+    },
+    "verdict": "KILL"
+  }
+}

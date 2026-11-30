@@ -420,6 +420,13 @@ Working files go to `./mathgraph-data/kaudit` (gitignored). Pass
 - **Fit halves are not run.**
 - **Timeouts count as failures.** The 65 heartbeat timeouts would need a
   larger budget to rule out late closures.
+  **Re-run (mathgraph-322, 2026-11-30):** all 83 timed-out real checks (65 in
+  the gate population: 6 above τ, 59 below) at 2,000,000 heartbeats (10×),
+  2 Lean processes, same null control and used-constants rule
+  (`python -m mathgraph.kaudit rerun --heartbeats 2000000`;
+  `results/kaudit-rerun.json`). **None closes.** 42 of the 65 still time
+  out (3 above τ, 39 below); the other 23 now fail outright. The gate is
+  unchanged: 8/394 above τ, 46/2,608 below, gap +0.27 pp, KILL.
 - **The two-person audit of `results/timesplit-audit.csv`** (mathgraph-269)
   is still pending. This kernel audit does not replace it for the time arm,
   which the oracle cannot state at the pin.

@@ -583,7 +583,11 @@ def _facts(work: str) -> dict:
 def main(argv=None) -> None:
     import argparse
     p = argparse.ArgumentParser(prog="python -m mathgraph.kaudit")
-    p.add_argument("stage", choices=["resolve", "check", "followup", "elab", "report"])
+    p.add_argument("stage", choices=["resolve", "check", "followup", "elab", "report", "rerun"])
+    p.add_argument("--heartbeats", type=int, default=HEARTBEATS,
+                   help="rerun only: budget for the checks that hit the default")
+    p.add_argument("--reuse", action="store_true",
+                   help="rerun only: parse the finished rerun*.lean output instead of running Lean")
     data = os.environ.get("MATHGRAPH_DATA", "./mathgraph-data")
     p.add_argument("--src", default=os.path.join(data, "hctz-timesplit"),
                    help="timesplit outputs (arms, lexical, dense, idx_ctrl); read only")
@@ -608,6 +612,8 @@ def main(argv=None) -> None:
         plan(units, facts, which)
         cmds = plan_followup(units, facts, _load(a.work, "checks.json")["results"])
         _save(a.work, "followup.json", run_batches(cmds, a.work, "followup", a.mathlib, a.jobs))
+    elif a.stage == "rerun":
+        rerun(units, a, which)
     elif a.stage == "elab":
         rows = [r for r in _jsonl(os.path.join(a.src, "arms.jsonl")) if r["arm"] == "time"]
         cmds, ids = elab_cmds(rows)
@@ -658,6 +664,75 @@ def main(argv=None) -> None:
             json.dump(res, fh, indent=2, ensure_ascii=False)
             fh.write("\n")
         print(json.dumps({"gate": res["gate"]["verdict"]}, indent=2))
+
+
+def parse_existing(cmds, work: str, stem: str, jobs: int = JOBS) -> dict:
+    """Re-read a finished run_batches round from disk (its .lean/.log/.kdump
+    files) without running Lean again. Same dealing as run_batches."""
+    out, info = {}, []
+    parts = [p for p in (cmds[i::jobs] for i in range(jobs)) if p]
+    for i, part in enumerate(parts):
+        path = os.path.abspath(os.path.join(work, f"{stem}{i}.lean"))
+        text, at = batch_text(part)
+        with open(path, encoding="utf-8") as fh:
+            assert fh.read() == text, f"{path} is not this batch"
+        with open(path[:-len(".lean")] + ".log", encoding="utf-8") as fh:
+            log = fh.read()
+        with open(path + ".kdump.jsonl", encoding="utf-8") as fh:
+            dump = fh.read().splitlines()
+        res = parse_checks(log, path, at, dump)
+        done = res.pop("end", {}).get("closed", False)
+        out.update(res)
+        info.append({"file": os.path.basename(path), "commands": len(part),
+                     "completed": done, "reparsed": True})
+    return {"results": out, "batches": info, "crashed": []}
+
+
+def rerun(units: list[dict], a, which) -> None:
+    """mathgraph-322: re-run the real checks that hit maxHeartbeats at a larger
+    budget, then the same null and reverse follow-ups for any that now close,
+    and recompute the gate. Results merge over checks.json/followup.json in
+    memory; the original files are untouched."""
+    global HEARTBEATS
+    HEARTBEATS = a.heartbeats
+    facts = _facts(a.work)
+    cmds, units = plan(units, facts, which)
+    checks, fol = _load(a.work, "checks.json"), _load(a.work, "followup.json")
+    old = plan_followup(units, facts, checks["results"])   # sets nid/rid; certify needs them
+    certify(units, facts, checks["results"], fol["results"])
+    timed = {u["cid"] for u in units if u.get("timeout")}
+    todo = [c for c in cmds if c[0] in timed]
+    out = (parse_existing(todo, a.work, "rerun", a.jobs) if a.reuse else
+           run_batches(todo, a.work, "rerun", a.mathlib, a.jobs, timeout=3 * 3600))
+    real = {**checks["results"], **out["results"]}
+    # follow-up ids are renumbered over the merged results: run what's missing
+    for u in units:                  # undo certify's not-run marks before re-planning
+        if u.get("status") in ("not_run", "null_not_run"):
+            u["status"] = "checked"
+    fcmds = plan_followup(units, facts, real)
+    known = {cmd: fol["results"][cid] for cid, cmd in old if cid in fol["results"]}
+    fres = {cid: known[cmd] for cid, cmd in fcmds if cmd in known}
+    ftodo = [(c, t) for c, t in fcmds if c not in fres]
+    fout = (run_batches(ftodo, a.work, "rerunfollow", a.mathlib, a.jobs) if ftodo
+            else {"results": {}, "batches": [], "crashed": []})
+    fres.update(fout["results"])
+    certify(units, facts, real, fres)
+    gp = [u for u in units if u.get("cid") in timed and u["arm"] in NEG and u["half"] == "eval"]
+    side = lambda us: {"units": len(us), "closed": sum(bool(u.get("closed")) for u in us),
+                       "still_timeout": sum(bool(u.get("timeout")) for u in us),
+                       "certified": sum(u["certified"] for u in us)}
+    res = {"bead": "mathgraph-322", "base": "results/kaudit.json", "max_heartbeats": HEARTBEATS,
+           "rerun_checks": len(timed),
+           "gate_population_timeouts": {"above_tau": side([u for u in gp if u["above"]]),
+                                        "below_tau": side([u for u in gp if not u["above"]])},
+           "batches": {"check": out["batches"], "followup": fout["batches"]},
+           "crashed": {"check": out["crashed"], "followup": fout["crashed"]},
+           "gate": gate(units)}
+    with open("results/kaudit-rerun.json", "w", encoding="utf-8") as fh:
+        json.dump(res, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+    print(json.dumps({k: res[k] for k in ("rerun_checks", "gate_population_timeouts")}
+                     | {"verdict": res["gate"]["verdict"]}, indent=2))
 
 
 if __name__ == "__main__":
