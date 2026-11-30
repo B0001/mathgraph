@@ -1298,7 +1298,9 @@ stdlib-only `scorer.py`, and a data card, so the benchmark can be used without
 cloning anything. Predictions are one JSON line per task, `null` meaning
 abstain; the scorer reports precision, recall, and the absent-arm false-match
 rate side by side so no system can hide behind any one number. Derived from
-the PFR blueprint (Apache 2.0); inherits Apache 2.0.
+the PFR blueprint (Apache 2.0): the statements inherit Apache 2.0 from it,
+while `scorer.py` is this repo's code under LICENSE.md. Sources, commits and
+licences: NOTICE.md.
 
 Row counts depend on the corpus the generator is run against, and are not
 reproduced here: the present arm has already drifted from 175 to **176**

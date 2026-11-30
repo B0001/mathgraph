@@ -8,6 +8,7 @@
 !uv.lock
 !README.md
 !LICENSE.md
+!NOTICE.md
 
 # Re-included trees still must not carry bytecode or build debris.
 **/__pycache__

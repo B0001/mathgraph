@@ -42,6 +42,9 @@ def dump(mathlib_dir: str, script: str | None = None,
     """Run the Lean dumper inside a built mathlib checkout."""
     script = script or os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "lean", "DumpDecls.lean")
+    if not os.path.exists(script):
+        # lean/ sits beside the package in a git checkout and is not in the wheel
+        raise SystemExit(f"no {script}: `mathgraph elaborate` needs a git checkout of mathgraph")
     if not os.path.isdir(mathlib_dir):
         raise SystemExit(f"no mathlib checkout at {mathlib_dir}")
     dest = os.path.join(mathlib_dir, "DumpDecls.lean")

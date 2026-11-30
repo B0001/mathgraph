@@ -49,7 +49,7 @@ WORKDIR /app
 
 COPY --from=builder /app/.venv /app/.venv
 COPY --from=builder /app/mathgraph/ ./mathgraph/
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE.md NOTICE.md ./
 
 # COPY preserves host file modes, and this repo's sources are 0600 on disk.
 # uv installs the project editable, so the venv's .pth points back at

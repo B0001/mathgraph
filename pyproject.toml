@@ -4,22 +4,17 @@ version = "0.1.0"
 description = "Align informal mathematical papers to formal library declarations, with calibrated abstention"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
+license = { file = "LICENSE.md" }   # Big Time Public License 2.0.0; data: NOTICE.md
 dependencies = [
     "networkx>=3.4.2",
     "numpy>=1.24",
 ]
 
-[project.optional-dependencies]
-# Only needed to re-run the training experiments; the retrieval and
-# verification paths need numpy alone.
-train = []
-
 [project.scripts]
 mathgraph = "mathgraph.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/YOURNAME/mathgraph"
+Homepage = "https://github.com/B0001/mathgraph"
 
 [build-system]
 requires = ["hatchling"]
