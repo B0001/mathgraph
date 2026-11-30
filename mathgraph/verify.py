@@ -52,6 +52,32 @@ class Verdict:
         return d
 
 
+# Profile-independent: the formula-pattern cache depends only on the rows, so
+# every Verifier over the same aligner (one per profile in verify-bench and the
+# tests) shares one build instead of paying ~5 s each on idx_full. Keyed by
+# id(rows); the rows object is held in the entry so the id cannot be reused.
+_PATTERN_CACHE: dict[int, tuple] = {}
+
+
+def _pattern_cache(rows):
+    hit = _PATTERN_CACHE.get(id(rows))
+    if hit is not None and hit[0] is rows:
+        return hit[1]
+    from collections import Counter
+    from .argmatch import lean_patterns
+    cache, df = {}, Counter()
+    for i, r in enumerate(rows):
+        pt = lean_patterns(r.get("head", ""))
+        cache[i] = pt
+        df.update(set(pt))
+    N = len(rows)
+    idf = {f: math.log(1 + N / (1 + c)) for f, c in df.items()}
+    mx = max(idf.values()) if idf else 1.0
+    out = (cache, lambda f: idf.get(f, math.log(1 + N)) / mx)
+    _PATTERN_CACHE[id(rows)] = (rows, out)
+    return out
+
+
 class Verifier:
     def __init__(self, aligner: Aligner, tau_abs: float = 0.05,
                  tau_rel: float = 0.35, tau_pat: float = 0.25,
@@ -61,21 +87,7 @@ class Verifier:
         self.tau_abs = tau_abs
         self.tau_rel = tau_rel
         self.tau_pat = tau_pat
-        self._patterns = None
-        if use_patterns:
-            import math as _m
-            from collections import Counter as _C
-            from .argmatch import lean_patterns
-            cache, df = {}, _C()
-            for i, r in enumerate(aligner.rows):
-                pt = lean_patterns(r.get("head", ""))
-                cache[i] = pt
-                df.update(set(pt))
-            N = len(aligner.rows)
-            idf = {f: _m.log(1 + N / (1 + c)) for f, c in df.items()}
-            mx = max(idf.values()) if idf else 1.0
-            self._patterns = (cache,
-                              lambda f: idf.get(f, _m.log(1 + N)) / mx)
+        self._patterns = _pattern_cache(aligner.rows) if use_patterns else None
 
     # -- evidence ---------------------------------------------------------
 
@@ -152,8 +164,32 @@ class Verifier:
 # them the ways proposers actually fail.
 
 
+# module -> names (rows order) and last-segment -> names (name2id order) for
+# corrupt(). Built once per (rows, name2id) instead of scanning every name on
+# every call; list order matches the old linear scans exactly, so seeded
+# draws are unchanged. Keyed by id(); the objects are held so ids can't recur.
+_CORRUPT_MAPS: dict[tuple[int, int], tuple] = {}
+
+
+def _corrupt_maps(rows, name2id):
+    key = (id(rows), id(name2id))
+    hit = _CORRUPT_MAPS.get(key)
+    if hit is not None and hit[0] is rows and hit[1] is name2id:
+        return hit[2]
+    by_module: dict = {}
+    for r in rows:
+        by_module.setdefault(r["module"], []).append(r["name"])
+    by_tail: dict = {}
+    for n in name2id:
+        head, dot, tail = n.rpartition(".")
+        if dot:
+            by_tail.setdefault(tail, []).append(n)
+    maps = (by_module, by_tail)
+    _CORRUPT_MAPS[key] = (rows, name2id, maps)
+    return maps
+
+
 def corrupt(rng, rows, name2id, gold: str, mode: str) -> str | None:
-    import random as _r
     gid = name2id.get(gold)
     if mode == "hallucinated":
         # recombine real tokens into a plausible nonexistent name
@@ -164,14 +200,16 @@ def corrupt(rng, rows, name2id, gold: str, mode: str) -> str | None:
     if mode == "sibling":
         if gid is None:
             return None
-        mod = rows[gid]["module"]
-        sibs = [r["name"] for r in rows
-                if r["module"] == mod and r["name"] != gold]
+        by_module, _ = _corrupt_maps(rows, name2id)
+        sibs = [n for n in by_module.get(rows[gid]["module"], ())
+                if n != gold]
         return rng.choice(sibs) if sibs else None
     if mode == "wrong_namespace":
+        # every n with n.endswith("." + tail): exactly the names whose last
+        # dot-separated segment is `tail` (tail itself contains no dot)
         tail = gold.split(".")[-1]
-        alts = [n for n in name2id
-                if n.endswith("." + tail) and n != gold]
+        _, by_tail = _corrupt_maps(rows, name2id)
+        alts = [n for n in by_tail.get(tail, ()) if n != gold]
         return rng.choice(alts) if alts else None
     if mode == "random":
         return rows[rng.randrange(len(rows))]["name"]

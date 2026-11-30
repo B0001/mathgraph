@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -14,6 +15,7 @@ Every finite group has order equal to the sum of its class sizes.
 class ArmM(unittest.TestCase):
     def test_history_latest_text_and_mathlib_only(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
         g = lambda *a, env=None: subprocess.run(["git", "-C", d, *a], check=True,
                                                 capture_output=True, env=env)
         g("init", "-q")

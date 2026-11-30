@@ -12,6 +12,7 @@ algorithms were chosen for.
 
 import json
 import os
+import shutil
 import tempfile
 import unittest
 
@@ -659,6 +660,7 @@ class NeedsBuild(unittest.TestCase):
 
     def setUp(self):
         self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d)
         self.idx = os.path.join(self.d, "idx_mathlib")
         os.makedirs(self.idx)
         open(os.path.join(self.idx, "index.pkl.gz"), "w").close()
@@ -903,6 +905,48 @@ class IndexDeterminism(unittest.TestCase):
         old = StructReranker(al)._idf
         al.skel_df = skel_df(rows)
         self.assertEqual(StructReranker(al)._idf, old)
+
+
+class CorruptMatchesLinearScan(unittest.TestCase):
+    """mathgraph-ltq.5: `verify.corrupt` looks siblings and same-tail names up
+    in prebuilt maps instead of scanning every name per call. The candidate
+    lists must come out in the same order, so seeded draws are identical to
+    the old linear scan."""
+
+    @staticmethod
+    def _old(rng, rows, name2id, gold, mode):
+        if mode == "sibling":
+            gid = name2id.get(gold)
+            if gid is None:
+                return None
+            mod = rows[gid]["module"]
+            sibs = [r["name"] for r in rows
+                    if r["module"] == mod and r["name"] != gold]
+            return rng.choice(sibs) if sibs else None
+        tail = gold.split(".")[-1]
+        alts = [n for n in name2id if n.endswith("." + tail) and n != gold]
+        return rng.choice(alts) if alts else None
+
+    def test_same_draws_as_linear_scan(self):
+        import random
+        from mathgraph.verify import corrupt
+        gen = random.Random(7)
+        segs = ["add", "mul", "comm", "zero", "one", "le", "lt"]
+        rows = []
+        for i in range(400):
+            k = gen.randint(1, 3)
+            name = ".".join(gen.choice(segs).capitalize() if j < k - 1
+                            else gen.choice(segs) for j in range(k))
+            rows.append({"name": name, "module": f"M{gen.randint(0, 5)}"})
+        rows.append({"name": "add", "module": "M0"})       # dotless gold
+        name2id = {r["name"]: i for i, r in enumerate(rows)}
+        golds = [r["name"] for r in rows[::7]] + ["add", "Not.in.index"]
+        for mode in ("sibling", "wrong_namespace"):
+            a, b = random.Random(1), random.Random(1)
+            for g in golds:
+                self.assertEqual(corrupt(a, rows, name2id, g, mode),
+                                 self._old(b, rows, name2id, g, mode),
+                                 f"{mode} {g}")
 
 
 if __name__ == "__main__":

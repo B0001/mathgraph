@@ -199,7 +199,7 @@ class Abstention(unittest.TestCase):
             a = self.al.align(b.text, title=b.title, topk=3)
             if a.status == MATCHED:
                 false.append((b.id, a.candidates[0].name, round(a.coverage, 3)))
-        self.assertGreater(n, 100, "expected a substantial negative arm")
+        self.assertEqual(n, 174, "PFR absent arm size moved")
         self.assertEqual(false, [], f"{len(false)}/{n} false matches; "
                                     f"GRAPH_THRESHOLDS need refitting")
 
@@ -231,7 +231,7 @@ class Abstention(unittest.TestCase):
             a = self.al.align(p["text"], title=p.get("title", ""), topk=3)
             if a.status == MATCHED:
                 false.append((p["id"], a.candidates[0].name, round(a.coverage, 4)))
-        self.assertGreater(n, 400, "expected essentially all 439 to be negatives")
+        self.assertEqual(n, 438, "expected 438 of the 439 pairs to be negatives")
         self.assertEqual(false, [], f"{len(false)}/{n} false matches; "
                                     f"GRAPH_THRESHOLDS need refitting")
 
@@ -347,6 +347,11 @@ class VerifierProfiles(unittest.TestCase):
     def test_profiles_are_distinguishable(self):
         """If they all accepted the same set the three names would be a lie."""
         self.assertLess(len(self.acc["precise"]), len(self.acc["permissive"]))
+
+    def test_documented_accept_counts(self):
+        """The 6 / 15 / 31 in the class docstring, pinned."""
+        self.assertEqual({k: len(v) for k, v in self.acc.items()},
+                         {"precise": 6, "balanced": 15, "permissive": 31})
 
 
 @needs("idx_full", "idx_mathlib")
