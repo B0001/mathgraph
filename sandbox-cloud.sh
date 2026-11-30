@@ -18,6 +18,7 @@ else
 $(bd show "$GC_BEAD_ID")"
 fi
 SBX_NAME="gc-${GC_BEAD_ID:-$(date +%s)}-$$"
+SBX_NAME="${SBX_NAME//./-}"   # cloud sandbox names reject periods (child beads: cxh.2)
 OUT="$HERE/.gc/artifacts/${GC_BEAD_ID:-latest}"
 
 # mathgraph-data/ is untracked; each bead gets only what it reads.
@@ -26,6 +27,7 @@ case "$GC_BEAD_ID" in
   mathgraph-2xr) DATA="r2 artifacts/idx_mathlib" ;;
   mathgraph-33z) DATA="r2/clones artifacts/idx_mathlib" ;;
   mathgraph-6ns) DATA="artifacts timesplit-xfit lfo mathlib4-nov mathlib4" ;;
+  mathgraph-cxh.*) DATA="blueprints/pfr blueprints/carleson blueprints/FLT blueprints/con-nf" ;;
   *)             DATA="" ;;
 esac
 
