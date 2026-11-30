@@ -1,0 +1,486 @@
+{
+  "bead": "mathgraph-6ns",
+  "protocol": "sandbox-handoffs/mathgraph-blockmask-prereg.md",
+  "window_lines": 40,
+  "seed": 1,
+  "bootstrap": 10000,
+  "plan": {
+    "G1": {
+      "pin": 241703,
+      "nov": 249877,
+      "post_pin": 13008,
+      "passes": true
+    },
+    "G2": {
+      "sd8_queries": 4922,
+      "mismatches": {
+        "fam": 0,
+        "excl": 0,
+        "newfam": 0
+      },
+      "passes": true
+    },
+    "eligible_pool": 4553,
+    "fresh": 1600,
+    "fresh_provenance": {
+      "source": 1342,
+      "to_additive:inferred:validated": 209,
+      "to_additive:explicit:validated": 49
+    },
+    "time": 1660
+  },
+  "dense": {
+    "prereg": {
+      "file": "sandbox-handoffs/mathgraph-blockmask-prereg.md",
+      "sha256": "4c91143717e338a51c2ad9b705480d5658fc3cd9475ff90a005feef27e3e1505",
+      "mtime_utc": "2026-11-30T02:28:23Z",
+      "scoring_started_utc": "2026-11-30T02:30:43Z"
+    },
+    "model": "BAAI/bge-small-en-v1.5",
+    "device": "cpu",
+    "encode_seconds": 288.7,
+    "G3_time": {
+      "n": 1660,
+      "top1_agreement": 1.0,
+      "max_abs_score_diff": 4.76837158203125e-07,
+      "passes": true
+    },
+    "G4_positives": {
+      "n": 500,
+      "top1_agreement": 1.0,
+      "max_abs_score_diff": 4.172325134277344e-07,
+      "passes": true
+    }
+  },
+  "threshold": {
+    "tau": 0.8449556827545166,
+    "strict": false,
+    "coverage": 0.1,
+    "fit_per_arm": 800,
+    "pool": "fresh fit half (base) + equal-size sample of xfit positives' fit half"
+  },
+  "eval_n": {
+    "fresh": 800,
+    "time": 830
+  },
+  "false_match": {
+    "fresh": {
+      "base": {
+        "k": 45,
+        "n": 800,
+        "rate": 0.0563,
+        "wilson95": [
+          0.0423,
+          0.0744
+        ],
+        "half_width": 0.0161
+      },
+      "a": {
+        "k": 32,
+        "n": 800,
+        "rate": 0.04,
+        "wilson95": [
+          0.0285,
+          0.0559
+        ],
+        "half_width": 0.0137
+      },
+      "b": {
+        "k": 34,
+        "n": 800,
+        "rate": 0.0425,
+        "wilson95": [
+          0.0306,
+          0.0588
+        ],
+        "half_width": 0.0141
+      },
+      "c": {
+        "k": 1,
+        "n": 800,
+        "rate": 0.0013,
+        "wilson95": [
+          0.0002,
+          0.007
+        ],
+        "half_width": 0.0034
+      },
+      "d": {
+        "k": 31,
+        "n": 800,
+        "rate": 0.0387,
+        "wilson95": [
+          0.0274,
+          0.0545
+        ],
+        "half_width": 0.0135
+      },
+      "t1": {
+        "k": 22,
+        "n": 800,
+        "rate": 0.0275,
+        "wilson95": [
+          0.0182,
+          0.0413
+        ],
+        "half_width": 0.0115
+      }
+    },
+    "time": {
+      "base": {
+        "k": 19,
+        "n": 830,
+        "rate": 0.0229,
+        "wilson95": [
+          0.0147,
+          0.0355
+        ],
+        "half_width": 0.0104
+      },
+      "sib_block": {
+        "k": 38,
+        "n": 830,
+        "rate": 0.0458,
+        "wilson95": [
+          0.0335,
+          0.0622
+        ],
+        "half_width": 0.0143
+      },
+      "sib_outside": {
+        "k": 23,
+        "n": 830,
+        "rate": 0.0277,
+        "wilson95": [
+          0.0185,
+          0.0412
+        ],
+        "half_width": 0.0114
+      },
+      "sib_all": {
+        "k": 43,
+        "n": 830,
+        "rate": 0.0518,
+        "wilson95": [
+          0.0387,
+          0.0691
+        ],
+        "half_width": 0.0152
+      }
+    }
+  },
+  "kill_test": {
+    "gap_fresh_minus_time": {
+      "point": 0.0334,
+      "bootstrap95": [
+        0.0147,
+        0.0521
+      ],
+      "positive": true
+    },
+    "closure": {
+      "a": {
+        "point": 0.4871,
+        "bootstrap95": [
+          0.2544,
+          1.0032
+        ]
+      },
+      "b": {
+        "point": 0.4122,
+        "bootstrap95": [
+          0.202,
+          0.8427
+        ]
+      },
+      "c": {
+        "point": 1.6488,
+        "bootstrap95": [
+          1.2523,
+          2.9556
+        ]
+      },
+      "d": {
+        "point": 0.5246,
+        "bootstrap95": [
+          0.2885,
+          1.0641
+        ]
+      }
+    },
+    "C1": {
+      "closure": 0.4871,
+      "needs_at_least": 0.5,
+      "kill": true,
+      "reason": null
+    },
+    "C2": {
+      "b_minus_a": {
+        "diff": 0.0025,
+        "bootstrap95": [
+          -0.01,
+          0.015
+        ],
+        "half_width": 0.0125,
+        "p": 0.3786,
+        "n": 800
+      },
+      "kill": true
+    },
+    "C3": {
+      "subset_n": 678,
+      "base_minus_a": {
+        "diff": 0.0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "half_width": 0.0,
+        "p": 1.0,
+        "n": 678
+      },
+      "kill": true,
+      "mechanical": "the base top-1 stays unmasked under (a), so the score cannot change: reduction is 0 by construction (pre-registered)"
+    },
+    "equal_k_ratio_a_over_c": {
+      "point": 0.2955,
+      "bootstrap95": [
+        0.1628,
+        0.4318
+      ]
+    }
+  },
+  "verdict": {
+    "killed": true,
+    "C1_kill": true,
+    "C2_kill": true,
+    "C3_kill": true,
+    "killed_without_mechanical_C3": true
+  },
+  "diagnostics": {
+    "t1_vs_a_where_top1_in_block": {
+      "diff": 0.0082,
+      "bootstrap95": [
+        0.0,
+        0.0246
+      ],
+      "half_width": 0.0123,
+      "p": 0.3656,
+      "n": 122
+    },
+    "a_minus_t1_overall": {
+      "diff": 0.0125,
+      "bootstrap95": [
+        0.005,
+        0.0213
+      ],
+      "half_width": 0.0081,
+      "p": 0.0008,
+      "n": 800
+    },
+    "time_block_add_minus_outside_add": {
+      "diff": 0.0181,
+      "bootstrap95": [
+        0.0072,
+        0.0301
+      ],
+      "half_width": 0.0114,
+      "p": 0.0004,
+      "n": 830
+    },
+    "time_rise": {
+      "sib_block": {
+        "diff": 0.0229,
+        "bootstrap95": [
+          0.0133,
+          0.0337
+        ],
+        "half_width": 0.0102,
+        "p": 0.0001,
+        "n": 830
+      },
+      "sib_outside": {
+        "diff": 0.0048,
+        "bootstrap95": [
+          0.0012,
+          0.0096
+        ],
+        "half_width": 0.0042,
+        "p": 0.0197,
+        "n": 830
+      },
+      "sib_all": {
+        "diff": 0.0289,
+        "bootstrap95": [
+          0.0181,
+          0.041
+        ],
+        "half_width": 0.0114,
+        "p": 0.0001,
+        "n": 830
+      }
+    },
+    "fresh_base_false_matches": {
+      "n": 45,
+      "top1_in_block": 17,
+      "top1_in_family": 8,
+      "top1_in_block_or_family": 18
+    },
+    "block_sizes": {
+      "fresh_eval": {
+        "n": 800,
+        "share_k_ge_1": 0.9888,
+        "median": 9,
+        "p90": 18,
+        "max": 40
+      },
+      "time_eval_post_pin": {
+        "n": 830,
+        "share_k_ge_1": 0.8735,
+        "median": 3,
+        "p90": 8,
+        "max": 16
+      }
+    },
+    "b_shortfall": {
+      "queries": 63,
+      "rows": 362
+    },
+    "time_outside_shortfall": {
+      "queries": 314,
+      "rows": 1010
+    },
+    "strata": {
+      "generated_twin": {
+        "base": {
+          "k": 9,
+          "n": 132,
+          "rate": 0.0682,
+          "wilson95": [
+            0.0363,
+            0.1245
+          ],
+          "half_width": 0.0441
+        },
+        "a": {
+          "k": 6,
+          "n": 132,
+          "rate": 0.0455,
+          "wilson95": [
+            0.021,
+            0.0956
+          ],
+          "half_width": 0.0373
+        },
+        "b": {
+          "k": 7,
+          "n": 132,
+          "rate": 0.053,
+          "wilson95": [
+            0.0259,
+            0.1054
+          ],
+          "half_width": 0.0397
+        }
+      },
+      "source": {
+        "base": {
+          "k": 36,
+          "n": 668,
+          "rate": 0.0539,
+          "wilson95": [
+            0.0392,
+            0.0737
+          ],
+          "half_width": 0.0173
+        },
+        "a": {
+          "k": 26,
+          "n": 668,
+          "rate": 0.0389,
+          "wilson95": [
+            0.0267,
+            0.0564
+          ],
+          "half_width": 0.0149
+        },
+        "b": {
+          "k": 27,
+          "n": 668,
+          "rate": 0.0404,
+          "wilson95": [
+            0.0279,
+            0.0582
+          ],
+          "half_width": 0.0151
+        }
+      },
+      "to_additive_attr": {
+        "base": {
+          "k": 29,
+          "n": 360,
+          "rate": 0.0806,
+          "wilson95": [
+            0.0567,
+            0.1133
+          ],
+          "half_width": 0.0283
+        },
+        "a": {
+          "k": 22,
+          "n": 360,
+          "rate": 0.0611,
+          "wilson95": [
+            0.0407,
+            0.0908
+          ],
+          "half_width": 0.025
+        },
+        "b": {
+          "k": 21,
+          "n": 360,
+          "rate": 0.0583,
+          "wilson95": [
+            0.0385,
+            0.0875
+          ],
+          "half_width": 0.0245
+        }
+      },
+      "no_to_additive_attr": {
+        "base": {
+          "k": 16,
+          "n": 440,
+          "rate": 0.0364,
+          "wilson95": [
+            0.0225,
+            0.0582
+          ],
+          "half_width": 0.0179
+        },
+        "a": {
+          "k": 10,
+          "n": 440,
+          "rate": 0.0227,
+          "wilson95": [
+            0.0124,
+            0.0413
+          ],
+          "half_width": 0.0145
+        },
+        "b": {
+          "k": 13,
+          "n": 440,
+          "rate": 0.0295,
+          "wilson95": [
+            0.0173,
+            0.0499
+          ],
+          "half_width": 0.0163
+        }
+      }
+    }
+  },
+  "gates_pass": true,
+  "licence": "Counts and rates only; no mathlib text or names."
+}
