@@ -93,8 +93,10 @@ Check `provenance` on the match — it tells you which world you are in:
 A calibrated verdict on a `:unvalidated` additive name is not evidence the
 name exists.
 
-**Extract a paper's dependency graph.** Exact, no inference: `\label`,
-`\ref`, and `\uses` are authored edges. Pass every file of the paper, preamble
+**Extract a paper's dependency graph.** No inference: `\label`,
+`\ref`, and `\uses` are authored edges. "Exact" means no invented edges, not
+complete: a dependency the authors never `\ref`'d is absent, and recall is
+unmeasured (README, "What does work, exactly"). Pass every file of the paper, preamble
 included: a `\newtheorem` in any of them applies to all, each node records its
 `file` and `line`, and the summary's `duplicate_ids` names any `\label` used
 twice (DOT and any reader by id would merge those nodes).

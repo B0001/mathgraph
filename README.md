@@ -18,7 +18,9 @@ the paper benchmark (re-measured against the current scorer; see the
 [combined-arm sweep](#benchmarks) below — the previously reported ~67% on 349
 was stale on both counts).
 
-So the usable output of this tool is the exact internal graph plus a *flagged,
+So the usable output of this tool is the internal graph — exact in the sense
+of no invented edges, not complete; its recall is unmeasured (see [What does
+work, exactly](#what-does-work-exactly)) — plus a *flagged,
 ranked candidate list for a human to check* — not an assertion layer. That
 conclusion is stated here rather than buried, because a tool of this shape
 that is trusted at face value is worse than no tool.
@@ -246,7 +248,7 @@ abbreviation list.
 ### 3. Authored edges and inferred edges are different objects
 
 `graph.py` emits `depends_on` edges read directly off `\label`/`\ref`/`\uses`
-— exact, no inference — and `aligns_to` edges that are retrieval guesses
+— no inference, so no invented edges, though not every real dependency — and `aligns_to` edges that are retrieval guesses
 carrying status and score. They are never merged. A consumer that cannot tell
 them apart will eventually treat a guess as a fact, which is the failure mode
 this whole design is arranged to prevent.
@@ -886,10 +888,42 @@ following its statement), resolved through the block that holds the
 `\label`. A ref to an equation inside a proof is an edge to that proof. A block
 citing its own label is not an edge, and several refs from one block to
 another count once. Exact does **not** mean complete: a dependency the authors
-never wrote down is not here (recall is mathgraph-cxh.5's question). Authored
+never wrote down is not here. Authored
 refs can also form cycles. On Carleson a lemma cites a hypothesis equation
 stated inside the theorem it is used to prove, so the graph is not guaranteed
 to be a DAG.
+
+**Recall is not measured yet.** An ordinary arXiv paper has no `\uses`; its
+graph is whatever the authors happened to `\ref`. Across the six blueprints,
+only 729 of 1,608 author-written `\uses` edges (45.3%) are also a `\ref`
+(PFR 77%, equational_theories 16%). That is an indicator, not an arXiv
+estimate: blueprint authors may `\ref` less than paper authors do. The
+experiment that answers it is pre-registered in `mathgraph/recall.py`. It runs
+`graph` on the PFR arXiv source (2311.05762), maps statements to blueprint
+statements by unique normalized title, and reports the fraction of the
+blueprint's `\uses` edges that are direct edges in the paper's graph, with a
+95% Wilson interval. It also reports the fraction of `\uses` edges it could
+not score because an endpoint had no title match.
+
+```bash
+mkdir -p /tmp/pfr-arxiv && curl -L https://arxiv.org/e-print/2311.05762 \
+  | gunzip > /tmp/pfr-arxiv/main.tex      # one gzipped .tex, not a tarball
+uv run python -m mathgraph.recall \
+  mathgraph-data/blueprints/pfr/blueprint/src/chapter /tmp/pfr-arxiv
+```
+
+**Run on 2026-11-30, it measures nothing** (`results/cxh5-recall.json`). The
+arXiv paper has 21 statements against the blueprint's 218, and almost none are
+titled, so the registered title mapping maps 0 statements and scores 0 of the
+497 gold edges. A post-registration deviation, mapping by a shared unique
+`\label`, maps 8 statements and scores 2 edges (0.4%); both are hits, which
+says nothing (Wilson 95% [0.34, 1.0]). The paper is a summary of the
+blueprint, not the same graph at another resolution, so PFR cannot answer the
+recall question. A pair where paper and blueprint state the same results at
+the same granularity is needed. Blueprint side for reference: 218 statements,
+497 gold `\uses` edges after crediting proof edges to the statement proved;
+run against itself, recall is 1.0 on 360 edges (the sanity check). Read
+"exact" here as "no invented edges".
 
 Until mathgraph-cxh.2 this block read `746 internal edges · 30 dangling`. It
 was inflated by 11 self-loops: a proof was named after the first equation
