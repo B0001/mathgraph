@@ -1,0 +1,9 @@
+description = "Runs a bead in a disposable Docker cloud sandbox; patch lands in .gc/artifacts/<bead>/"
+start_command = "{{.ConfigDir}}/sandbox-cloud.sh"
+prompt_mode = "none"
+max_active_sessions = 4
+min_active_sessions = 0
+
+[env]
+REPO_URL = "https://github.com/B0001/mathgraph.git"
+BRANCH = "main"
