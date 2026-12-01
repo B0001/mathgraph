@@ -56,7 +56,10 @@ run_harness() {
   if [[ "$until" =~ ^[0-9]{1,11}$ ]] && (( 10#$until > now )); then
     reason="Claude's session cooldown is active"
   else
-    if claude --permission-mode acceptEdits -p -- "$prompt" 2>&1 | tee "$log"; then
+    # Workers hand back for review: no closing, pushing, syncing or dispatching.
+    if claude --permission-mode acceptEdits \
+        --disallowedTools "Bash(git push:*)" "Bash(bd dolt:*)" "Bash(bd close:*)" "Bash(./sandbox.sh:*)" "Bash(sbx:*)" \
+        -p -- "$prompt" 2>&1 | tee "$log"; then
       rc=0
     else
       rc=$?
