@@ -1,4 +1,4 @@
-"""Preregistered juw.11 test of authored-edge prediction beyond the event commit."""
+"""Preregistered horizon tests beyond the event commit: juw.11 (--cohort lean) and juw.14 (--cohort text)."""
 import argparse
 from collections import Counter, defaultdict
 import hashlib
@@ -21,10 +21,17 @@ from .temporal_score import (
     replay, signature, snapshot,
 )
 
-PREREG = "sandbox-handoffs/mathgraph-juw.11-prereg.md"
+PREREGS = {
+    "lean": ("sandbox-handoffs/mathgraph-juw.11-prereg.md",
+             "28b4c3c4f45c0bd93b30369a12fc2258da76e0f03378b911d959af136fc961e5"),
+    "text": ("sandbox-handoffs/mathgraph-juw.14-prereg.md",
+             "845e4822ad3105d9eb4dc1d4d3cbef6aeef15cca54e0e9d16e9a786dd9428712"),
+}
+TEXT_BUDGET = 5400
+NO_LEAN = {"sig_jaccard": 0.0, "sig_xref": 0.0, "same_module": 0.0}
+LEAN_PROJECTS = PRIMARY
 CACHE = "emb/bge-small-statements.npz"
 DIGESTS = {
-    PREREG: "28b4c3c4f45c0bd93b30369a12fc2258da76e0f03378b911d959af136fc961e5",
     "results/juw6-events.jsonl": "be2454826a5efb41a664cb5d6307eecd1442552c368d878693a5945533901f43",
     "results/juw6-rows.jsonl": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
     "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
@@ -50,7 +57,7 @@ def horizon_lag(origin, first, timeline):
     return (lag if 0 <= lag <= HORIZON else None), lag > HORIZON
 
 
-def replay_index(path, tip, repo, frozen, deadline):
+def replay_index(path, tip, repo, frozen, deadline, text=False):
     if not ((path / ".git").exists() or (path / "HEAD").is_file()):
         raise ValueError(f"missing Git metadata at {path}")
     if repo.git("rev-parse", "--is-shallow-repository").strip() != b"false":
@@ -74,7 +81,7 @@ def replay_index(path, tip, repo, frozen, deadline):
             raise ValueError(f"frozen events disagree with replay at {commit}")
         if events:
             checked.add(commit)
-        if any(e["lean_resolved"] for e in events):
+        if events and (text or any(e["lean_resolved"] for e in events)):
             origins.add(commit)
         if parent is not None:
             for a, b in graph.edges():
@@ -97,9 +104,9 @@ def replay_index(path, tip, repo, frozen, deadline):
     return first, origins, positions, times, [commit for _, commit in log]
 
 
-def build_project(name, path, tip, frozen, rng, deadline, counts):
+def build_project(name, path, tip, frozen, rng, deadline, counts, text=False):
     repo = Repo(str(path))
-    first, origins, positions, times, commits = replay_index(path, tip, repo, frozen, deadline)
+    first, origins, positions, times, commits = replay_index(path, tip, repo, frozen, deadline, text)
     counts["primary_origins"] = len(origins)
     assigned = set()
     with TemporaryDirectory() as directory:
@@ -117,7 +124,7 @@ def build_project(name, path, tip, frozen, rng, deadline, counts):
             if labeled != set(graph):
                 raise ValueError(f"mention parser disagrees with replay labels at {parent}")
             positives, controls = {}, []
-            for a, b in combinations(sorted(sigs), 2):
+            for a, b in combinations(sorted(graph if text else sigs), 2):
                 key = a, b
                 if key in seen or b in stmt[a] or a in stmt[b] or b in proof[a] or a in proof[b]:
                     continue
@@ -136,9 +143,11 @@ def build_project(name, path, tip, frozen, rng, deadline, counts):
             picked, dropped = match(origin, ordered, controls, rng)
             counts["dropped_no_control"] += dropped
             for (a, b), label in picked:
+                resolved = a in sigs and b in sigs
                 if label:
                     lag = positives[a, b]
                     counts["positives"] += 1
+                    counts["lean_resolved_positives"] = counts.get("lean_resolved_positives", 0) + resolved
                     counts["positives_0_30d" if lag <= 30 * DAY else "positives_30_180d"] += 1
                 else:
                     counts["controls"] += 1
@@ -147,7 +156,8 @@ def build_project(name, path, tip, frozen, rng, deadline, counts):
                     "label": label, "matched_lag_seconds": lag,
                     "first_link": commits[first[a, b]] if label else None,
                     "texts": [f"{blocks[x].title} {blocks[x].text}" for x in (a, b)],
-                    **origin.features(a, b), **lean_features(sigs[a], sigs[b]),
+                    **origin.features(a, b), **(lean_features(sigs[a], sigs[b]) if resolved else NO_LEAN),
+                    **({"lean_resolved": resolved} if text else {}),
                 }
 
 
@@ -198,15 +208,58 @@ def score(rows, result, deadline):
     return "SURVIVE" if primary["delta"] >= 0.05 and primary["ci"][0] > 0 else "KILL"
 
 
-def run(data, deadline, rows_out):
+def evaluation_projects(rows, minimum=10):
+    """juw.14: projects with >= minimum matched positives, fixed from labels before any fit."""
+    counts = Counter(r["project"] for r in rows if r["label"])
+    return [p for p in dict.fromkeys(r["project"] for r in rows) if counts[p] >= minimum]
+
+
+def lean_projects(rows, minimum=10):
+    counts = Counter(r["project"] for r in rows if r["label"] and r["lean_resolved"])
+    return [p for p in LEAN_PROJECTS if counts[p] >= minimum]
+
+
+def score_text(rows, projects, result, deadline):
+    pair_aps = evaluate(rows, projects, ("M0", "MT"), metric=expected_ap)
+    result["main"] = summarize(pair_aps)
+    primary = result["main"]["deltas_vs_M0"]["MT"]
+    primary["ci"] = cluster_ci(primary["per_project"].values())
+    positives = Counter(r["project"] for r in rows if r["label"] and r["project"] in projects)
+    largest = max(projects, key=lambda p: positives[p])
+    primary["without_largest"] = {"project": largest, "delta": float(np.mean(
+        [v for p, v in primary["per_project"].items() if p != largest]))}
+    lean_rows = [r for r in rows if r["lean_resolved"] and r["project"] in LEAN_PROJECTS]
+    lp = lean_projects(rows)
+    result["lean_arm"] = {"projects": lp}
+    if len(lp) >= 3:
+        result["lean_arm"].update(summarize(evaluate(lean_rows, lp, ("M0", "ML", "M1"), metric=expected_ap)))
+    check_deadline(deadline)
+    result["lag"] = {}
+    for name, short in (("0_30d", True), ("30_180d", False)):
+        mask = np.array([r["label"] == 0 or (r["matched_lag_seconds"] <= 30 * DAY) == short for r in rows])
+        result["lag"][name] = summarize(evaluate(rows, projects, ("M0", "MT"), metric=expected_ap, test_rows=mask))
+    null = permutation_null(rows, projects, metric=expected_ap, pair=("MT", "M0"),
+                            check_budget=lambda: check_deadline(deadline))
+    result["permutation_null"] = {
+        "n": len(null),
+        "percentiles_2.5_50_97.5": np.percentile(null, [2.5, 50, 97.5]).tolist(),
+        "p_ge_observed": sum(v >= primary["delta"] for v in null) / len(null),
+    }
+    check_deadline(deadline)
+    return "SURVIVE" if primary["delta"] >= 0.05 and primary["ci"][0] > 0 else "KILL"
+
+
+def run(data, deadline, rows_out, cohort="lean"):
+    text = cohort == "text"
+    prereg = PREREGS[cohort]
     result = {
         "source_revision": check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "verdict": "INCONCLUSIVE", "digests": {}, "errors": {}, "counts": {}, "tips": {},
-        "main": None, "lag": None, "permutation_null": None,
+        "main": None, "lag": None, "permutation_null": None, "cohort": cohort, "prereg": prereg[0],
     }
     errors = result["errors"]
-    for name, expected in DIGESTS.items():
-        path = (ROOT if name == PREREG or name.startswith("results/") else data) / name
+    for name, expected in {prereg[0]: prereg[1], **DIGESTS}.items():
+        path = (ROOT if name == prereg[0] or name.startswith("results/") else data) / name
         try:
             observed = hashlib.sha256(path.read_bytes()).hexdigest()
             result["digests"][name] = observed
@@ -221,16 +274,17 @@ def run(data, deadline, rows_out):
     for line in (ROOT / "results/juw6-events.jsonl").read_text().splitlines():
         event = json.loads(line)
         frozen[event["project"]][event["commit"]].append(event)
-    inputs = {name: (path, tip) for name, path, tip in histories(data) if name in PRIMARY}
+    names = [n for n, _, _ in histories(data) if n in frozen] if text else PRIMARY
+    inputs = {name: (path, tip) for name, path, tip in histories(data) if name in names}
     rng, rows = random.Random(SEED), []
-    for name in PRIMARY:
+    for name in names:
         counts = result["counts"][name] = dict.fromkeys(
             ("primary_origins", "origins_past_tip", "eligible_positives", "dropped_no_control",
              "positives", "controls", "positives_0_30d", "positives_30_180d"), 0)
         try:
             path, tip = inputs[name]
             result["tips"][name] = tip
-            project_rows = list(build_project(name, path, tip, frozen[name], rng, deadline, counts))
+            project_rows = list(build_project(name, path, tip, frozen[name], rng, deadline, counts, text))
             rows.extend(project_rows)
             print(name, counts, flush=True)
         except (OSError, ValueError, CalledProcessError, TimeoutError, KeyError) as exc:
@@ -245,6 +299,17 @@ def run(data, deadline, rows_out):
                 for row in rows:
                     output.write(json.dumps(row) + "\n")
             result["rows_sha256"] = hashlib.sha256(rows_out.read_bytes()).hexdigest()
+        if text:
+            projects = evaluation_projects(rows)
+            result["evaluation_projects"] = projects
+            result["scorable_positives"] = dict(Counter(r["project"] for r in rows if r["label"]))
+            n = sum(result["scorable_positives"][p] for p in projects)
+            result["coverage_met"] = n >= 150 and len(projects) >= 5
+            if not errors and len(projects) >= 2:
+                threshold_verdict = score_text(rows, projects, result, deadline)
+                if result["coverage_met"]:
+                    result["verdict"] = threshold_verdict
+            return result
         counts = Counter(r["project"] for r in rows if r["label"])
         result["scorable_positives"] = {name: counts[name] for name in PRIMARY}
         result["coverage_met"] = sum(counts.values()) >= 100 and sum(n >= 10 for n in counts.values()) >= 4
@@ -264,8 +329,13 @@ def main():
     parser.add_argument("--data", type=Path, default=ROOT / "mathgraph-data")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--rows-out", type=Path)
+    parser.add_argument("--cohort", choices=PREREGS, default="lean",
+                        help="lean: juw.11 (Lean-resolved, primary projects); text: juw.14 (all replayed projects)")
     args = parser.parse_args()
-    result = run(args.data, time.monotonic() + BUDGET, args.rows_out)
+    if args.cohort == "text" and args.rows_out is None:
+        args.rows_out = ROOT / "results/mathgraph-juw.14-rows.jsonl"
+    budget = TEXT_BUDGET if args.cohort == "text" else BUDGET
+    result = run(args.data, time.monotonic() + budget, args.rows_out, args.cohort)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(result["verdict"], flush=True)
 

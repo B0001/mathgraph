@@ -10,3 +10,11 @@ def test_horizon_requires_later_replay_and_includes_day_180():
     assert horizon_lag(1, 4, timeline) == (None, True)
     assert horizon_lag(1, 5, timeline) == (None, False)
     assert horizon_lag(1, None, timeline) == (None, True)
+
+
+def test_evaluation_projects_need_ten_positives():
+    from mathgraph.discovery.temporal_horizon import evaluation_projects
+    rows = ([{"project": "a", "label": 1}] * 10 + [{"project": "a", "label": 0}] * 50
+            + [{"project": "b", "label": 1}] * 9 + [{"project": "b", "label": 0}] * 90
+            + [{"project": "c", "label": 0}] * 5)
+    assert evaluation_projects(rows) == ["a"]
