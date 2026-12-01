@@ -1,4 +1,4 @@
-"""Preregistered full-candidate review queues for mathgraph-juw.10."""
+"""Preregistered full-candidate review queues: juw.10 (--parent git) and juw.13 (--parent snapshot)."""
 import argparse
 from collections import defaultdict
 import hashlib
@@ -21,9 +21,13 @@ from .temporal_score import (
     Origin, cluster_ci, fit, lean_features, lean_index, replay, sig_tokens, signature,
 )
 
-PREREG = "sandbox-handoffs/mathgraph-juw.10-prereg.md"
+PREREGS = {
+    "git": ("sandbox-handoffs/mathgraph-juw.10-prereg.md",
+            "282c853924ea2393cb8199c96f6b80bfe0f09daed7c958b874b83347d1f27bb7"),
+    "snapshot": ("sandbox-handoffs/mathgraph-juw.13-prereg.md",
+                 "22ec27976c6581fc04319c56ccb5601dde3a714530f0400d3bee5a1448d5cb9a"),
+}
 DIGESTS = {
-    PREREG: "282c853924ea2393cb8199c96f6b80bfe0f09daed7c958b874b83347d1f27bb7",
     "results/juw6-events.jsonl": "be2454826a5efb41a664cb5d6307eecd1442552c368d878693a5945533901f43",
     "results/juw6-rows.jsonl": ROWS_SHA,
     "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
@@ -236,8 +240,13 @@ def summarize(commits):
     }
 
 
-def study(data, result, deadline):
-    for name, expected in {**DIGESTS, CACHE: CACHE_SHA}.items():
+def scoring_parent(mode, origin_commit, git_parent):
+    """juw.13 scores at the frozen blueprint snapshot; juw.10 scored at the Git first parent."""
+    return {"snapshot": origin_commit, "git": git_parent}[mode]
+
+
+def study(data, result, deadline, mode="git"):
+    for name, expected in {**DIGESTS, PREREGS[mode][0]: PREREGS[mode][1], CACHE: CACHE_SHA}.items():
         path = (data if name == CACHE else ROOT) / name
         result["sha256"][name] = digest(path)
         require(result["sha256"][name] == expected, f"digest mismatch: {name}")
@@ -279,9 +288,13 @@ def study(data, result, deadline):
                     require(not frozen, f"orphan matched rows: {key}")
                     continue
                 require({e["parent"] for e in events} == {origin_commit}, f"origin mismatch: {key}")
-                parent = repo.git("rev-parse", f"{commit}^1").decode().strip()
-                require(repo.blobs(parent, ".tex", ("blueprint/src",)) ==
+                git_parent = repo.git("rev-parse", f"{commit}^1").decode().strip()
+                require(repo.blobs(git_parent, ".tex", ("blueprint/src",)) ==
                         repo.blobs(origin_commit, ".tex", ("blueprint/src",)), f"parent blueprint differs: {key}")
+                if git_parent != origin_commit and repo.git("diff", "--name-only", origin_commit, git_parent,
+                                                            "--", "*.lean").strip():
+                    result["lean_differs_commits"][project] += 1
+                parent = scoring_parent(mode, origin_commit, git_parent)
                 labeled, stmt, proof = parse_mentions(repo, parent, Path(temporary))
                 require(labeled == set(graph), f"mention parser labels differ: {key}")
                 origin = Origin(graph)
@@ -290,8 +303,9 @@ def study(data, result, deadline):
                 vectors = embeddings(encoder, blocks, sorted(set(sigs) | {n for r in frozen for n in r["pair"]}))
                 audit_rows(frozen, origin, frozen_sigs, vectors, stmt, proof, flags, audit,
                            origin_commit, "frozen_blueprint_origin")
-                audit_rows(frozen, origin, sigs, vectors, stmt, proof, flags, audit,
-                           parent, "git_first_parent")
+                if mode == "git":
+                    audit_rows(frozen, origin, sigs, vectors, stmt, proof, flags, audit,
+                               parent, "git_first_parent")
                 frozen_eligible, eligible = set(), set()
                 for event in events:
                     a, b = p = tuple(event["pair"])
@@ -364,11 +378,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--parent", choices=PREREGS, default="git",
+                        help="git: juw.10 (Git first parent); snapshot: juw.13 (frozen blueprint snapshot)")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     start = time.monotonic()
     result = {
-        "source_revision": revision, "sha256": {}, "history_tips": {}, "commits": {},
+        "source_revision": revision, "parent_mode": args.parent, "prereg": PREREGS[args.parent][0],
+        "sha256": {}, "history_tips": {}, "commits": {}, "lean_differs_commits": defaultdict(int),
         "frozen_eligible_positives": defaultdict(int),
         "parameters": {"seed": SEED, "matched_training_ratio": RATIO, "lambda": LAMBDA,
                        "bootstrap_draws": 10000, "cutoffs": CUTOFFS, "wall_budget_seconds": BUDGET},
@@ -378,7 +395,7 @@ def main():
     signal.signal(signal.SIGALRM, timeout)
     signal.alarm(BUDGET)
     try:
-        result["verdict"] = study(args.data.resolve(), result, start + BUDGET)
+        result["verdict"] = study(args.data.resolve(), result, start + BUDGET, args.parent)
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError, AssertionError,
             MemoryError, np.linalg.LinAlgError) as exc:
         result.update(verdict="INCONCLUSIVE", error=f"{type(exc).__name__}: {exc}")

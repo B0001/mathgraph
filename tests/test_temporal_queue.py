@@ -20,3 +20,10 @@ def test_queue_metrics_against_tie_oracle():
     assert np.isclose(result["ap_star"], expected_ap(scores, labels))
     assert result["recall@50"] == 1
     assert result["reviews_per_true_edge@50"] == len(labels) / labels.sum()
+
+
+def test_snapshot_mode_scores_at_frozen_origin():
+    from mathgraph.discovery.temporal_queue import PREREGS, scoring_parent
+    assert scoring_parent("snapshot", "origin", "gitparent") == "origin"
+    assert scoring_parent("git", "origin", "gitparent") == "gitparent"
+    assert PREREGS["snapshot"][0].endswith("juw.13-prereg.md")
