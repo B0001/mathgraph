@@ -1,0 +1,73 @@
+{
+  "counts": {
+    "FLT": {
+      "controls": 178,
+      "dropped_no_control": 1,
+      "eligible_positives": 20,
+      "origins_past_tip": 0,
+      "positives": 19,
+      "positives_0_30d": 12,
+      "positives_30_180d": 7,
+      "primary_origins": 15
+    },
+    "RemyDegenne/brownian-motion": {
+      "controls": 260,
+      "dropped_no_control": 0,
+      "eligible_positives": 26,
+      "origins_past_tip": 3,
+      "positives": 26,
+      "positives_0_30d": 21,
+      "positives_30_180d": 5,
+      "primary_origins": 17
+    },
+    "leanprover-community/sphere-eversion": {
+      "controls": 81,
+      "dropped_no_control": 0,
+      "eligible_positives": 9,
+      "origins_past_tip": 0,
+      "positives": 9,
+      "positives_0_30d": 2,
+      "positives_30_180d": 7,
+      "primary_origins": 11
+    },
+    "pfr": {
+      "controls": 346,
+      "dropped_no_control": 1,
+      "eligible_positives": 38,
+      "origins_past_tip": 1,
+      "positives": 37,
+      "positives_0_30d": 27,
+      "positives_30_180d": 10,
+      "primary_origins": 36
+    }
+  },
+  "digests": {
+    "emb/bge-small-statements.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+    "r3/fresh-census.json": "8a855ed647be4ae16aa2c08a5ed018478dd40947735baa2b8debe57a6688fc34",
+    "results/juw6-events.jsonl": "be2454826a5efb41a664cb5d6307eecd1442552c368d878693a5945533901f43",
+    "results/juw6-rows.jsonl": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+    "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
+    "sandbox-handoffs/mathgraph-juw.11-prereg.md": "28b4c3c4f45c0bd93b30369a12fc2258da76e0f03378b911d959af136fc961e5"
+  },
+  "errors": {
+    "coverage": "fewer than 100 matched positives or fewer than four projects with 10"
+  },
+  "lag": null,
+  "main": null,
+  "permutation_null": null,
+  "rows_sha256": "67f72742094f76aae28351348f7a3c8cd1f83623144f317ba82811473d6e5758",
+  "scorable_positives": {
+    "FLT": 19,
+    "RemyDegenne/brownian-motion": 26,
+    "leanprover-community/sphere-eversion": 9,
+    "pfr": 37
+  },
+  "source_revision": "046909f8692190d43da27ce92724ea1b0b180392",
+  "tips": {
+    "FLT": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+    "RemyDegenne/brownian-motion": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+    "leanprover-community/sphere-eversion": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+    "pfr": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a"
+  },
+  "verdict": "INCONCLUSIVE"
+}

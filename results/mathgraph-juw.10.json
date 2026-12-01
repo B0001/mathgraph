@@ -1,0 +1,3346 @@
+{
+  "source_revision": "046909f8692190d43da27ce92724ea1b0b180392",
+  "sha256": {
+    "sandbox-handoffs/mathgraph-juw.10-prereg.md": "282c853924ea2393cb8199c96f6b80bfe0f09daed7c958b874b83347d1f27bb7",
+    "results/juw6-events.jsonl": "be2454826a5efb41a664cb5d6307eecd1442552c368d878693a5945533901f43",
+    "results/juw6-rows.jsonl": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+    "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
+    "emb/bge-small-statements.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+    "r3/fresh-census.json": "8a855ed647be4ae16aa2c08a5ed018478dd40947735baa2b8debe57a6688fc34"
+  },
+  "history_tips": {
+    "pfr": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+    "FLT": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+    "leanprover-community/sphere-eversion": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+    "RemyDegenne/brownian-motion": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f"
+  },
+  "commits": {
+    "pfr": [
+      {
+        "commit": "b3a101d5a83231b0febb33a487a6322537d0d9ae",
+        "parent": "055b5f830b0003db6503cb6df5e8594bd384a9f2",
+        "frozen_parent": "055b5f830b0003db6503cb6df5e8594bd384a9f2",
+        "resolved_statements": 3,
+        "positives": 2,
+        "candidates": 3,
+        "random_k_over_candidates": {
+          "@10": 3.3333333333333335,
+          "@50": 16.666666666666668,
+          "@200": 66.66666666666667
+        },
+        "random_recall": {
+          "@10": 1.0,
+          "@50": 1.0,
+          "@200": 1.0
+        },
+        "M0": {
+          "ap_star": 0.8055555555555555,
+          "precision@10": 0.6666666666666666,
+          "recall@10": 1.0,
+          "expected_hits@10": 2.0,
+          "precision@50": 0.6666666666666666,
+          "recall@50": 1.0,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.6666666666666666,
+          "recall@200": 1.0,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 1.5
+        },
+        "M1": {
+          "ap_star": 0.8333333333333333,
+          "precision@10": 0.6666666666666666,
+          "recall@10": 1.0,
+          "expected_hits@10": 2.0,
+          "precision@50": 0.6666666666666666,
+          "recall@50": 1.0,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.6666666666666666,
+          "recall@200": 1.0,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 1.5
+        }
+      },
+      {
+        "commit": "0a4b141ca334c16e17a6ca547295886415d54340",
+        "parent": "42aa575eedd6a807f40d706cf97bd037b5ac365c",
+        "frozen_parent": "42aa575eedd6a807f40d706cf97bd037b5ac365c",
+        "resolved_statements": 24,
+        "positives": 1,
+        "candidates": 238,
+        "random_k_over_candidates": {
+          "@10": 0.04201680672268908,
+          "@50": 0.21008403361344538,
+          "@200": 0.8403361344537815
+        },
+        "random_recall": {
+          "@10": 0.04201680672268908,
+          "@50": 0.21008403361344538,
+          "@200": 0.8403361344537815
+        },
+        "M0": {
+          "ap_star": 0.004291845493562232,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0047169811320754715,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "c5aeafc01bfaec31af1799461fc59765e8b9686d",
+        "parent": "db24c1f660f5befbf0040d49f783a927829b3993",
+        "frozen_parent": "ab757c1077e01bb24ff09343c0f7775b88174d12",
+        "resolved_statements": 57,
+        "positives": 1,
+        "candidates": 1471,
+        "random_k_over_candidates": {
+          "@10": 0.006798096532970768,
+          "@50": 0.03399048266485384,
+          "@200": 0.13596193065941536
+        },
+        "random_recall": {
+          "@10": 0.006798096532970768,
+          "@50": 0.03399048266485384,
+          "@200": 0.13596193065941536
+        },
+        "M0": {
+          "ap_star": 0.0023235857789520474,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.002136752136752137,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "59b44ecd26965326450dce0627f056d3a12ab3dc",
+        "parent": "c5aeafc01bfaec31af1799461fc59765e8b9686d",
+        "frozen_parent": "c5aeafc01bfaec31af1799461fc59765e8b9686d",
+        "resolved_statements": 57,
+        "positives": 2,
+        "candidates": 1469,
+        "random_k_over_candidates": {
+          "@10": 0.0068073519400953025,
+          "@50": 0.03403675970047652,
+          "@200": 0.13614703880190607
+        },
+        "random_recall": {
+          "@10": 0.0068073519400953025,
+          "@50": 0.03403675970047652,
+          "@200": 0.13614703880190607
+        },
+        "M0": {
+          "ap_star": 0.007480254446463929,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 0.5,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0031824848103917873,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "c08ccc99ace7aa925b606bbe0c059f6e288f6a4c",
+        "parent": "483d52ca9ae4d6227beb556215ee210c77da28c6",
+        "frozen_parent": "534153d5cc1c5d2abc8e93363a4213eca582f32a",
+        "resolved_statements": 65,
+        "positives": 1,
+        "candidates": 1894,
+        "random_k_over_candidates": {
+          "@10": 0.005279831045406547,
+          "@50": 0.026399155227032733,
+          "@200": 0.10559662090813093
+        },
+        "random_recall": {
+          "@10": 0.005279831045406547,
+          "@50": 0.026399155227032733,
+          "@200": 0.10559662090813093
+        },
+        "M0": {
+          "ap_star": 0.0006684491978609625,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0007220216606498195,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "21f10f13ff88fbcf356bfca453c850355d574fc1",
+        "parent": "c08ccc99ace7aa925b606bbe0c059f6e288f6a4c",
+        "frozen_parent": "c08ccc99ace7aa925b606bbe0c059f6e288f6a4c",
+        "resolved_statements": 67,
+        "positives": 3,
+        "candidates": 2017,
+        "random_k_over_candidates": {
+          "@10": 0.00495785820525533,
+          "@50": 0.02478929102627665,
+          "@200": 0.0991571641051066
+        },
+        "random_recall": {
+          "@10": 0.00495785820525533,
+          "@50": 0.02478929102627665,
+          "@200": 0.0991571641051066
+        },
+        "M0": {
+          "ap_star": 0.002053677438017898,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.004317513094743825,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 0.3333333333333333,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "ae927f04efeb640ff5a10686734977f707e61cd8",
+        "parent": "46d4a2866331a3b0cb559fd4aacea91d799331b8",
+        "frozen_parent": "46d4a2866331a3b0cb559fd4aacea91d799331b8",
+        "resolved_statements": 67,
+        "positives": 1,
+        "candidates": 2014,
+        "random_k_over_candidates": {
+          "@10": 0.004965243296921549,
+          "@50": 0.024826216484607744,
+          "@200": 0.09930486593843098
+        },
+        "random_recall": {
+          "@10": 0.004965243296921549,
+          "@50": 0.024826216484607744,
+          "@200": 0.09930486593843098
+        },
+        "M0": {
+          "ap_star": 0.010956827809965888,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0020876826722338203,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "09ab5afbc7551c1920e1ce890a1e487f3e2e0270",
+        "parent": "9bb897d7c873714917bc2e587297dc703e61fa38",
+        "frozen_parent": "9bb897d7c873714917bc2e587297dc703e61fa38",
+        "resolved_statements": 72,
+        "positives": 1,
+        "candidates": 2344,
+        "random_k_over_candidates": {
+          "@10": 0.004266211604095563,
+          "@50": 0.021331058020477817,
+          "@200": 0.08532423208191127
+        },
+        "random_recall": {
+          "@10": 0.004266211604095563,
+          "@50": 0.021331058020477817,
+          "@200": 0.08532423208191127
+        },
+        "M0": {
+          "ap_star": 0.0015540124997746485,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 1.0,
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "de35cfe7aa1bb4a8312cebfa543e29255609efb0",
+        "parent": "09ab5afbc7551c1920e1ce890a1e487f3e2e0270",
+        "frozen_parent": "09ab5afbc7551c1920e1ce890a1e487f3e2e0270",
+        "resolved_statements": 73,
+        "positives": 3,
+        "candidates": 2413,
+        "random_k_over_candidates": {
+          "@10": 0.004144218814753419,
+          "@50": 0.020721094073767096,
+          "@200": 0.08288437629506838
+        },
+        "random_recall": {
+          "@10": 0.004144218814753419,
+          "@50": 0.020721094073767096,
+          "@200": 0.08288437629506838
+        },
+        "M0": {
+          "ap_star": 0.002410170983044871,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0032668908613706273,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "9391b1b636ee20a828ee90221251b82293d41e9a",
+        "parent": "5e6d29b323f643b7d1991202f4fe5ee57e8db94c",
+        "frozen_parent": "61fbca1a5afcf0aede80c8e0f215fe0488b6c455",
+        "resolved_statements": 73,
+        "positives": 2,
+        "candidates": 2410,
+        "random_k_over_candidates": {
+          "@10": 0.004149377593360996,
+          "@50": 0.02074688796680498,
+          "@200": 0.08298755186721991
+        },
+        "random_recall": {
+          "@10": 0.004149377593360996,
+          "@50": 0.02074688796680498,
+          "@200": 0.08298755186721991
+        },
+        "M0": {
+          "ap_star": 0.006823495288819911,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 0.5,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0016567635418836403,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "dc148246bf254b6c224d31458438f7f7ba89f344",
+        "parent": "9391b1b636ee20a828ee90221251b82293d41e9a",
+        "frozen_parent": "9391b1b636ee20a828ee90221251b82293d41e9a",
+        "resolved_statements": 73,
+        "positives": 1,
+        "candidates": 2408,
+        "random_k_over_candidates": {
+          "@10": 0.004152823920265781,
+          "@50": 0.020764119601328904,
+          "@200": 0.08305647840531562
+        },
+        "random_recall": {
+          "@10": 0.004152823920265781,
+          "@50": 0.020764119601328904,
+          "@200": 0.08305647840531562
+        },
+        "M0": {
+          "ap_star": 0.0004393673110720562,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.00042625745950554135,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "45e85c557ed5077fee94f7232fbc074bce0c7b19",
+        "parent": "9b718cd2e18298f4c227a58a439c743a04d317f4",
+        "frozen_parent": "9b718cd2e18298f4c227a58a439c743a04d317f4",
+        "resolved_statements": 73,
+        "positives": 1,
+        "candidates": 2407,
+        "random_k_over_candidates": {
+          "@10": 0.004154549231408392,
+          "@50": 0.02077274615704196,
+          "@200": 0.08309098462816784
+        },
+        "random_recall": {
+          "@10": 0.004154549231408392,
+          "@50": 0.02077274615704196,
+          "@200": 0.08309098462816784
+        },
+        "M0": {
+          "ap_star": 0.0014947683109118087,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0005834305717619603,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "dfcab29302175f7bda90310e9027670cc786d06a",
+        "parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+        "frozen_parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+        "resolved_statements": 72,
+        "positives": 1,
+        "candidates": 2335,
+        "random_k_over_candidates": {
+          "@10": 0.004282655246252677,
+          "@50": 0.021413276231263382,
+          "@200": 0.08565310492505353
+        },
+        "random_recall": {
+          "@10": 0.004282655246252677,
+          "@50": 0.021413276231263382,
+          "@200": 0.08565310492505353
+        },
+        "M0": {
+          "ap_star": 0.000790937847773599,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0008203445447087777,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "e9b58261a1439c725ede867d0b418378f98ea022",
+        "parent": "90b337d69627b918c08b792e801176105dcf1d48",
+        "frozen_parent": "90b337d69627b918c08b792e801176105dcf1d48",
+        "resolved_statements": 72,
+        "positives": 1,
+        "candidates": 2336,
+        "random_k_over_candidates": {
+          "@10": 0.004280821917808219,
+          "@50": 0.021404109589041095,
+          "@200": 0.08561643835616438
+        },
+        "random_recall": {
+          "@10": 0.004280821917808219,
+          "@50": 0.021404109589041095,
+          "@200": 0.08561643835616438
+        },
+        "M0": {
+          "ap_star": 0.000931098696461825,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0011560693641618498,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "4f7025295aa5d228e4e97b7a73557a48ee9d155e",
+        "parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+        "frozen_parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+        "resolved_statements": 76,
+        "positives": 1,
+        "candidates": 2618,
+        "random_k_over_candidates": {
+          "@10": 0.0038197097020626434,
+          "@50": 0.019098548510313215,
+          "@200": 0.07639419404125286
+        },
+        "random_recall": {
+          "@10": 0.0038197097020626434,
+          "@50": 0.019098548510313215,
+          "@200": 0.07639419404125286
+        },
+        "M0": {
+          "ap_star": 0.0006004337666341649,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.5,
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0",
+        "parent": "c4cdeac4f5ae80298fb95039715ee6e68b734a99",
+        "frozen_parent": "c4cdeac4f5ae80298fb95039715ee6e68b734a99",
+        "resolved_statements": 79,
+        "positives": 1,
+        "candidates": 2842,
+        "random_k_over_candidates": {
+          "@10": 0.003518648838845883,
+          "@50": 0.017593244194229415,
+          "@200": 0.07037297677691766
+        },
+        "random_recall": {
+          "@10": 0.003518648838845883,
+          "@50": 0.017593244194229415,
+          "@200": 0.07037297677691766
+        },
+        "M0": {
+          "ap_star": 0.0026562029616032166,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.14285714285714285,
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "4220a5cc6e44c5bc4ea3a460d61f8daef516072e",
+        "parent": "b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0",
+        "frozen_parent": "b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0",
+        "resolved_statements": 79,
+        "positives": 1,
+        "candidates": 2841,
+        "random_k_over_candidates": {
+          "@10": 0.0035198873636043647,
+          "@50": 0.017599436818021823,
+          "@200": 0.0703977472720873
+        },
+        "random_recall": {
+          "@10": 0.0035198873636043647,
+          "@50": 0.017599436818021823,
+          "@200": 0.0703977472720873
+        },
+        "M0": {
+          "ap_star": 0.0010362694300518134,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.006493506493506494,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "d751ff46bd3a6e2590cf9fc30ea80af51b5f9ea1",
+        "parent": "a2fbfc7b7711e49dfdc95c0d38392061daac750e",
+        "frozen_parent": "a2fbfc7b7711e49dfdc95c0d38392061daac750e",
+        "resolved_statements": 102,
+        "positives": 2,
+        "candidates": 4861,
+        "random_k_over_candidates": {
+          "@10": 0.002057189878625797,
+          "@50": 0.010285949393128985,
+          "@200": 0.04114379757251594
+        },
+        "random_recall": {
+          "@10": 0.002057189878625797,
+          "@50": 0.010285949393128985,
+          "@200": 0.04114379757251594
+        },
+        "M0": {
+          "ap_star": 0.004581325453120103,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 0.5,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0015038197915179209,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "d1784156e9df996ef7f624e9f432bc0179f5e1e8",
+        "parent": "698800add7446195be9f42d5d7db5d52cb508a90",
+        "frozen_parent": "698800add7446195be9f42d5d7db5d52cb508a90",
+        "resolved_statements": 105,
+        "positives": 5,
+        "candidates": 5145,
+        "random_k_over_candidates": {
+          "@10": 0.001943634596695821,
+          "@50": 0.009718172983479106,
+          "@200": 0.038872691933916424
+        },
+        "random_recall": {
+          "@10": 0.001943634596695821,
+          "@50": 0.009718172983479106,
+          "@200": 0.038872691933916424
+        },
+        "M0": {
+          "ap_star": 0.009746403570289289,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 0.2,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 0.2,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        },
+        "M1": {
+          "ap_star": 0.02960656930276721,
+          "precision@10": 0.1,
+          "recall@10": 0.2,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 0.2,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 0.2,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "80d1256ffa8016748f61804381202a1afc46bb52",
+        "parent": "3fa26ac970e5e83efb66a76d4c43230749c7e26b",
+        "frozen_parent": "c6ba7568d35fb4f3f78f93fd8770eacdc73b4b1a",
+        "resolved_statements": 110,
+        "positives": 4,
+        "candidates": 5661,
+        "random_k_over_candidates": {
+          "@10": 0.0017664723547076487,
+          "@50": 0.008832361773538244,
+          "@200": 0.03532944709415298
+        },
+        "random_recall": {
+          "@10": 0.0017664723547076487,
+          "@50": 0.008832361773538244,
+          "@200": 0.03532944709415298
+        },
+        "M0": {
+          "ap_star": 0.0009691156998243469,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0013776773465918758,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "4931f1d9b4ceeadc3ec3f82a3fa8eec55628d824",
+        "parent": "33e6772bd05702e0514c3305e466fdf61c306f46",
+        "frozen_parent": "33e6772bd05702e0514c3305e466fdf61c306f46",
+        "resolved_statements": 136,
+        "positives": 8,
+        "candidates": 8782,
+        "random_k_over_candidates": {
+          "@10": 0.0011386927806877705,
+          "@50": 0.0056934639034388525,
+          "@200": 0.02277385561375541
+        },
+        "random_recall": {
+          "@10": 0.0011386927806877705,
+          "@50": 0.0056934639034388525,
+          "@200": 0.02277385561375541
+        },
+        "M0": {
+          "ap_star": 0.0008461201077358117,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.022263979743969195,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.06,
+          "recall@50": 0.375,
+          "expected_hits@50": 3.0,
+          "precision@200": 0.015,
+          "recall@200": 0.375,
+          "expected_hits@200": 3.0,
+          "reviews_per_true_edge@50": 16.666666666666668
+        }
+      },
+      {
+        "commit": "337d1b91071e5fcb4a7e9b83a3a75359056e49ba",
+        "parent": "8d2c65ff7fb5ae9b2bf51d98c8da5f3e513b77bc",
+        "frozen_parent": "8d2c65ff7fb5ae9b2bf51d98c8da5f3e513b77bc",
+        "resolved_statements": 140,
+        "positives": 1,
+        "candidates": 9312,
+        "random_k_over_candidates": {
+          "@10": 0.0010738831615120276,
+          "@50": 0.0053694158075601375,
+          "@200": 0.02147766323024055
+        },
+        "random_recall": {
+          "@10": 0.0010738831615120276,
+          "@50": 0.0053694158075601375,
+          "@200": 0.02147766323024055
+        },
+        "M0": {
+          "ap_star": 0.0003874475403399476,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0013351134846461949,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "9afa68a04f9f7bb1d69a0ddec717dd46b993a9fc",
+        "parent": "57e7927568e7d9b394b93e02183d4c1e80d20db4",
+        "frozen_parent": "57e7927568e7d9b394b93e02183d4c1e80d20db4",
+        "resolved_statements": 142,
+        "positives": 1,
+        "candidates": 9587,
+        "random_k_over_candidates": {
+          "@10": 0.001043079169708981,
+          "@50": 0.005215395848544905,
+          "@200": 0.02086158339417962
+        },
+        "random_recall": {
+          "@10": 0.001043079169708981,
+          "@50": 0.005215395848544905,
+          "@200": 0.02086158339417962
+        },
+        "M0": {
+          "ap_star": 0.00013962580284836637,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.001366120218579235,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "5be33d365f8caba8efb778ab41be4eb05a1dbf5b",
+        "parent": "399573eba9798b4f7568418fc9ab7f3de8cae170",
+        "frozen_parent": "399573eba9798b4f7568418fc9ab7f3de8cae170",
+        "resolved_statements": 172,
+        "positives": 4,
+        "candidates": 14227,
+        "random_k_over_candidates": {
+          "@10": 0.0007028888732691362,
+          "@50": 0.0035144443663456806,
+          "@200": 0.014057777465382722
+        },
+        "random_recall": {
+          "@10": 0.0007028888732691362,
+          "@50": 0.0035144443663456806,
+          "@200": 0.014057777465382722
+        },
+        "M0": {
+          "ap_star": 0.0005496452218112005,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.190900448833366,
+          "precision@10": 0.2,
+          "recall@10": 0.5,
+          "expected_hits@10": 2.0,
+          "precision@50": 0.04,
+          "recall@50": 0.5,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.01,
+          "recall@200": 0.5,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 25.0
+        }
+      },
+      {
+        "commit": "9398107306207720cde4375c99663b613e77bdb5",
+        "parent": "5be33d365f8caba8efb778ab41be4eb05a1dbf5b",
+        "frozen_parent": "5be33d365f8caba8efb778ab41be4eb05a1dbf5b",
+        "resolved_statements": 172,
+        "positives": 1,
+        "candidates": 14223,
+        "random_k_over_candidates": {
+          "@10": 0.0007030865499542993,
+          "@50": 0.003515432749771497,
+          "@200": 0.014061730999085987
+        },
+        "random_recall": {
+          "@10": 0.0007030865499542993,
+          "@50": 0.003515432749771497,
+          "@200": 0.014061730999085987
+        },
+        "M0": {
+          "ap_star": 0.00024959482761576364,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.5,
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "25edea71969d43f5a7d9849a33ad7b236d906f82",
+        "parent": "9b8563b8b0933113be4be3e218aba262023bb892",
+        "frozen_parent": "9b8563b8b0933113be4be3e218aba262023bb892",
+        "resolved_statements": 194,
+        "positives": 2,
+        "candidates": 18183,
+        "random_k_over_candidates": {
+          "@10": 0.000549964252323599,
+          "@50": 0.002749821261617995,
+          "@200": 0.01099928504647198
+        },
+        "random_recall": {
+          "@10": 0.000549964252323599,
+          "@50": 0.002749821261617995,
+          "@200": 0.01099928504647198
+        },
+        "M0": {
+          "ap_star": 0.00014745809264417916,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.16666666666666666,
+          "precision@10": 0.1,
+          "recall@10": 0.5,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.04,
+          "recall@50": 1.0,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.01,
+          "recall@200": 1.0,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 25.0
+        }
+      },
+      {
+        "commit": "b78eb0464ce64219bf5428b053e809fff2da5bd7",
+        "parent": "5223844f9b5abe58376e07a42587cbbf325700c2",
+        "frozen_parent": "5223844f9b5abe58376e07a42587cbbf325700c2",
+        "resolved_statements": 196,
+        "positives": 2,
+        "candidates": 18565,
+        "random_k_over_candidates": {
+          "@10": 0.0005386479935362241,
+          "@50": 0.00269323996768112,
+          "@200": 0.01077295987072448
+        },
+        "random_recall": {
+          "@10": 0.0005386479935362241,
+          "@50": 0.00269323996768112,
+          "@200": 0.01077295987072448
+        },
+        "M0": {
+          "ap_star": 0.0012772634884236035,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.006248207114170969,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      }
+    ],
+    "FLT": [
+      {
+        "commit": "cbc47645f272d40a717924a6c6f8131b1f1311d3",
+        "parent": "6ca20c6bb09f2e03953ec3906316293e7eaf872c",
+        "frozen_parent": "6ca20c6bb09f2e03953ec3906316293e7eaf872c",
+        "resolved_statements": 9,
+        "positives": 2,
+        "candidates": 27,
+        "random_k_over_candidates": {
+          "@10": 0.37037037037037035,
+          "@50": 1.8518518518518519,
+          "@200": 7.407407407407407
+        },
+        "random_recall": {
+          "@10": 0.37037037037037035,
+          "@50": 1.0,
+          "@200": 1.0
+        },
+        "M0": {
+          "ap_star": 0.12878787878787878,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.07407407407407407,
+          "recall@50": 1.0,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.07407407407407407,
+          "recall@200": 1.0,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 13.5
+        },
+        "M1": {
+          "ap_star": 0.3333333333333333,
+          "precision@10": 0.2,
+          "recall@10": 1.0,
+          "expected_hits@10": 2.0,
+          "precision@50": 0.07407407407407407,
+          "recall@50": 1.0,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.07407407407407407,
+          "recall@200": 1.0,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 13.5
+        }
+      },
+      {
+        "commit": "4279d3f89a6164534660cbdfe3b9d46f61e936ef",
+        "parent": "73f83802ba02d3a08aaa97c8e452285d0a3e585d",
+        "frozen_parent": "73f83802ba02d3a08aaa97c8e452285d0a3e585d",
+        "resolved_statements": 12,
+        "positives": 1,
+        "candidates": 60,
+        "random_k_over_candidates": {
+          "@10": 0.16666666666666666,
+          "@50": 0.8333333333333334,
+          "@200": 3.3333333333333335
+        },
+        "random_recall": {
+          "@10": 0.16666666666666666,
+          "@50": 0.8333333333333334,
+          "@200": 1.0
+        },
+        "M0": {
+          "ap_star": 0.05345769310731593,
+          "precision@10": 0.004347826086956522,
+          "recall@10": 0.043478260869565216,
+          "expected_hits@10": 0.043478260869565216,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.016666666666666666,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        },
+        "M1": {
+          "ap_star": 0.5,
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.016666666666666666,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "e01e70be652f1d260aba8fa1721664657be03bc2",
+        "parent": "67d49d0d8b390997d0ba63c4c604e3387deee44a",
+        "frozen_parent": "70b4fccf18c8cdd7d40c72320c2cd2153c928d5b",
+        "resolved_statements": 12,
+        "positives": 1,
+        "candidates": 59,
+        "random_k_over_candidates": {
+          "@10": 0.1694915254237288,
+          "@50": 0.847457627118644,
+          "@200": 3.389830508474576
+        },
+        "random_recall": {
+          "@10": 0.1694915254237288,
+          "@50": 0.847457627118644,
+          "@200": 1.0
+        },
+        "M0": {
+          "ap_star": 0.021517820433754754,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.01694915254237288,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        },
+        "M1": {
+          "ap_star": 0.125,
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.01694915254237288,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "42b23a784f23cf3cdd4eb0f18f748f53b79a9c40",
+        "parent": "4288e93382d8133b73d9253581b9e95991ebf869",
+        "frozen_parent": "4288e93382d8133b73d9253581b9e95991ebf869",
+        "resolved_statements": 40,
+        "positives": 2,
+        "candidates": 734,
+        "random_k_over_candidates": {
+          "@10": 0.013623978201634877,
+          "@50": 0.0681198910081744,
+          "@200": 0.2724795640326976
+        },
+        "random_recall": {
+          "@10": 0.013623978201634877,
+          "@50": 0.0681198910081744,
+          "@200": 0.2724795640326976
+        },
+        "M0": {
+          "ap_star": 0.006179176602655384,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.003333333333333333,
+          "recall@200": 0.3333333333333333,
+          "expected_hits@200": 0.6666666666666666,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.020915032679738564,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.01,
+          "recall@200": 1.0,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "cbc1bbc8fba564b2e52df8de6953a2302a3871f2",
+        "parent": "b4729f5473b319182812563c9258b24187af98b4",
+        "frozen_parent": "b4729f5473b319182812563c9258b24187af98b4",
+        "resolved_statements": 40,
+        "positives": 1,
+        "candidates": 732,
+        "random_k_over_candidates": {
+          "@10": 0.01366120218579235,
+          "@50": 0.06830601092896176,
+          "@200": 0.273224043715847
+        },
+        "random_recall": {
+          "@10": 0.01366120218579235,
+          "@50": 0.06830601092896176,
+          "@200": 0.273224043715847
+        },
+        "M0": {
+          "ap_star": 0.007792139276132612,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.030303030303030304,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "9c44ebb3ac9c726b8f38b03bcd7d92198b7b6efe",
+        "parent": "293f21637ceb72902e4eaa85b542f86c3ea855c0",
+        "frozen_parent": "5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c",
+        "resolved_statements": 54,
+        "positives": 4,
+        "candidates": 1370,
+        "random_k_over_candidates": {
+          "@10": 0.0072992700729927005,
+          "@50": 0.0364963503649635,
+          "@200": 0.145985401459854
+        },
+        "random_recall": {
+          "@10": 0.0072992700729927005,
+          "@50": 0.0364963503649635,
+          "@200": 0.145985401459854
+        },
+        "M0": {
+          "ap_star": 0.008514688365842373,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.01,
+          "recall@200": 0.5,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.07920233168943559,
+          "precision@10": 0.1,
+          "recall@10": 0.25,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 0.25,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.015,
+          "recall@200": 0.75,
+          "expected_hits@200": 3.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "3e86e3fe543e8cdf0d1751e229699fa5c48c85f7",
+        "parent": "79e88e8185767e7a21f3633099da006310c72a35",
+        "frozen_parent": "a8c8a84d2d275c0bbeb6c3baf1a1b5b57642e1af",
+        "resolved_statements": 55,
+        "positives": 1,
+        "candidates": 1418,
+        "random_k_over_candidates": {
+          "@10": 0.007052186177715092,
+          "@50": 0.03526093088857546,
+          "@200": 0.14104372355430184
+        },
+        "random_recall": {
+          "@10": 0.007052186177715092,
+          "@50": 0.03526093088857546,
+          "@200": 0.14104372355430184
+        },
+        "M0": {
+          "ap_star": 0.01160255236732625,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0010775862068965517,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "3ab2c723812ac7aa4f45c1d9abde301a31174e1e",
+        "parent": "65edbe8a5e27d8673d36942dc859afabd00a5619",
+        "frozen_parent": "7c470bcf3ee37ef505ffc7a9fe422c3aae706445",
+        "resolved_statements": 74,
+        "positives": 11,
+        "candidates": 2616,
+        "random_k_over_candidates": {
+          "@10": 0.00382262996941896,
+          "@50": 0.0191131498470948,
+          "@200": 0.0764525993883792
+        },
+        "random_recall": {
+          "@10": 0.00382262996941896,
+          "@50": 0.0191131498470948,
+          "@200": 0.0764525993883792
+        },
+        "M0": {
+          "ap_star": 0.03836779446363313,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.04,
+          "recall@200": 0.7272727272727273,
+          "expected_hits@200": 8.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.17847169954766187,
+          "precision@10": 0.3,
+          "recall@10": 0.2727272727272727,
+          "expected_hits@10": 3.0,
+          "precision@50": 0.14,
+          "recall@50": 0.6363636363636364,
+          "expected_hits@50": 7.0,
+          "precision@200": 0.05,
+          "recall@200": 0.9090909090909091,
+          "expected_hits@200": 10.0,
+          "reviews_per_true_edge@50": 7.142857142857143
+        }
+      },
+      {
+        "commit": "25f5509ab17154e6f89708762f09d5a4b9f60d1a",
+        "parent": "1bd710597d8791b5eadd43f1e5cccefa06bd3bc4",
+        "frozen_parent": "463dc90535f39bcb4f3ec8ed7937fe2585c306ac",
+        "resolved_statements": 81,
+        "positives": 2,
+        "candidates": 3157,
+        "random_k_over_candidates": {
+          "@10": 0.0031675641431738993,
+          "@50": 0.015837820715869498,
+          "@200": 0.06335128286347799
+        },
+        "random_recall": {
+          "@10": 0.0031675641431738993,
+          "@50": 0.015837820715869498,
+          "@200": 0.06335128286347799
+        },
+        "M0": {
+          "ap_star": 0.03592080729513546,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 0.5,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 0.5,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        },
+        "M1": {
+          "ap_star": 0.01533228676085819,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 0.5,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.01,
+          "recall@200": 1.0,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "b4cffac70e2d26b4a69e9bf87b0f308c291df57a",
+        "parent": "b3c844c7f50ca36f972c4b38124d5e166eec4da5",
+        "frozen_parent": "0ccc92ab7ca9bf4c673908e7c589d7647648da2a",
+        "resolved_statements": 85,
+        "positives": 8,
+        "candidates": 3480,
+        "random_k_over_candidates": {
+          "@10": 0.0028735632183908046,
+          "@50": 0.014367816091954023,
+          "@200": 0.05747126436781609
+        },
+        "random_recall": {
+          "@10": 0.0028735632183908046,
+          "@50": 0.014367816091954023,
+          "@200": 0.05747126436781609
+        },
+        "M0": {
+          "ap_star": 0.01522367049715607,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.012,
+          "recall@200": 0.3,
+          "expected_hits@200": 2.4,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.4262372130422334,
+          "precision@10": 0.4,
+          "recall@10": 0.5,
+          "expected_hits@10": 4.0,
+          "precision@50": 0.08,
+          "recall@50": 0.5,
+          "expected_hits@50": 4.0,
+          "precision@200": 0.025,
+          "recall@200": 0.625,
+          "expected_hits@200": 5.0,
+          "reviews_per_true_edge@50": 12.5
+        }
+      },
+      {
+        "commit": "fc43676ea801991b8e71b3b001c657f4ef5ede59",
+        "parent": "a7ae57476019fee2b47c28c942a4ec269632e8ae",
+        "frozen_parent": "439f19cb905e71934e3a1ab0ea724821cfb4c06e",
+        "resolved_statements": 107,
+        "positives": 3,
+        "candidates": 5549,
+        "random_k_over_candidates": {
+          "@10": 0.0018021265092809514,
+          "@50": 0.009010632546404758,
+          "@200": 0.03604253018561903
+        },
+        "random_recall": {
+          "@10": 0.0018021265092809514,
+          "@50": 0.009010632546404758,
+          "@200": 0.03604253018561903
+        },
+        "M0": {
+          "ap_star": 0.0016922995187194838,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.23174603174603173,
+          "precision@10": 0.2,
+          "recall@10": 0.6666666666666666,
+          "expected_hits@10": 2.0,
+          "precision@50": 0.04,
+          "recall@50": 0.6666666666666666,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.015,
+          "recall@200": 1.0,
+          "expected_hits@200": 3.0,
+          "reviews_per_true_edge@50": 25.0
+        }
+      },
+      {
+        "commit": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "frozen_parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "resolved_statements": 122,
+        "positives": 3,
+        "candidates": 7231,
+        "random_k_over_candidates": {
+          "@10": 0.0013829345871940258,
+          "@50": 0.006914672935970129,
+          "@200": 0.027658691743880515
+        },
+        "random_recall": {
+          "@10": 0.0013829345871940258,
+          "@50": 0.006914672935970129,
+          "@200": 0.027658691743880515
+        },
+        "M0": {
+          "ap_star": 0.03909546687570818,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.03,
+          "recall@50": 0.5,
+          "expected_hits@50": 1.5,
+          "precision@200": 0.015,
+          "recall@200": 1.0,
+          "expected_hits@200": 3.0,
+          "reviews_per_true_edge@50": 33.333333333333336
+        },
+        "M1": {
+          "ap_star": 0.04658655520724486,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.04,
+          "recall@50": 0.6666666666666666,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.01,
+          "recall@200": 0.6666666666666666,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 25.0
+        }
+      },
+      {
+        "commit": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "parent": "993cb891325cf61dd5cdced1a828a3deac533f32",
+        "frozen_parent": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+        "resolved_statements": 122,
+        "positives": 2,
+        "candidates": 7225,
+        "random_k_over_candidates": {
+          "@10": 0.001384083044982699,
+          "@50": 0.006920415224913495,
+          "@200": 0.02768166089965398
+        },
+        "random_recall": {
+          "@10": 0.001384083044982699,
+          "@50": 0.006920415224913495,
+          "@200": 0.02768166089965398
+        },
+        "M0": {
+          "ap_star": 0.0013575921393439688,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.00030858656558586565,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "69568affa902f812a1a969dd8b42f6093b734a01",
+        "parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "frozen_parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "resolved_statements": 122,
+        "positives": 6,
+        "candidates": 7222,
+        "random_k_over_candidates": {
+          "@10": 0.0013846579894765993,
+          "@50": 0.006923289947382997,
+          "@200": 0.027693159789531987
+        },
+        "random_recall": {
+          "@10": 0.0013846579894765993,
+          "@50": 0.006923289947382997,
+          "@200": 0.027693159789531987
+        },
+        "M0": {
+          "ap_star": 0.0192368531744114,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.04,
+          "recall@50": 0.3333333333333333,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.01,
+          "recall@200": 0.3333333333333333,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 25.0
+        },
+        "M1": {
+          "ap_star": 0.31778403324602916,
+          "precision@10": 0.4,
+          "recall@10": 0.6666666666666666,
+          "expected_hits@10": 4.0,
+          "precision@50": 0.08,
+          "recall@50": 0.6666666666666666,
+          "expected_hits@50": 4.0,
+          "precision@200": 0.02,
+          "recall@200": 0.6666666666666666,
+          "expected_hits@200": 4.0,
+          "reviews_per_true_edge@50": 12.5
+        }
+      },
+      {
+        "commit": "ddb340fd83fc4a582cf883df5c70c71cab5f2b7e",
+        "parent": "86f9c4aaffe264c8f91306532d05cbe3a63e6b8a",
+        "frozen_parent": "656d5ca3b8127872342256d38c62f2dfc9723205",
+        "resolved_statements": 149,
+        "positives": 2,
+        "candidates": 10845,
+        "random_k_over_candidates": {
+          "@10": 0.0009220839096357768,
+          "@50": 0.004610419548178884,
+          "@200": 0.018441678192715538
+        },
+        "random_recall": {
+          "@10": 0.0009220839096357768,
+          "@50": 0.004610419548178884,
+          "@200": 0.018441678192715538
+        },
+        "M0": {
+          "ap_star": 0.027588166742244374,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 0.5,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.01,
+          "recall@200": 1.0,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 50.0
+        },
+        "M1": {
+          "ap_star": 0.00588703057664683,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 0.5,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        }
+      }
+    ],
+    "leanprover-community/sphere-eversion": [
+      {
+        "commit": "8fe869de436ca3ab17ba2e42b2c1cc2b87ee8b61",
+        "parent": "7855332734b7e7d07da315692fca9a5ecb3aae6f",
+        "frozen_parent": "9ce215760a3a7d5737c50d27b6f103ae9a549c6d",
+        "resolved_statements": 26,
+        "positives": 1,
+        "candidates": 289,
+        "random_k_over_candidates": {
+          "@10": 0.03460207612456748,
+          "@50": 0.17301038062283736,
+          "@200": 0.6920415224913494
+        },
+        "random_recall": {
+          "@10": 0.03460207612456748,
+          "@50": 0.17301038062283736,
+          "@200": 0.6920415224913494
+        },
+        "M0": {
+          "ap_star": 0.00399203187250996,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.00392156862745098,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "7b7963641a2bce6aec61336753151a0776c3bbac",
+        "parent": "20ac7d376e94e6053a32cac044797d847d59a2e3",
+        "frozen_parent": "20ac7d376e94e6053a32cac044797d847d59a2e3",
+        "resolved_statements": 43,
+        "positives": 3,
+        "candidates": 847,
+        "random_k_over_candidates": {
+          "@10": 0.011806375442739079,
+          "@50": 0.0590318772136954,
+          "@200": 0.2361275088547816
+        },
+        "random_recall": {
+          "@10": 0.011806375442739079,
+          "@50": 0.0590318772136954,
+          "@200": 0.2361275088547816
+        },
+        "M0": {
+          "ap_star": 0.01875644039801772,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.015,
+          "recall@200": 1.0,
+          "expected_hits@200": 3.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.051861069631104484,
+          "precision@10": 0.1,
+          "recall@10": 0.3333333333333333,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.04,
+          "recall@50": 0.6666666666666666,
+          "expected_hits@50": 2.0,
+          "precision@200": 0.01,
+          "recall@200": 0.6666666666666666,
+          "expected_hits@200": 2.0,
+          "reviews_per_true_edge@50": 25.0
+        }
+      },
+      {
+        "commit": "6de85c99339a7cba3767a57b70ac2abd796f809e",
+        "parent": "f50d797cfed6cfbc4a5ca71c9bcaba7fcc407124",
+        "frozen_parent": "f50d797cfed6cfbc4a5ca71c9bcaba7fcc407124",
+        "resolved_statements": 44,
+        "positives": 1,
+        "candidates": 886,
+        "random_k_over_candidates": {
+          "@10": 0.011286681715575621,
+          "@50": 0.056433408577878104,
+          "@200": 0.22573363431151242
+        },
+        "random_recall": {
+          "@10": 0.011286681715575621,
+          "@50": 0.056433408577878104,
+          "@200": 0.22573363431151242
+        },
+        "M0": {
+          "ap_star": 0.005780346820809248,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0026109660574412533,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "7e733468fa53e7bf44bdd43e0114170c372ccd1f",
+        "parent": "2f30579e60fa55eccc7bf95363469622ca318115",
+        "frozen_parent": "09bce2c0582197061907108b23cc370fe1cfdc66",
+        "resolved_statements": 54,
+        "positives": 1,
+        "candidates": 1346,
+        "random_k_over_candidates": {
+          "@10": 0.007429420505200594,
+          "@50": 0.03714710252600297,
+          "@200": 0.1485884101040119
+        },
+        "random_recall": {
+          "@10": 0.007429420505200594,
+          "@50": 0.03714710252600297,
+          "@200": 0.1485884101040119
+        },
+        "M0": {
+          "ap_star": 0.02020408163265306,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        },
+        "M1": {
+          "ap_star": 0.0007836990595611285,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "fe48b4057ebdf49c46f8e96aceec74624fbcdef6",
+        "parent": "d9bad2bae488da102264696ca9ccac08b316bd84",
+        "frozen_parent": "250557ae9cdbd52b0b0709ac994e2fe9ed66234b",
+        "resolved_statements": 55,
+        "positives": 1,
+        "candidates": 1395,
+        "random_k_over_candidates": {
+          "@10": 0.007168458781362007,
+          "@50": 0.035842293906810034,
+          "@200": 0.14336917562724014
+        },
+        "random_recall": {
+          "@10": 0.007168458781362007,
+          "@50": 0.035842293906810034,
+          "@200": 0.14336917562724014
+        },
+        "M0": {
+          "ap_star": 0.006474730296252975,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0011560693641618498,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "5382fa6aa10cf9defe5effa825ef2e02085857c9",
+        "parent": "8de178580b8f881b84a7f5ed88cb47c210c46456",
+        "frozen_parent": "8de178580b8f881b84a7f5ed88cb47c210c46456",
+        "resolved_statements": 63,
+        "positives": 1,
+        "candidates": 1860,
+        "random_k_over_candidates": {
+          "@10": 0.005376344086021506,
+          "@50": 0.026881720430107527,
+          "@200": 0.10752688172043011
+        },
+        "random_recall": {
+          "@10": 0.005376344086021506,
+          "@50": 0.026881720430107527,
+          "@200": 0.10752688172043011
+        },
+        "M0": {
+          "ap_star": 0.004446265449410812,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.03125,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "2fe300ae1d501a60f0b5c41dc83bbd0f41265d7b",
+        "parent": "445c8994452a333985d623cab2685a84b7a3d171",
+        "frozen_parent": "445c8994452a333985d623cab2685a84b7a3d171",
+        "resolved_statements": 66,
+        "positives": 1,
+        "candidates": 2049,
+        "random_k_over_candidates": {
+          "@10": 0.004880429477794046,
+          "@50": 0.02440214738897023,
+          "@200": 0.09760858955588092
+        },
+        "random_recall": {
+          "@10": 0.004880429477794046,
+          "@50": 0.02440214738897023,
+          "@200": 0.09760858955588092
+        },
+        "M0": {
+          "ap_star": 0.0009606165663471212,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.005952380952380952,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "d56bd56e6de08633e7f4ab19a39209305e270aa2",
+        "parent": "27cf4c397af37efdf4effbfa3cb71d0d36b261d3",
+        "frozen_parent": "27cf4c397af37efdf4effbfa3cb71d0d36b261d3",
+        "resolved_statements": 67,
+        "positives": 1,
+        "candidates": 2110,
+        "random_k_over_candidates": {
+          "@10": 0.004739336492890996,
+          "@50": 0.023696682464454975,
+          "@200": 0.0947867298578199
+        },
+        "random_recall": {
+          "@10": 0.004739336492890996,
+          "@50": 0.023696682464454975,
+          "@200": 0.0947867298578199
+        },
+        "M0": {
+          "ap_star": 0.00352053484395657,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.000855431993156544,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "143f3626c8ae455292d993de56c70fc2242a27fc",
+        "parent": "491f504e838f0b801e231f642e6e7688ea779aba",
+        "frozen_parent": "1809bedd184d0153629f3e531ed6aaaca32633d0",
+        "resolved_statements": 64,
+        "positives": 1,
+        "candidates": 1921,
+        "random_k_over_candidates": {
+          "@10": 0.0052056220718375845,
+          "@50": 0.026028110359187923,
+          "@200": 0.10411244143675169
+        },
+        "random_recall": {
+          "@10": 0.0052056220718375845,
+          "@50": 0.026028110359187923,
+          "@200": 0.10411244143675169
+        },
+        "M0": {
+          "ap_star": 0.0018071531312759187,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0012658227848101266,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "b046eb6e3d79dabb7f8d8bc5eac1825da39fa585",
+        "parent": "3248cb9d4ee93d77299bf7de713e3802a8ba0c95",
+        "frozen_parent": "e7efe2b1aefbda197f9b30ad7e5ba0cb9630fcf0",
+        "resolved_statements": 64,
+        "positives": 4,
+        "candidates": 1917,
+        "random_k_over_candidates": {
+          "@10": 0.005216484089723527,
+          "@50": 0.02608242044861763,
+          "@200": 0.10432968179447052
+        },
+        "random_recall": {
+          "@10": 0.005216484089723527,
+          "@50": 0.02608242044861763,
+          "@200": 0.10432968179447052
+        },
+        "M0": {
+          "ap_star": 0.014457049068781343,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.016666666666666666,
+          "recall@200": 0.8333333333333333,
+          "expected_hits@200": 3.333333333333333,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.059137346987394965,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.06,
+          "recall@50": 0.75,
+          "expected_hits@50": 3.0,
+          "precision@200": 0.015,
+          "recall@200": 0.75,
+          "expected_hits@200": 3.0,
+          "reviews_per_true_edge@50": 16.666666666666668
+        }
+      }
+    ],
+    "RemyDegenne/brownian-motion": [
+      {
+        "commit": "dfb38db7d114c2132a3c79009cb8d6720046a529",
+        "parent": "f038eb7813e8085eec6c9efd5976414fcfda2453",
+        "frozen_parent": "87ae1d2c0eb74af9270cf9b8b878bdd192273d92",
+        "resolved_statements": 97,
+        "positives": 1,
+        "candidates": 4477,
+        "random_k_over_candidates": {
+          "@10": 0.002233638597274961,
+          "@50": 0.011168192986374805,
+          "@200": 0.04467277194549922
+        },
+        "random_recall": {
+          "@10": 0.002233638597274961,
+          "@50": 0.011168192986374805,
+          "@200": 0.04467277194549922
+        },
+        "M0": {
+          "ap_star": 0.0005873715631432193,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0008103727714748784,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "b9bd3eeca9d31d38023ff1488466838fcf0eee96",
+        "parent": "dfb38db7d114c2132a3c79009cb8d6720046a529",
+        "frozen_parent": "dfb38db7d114c2132a3c79009cb8d6720046a529",
+        "resolved_statements": 99,
+        "positives": 1,
+        "candidates": 4664,
+        "random_k_over_candidates": {
+          "@10": 0.002144082332761578,
+          "@50": 0.01072041166380789,
+          "@200": 0.04288164665523156
+        },
+        "random_recall": {
+          "@10": 0.002144082332761578,
+          "@50": 0.01072041166380789,
+          "@200": 0.04288164665523156
+        },
+        "M0": {
+          "ap_star": 0.00037398873524686666,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.047619047619047616,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "c76a968a64968410f0c17079f4d37f8e51dcb4b7",
+        "parent": "32ce3c37b1ca7de361553f418e8a56e6dfd44138",
+        "frozen_parent": "32ce3c37b1ca7de361553f418e8a56e6dfd44138",
+        "resolved_statements": 131,
+        "positives": 1,
+        "candidates": 8258,
+        "random_k_over_candidates": {
+          "@10": 0.001210946960523129,
+          "@50": 0.006054734802615646,
+          "@200": 0.024218939210462583
+        },
+        "random_recall": {
+          "@10": 0.001210946960523129,
+          "@50": 0.006054734802615646,
+          "@200": 0.024218939210462583
+        },
+        "M0": {
+          "ap_star": 0.0018135720793116838,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0019083969465648854,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "85eaa5d7d6bc0a6364981d8106ec7e195d308f25",
+        "parent": "b0ec02e8e4db0a0293567304b382ca4c331b7fb6",
+        "frozen_parent": "05f98dd92170d2ce7a38e758eacb45f59e4b18dd",
+        "resolved_statements": 131,
+        "positives": 4,
+        "candidates": 8257,
+        "random_k_over_candidates": {
+          "@10": 0.0012110936175366357,
+          "@50": 0.006055468087683178,
+          "@200": 0.024221872350732712
+        },
+        "random_recall": {
+          "@10": 0.0012110936175366357,
+          "@50": 0.006055468087683178,
+          "@200": 0.024221872350732712
+        },
+        "M0": {
+          "ap_star": 0.002124458599935803,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0012302514209481007,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "d1b710cb031173aa04b770756e7b86939d2abb26",
+        "parent": "d26c8dbf41cc3136d294473cb9dd89570f2b3969",
+        "frozen_parent": "d26c8dbf41cc3136d294473cb9dd89570f2b3969",
+        "resolved_statements": 195,
+        "positives": 1,
+        "candidates": 18576,
+        "random_k_over_candidates": {
+          "@10": 0.0005383290267011198,
+          "@50": 0.002691645133505599,
+          "@200": 0.010766580534022395
+        },
+        "random_recall": {
+          "@10": 0.0005383290267011198,
+          "@50": 0.002691645133505599,
+          "@200": 0.010766580534022395
+        },
+        "M0": {
+          "ap_star": 0.0005922884321611654,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 1.0,
+          "precision@10": 0.1,
+          "recall@10": 1.0,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.02,
+          "recall@50": 1.0,
+          "expected_hits@50": 1.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": 50.0
+        }
+      },
+      {
+        "commit": "2a53cd1439d28a666f6343383dedaa3c9cc6d950",
+        "parent": "a89228fb9bc15b0fff1e9fe9b39e73dd18db933c",
+        "frozen_parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "resolved_statements": 234,
+        "positives": 1,
+        "candidates": 26822,
+        "random_k_over_candidates": {
+          "@10": 0.0003728282752963985,
+          "@50": 0.0018641413764819924,
+          "@200": 0.00745656550592797
+        },
+        "random_recall": {
+          "@10": 0.0003728282752963985,
+          "@50": 0.0018641413764819924,
+          "@200": 0.00745656550592797
+        },
+        "M0": {
+          "ap_star": 0.0043763885696774685,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.005128205128205128,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 1.0,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "6a7a3141c6bc217484f635f3ab861316a37c0362",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "frozen_parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "resolved_statements": 234,
+        "positives": 1,
+        "candidates": 26821,
+        "random_k_over_candidates": {
+          "@10": 0.0003728421759069386,
+          "@50": 0.001864210879534693,
+          "@200": 0.007456843518138772
+        },
+        "random_recall": {
+          "@10": 0.0003728421759069386,
+          "@50": 0.001864210879534693,
+          "@200": 0.007456843518138772
+        },
+        "M0": {
+          "ap_star": 0.0025252525252525255,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 7.847445656438829e-05,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "7a5d8ceb89fdac648a6b62d8068fabe3e099ef42",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "frozen_parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "resolved_statements": 235,
+        "positives": 2,
+        "candidates": 27051,
+        "random_k_over_candidates": {
+          "@10": 0.00036967210084654914,
+          "@50": 0.0018483605042327455,
+          "@200": 0.007393442016930982
+        },
+        "random_recall": {
+          "@10": 0.00036967210084654914,
+          "@50": 0.0018483605042327455,
+          "@200": 0.007393442016930982
+        },
+        "M0": {
+          "ap_star": 0.0006103661188011408,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0015594471340290782,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "b465d51b73585bc3794bcab10a27b5e5a71cf0ac",
+        "parent": "2c0810bb14af04dc66baa1e6da4afd512f367e20",
+        "frozen_parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "resolved_statements": 238,
+        "positives": 1,
+        "candidates": 27753,
+        "random_k_over_candidates": {
+          "@10": 0.00036032140669477175,
+          "@50": 0.0018016070334738587,
+          "@200": 0.007206428133895435
+        },
+        "random_recall": {
+          "@10": 0.00036032140669477175,
+          "@50": 0.0018016070334738587,
+          "@200": 0.007206428133895435
+        },
+        "M0": {
+          "ap_star": 0.0007987254417556296,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 6.995942353435007e-05,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "75186edef90fed70ebe34d4a6d158fe8e91bb465",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "frozen_parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "resolved_statements": 242,
+        "positives": 10,
+        "candidates": 28704,
+        "random_k_over_candidates": {
+          "@10": 0.0003483835005574136,
+          "@50": 0.001741917502787068,
+          "@200": 0.006967670011148272
+        },
+        "random_recall": {
+          "@10": 0.0003483835005574136,
+          "@50": 0.001741917502787068,
+          "@200": 0.006967670011148272
+        },
+        "M0": {
+          "ap_star": 0.001108872942669827,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.07758612210712722,
+          "precision@10": 0.1,
+          "recall@10": 0.1,
+          "expected_hits@10": 1.0,
+          "precision@50": 0.1,
+          "recall@50": 0.5,
+          "expected_hits@50": 5.0,
+          "precision@200": 0.025,
+          "recall@200": 0.5,
+          "expected_hits@200": 5.0,
+          "reviews_per_true_edge@50": 10.0
+        }
+      },
+      {
+        "commit": "2648d43aa21ff946021f04fe2ae2fa739033edef",
+        "parent": "ba5a5b67b3e0a9bd112e74e9afc96c494f40d23d",
+        "frozen_parent": "331382e7c9da07fe8adecdda23ab614ebf2ffbc7",
+        "resolved_statements": 249,
+        "positives": 1,
+        "candidates": 30388,
+        "random_k_over_candidates": {
+          "@10": 0.000329077267342372,
+          "@50": 0.00164538633671186,
+          "@200": 0.00658154534684744
+        },
+        "random_recall": {
+          "@10": 0.000329077267342372,
+          "@50": 0.00164538633671186,
+          "@200": 0.00658154534684744
+        },
+        "M0": {
+          "ap_star": 0.0006191950464396285,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0003946329913180742,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "60b1b336eb59855fddc9be8f87d3a4e0e9c8269a",
+        "parent": "75a129d35e5a2e77091d3b4edc3ac1c735d980ee",
+        "frozen_parent": "75a129d35e5a2e77091d3b4edc3ac1c735d980ee",
+        "resolved_statements": 282,
+        "positives": 3,
+        "candidates": 39068,
+        "random_k_over_candidates": {
+          "@10": 0.00025596396027439337,
+          "@50": 0.0012798198013719668,
+          "@200": 0.005119279205487867
+        },
+        "random_recall": {
+          "@10": 0.00025596396027439337,
+          "@50": 0.0012798198013719668,
+          "@200": 0.005119279205487867
+        },
+        "M0": {
+          "ap_star": 0.0022918250930325933,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.005,
+          "recall@200": 0.3333333333333333,
+          "expected_hits@200": 1.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.00014728301244378212,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "c062b1c886a8589912ee7962a48b898f26233973",
+        "parent": "35395f033a22bb88ea7e7386123ce7b65f9ffea2",
+        "frozen_parent": "e153b85d737050465ab12319ef08383e1a7adfc2",
+        "resolved_statements": 270,
+        "positives": 2,
+        "candidates": 35788,
+        "random_k_over_candidates": {
+          "@10": 0.0002794232703699564,
+          "@50": 0.001397116351849782,
+          "@200": 0.005588465407399128
+        },
+        "random_recall": {
+          "@10": 0.0002794232703699564,
+          "@50": 0.001397116351849782,
+          "@200": 0.005588465407399128
+        },
+        "M0": {
+          "ap_star": 0.0017855161388451671,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.00017692152515590533,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "16d15eb42c8c4a612bd0aacb28078c1802597216",
+        "parent": "5e1d94101587389a178b0a3bbbb6d1d19b800ceb",
+        "frozen_parent": "51807683c5130238fd4013b2fbee314135e3d8d9",
+        "resolved_statements": 278,
+        "positives": 1,
+        "candidates": 38002,
+        "random_k_over_candidates": {
+          "@10": 0.0002631440450502605,
+          "@50": 0.0013157202252513025,
+          "@200": 0.00526288090100521
+        },
+        "random_recall": {
+          "@10": 0.0002631440450502605,
+          "@50": 0.0013157202252513025,
+          "@200": 0.00526288090100521
+        },
+        "M0": {
+          "ap_star": 0.00013487996174604906,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.00023369946249123628,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "fe7d0ca0440ddbcd7819d84d6e1f01141755748c",
+        "parent": "62df9fdf929642afcbc77e880135b468328b86c6",
+        "frozen_parent": "62df9fdf929642afcbc77e880135b468328b86c6",
+        "resolved_statements": 272,
+        "positives": 3,
+        "candidates": 36367,
+        "random_k_over_candidates": {
+          "@10": 0.0002749745648527511,
+          "@50": 0.0013748728242637556,
+          "@200": 0.0054994912970550225
+        },
+        "random_recall": {
+          "@10": 0.0002749745648527511,
+          "@50": 0.0013748728242637556,
+          "@200": 0.0054994912970550225
+        },
+        "M0": {
+          "ap_star": 7.347246478723511e-05,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.0004533905791543243,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      },
+      {
+        "commit": "8f3f71409dc6ec166a9dd1076c297f918d7b1fae",
+        "parent": "f3777f0bf677a06f674db226fdb85d827fdaac0f",
+        "frozen_parent": "db5ac678620b707c5d7a4a136af44d32e435c48e",
+        "resolved_statements": 288,
+        "positives": 1,
+        "candidates": 40806,
+        "random_k_over_candidates": {
+          "@10": 0.0002450620006861736,
+          "@50": 0.001225310003430868,
+          "@200": 0.004901240013723472
+        },
+        "random_recall": {
+          "@10": 0.0002450620006861736,
+          "@50": 0.001225310003430868,
+          "@200": 0.004901240013723472
+        },
+        "M0": {
+          "ap_star": 9.295522923723577e-05,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        },
+        "M1": {
+          "ap_star": 0.00034048348655090226,
+          "precision@10": 0.0,
+          "recall@10": 0.0,
+          "expected_hits@10": 0.0,
+          "precision@50": 0.0,
+          "recall@50": 0.0,
+          "expected_hits@50": 0.0,
+          "precision@200": 0.0,
+          "recall@200": 0.0,
+          "expected_hits@200": 0.0,
+          "reviews_per_true_edge@50": null
+        }
+      }
+    ]
+  },
+  "frozen_eligible_positives": {
+    "pfr": 54,
+    "FLT": 49,
+    "leanprover-community/sphere-eversion": 15,
+    "RemyDegenne/brownian-motion": 34
+  },
+  "parameters": {
+    "seed": 20261130,
+    "matched_training_ratio": 10,
+    "lambda": 1.0,
+    "bootstrap_draws": 10000,
+    "cutoffs": [
+      10,
+      50,
+      200
+    ],
+    "wall_budget_seconds": 3600
+  },
+  "frozen_audit": {
+    "rows_checked": {
+      "frozen_blueprint_origin": 1879,
+      "git_first_parent": 1879
+    },
+    "failure_counts": {
+      "git_first_parent": 6
+    },
+    "examples": [
+      {
+        "check": "git_first_parent",
+        "commit": "9391b1b636ee20a828ee90221251b82293d41e9a",
+        "parent": "5e6d29b323f643b7d1991202f4fe5ee57e8db94c",
+        "pair": [
+          "conditional-chain-rule",
+          "relabeled-entropy-cond"
+        ],
+        "feature": "sig_jaccard",
+        "reference": 0.2,
+        "recomputed": 0.3
+      },
+      {
+        "check": "git_first_parent",
+        "commit": "9391b1b636ee20a828ee90221251b82293d41e9a",
+        "parent": "5e6d29b323f643b7d1991202f4fe5ee57e8db94c",
+        "pair": [
+          "neg-ent",
+          "relabeled-entropy-cond"
+        ],
+        "feature": "sig_jaccard",
+        "reference": 0.1111111111111111,
+        "recomputed": 0.1
+      },
+      {
+        "check": "git_first_parent",
+        "commit": "9391b1b636ee20a828ee90221251b82293d41e9a",
+        "parent": "5e6d29b323f643b7d1991202f4fe5ee57e8db94c",
+        "pair": [
+          "cond-reduce",
+          "relabeled-entropy-cond"
+        ],
+        "feature": "sig_jaccard",
+        "reference": 0.1,
+        "recomputed": 0.2
+      },
+      {
+        "check": "git_first_parent",
+        "commit": "80d1256ffa8016748f61804381202a1afc46bb52",
+        "parent": "3fa26ac970e5e83efb66a76d4c43230749c7e26b",
+        "pair": [
+          "app-ent-pfr",
+          "cond-trial-ent"
+        ],
+        "feature": "sig_jaccard",
+        "reference": 0.09090909090909091,
+        "recomputed": 0.06666666666666667
+      },
+      {
+        "check": "git_first_parent",
+        "commit": "80d1256ffa8016748f61804381202a1afc46bb52",
+        "parent": "3fa26ac970e5e83efb66a76d4c43230749c7e26b",
+        "pair": [
+          "cond-reduce",
+          "pfr-projection"
+        ],
+        "feature": "sig_jaccard",
+        "reference": 0.0,
+        "recomputed": 0.09090909090909091
+      },
+      {
+        "check": "git_first_parent",
+        "commit": "8f3f71409dc6ec166a9dd1076c297f918d7b1fae",
+        "parent": "f3777f0bf677a06f674db226fdb85d827fdaac0f",
+        "pair": [
+          "def:countableSupClosure",
+          "lem:mem_countableInfClosure_fst"
+        ],
+        "feature": "lean_resolved",
+        "reference": 1,
+        "recomputed": 0
+      }
+    ],
+    "eligibility_differences": []
+  },
+  "training_rows": 1841,
+  "training_positives": 144,
+  "by_project": {
+    "pfr": {
+      "commits": 27,
+      "positives": 54,
+      "median_candidates": 2413.0,
+      "random_k_over_candidates": {
+        "@10": 0.12799870240445005,
+        "@50": 0.6399935120222501,
+        "@200": 2.5599740480890003
+      },
+      "random_recall": {
+        "@10": 0.041578949318030294,
+        "@50": 0.059746598442003286,
+        "@200": 0.1278752826569021
+      },
+      "M0": {
+        "ap_star": 0.03225781306004367,
+        "precision@10": 0.024691358024691357,
+        "recall@10": 0.037037037037037035,
+        "expected_hits@10": 0.07407407407407407,
+        "precision@50": 0.025432098765432096,
+        "recall@50": 0.044444444444444446,
+        "expected_hits@50": 0.1111111111111111,
+        "precision@200": 0.025617283950617284,
+        "recall@200": 0.13703703703703704,
+        "expected_hits@200": 0.25925925925925924,
+        "reviews_per_true_edge@50": 434.3333333333333
+      },
+      "M1": {
+        "ap_star": 0.12700095470505543,
+        "precision@10": 0.054320987654320994,
+        "recall@10": 0.22962962962962963,
+        "expected_hits@10": 0.37037037037037035,
+        "precision@50": 0.03358024691358025,
+        "recall@50": 0.26203703703703707,
+        "expected_hits@50": 0.5185185185185185,
+        "precision@200": 0.02728395061728395,
+        "recall@200": 0.3114197530864197,
+        "expected_hits@200": 0.5925925925925926,
+        "reviews_per_true_edge@50": 93.07142857142857
+      }
+    },
+    "FLT": {
+      "commits": 15,
+      "positives": 49,
+      "median_candidates": 2616.0,
+      "random_k_over_candidates": {
+        "@10": 0.05099365616469697,
+        "@50": 0.2549682808234849,
+        "@200": 1.0198731232939395
+      },
+      "random_recall": {
+        "@10": 0.05099365616469697,
+        "@50": 0.19817815736669472,
+        "@200": 0.2778350400129183
+      },
+      "M0": {
+        "ap_star": 0.02775563997648388,
+        "precision@10": 0.0002898550724637681,
+        "recall@10": 0.002898550724637681,
+        "expected_hits@10": 0.002898550724637681,
+        "precision@50": 0.01493827160493827,
+        "recall@50": 0.3222222222222222,
+        "expected_hits@50": 0.6333333333333333,
+        "precision@200": 0.01486821510776313,
+        "recall@200": 0.6462626262626262,
+        "expected_hits@200": 1.8044444444444443,
+        "reviews_per_true_edge@50": 76.52631578947368
+      },
+      "M1": {
+        "ap_star": 0.1541456500603151,
+        "precision@10": 0.12000000000000002,
+        "recall@10": 0.3570707070707071,
+        "expected_hits@10": 1.2,
+        "precision@50": 0.03693827160493827,
+        "recall@50": 0.5257575757575759,
+        "expected_hits@50": 1.7333333333333334,
+        "precision@200": 0.018179326218874244,
+        "recall@200": 0.7411616161616161,
+        "expected_hits@200": 2.466666666666667,
+        "reviews_per_true_edge@50": 27.96153846153846
+      }
+    },
+    "leanprover-community/sphere-eversion": {
+      "commits": 10,
+      "positives": 15,
+      "median_candidates": 1627.5,
+      "random_k_over_candidates": {
+        "@10": 0.009771122878771243,
+        "@50": 0.04885561439385622,
+        "@200": 0.19542245757542487
+      },
+      "random_recall": {
+        "@10": 0.009771122878771243,
+        "@50": 0.04885561439385622,
+        "@200": 0.19542245757542487
+      },
+      "M0": {
+        "ap_star": 0.008039925008001473,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "expected_hits@10": 0.0,
+        "precision@50": 0.002,
+        "recall@50": 0.1,
+        "expected_hits@50": 0.1,
+        "precision@200": 0.004666666666666667,
+        "recall@200": 0.4833333333333333,
+        "expected_hits@200": 0.9333333333333332,
+        "reviews_per_true_edge@50": 500.0
+      },
+      "M1": {
+        "ap_star": 0.01587943554574623,
+        "precision@10": 0.01,
+        "recall@10": 0.03333333333333333,
+        "expected_hits@10": 0.1,
+        "precision@50": 0.012,
+        "recall@50": 0.24166666666666664,
+        "expected_hits@50": 0.6,
+        "precision@200": 0.0035000000000000005,
+        "recall@200": 0.3416666666666667,
+        "expected_hits@200": 0.7,
+        "reviews_per_true_edge@50": 83.33333333333333
+      }
+    },
+    "RemyDegenne/brownian-motion": {
+      "commits": 16,
+      "positives": 34,
+      "median_candidates": 27402.0,
+      "random_k_over_candidates": {
+        "@10": 0.0006756114439172126,
+        "@50": 0.003378057219586063,
+        "@200": 0.013512228878344253
+      },
+      "random_recall": {
+        "@10": 0.0006756114439172126,
+        "@50": 0.003378057219586063,
+        "@200": 0.013512228878344253
+      },
+      "M0": {
+        "ap_star": 0.0012443205588777023,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "expected_hits@10": 0.0,
+        "precision@50": 0.0,
+        "recall@50": 0.0,
+        "expected_hits@50": 0.0,
+        "precision@200": 0.0003125,
+        "recall@200": 0.020833333333333332,
+        "expected_hits@200": 0.0625,
+        "reviews_per_true_edge@50": null
+      },
+      "M1": {
+        "ap_star": 0.07110854300403811,
+        "precision@10": 0.0125,
+        "recall@10": 0.06875,
+        "expected_hits@10": 0.125,
+        "precision@50": 0.00875,
+        "recall@50": 0.15625,
+        "expected_hits@50": 0.4375,
+        "precision@200": 0.0025,
+        "recall@200": 0.21875,
+        "expected_hits@200": 0.5,
+        "reviews_per_true_edge@50": 114.28571428571429
+      }
+    }
+  },
+  "pooled": {
+    "commits": 68,
+    "positives": 152,
+    "median_candidates": 2841.5,
+    "random_k_over_candidates": {
+      "@10": 0.0636675120482499,
+      "@50": 0.31833756024124954,
+      "@200": 1.2733502409649982
+    },
+    "random_recall": {
+      "@10": 0.029353786558053825,
+      "@50": 0.075418170263036,
+      "@200": 0.14397909514320423
+    },
+    "M0": {
+      "ap_star": 0.020405940166036692,
+      "precision@10": 0.009867860187553281,
+      "recall@10": 0.015345268542199489,
+      "expected_hits@10": 0.03005115089514067,
+      "precision@50": 0.013687363834422659,
+      "recall@50": 0.1034313725490196,
+      "expected_hits@50": 0.19852941176470587,
+      "precision@200": 0.014211125881614417,
+      "recall@200": 0.2729500891265597,
+      "expected_hits@200": 0.6529411764705882,
+      "reviews_per_true_edge@50": 246.66666666666666
+    },
+    "M1": {
+      "ap_star": 0.10349619958034258,
+      "precision@10": 0.052450980392156864,
+      "recall@10": 0.1910204991087344,
+      "expected_hits@10": 0.45588235294117646,
+      "precision@50": 0.025305010893246188,
+      "recall@50": 0.29232397504456326,
+      "expected_hits@50": 0.7794117647058824,
+      "precision@200": 0.015946419999261476,
+      "recall@200": 0.3888591800356507,
+      "expected_hits@200": 1.0,
+      "reviews_per_true_edge@50": 62.83018867924528
+    }
+  },
+  "delta_recall@50_by_project": {
+    "pfr": 0.21759259259259262,
+    "FLT": 0.20353535353535368,
+    "leanprover-community/sphere-eversion": 0.14166666666666664,
+    "RemyDegenne/brownian-motion": 0.15625
+  },
+  "delta_recall@50": 0.17976115319865324,
+  "project_cluster_ci95": [
+    0.1489583333333333,
+    0.21056397306397315
+  ],
+  "metrics_passed_audit": false,
+  "verdict": "INCONCLUSIVE",
+  "error": "ValueError: frozen replay or vectorized feature audit failed",
+  "elapsed_seconds": 56.69100681200001,
+  "peak_rss_kib_linux": 156444
+}

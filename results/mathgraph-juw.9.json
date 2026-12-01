@@ -1,0 +1,341 @@
+{
+  "source_revision": "046909f8692190d43da27ce92724ea1b0b180392",
+  "verdict": "SURVIVE",
+  "reasons": [],
+  "sha256": {
+    "sandbox-handoffs/mathgraph-juw.9-prereg.md": "f6c638da8f06c8b5d3514a997e6eeeb9703d0081a38a953fa77a76e75bb402b8",
+    "results/juw6-events.jsonl": "be2454826a5efb41a664cb5d6307eecd1442552c368d878693a5945533901f43",
+    "results/juw6-rows.jsonl": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+    "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
+    "emb/bge-small-statements.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+    "r3/fresh-census.json": "8a855ed647be4ae16aa2c08a5ed018478dd40947735baa2b8debe57a6688fc34"
+  },
+  "heads": {
+    "b-mehta/unit-fractions": "10ef71a300cf29e5f19beb2bbc723a035a0678de",
+    "emilyriehl/infinity-cosmos": "89d7dc3ed861824535e540da489a46469dcc8e56",
+    "fpvandoorn/BonnAnalysis": "af8a23e0fae8fb206a7f3e48dc6728397106e246",
+    "james18lpc/GibbsMeasure": "8543dfaa222304a9e7f33601a587ccb46da225bc"
+  },
+  "metrics": {
+    "delta": 0.16168430759887406,
+    "ci_95": [
+      0.06504311484507434,
+      0.25948415050150836
+    ],
+    "per_project_delta": {
+      "emilyriehl/infinity-cosmos": 0.18829080008078022,
+      "james18lpc/GibbsMeasure": 0.1463997865976888,
+      "b-mehta/unit-fractions": 0.14012344310125527,
+      "fpvandoorn/BonnAnalysis": 0.13803110469777136
+    },
+    "delta_without_infinity_cosmos": 0.14339234401756362,
+    "ap_star": {
+      "M0": 0.28235392551396954,
+      "MT": 0.4440382331128437,
+      "random_order": 0.3068854165565084
+    },
+    "permutation_null": {
+      "n": 1000,
+      "percentiles_2.5_50_97.5": [
+        -0.08922970728195927,
+        -0.0009491568328273087,
+        0.10505079279978118
+      ],
+      "p_ge_observed": 0.0
+    },
+    "per_commit": [
+      {
+        "project": "b-mehta/unit-fractions",
+        "commit": "f290b94cf4c1a5b1c3e0df4471d562ecf0d3f813",
+        "M0": 0.1688752605419272,
+        "MT": 0.16666666666666666,
+        "random_order": 0.27453430407975865,
+        "delta": -0.0022085938752605394
+      },
+      {
+        "project": "b-mehta/unit-fractions",
+        "commit": "cf8376d8651537bfc55baf1d31cd31fcfa703da4",
+        "M0": 0.5833333333333334,
+        "MT": 0.7,
+        "random_order": 0.27684274719989005,
+        "delta": 0.11666666666666659
+      },
+      {
+        "project": "b-mehta/unit-fractions",
+        "commit": "a95e465044627fbacba0f1ae186f590a8297bc6e",
+        "M0": 0.10740465803546298,
+        "MT": 0.12878787878787878,
+        "random_order": 0.2073945129964188,
+        "delta": 0.021383220752415805
+      },
+      {
+        "project": "b-mehta/unit-fractions",
+        "commit": "15b75cd20dfa93cfee578cdfe2462b2157af9b39",
+        "M0": 0.08067862349209098,
+        "MT": 0.14545454545454545,
+        "random_order": 0.16305705708709303,
+        "delta": 0.06477592196245446
+      },
+      {
+        "project": "b-mehta/unit-fractions",
+        "commit": "88766e9a582a8d87e96b37dfa69d4801f860f1d6",
+        "M0": 0.5,
+        "MT": 1.0,
+        "random_order": 0.27453430407975865,
+        "delta": 0.5
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "50ad25e324ea5d2ede823d8c76df5b6b58151c70",
+        "M0": 0.27453430407975865,
+        "MT": 0.5,
+        "random_order": 0.27453430407975865,
+        "delta": 0.22546569592024135
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "7b71673c6bcdcee7a1d8e8db8ed36d3249823680",
+        "M0": 0.261651973226488,
+        "MT": 0.058823529411764705,
+        "random_order": 0.14121826404049026,
+        "delta": -0.20282844381472326
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "671d19e406a323a372220983c1248215735afe15",
+        "M0": 0.144237684652984,
+        "MT": 0.10256410256410256,
+        "random_order": 0.11821266225752633,
+        "delta": -0.041673582088881445
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "0d19c143876f04b8830732744d1d532ba0fd038d",
+        "M0": 0.1101832114705308,
+        "MT": 0.41145603668673847,
+        "random_order": 0.09380074290816187,
+        "delta": 0.3012728252162077
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "4ed3be57b9fae054e48aace98563f61d760839a2",
+        "M0": 0.3143298059964727,
+        "MT": 1.0,
+        "random_order": 0.27453430407975865,
+        "delta": 0.6856701940035272
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "87bae9e5b35eeb45d0a579fb786578161af1fbd1",
+        "M0": 0.1,
+        "MT": 0.5,
+        "random_order": 0.27453430407975865,
+        "delta": 0.4
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "59ebeb53aff6fcb8cf38577aa028d3f691950875",
+        "M0": 0.14285714285714285,
+        "MT": 0.5,
+        "random_order": 0.3704081632653061,
+        "delta": 0.35714285714285715
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "e1061afc87bbc9eeee942767be62c48605ca19c0",
+        "M0": 0.1337920016491445,
+        "MT": 0.09090909090909091,
+        "random_order": 0.27453430407975865,
+        "delta": -0.0428829107400536
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "489f20a70bc73e74e6c0c154c543ce641f57639d",
+        "M0": 0.11397546897546898,
+        "MT": 0.25,
+        "random_order": 0.27453430407975865,
+        "delta": 0.13602453102453102
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "252a461830003d66afc828f6dc5fa9be27ad87a2",
+        "M0": 0.11950626975558414,
+        "MT": 0.16024683514826554,
+        "random_order": 0.13949147951666707,
+        "delta": 0.04074056539268141
+      },
+      {
+        "project": "emilyriehl/infinity-cosmos",
+        "commit": "f21fd06d12ad079d48838960c30b6706f24ff208",
+        "M0": 0.07939959783447179,
+        "MT": 0.29166666666666663,
+        "random_order": 0.2073945129964188,
+        "delta": 0.21226706883219484
+      },
+      {
+        "project": "fpvandoorn/BonnAnalysis",
+        "commit": "925cbd05c7f8bb06b6a837aa17e1736afa4afcf0",
+        "M0": 0.14285714285714285,
+        "MT": 0.16666666666666666,
+        "random_order": 0.3704081632653061,
+        "delta": 0.023809523809523808
+      },
+      {
+        "project": "fpvandoorn/BonnAnalysis",
+        "commit": "ac837f98b1058e47d8b11bfc73669a5398673155",
+        "M0": 0.5144139810806477,
+        "MT": 0.7666666666666666,
+        "random_order": 0.3324702281845138,
+        "delta": 0.2522526855860189
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "182f6e37b7375a96dad7402b3163fb425358d4b8",
+        "M0": 0.3333333333333333,
+        "MT": 0.3333333333333333,
+        "random_order": 0.611111111111111,
+        "delta": 0.0
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "80bde75ae4619e802118ae271cfef08a102a5475",
+        "M0": 0.5208333333333334,
+        "MT": 0.25,
+        "random_order": 0.3704081632653061,
+        "delta": -0.27083333333333337
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "6365d9eac2b61fd0f76de860600c38f6a25cbc45",
+        "M0": 0.75,
+        "MT": 1.0,
+        "random_order": 0.75,
+        "delta": 0.25
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "618b04f492b88f51361961592b77889d01ba340a",
+        "M0": 0.3143298059964727,
+        "MT": 1.0,
+        "random_order": 0.3143298059964727,
+        "delta": 0.6856701940035272
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "b19024f5c3773b8863ef5ac7e644f24ab9c07290",
+        "M0": 0.5208333333333334,
+        "MT": 0.25,
+        "random_order": 0.5208333333333334,
+        "delta": -0.27083333333333337
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "dad016f81b8bfaaf12ca55b565f74e1dadee6e4e",
+        "M0": 0.45666666666666667,
+        "MT": 1.0,
+        "random_order": 0.33973214285714287,
+        "delta": 0.5433333333333333
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "67a00b3e2ab85f1480bd6d652fdf1d7f013b9ba3",
+        "M0": 0.611111111111111,
+        "MT": 1.0,
+        "random_order": 0.611111111111111,
+        "delta": 0.38888888888888895
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "4a1b9628d99f1b6b1ec12736ee917761ea8d244f",
+        "M0": 0.1067550505050505,
+        "MT": 0.1111111111111111,
+        "random_order": 0.27453430407975865,
+        "delta": 0.004356060606060599
+      },
+      {
+        "project": "james18lpc/GibbsMeasure",
+        "commit": "70012e298f6e57410c6b00e972273f4bab37a378",
+        "M0": 0.11766289475922612,
+        "MT": 0.10467916397328163,
+        "random_order": 0.15140761299538869,
+        "delta": -0.012983730785944489
+      }
+    ]
+  },
+  "projects": {
+    "emilyriehl/infinity-cosmos": {
+      "events": 61,
+      "positives_without_drawn_control": 0,
+      "positives_matched": 61,
+      "controls_matched": 600,
+      "positives_dropped_mention": 11,
+      "controls_dropped_mention": 8,
+      "positives_mention_free": 50,
+      "controls_mention_free": 592,
+      "positives_scored": 50,
+      "commits_scored": 11
+    },
+    "james18lpc/GibbsMeasure": {
+      "events": 14,
+      "positives_without_drawn_control": 1,
+      "positives_matched": 13,
+      "controls_matched": 89,
+      "positives_dropped_mention": 0,
+      "controls_dropped_mention": 0,
+      "positives_mention_free": 13,
+      "controls_mention_free": 89,
+      "positives_scored": 13,
+      "commits_scored": 9
+    },
+    "b-mehta/unit-fractions": {
+      "events": 10,
+      "positives_without_drawn_control": 0,
+      "positives_matched": 10,
+      "controls_matched": 91,
+      "positives_dropped_mention": 2,
+      "controls_dropped_mention": 0,
+      "positives_mention_free": 8,
+      "controls_mention_free": 91,
+      "positives_scored": 8,
+      "commits_scored": 5
+    },
+    "fpvandoorn/BonnAnalysis": {
+      "events": 8,
+      "positives_without_drawn_control": 3,
+      "positives_matched": 5,
+      "controls_matched": 29,
+      "positives_dropped_mention": 1,
+      "controls_dropped_mention": 1,
+      "positives_mention_free": 4,
+      "controls_mention_free": 28,
+      "positives_scored": 4,
+      "commits_scored": 2
+    }
+  },
+  "positives_scored": 75,
+  "commits_scored": 27,
+  "cached_test_texts": 249,
+  "training_counts": {
+    "pfr": {
+      "positives": 152,
+      "controls": 2825
+    },
+    "carleson": {
+      "positives": 93,
+      "controls": 2357
+    },
+    "FLT": {
+      "controls": 1174,
+      "positives": 99
+    },
+    "con-nf": {
+      "positives": 84,
+      "controls": 1059
+    },
+    "equational_theories": {
+      "controls": 715,
+      "positives": 31
+    }
+  },
+  "elapsed_seconds": 7.3
+}

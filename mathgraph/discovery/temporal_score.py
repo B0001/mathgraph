@@ -265,7 +265,7 @@ def average_precision(scores, labels):
     return ap
 
 
-def evaluate(rows, projects, models, labels=None, metric=None, sets=None):
+def evaluate(rows, projects, models, labels=None, metric=None, sets=None, test_rows=None):
     """LOPO: {model: {project: {commit: metric}}}; juw.6 defaults are AP over MODELS."""
     metric, sets = metric or average_precision, sets or MODELS
     y_all = np.array([r["label"] for r in rows], float) if labels is None else labels
@@ -277,6 +277,8 @@ def evaluate(rows, projects, models, labels=None, metric=None, sets=None):
         out[model] = {}
         for held in projects:
             train, test = proj != held, proj == held
+            if test_rows is not None:
+                test &= test_rows
             mu, sd = X[train].mean(0), X[train].std(0)
             sd[sd == 0] = 1.0
             w = fit((X[train] - mu) / sd, y_all[train])
@@ -328,7 +330,7 @@ def arm(rows, projects, models, primary_pair):
     }
 
 
-def permutation_null(rows, projects, n=1000, metric=None, sets=None, pair=("M1", "M0")):
+def permutation_null(rows, projects, n=1000, metric=None, sets=None, pair=("M1", "M0"), check_budget=None):
     rng = random.Random(SEED)
     by_commit = defaultdict(list)
     for i, r in enumerate(rows):
@@ -336,6 +338,8 @@ def permutation_null(rows, projects, n=1000, metric=None, sets=None, pair=("M1",
     labels = np.array([r["label"] for r in rows], float)
     null = []
     for _ in range(n):
+        if check_budget is not None:
+            check_budget()
         shuffled = labels.copy()
         for idx in by_commit.values():
             vals = [labels[i] for i in idx]
