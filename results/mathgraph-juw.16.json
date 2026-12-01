@@ -1,0 +1,353 @@
+{
+  "source_revision": "566c0367836616fa9c4064d14f1336225320886e",
+  "verdict": "EQUIVALENT",
+  "errors": {},
+  "digests": {
+    "results/juw6-events.jsonl": "be2454826a5efb41a664cb5d6307eecd1442552c368d878693a5945533901f43",
+    "results/juw6-rows.jsonl": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+    "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
+    "emb/bge-small-statements.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+    "r3/fresh-census.json": "8a855ed647be4ae16aa2c08a5ed018478dd40947735baa2b8debe57a6688fc34",
+    "sandbox-handoffs/mathgraph-juw.16-prereg.md": "68e91e9b167e73a08c5d8256b484a29e06b9acd0563b43551b0b192f11ea9105",
+    "results/mathgraph-juw.14-rows.jsonl": "625315957539dced98e2f1df11237b623bd1a4a2241da8394c06b884d498633a"
+  },
+  "tips": {
+    "pfr": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+    "FLT": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+    "leanprover-community/sphere-eversion": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+    "RemyDegenne/brownian-motion": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+    "carleson": "f7487cc9da4d1e73f009dc0280cd5b958f3e2c78",
+    "con-nf": "edbce7eb98351870f553cfab6ccb7cab327e4259",
+    "LeanAPAP": "fb5cb9c4f594cbeeb160c715618d13640984c521",
+    "equational_theories": "dbc9a2bf0c939e7c646841e679f0f7fb6cfe4e15",
+    "b-mehta/unit-fractions": "10ef71a300cf29e5f19beb2bbc723a035a0678de",
+    "emilyriehl/infinity-cosmos": "89d7dc3ed861824535e540da489a46469dcc8e56",
+    "fpvandoorn/BonnAnalysis": "af8a23e0fae8fb206a7f3e48dc6728397106e246",
+    "james18lpc/GibbsMeasure": "8543dfaa222304a9e7f33601a587ccb46da225bc"
+  },
+  "sets": {
+    "primary": {
+      "verdict": "EQUIVALENT",
+      "evaluation_projects": [
+        "pfr",
+        "FLT",
+        "RemyDegenne/brownian-motion",
+        "leanprover-community/sphere-eversion"
+      ],
+      "rows": 1841,
+      "positives": 144,
+      "counts": {
+        "pfr": {
+          "rows": 795,
+          "positives": 53
+        },
+        "FLT": {
+          "rows": 493,
+          "positives": 43
+        },
+        "leanprover-community/sphere-eversion": {
+          "rows": 149,
+          "positives": 14
+        },
+        "RemyDegenne/brownian-motion": {
+          "rows": 404,
+          "positives": 34
+        }
+      },
+      "per_project_ap_star": {
+        "M0": {
+          "pfr": 0.26115247571652944,
+          "FLT": 0.24872278928319175,
+          "RemyDegenne/brownian-motion": 0.24235394436554497,
+          "leanprover-community/sphere-eversion": 0.2642196626570042
+        },
+        "MT": {
+          "pfr": 0.45192032288516126,
+          "FLT": 0.413860013088067,
+          "RemyDegenne/brownian-motion": 0.28452255907278257,
+          "leanprover-community/sphere-eversion": 0.31184764309764307
+        },
+        "MX": {
+          "pfr": 0.3799696256406848,
+          "FLT": 0.36449360288763294,
+          "RemyDegenne/brownian-motion": 0.2784670755618238,
+          "leanprover-community/sphere-eversion": 0.47396224146224153
+        },
+        "MTX": {
+          "pfr": 0.4565323540741744,
+          "FLT": 0.40991766427781867,
+          "RemyDegenne/brownian-motion": 0.2875737649231767,
+          "leanprover-community/sphere-eversion": 0.30522967772967774
+        }
+      },
+      "origins_scored": {
+        "pfr": 27,
+        "FLT": 14,
+        "RemyDegenne/brownian-motion": 16,
+        "leanprover-community/sphere-eversion": 10
+      },
+      "MT-MX": {
+        "delta": -0.008685501852182295,
+        "ci_95": [
+          -0.10924434622334032,
+          0.060658553722455266
+        ],
+        "per_project": {
+          "pfr": 0.07195069724447645,
+          "FLT": 0.049366410200434085,
+          "RemyDegenne/brownian-motion": 0.006055483510958748,
+          "leanprover-community/sphere-eversion": -0.16211459836459846
+        }
+      },
+      "MX-M0": {
+        "delta": 0.12011091838252819,
+        "ci_95": [
+          0.05678913587824798,
+          0.1862496375050383
+        ],
+        "per_project": {
+          "pfr": 0.11881714992415537,
+          "FLT": 0.11577081360444119,
+          "RemyDegenne/brownian-motion": 0.03611313119627885,
+          "leanprover-community/sphere-eversion": 0.20974257880523733
+        }
+      },
+      "MTX-MT": {
+        "delta": -0.0007242692847015952,
+        "ci_95": [
+          -0.0052801570891068406,
+          0.00383161851970365
+        ],
+        "per_project": {
+          "pfr": 0.004612031189013155,
+          "FLT": -0.003942348810248353,
+          "RemyDegenne/brownian-motion": 0.0030512058503941453,
+          "leanprover-community/sphere-eversion": -0.006617965367965328
+        }
+      },
+      "MT-M0": {
+        "delta": 0.11142541653034589,
+        "ci_95": [
+          0.044898297573938234,
+          0.17795253548675355
+        ],
+        "per_project": {
+          "pfr": 0.19076784716863182,
+          "FLT": 0.16513722380487528,
+          "RemyDegenne/brownian-motion": 0.042168614707237595,
+          "leanprover-community/sphere-eversion": 0.04762798044063887
+        }
+      },
+      "spearman": 0.6092062331350404,
+      "permutation_null": {
+        "n": 1000,
+        "percentiles_2.5_50_97.5": [
+          -0.060546425724561564,
+          -0.0008271240787617248,
+          0.057409522376055566
+        ],
+        "p_ge_observed": 0.606,
+        "p_le_observed": 0.394
+      }
+    },
+    "horizon": {
+      "verdict": "SEMANTIC",
+      "evaluation_projects": [
+        "pfr",
+        "carleson",
+        "FLT",
+        "con-nf",
+        "leanprover-community/sphere-eversion",
+        "RemyDegenne/brownian-motion",
+        "emilyriehl/infinity-cosmos"
+      ],
+      "rows": 4041,
+      "positives": 391,
+      "counts": {
+        "pfr": {
+          "rows": 985,
+          "positives": 98
+        },
+        "carleson": {
+          "rows": 329,
+          "positives": 31
+        },
+        "FLT": {
+          "rows": 571,
+          "positives": 54
+        },
+        "con-nf": {
+          "rows": 193,
+          "positives": 22
+        },
+        "LeanAPAP": {
+          "rows": 24,
+          "positives": 3
+        },
+        "equational_theories": {
+          "rows": 22,
+          "positives": 2
+        },
+        "leanprover-community/sphere-eversion": {
+          "rows": 221,
+          "positives": 21
+        },
+        "RemyDegenne/brownian-motion": {
+          "rows": 1229,
+          "positives": 113
+        },
+        "b-mehta/unit-fractions": {
+          "rows": 42,
+          "positives": 5
+        },
+        "emilyriehl/infinity-cosmos": {
+          "rows": 393,
+          "positives": 36
+        },
+        "fpvandoorn/BonnAnalysis": {
+          "rows": 20,
+          "positives": 3
+        },
+        "james18lpc/GibbsMeasure": {
+          "rows": 12,
+          "positives": 3
+        }
+      },
+      "per_project_ap_star": {
+        "M0": {
+          "pfr": 0.19418844268694938,
+          "carleson": 0.410400396853199,
+          "FLT": 0.1793098075170211,
+          "con-nf": 0.3288339103330834,
+          "leanprover-community/sphere-eversion": 0.33440156688277517,
+          "RemyDegenne/brownian-motion": 0.2474088229098271,
+          "emilyriehl/infinity-cosmos": 0.18891824989217904
+        },
+        "MT": {
+          "pfr": 0.2322312591414921,
+          "carleson": 0.63372040914665,
+          "FLT": 0.3733760562410909,
+          "con-nf": 0.4962179811962817,
+          "leanprover-community/sphere-eversion": 0.3412111184048817,
+          "RemyDegenne/brownian-motion": 0.35237117000159185,
+          "emilyriehl/infinity-cosmos": 0.5282643282809796
+        },
+        "MX": {
+          "pfr": 0.3085144926529993,
+          "carleson": 0.4799963159961403,
+          "FLT": 0.30246830115572365,
+          "con-nf": 0.4057751686169402,
+          "leanprover-community/sphere-eversion": 0.24577453737522587,
+          "RemyDegenne/brownian-motion": 0.30804793945225156,
+          "emilyriehl/infinity-cosmos": 0.4019203662324094
+        },
+        "MTX": {
+          "pfr": 0.2288274274105036,
+          "carleson": 0.6314601226654819,
+          "FLT": 0.3506766545397459,
+          "con-nf": 0.4931735340199588,
+          "leanprover-community/sphere-eversion": 0.33455754503935187,
+          "RemyDegenne/brownian-motion": 0.3593886348449904,
+          "emilyriehl/infinity-cosmos": 0.49671421280077277
+        }
+      },
+      "origins_scored": {
+        "pfr": 16,
+        "carleson": 8,
+        "FLT": 12,
+        "con-nf": 8,
+        "leanprover-community/sphere-eversion": 8,
+        "RemyDegenne/brownian-motion": 24,
+        "emilyriehl/infinity-cosmos": 4
+      },
+      "MT-MX": {
+        "delta": 0.07212788584732535,
+        "ci_95": [
+          0.015451689739773134,
+          0.11670332272750349
+        ],
+        "per_project": {
+          "pfr": -0.0762832335115072,
+          "carleson": 0.15372409315050967,
+          "FLT": 0.07090775508536723,
+          "con-nf": 0.0904428125793415,
+          "leanprover-community/sphere-eversion": 0.09543658102965585,
+          "RemyDegenne/brownian-motion": 0.04432323054934029,
+          "emilyriehl/infinity-cosmos": 0.12634396204857018
+        }
+      },
+      "MX-M0": {
+        "delta": 0.08129084634380801,
+        "ci_95": [
+          0.014548355823924327,
+          0.1397568484613047
+        ],
+        "per_project": {
+          "pfr": 0.11432604996604992,
+          "carleson": 0.06959591914294128,
+          "FLT": 0.12315849363870254,
+          "con-nf": 0.07694125828385678,
+          "leanprover-community/sphere-eversion": -0.0886270295075493,
+          "RemyDegenne/brownian-motion": 0.06063911654242446,
+          "emilyriehl/infinity-cosmos": 0.21300211634023036
+        }
+      },
+      "MTX-MT": {
+        "delta": -0.008942027298880365,
+        "ci_95": [
+          -0.018687283567067465,
+          -0.0006245223205050157
+        ],
+        "per_project": {
+          "pfr": -0.003403831730988488,
+          "carleson": -0.00226028648116805,
+          "FLT": -0.02269940170134499,
+          "con-nf": -0.0030444471763229064,
+          "leanprover-community/sphere-eversion": -0.006653573365529852,
+          "RemyDegenne/brownian-motion": 0.0070174648433985465,
+          "emilyriehl/infinity-cosmos": -0.03155011548020681
+        }
+      },
+      "MT-M0": {
+        "delta": 0.15341873219113336,
+        "ci_95": [
+          0.07628238822547874,
+          0.23412455459122974
+        ],
+        "per_project": {
+          "pfr": 0.038042816454542716,
+          "carleson": 0.22332001229345094,
+          "FLT": 0.19406624872406977,
+          "con-nf": 0.1673840708631983,
+          "leanprover-community/sphere-eversion": 0.0068095515221065495,
+          "RemyDegenne/brownian-motion": 0.10496234709176475,
+          "emilyriehl/infinity-cosmos": 0.33934607838880054
+        }
+      },
+      "spearman": 0.6448224504435757,
+      "permutation_null": {
+        "n": 1000,
+        "percentiles_2.5_50_97.5": [
+          -0.049730097490713276,
+          -0.0005963985052851331,
+          0.04888572732142703
+        ],
+        "p_ge_observed": 0.003,
+        "p_le_observed": 0.997
+      }
+    }
+  },
+  "max_abs_cache_cosine_error": 1.1920928955078125e-07,
+  "parameters": {
+    "seed": 20261130,
+    "ratio": 10,
+    "lambda": 1.0,
+    "wall_seconds": 3600,
+    "bootstrap_draws": 10000,
+    "null_draws": 1000,
+    "cache_cosine_atol": 2e-06,
+    "max_cpus": 2,
+    "max_memory_gib": 4
+  },
+  "elapsed_seconds": 167.04723446600002
+}
