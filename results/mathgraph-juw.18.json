@@ -1,0 +1,441 @@
+{
+  "source_revision": "566c0367836616fa9c4064d14f1336225320886e",
+  "harness_sha256": "4b76b0f950847141a682d8c29802bdac4b9744020aac930c109b6889d7310ba2",
+  "sha256": {
+    "results/juw6-events.jsonl": "be2454826a5efb41a664cb5d6307eecd1442552c368d878693a5945533901f43",
+    "results/juw6-rows.jsonl": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+    "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
+    "sandbox-handoffs/mathgraph-juw.18-prereg.md": "af9a1a5bf6ddf40e80ccfe2a4fb24d4573236c5c6d8d29e282513a008a81a0e0",
+    "results/mathgraph-juw.14-rows.jsonl": "625315957539dced98e2f1df11237b623bd1a4a2241da8394c06b884d498633a",
+    "r3/fresh-census.json": "8a855ed647be4ae16aa2c08a5ed018478dd40947735baa2b8debe57a6688fc34"
+  },
+  "counts": {
+    "per_project": {
+      "pfr": {
+        "events": 302,
+        "instances": 302,
+        "both_directions": 0,
+        "mention_flagged": 142,
+        "smaller_uses_larger": 150,
+        "tip": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a"
+      },
+      "carleson": {
+        "events": 241,
+        "instances": 241,
+        "both_directions": 0,
+        "mention_flagged": 148,
+        "smaller_uses_larger": 114,
+        "tip": "f7487cc9da4d1e73f009dc0280cd5b958f3e2c78"
+      },
+      "FLT": {
+        "events": 124,
+        "instances": 124,
+        "both_directions": 0,
+        "mention_flagged": 22,
+        "smaller_uses_larger": 53,
+        "tip": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3"
+      },
+      "con-nf": {
+        "events": 127,
+        "instances": 127,
+        "both_directions": 0,
+        "mention_flagged": 40,
+        "smaller_uses_larger": 43,
+        "tip": "edbce7eb98351870f553cfab6ccb7cab327e4259"
+      },
+      "LeanAPAP": {
+        "events": 9,
+        "instances": 9,
+        "both_directions": 0,
+        "mention_flagged": 1,
+        "smaller_uses_larger": 8,
+        "tip": "fb5cb9c4f594cbeeb160c715618d13640984c521"
+      },
+      "equational_theories": {
+        "events": 75,
+        "instances": 75,
+        "both_directions": 0,
+        "mention_flagged": 41,
+        "smaller_uses_larger": 62,
+        "tip": "dbc9a2bf0c939e7c646841e679f0f7fb6cfe4e15"
+      },
+      "leanprover-community/sphere-eversion": {
+        "events": 31,
+        "instances": 31,
+        "both_directions": 0,
+        "mention_flagged": 4,
+        "smaller_uses_larger": 2,
+        "tip": "33ab3d626854a0f0f04ed5772e3102d652e96475"
+      },
+      "RemyDegenne/brownian-motion": {
+        "events": 154,
+        "instances": 154,
+        "both_directions": 0,
+        "mention_flagged": 7,
+        "smaller_uses_larger": 48,
+        "tip": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f"
+      },
+      "b-mehta/unit-fractions": {
+        "events": 10,
+        "instances": 10,
+        "both_directions": 0,
+        "mention_flagged": 2,
+        "smaller_uses_larger": 1,
+        "tip": "10ef71a300cf29e5f19beb2bbc723a035a0678de"
+      },
+      "emilyriehl/infinity-cosmos": {
+        "events": 61,
+        "instances": 61,
+        "both_directions": 0,
+        "mention_flagged": 11,
+        "smaller_uses_larger": 18,
+        "tip": "89d7dc3ed861824535e540da489a46469dcc8e56"
+      },
+      "fpvandoorn/BonnAnalysis": {
+        "events": 8,
+        "instances": 8,
+        "both_directions": 0,
+        "mention_flagged": 1,
+        "smaller_uses_larger": 4,
+        "tip": "af8a23e0fae8fb206a7f3e48dc6728397106e246"
+      },
+      "james18lpc/GibbsMeasure": {
+        "events": 14,
+        "instances": 14,
+        "both_directions": 0,
+        "mention_flagged": 0,
+        "smaller_uses_larger": 2,
+        "tip": "8543dfaa222304a9e7f33601a587ccb46da225bc"
+      }
+    },
+    "frozen_events": 1156,
+    "instances": 1156,
+    "both_directions": 0,
+    "mention_flagged": 419,
+    "smaller_uses_larger": 505
+  },
+  "parameters": {
+    "seed": 20261130,
+    "lambda": 1.0,
+    "intercept": false,
+    "bootstrap_draws": 10000,
+    "wall_budget_seconds": 3600,
+    "min_project_instances": 20,
+    "min_projects": 4
+  },
+  "evaluation_projects": [
+    "FLT",
+    "RemyDegenne/brownian-motion",
+    "carleson",
+    "con-nf",
+    "emilyriehl/infinity-cosmos",
+    "equational_theories",
+    "leanprover-community/sphere-eversion",
+    "pfr"
+  ],
+  "folds": {
+    "FLT": {
+      "all": {
+        "instances": 124,
+        "model": 0.8064516129032258,
+        "baseline": 0.967741935483871,
+        "delta": -0.16129032258064524
+      },
+      "mention_free": {
+        "instances": 102,
+        "model": 0.8137254901960784,
+        "baseline": 0.9705882352941176,
+        "delta": -0.1568627450980392
+      },
+      "model_ties": 0,
+      "coefficients": {
+        "in_degree": -0.17552891773809529,
+        "out_degree": 0.04320884147705625,
+        "depth": -0.061763870321119255,
+        "descendants": 0.030197299650967176,
+        "position": 1.4959857807759824,
+        "definition": -3.1511847950193004,
+        "text_tokens": 0.0016406519058411798,
+        "lean_resolved": -0.8666538328575296
+      },
+      "coefficient_signs": {
+        "in_degree": -1,
+        "out_degree": 1,
+        "depth": -1,
+        "descendants": 1,
+        "position": 1,
+        "definition": -1,
+        "text_tokens": 1,
+        "lean_resolved": -1
+      }
+    },
+    "RemyDegenne/brownian-motion": {
+      "all": {
+        "instances": 154,
+        "model": 0.7792207792207793,
+        "baseline": 0.8376623376623377,
+        "delta": -0.058441558441558406
+      },
+      "mention_free": {
+        "instances": 147,
+        "model": 0.782312925170068,
+        "baseline": 0.8299319727891157,
+        "delta": -0.04761904761904767
+      },
+      "model_ties": 0,
+      "coefficients": {
+        "in_degree": -0.17892236754477467,
+        "out_degree": 0.1434931335519329,
+        "depth": -0.08533499183938868,
+        "descendants": 0.021186124697747152,
+        "position": 1.3204704782814431,
+        "definition": -3.001648321156612,
+        "text_tokens": 7.687283350434751e-05,
+        "lean_resolved": -1.0169119027700548
+      },
+      "coefficient_signs": {
+        "in_degree": -1,
+        "out_degree": 1,
+        "depth": -1,
+        "descendants": 1,
+        "position": 1,
+        "definition": -1,
+        "text_tokens": 1,
+        "lean_resolved": -1
+      }
+    },
+    "carleson": {
+      "all": {
+        "instances": 241,
+        "model": 0.4896265560165975,
+        "baseline": 0.5352697095435685,
+        "delta": -0.04564315352697096
+      },
+      "mention_free": {
+        "instances": 93,
+        "model": 0.25806451612903225,
+        "baseline": 0.26881720430107525,
+        "delta": -0.010752688172043001
+      },
+      "model_ties": 0,
+      "coefficients": {
+        "in_degree": -0.1513074591488877,
+        "out_degree": -0.056697819978604944,
+        "depth": -0.04528694230800446,
+        "descendants": 0.02840492894989057,
+        "position": 1.8384712826892549,
+        "definition": -2.9603147139589017,
+        "text_tokens": -0.0013698426834804496,
+        "lean_resolved": -0.7960208906821671
+      },
+      "coefficient_signs": {
+        "in_degree": -1,
+        "out_degree": -1,
+        "depth": -1,
+        "descendants": 1,
+        "position": 1,
+        "definition": -1,
+        "text_tokens": -1,
+        "lean_resolved": -1
+      }
+    },
+    "con-nf": {
+      "all": {
+        "instances": 127,
+        "model": 0.8110236220472441,
+        "baseline": 0.889763779527559,
+        "delta": -0.07874015748031493
+      },
+      "mention_free": {
+        "instances": 87,
+        "model": 0.8735632183908046,
+        "baseline": 0.8505747126436781,
+        "delta": 0.02298850574712652
+      },
+      "model_ties": 0,
+      "coefficients": {
+        "in_degree": -0.14616590878088556,
+        "out_degree": 0.023365501817328344,
+        "depth": -0.009241662794080402,
+        "descendants": 0.024448875483943398,
+        "position": 1.4487887194102873,
+        "definition": -2.981770518203563,
+        "text_tokens": 0.0007065164820746722,
+        "lean_resolved": -0.8294268277610897
+      },
+      "coefficient_signs": {
+        "in_degree": -1,
+        "out_degree": 1,
+        "depth": -1,
+        "descendants": 1,
+        "position": 1,
+        "definition": -1,
+        "text_tokens": 1,
+        "lean_resolved": -1
+      }
+    },
+    "emilyriehl/infinity-cosmos": {
+      "all": {
+        "instances": 61,
+        "model": 0.9180327868852459,
+        "baseline": 1.0,
+        "delta": -0.08196721311475408
+      },
+      "mention_free": {
+        "instances": 50,
+        "model": 0.94,
+        "baseline": 1.0,
+        "delta": -0.06000000000000005
+      },
+      "model_ties": 0,
+      "coefficients": {
+        "in_degree": -0.14050977393467795,
+        "out_degree": 0.04699270440990059,
+        "depth": -0.059765179555036047,
+        "descendants": 0.029000043880109724,
+        "position": 1.529052433168901,
+        "definition": -3.0014157407405655,
+        "text_tokens": -0.0006105709723391387,
+        "lean_resolved": -0.72499572541128
+      },
+      "coefficient_signs": {
+        "in_degree": -1,
+        "out_degree": 1,
+        "depth": -1,
+        "descendants": 1,
+        "position": 1,
+        "definition": -1,
+        "text_tokens": -1,
+        "lean_resolved": -1
+      }
+    },
+    "equational_theories": {
+      "all": {
+        "instances": 75,
+        "model": 0.76,
+        "baseline": 0.38666666666666666,
+        "delta": 0.37333333333333335
+      },
+      "mention_free": {
+        "instances": 34,
+        "model": 0.5,
+        "baseline": 0.3235294117647059,
+        "delta": 0.1764705882352941
+      },
+      "model_ties": 0,
+      "coefficients": {
+        "in_degree": -0.13570273453416556,
+        "out_degree": 0.051727805807312385,
+        "depth": -0.053812225916610675,
+        "descendants": 0.028608204694934043,
+        "position": 2.2149741467617314,
+        "definition": -2.6622381335865386,
+        "text_tokens": 0.0005693115830905429,
+        "lean_resolved": -0.6490914167336783
+      },
+      "coefficient_signs": {
+        "in_degree": -1,
+        "out_degree": 1,
+        "depth": -1,
+        "descendants": 1,
+        "position": 1,
+        "definition": -1,
+        "text_tokens": 1,
+        "lean_resolved": -1
+      }
+    },
+    "leanprover-community/sphere-eversion": {
+      "all": {
+        "instances": 31,
+        "model": 0.8064516129032258,
+        "baseline": 0.7419354838709677,
+        "delta": 0.06451612903225801
+      },
+      "mention_free": {
+        "instances": 27,
+        "model": 0.8148148148148148,
+        "baseline": 0.7407407407407407,
+        "delta": 0.07407407407407407
+      },
+      "model_ties": 0,
+      "coefficients": {
+        "in_degree": -0.14865307560973387,
+        "out_degree": 0.027258025689073342,
+        "depth": -0.04824781884730978,
+        "descendants": 0.026743375820088944,
+        "position": 1.6415200184952277,
+        "definition": -2.8529088309178414,
+        "text_tokens": -0.0003406758102800515,
+        "lean_resolved": -0.7723636536044638
+      },
+      "coefficient_signs": {
+        "in_degree": -1,
+        "out_degree": 1,
+        "depth": -1,
+        "descendants": 1,
+        "position": 1,
+        "definition": -1,
+        "text_tokens": -1,
+        "lean_resolved": -1
+      }
+    },
+    "pfr": {
+      "all": {
+        "instances": 302,
+        "model": 0.8311258278145696,
+        "baseline": 0.8509933774834437,
+        "delta": -0.019867549668874163
+      },
+      "mention_free": {
+        "instances": 160,
+        "model": 0.8,
+        "baseline": 0.75625,
+        "delta": 0.04375000000000007
+      },
+      "model_ties": 0,
+      "coefficients": {
+        "in_degree": -0.04016672376396583,
+        "out_degree": 0.07927174636319803,
+        "depth": -0.043221903567538564,
+        "descendants": 0.033301553871992844,
+        "position": 1.507507672806025,
+        "definition": -2.8047966376672595,
+        "text_tokens": -0.0024507477380184485,
+        "lean_resolved": -0.40492993715514586
+      },
+      "coefficient_signs": {
+        "in_degree": -1,
+        "out_degree": 1,
+        "depth": -1,
+        "descendants": 1,
+        "position": 1,
+        "definition": -1,
+        "text_tokens": -1,
+        "lean_resolved": -1
+      }
+    }
+  },
+  "accuracy": {
+    "all": {
+      "projects": 8,
+      "instances": 1115,
+      "model": 0.775241599723861,
+      "baseline": 0.7762541612798017,
+      "delta": -0.0010125615559408024,
+      "delta_ci95": [
+        -0.08775073692788807,
+        0.11790621264273193
+      ]
+    },
+    "mention_free": {
+      "projects": 8,
+      "instances": 700,
+      "model": 0.7228101205875997,
+      "baseline": 0.7175540346916791,
+      "delta": 0.005256085895920602
+    }
+  },
+  "verdict": "KILL",
+  "elapsed_seconds": 124.774583989,
+  "peak_rss_kib_linux": 436148
+}

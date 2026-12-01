@@ -232,12 +232,13 @@ def build_rows(data, deadline):
 
 # ---------- model and metric ----------
 
-def fit(X, y):
-    """L2 logistic regression (intercept unpenalized), Newton's method."""
-    X1 = np.hstack([np.ones((len(X), 1)), X])
+def fit(X, y, *, intercept=True):
+    """L2 logistic regression (optional unpenalized intercept), Newton's method."""
+    X1 = np.hstack([np.ones((len(X), 1)), X]) if intercept else X
     w = np.zeros(X1.shape[1])
     penalty = np.full(X1.shape[1], LAMBDA)
-    penalty[0] = 0.0
+    if intercept:
+        penalty[0] = 0.0
     for _ in range(100):
         p = 1 / (1 + np.exp(-X1 @ w))
         grad = X1.T @ (p - y) + penalty * w
