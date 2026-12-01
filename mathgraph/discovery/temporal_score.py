@@ -350,7 +350,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "mathgraph-data")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--embed-cache", action="store_true",
+                        help="instead of scoring, write a bge-small cache (npz at --out) of every labeled "
+                             "statement at every replayed origin of all cohort histories")
     args = parser.parse_args()
+    if args.embed_cache:
+        texts = set()
+        for name, path, tip in histories(args.data.resolve()):
+            if not any(True for _ in Repo(str(path)).blobs(tip, ".tex", ("blueprint/src",))):
+                continue
+            for _, _, _, blocks, _, _ in replay(path, tip, time.monotonic() + BUDGET):
+                texts |= {f"{b.title} {b.text}" for b in blocks.values()}
+            print(name, len(texts), flush=True)
+        encoder = Encoder(str(args.out))
+        encoder(sorted(texts))
+        encoder.save()
+        return
     if hashlib.sha256(PREREG.read_bytes()).hexdigest() != PROTOCOL:
         parser.error("registered protocol digest mismatch")
     deadline = time.monotonic() + BUDGET

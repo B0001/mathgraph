@@ -119,7 +119,8 @@ def sufficient(projects, key):
 
 def histories(data):
     for name, tip in TIPS.items():
-        yield name, data / "r2/clones" / name, tip
+        clone = data / "r2/clones" / name
+        yield name, clone if clone.exists() else data / "r2/bare" / f"{name}.git", tip  # bare: cloud staging drops .git
     census = json.loads((data / "r3/fresh-census.json").read_text())
     for row in census["walk"]:
         yield row["project"], data / "r3/fresh-clones" / row["project"].replace("/", "__"), row["head"]
