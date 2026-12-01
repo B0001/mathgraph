@@ -40,3 +40,10 @@ def test_juw12_name_mapping_and_fallback():
     (names, text, mods), causes = parent_signature((["PFR.entropy_le", "gone"], "", set()), decls_p, dump, by_last)
     assert causes == [None, "absent"]
     assert text == "theorem PFR.entropy_le : LE.le a b theorem gone : scanned" and mods == {"PFR.Entropy", "M"}
+
+
+def test_juw12_named_dumper_shim():
+    from mathgraph.discovery.temporal_elab import named_dumper
+    src = named_dumper(["PFR.Main"])
+    assert "def juw12Dump : CommandElabM Unit := liftTermElabM do\n" in src and src.endswith("run_cmd juw12Dump\n")
+    assert "run_cmd liftTermElabM" not in src and "pp.notation false" in src and "import PFR.Main\n" in src

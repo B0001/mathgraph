@@ -308,6 +308,15 @@ def built_modules(work, roots):
     return sorted(mods)
 
 
+def named_dumper(imports):
+    """juw.12 shim: Lean <= v4.3 cannot compile `for` loops in an anonymous `run_cmd`, so the unchanged body
+    becomes a named def that `run_cmd` invokes. Print options and output are untouched."""
+    src = dumper(imports)
+    head = "run_cmd liftTermElabM do\n"
+    assert src.count(head) == 1, "dumper drifted from prereg"
+    return src.replace(head, "def juw12Dump : CommandElabM Unit := liftTermElabM do\n") + "\nrun_cmd juw12Dump\n"
+
+
 def build_parent(project, parent, tc, data, env, log_dir, out_dir):
     clone, _, roots = PROJECTS[project]
     # Case-sensitive scratch (Mathlib has case-only file renames; APFS bind mounts lose them).
@@ -335,7 +344,7 @@ def build_parent(project, parent, tc, data, env, log_dir, out_dir):
             if not mods:
                 raise ValueError("no project modules built")
             peak = du(work)
-            (work / "DumpDecls_juw12.lean").write_text(dumper(mods))
+            (work / "DumpDecls_juw12.lean").write_text(named_dumper(mods))
             subprocess.run(["lake", "env", "lean", "DumpDecls_juw12.lean"], cwd=work, stdout=log,
                            stderr=subprocess.STDOUT, env=env, check=True, timeout=max(1, deadline - time.monotonic()))
             peak = max(peak, du(work))
