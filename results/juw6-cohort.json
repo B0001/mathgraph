@@ -1,0 +1,166 @@
+{
+  "protocol_sha256": "7310b07b288ddee037900f2d8de2fe0a24e463a564944ce069e8f0865b723c03",
+  "projects": {
+    "pfr": {
+      "tip": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+      "replayed_commits": 374,
+      "events": 302,
+      "lean_tagged": 102,
+      "lean_resolved": 78,
+      "event_commits": 64,
+      "max_events_one_commit": 125,
+      "median_candidates": 13928.0
+    },
+    "carleson": {
+      "tip": "f7487cc9da4d1e73f009dc0280cd5b958f3e2c78",
+      "replayed_commits": 271,
+      "events": 241,
+      "lean_tagged": 8,
+      "lean_resolved": 7,
+      "event_commits": 21,
+      "max_events_one_commit": 154,
+      "median_candidates": 13029
+    },
+    "FLT": {
+      "tip": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+      "replayed_commits": 240,
+      "events": 124,
+      "lean_tagged": 64,
+      "lean_resolved": 52,
+      "event_commits": 27,
+      "max_events_one_commit": 34,
+      "median_candidates": 6530.5
+    },
+    "con-nf": {
+      "tip": "edbce7eb98351870f553cfab6ccb7cab327e4259",
+      "replayed_commits": 192,
+      "events": 127,
+      "lean_tagged": 3,
+      "lean_resolved": 3,
+      "event_commits": 26,
+      "max_events_one_commit": 48,
+      "median_candidates": 2899
+    },
+    "LeanAPAP": {
+      "tip": "fb5cb9c4f594cbeeb160c715618d13640984c521",
+      "replayed_commits": 77,
+      "events": 9,
+      "lean_tagged": 1,
+      "lean_resolved": 1,
+      "event_commits": 6,
+      "max_events_one_commit": 2,
+      "median_candidates": 324
+    },
+    "equational_theories": {
+      "tip": "dbc9a2bf0c939e7c646841e679f0f7fb6cfe4e15",
+      "replayed_commits": 319,
+      "events": 75,
+      "lean_tagged": 6,
+      "lean_resolved": 5,
+      "event_commits": 11,
+      "max_events_one_commit": 40,
+      "median_candidates": 406
+    },
+    "AlexKontorovich/PrimeNumberTheoremAnd": {
+      "tip": "471f10c8164d59ed782680c5cd5d884e632e43c9",
+      "replayed_commits": 38,
+      "events": 0,
+      "lean_tagged": 0,
+      "lean_resolved": 0,
+      "event_commits": 0,
+      "max_events_one_commit": 0,
+      "median_candidates": null
+    },
+    "leanprover-community/sphere-eversion": {
+      "tip": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+      "replayed_commits": 160,
+      "events": 31,
+      "lean_tagged": 19,
+      "lean_resolved": 16,
+      "event_commits": 21,
+      "max_events_one_commit": 6,
+      "median_candidates": 1928
+    },
+    "RemyDegenne/brownian-motion": {
+      "tip": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+      "replayed_commits": 223,
+      "events": 154,
+      "lean_tagged": 47,
+      "lean_resolved": 38,
+      "event_commits": 50,
+      "max_events_one_commit": 30,
+      "median_candidates": 79723.0
+    },
+    "b-mehta/unit-fractions": {
+      "tip": "10ef71a300cf29e5f19beb2bbc723a035a0678de",
+      "replayed_commits": 45,
+      "events": 10,
+      "lean_tagged": 2,
+      "lean_resolved": 2,
+      "event_commits": 6,
+      "max_events_one_commit": 3,
+      "median_candidates": 1105.0
+    },
+    "emilyriehl/infinity-cosmos": {
+      "tip": "89d7dc3ed861824535e540da489a46469dcc8e56",
+      "replayed_commits": 69,
+      "events": 61,
+      "lean_tagged": 1,
+      "lean_resolved": 1,
+      "event_commits": 13,
+      "max_events_one_commit": 34,
+      "median_candidates": 1453
+    },
+    "fpvandoorn/BonnAnalysis": {
+      "tip": "af8a23e0fae8fb206a7f3e48dc6728397106e246",
+      "replayed_commits": 25,
+      "events": 8,
+      "lean_tagged": 0,
+      "lean_resolved": 0,
+      "event_commits": 3,
+      "max_events_one_commit": 4,
+      "median_candidates": 286.5
+    },
+    "james18lpc/GibbsMeasure": {
+      "tip": "8543dfaa222304a9e7f33601a587ccb46da225bc",
+      "replayed_commits": 75,
+      "events": 14,
+      "lean_tagged": 10,
+      "lean_resolved": 7,
+      "event_commits": 9,
+      "max_events_one_commit": 5,
+      "median_candidates": 269.0
+    }
+  },
+  "errors": {
+    "leanprover-community/flt-regular": "skipped: no .tex under blueprint/src at pin",
+    "b-mehta/exponential-ramsey": "skipped: no .tex under blueprint/src at pin"
+  },
+  "cohort": {
+    "events": {
+      "verdict": "SUFFICIENT",
+      "stopped_prefix": [
+        "pfr",
+        "carleson",
+        "FLT",
+        "con-nf",
+        "LeanAPAP",
+        "equational_theories"
+      ]
+    },
+    "lean_resolved": {
+      "verdict": "SUFFICIENT",
+      "stopped_prefix": [
+        "pfr",
+        "carleson",
+        "FLT",
+        "con-nf",
+        "LeanAPAP",
+        "equational_theories",
+        "AlexKontorovich/PrimeNumberTheoremAnd",
+        "leanprover-community/sphere-eversion",
+        "RemyDegenne/brownian-motion"
+      ]
+    }
+  }
+}
