@@ -1,0 +1,86 @@
+{
+  "errors": [],
+  "families": {
+    "layered": {
+      "ap_denominator": 36,
+      "attempted_domain": 128,
+      "completed": 128,
+      "degenerate_by_method": {
+        "baseline": 95,
+        "sampling": 92
+      },
+      "label_counts": {
+        "all_negative": 53,
+        "all_positive": 30,
+        "empty": 9,
+        "mixed": 36
+      },
+      "mean_ap": {
+        "baseline": 0.40052368927368925,
+        "sampling": 1.0
+      },
+      "mean_lift": 0.5994763107263107,
+      "skipped_seeds": []
+    },
+    "series_parallel": {
+      "ap_denominator": 47,
+      "attempted_domain": 128,
+      "completed": 128,
+      "degenerate_by_method": {
+        "baseline": 86,
+        "sampling": 81
+      },
+      "label_counts": {
+        "all_negative": 52,
+        "all_positive": 28,
+        "empty": 1,
+        "mixed": 47
+      },
+      "mean_ap": {
+        "baseline": 0.3785554516135362,
+        "sampling": 1.0
+      },
+      "mean_lift": 0.6214445483864638,
+      "skipped_seeds": []
+    }
+  },
+  "oracle": {
+    "forward_edge_subsets": 64,
+    "relabelings": 64,
+    "status": "PASS"
+  },
+  "settings": {
+    "address_space_bytes": 4294967296,
+    "ap_lift_threshold": 0.05,
+    "degenerate_limit_per_method": 64,
+    "draws": 64,
+    "families": [
+      "layered",
+      "series_parallel"
+    ],
+    "generator_version": 1,
+    "layered_probabilities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "sampling_seed_offset": 1000,
+    "seeds": [
+      0,
+      127
+    ],
+    "series_probability": 0.5,
+    "vertices": [
+      4,
+      10
+    ],
+    "wall_seconds": 1500
+  },
+  "source_revision": "7ca55b5f40927739f7a57a238f1f5a91c20af4b1",
+  "verdict": "INCONCLUSIVE",
+  "versions": {
+    "python": "3.14.10",
+    "third_party_packages": {}
+  },
+  "witness": null
+}

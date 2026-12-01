@@ -1,0 +1,691 @@
+{
+  "bead": "mathgraph-wkg.21",
+  "checkout": "7ca55b5f40927739f7a57a238f1f5a91c20af4b1",
+  "command": "OPENBLAS_NUM_THREADS=1 uv run --locked python experiments/cloud50/wkg-21/run.py",
+  "settings": {
+    "chains": 64,
+    "seed": "project:model:index, index 0..63",
+    "proposals_per_edge": 50,
+    "checkpoint_proposals_per_edge": 25,
+    "minimum_swaps_per_edge": 2,
+    "maximum_edge_retention": 0.6,
+    "maximum_median_retention_drift": 0.05,
+    "minimum_distinct": 32,
+    "triangle_tolerance": "max(2, T // 20)",
+    "wedge_tolerance": 0,
+    "percentile": "nearest rank 95%",
+    "projects_required": 4,
+    "seconds": 1500,
+    "address_space_bytes": 4294967296
+  },
+  "projects": {
+    "pfr": {
+      "nodes": 217,
+      "edges": 497,
+      "commit": "68730da4cb35f07c6928e3b5b32e177b7ab97c36",
+      "tex_sha256": "694a7705f0d609de75b88df8b21f7ff1a1aa9a0f391ada91003f23c6db1de25a",
+      "wedges": {
+        "in_stars": 706,
+        "out_stars": 971,
+        "paths": 1003
+      },
+      "observed": 106,
+      "triangles": 58,
+      "triangle_band": [
+        56,
+        60
+      ],
+      "matched": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": -0.001006036217303823,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 904438,
+          "cycle": 288649,
+          "invalid": 104517,
+          "triangle": 292796
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 21.0,
+            "endpoint": 20.0
+          },
+          "triangles": {
+            "midpoint": 56.0,
+            "endpoint": 56.0
+          },
+          "diamonds": {
+            "midpoint": 28.0,
+            "endpoint": 28.0
+          }
+        },
+        "score_histogram": {
+          "13": 2,
+          "17": 1,
+          "19": 2,
+          "20": 1,
+          "21": 3,
+          "22": 5,
+          "23": 1,
+          "24": 3,
+          "25": 3,
+          "26": 6,
+          "27": 3,
+          "28": 4,
+          "29": 5,
+          "30": 6,
+          "31": 2,
+          "32": 3,
+          "33": 2,
+          "34": 2,
+          "35": 2,
+          "36": 1,
+          "37": 3,
+          "38": 3,
+          "39": 1
+        },
+        "p95": 38,
+        "p95_seed": 29
+      },
+      "control": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": -0.0030181086519114686,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 1193693,
+          "invalid": 102548,
+          "cycle": 294159
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 21.0,
+            "endpoint": 19.5
+          },
+          "triangles": {
+            "midpoint": 23.5,
+            "endpoint": 25.0
+          },
+          "diamonds": {
+            "midpoint": 26.5,
+            "endpoint": 24.5
+          }
+        },
+        "score_histogram": {
+          "14": 1,
+          "16": 2,
+          "18": 1,
+          "19": 3,
+          "20": 3,
+          "21": 4,
+          "22": 10,
+          "23": 5,
+          "24": 3,
+          "25": 4,
+          "26": 4,
+          "27": 4,
+          "28": 3,
+          "29": 3,
+          "30": 1,
+          "31": 5,
+          "32": 3,
+          "33": 2,
+          "34": 3
+        },
+        "p95": 33,
+        "p95_seed": 57
+      },
+      "valid": true,
+      "supports": true
+    },
+    "carleson": {
+      "nodes": 178,
+      "edges": 220,
+      "commit": "020d6e5c71d731952eb0379d222eea4049103ca0",
+      "tex_sha256": "a163329e5196fbbb1addd21b2aa4edc1bef5cc07f937de049f6a0adb8974de3b",
+      "wedges": {
+        "in_stars": 237,
+        "out_stars": 95,
+        "paths": 254
+      },
+      "observed": 10,
+      "triangles": 8,
+      "triangle_band": [
+        6,
+        10
+      ],
+      "matched": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": -0.004545454545454545,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "cycle": 93024,
+          "accepted": 527279,
+          "triangle": 54510,
+          "invalid": 29187
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 5.5,
+            "endpoint": 5.0
+          },
+          "triangles": {
+            "midpoint": 6.0,
+            "endpoint": 6.0
+          },
+          "diamonds": {
+            "midpoint": 1.0,
+            "endpoint": 1.0
+          }
+        },
+        "score_histogram": {
+          "0": 10,
+          "1": 24,
+          "2": 11,
+          "3": 15,
+          "4": 2,
+          "5": 2
+        },
+        "p95": 4,
+        "p95_seed": 5
+      },
+      "control": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": 0.0,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 584756,
+          "cycle": 91242,
+          "invalid": 28002
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 6.0,
+            "endpoint": 6.0
+          },
+          "triangles": {
+            "midpoint": 2.0,
+            "endpoint": 2.0
+          },
+          "diamonds": {
+            "midpoint": 1.0,
+            "endpoint": 1.0
+          }
+        },
+        "score_histogram": {
+          "0": 17,
+          "1": 29,
+          "2": 13,
+          "3": 3,
+          "4": 2
+        },
+        "p95": 3,
+        "p95_seed": 54
+      },
+      "valid": true,
+      "supports": true
+    },
+    "FLT": {
+      "nodes": 256,
+      "edges": 320,
+      "commit": "4025558e4756e7ab9e1552f957706a7caf86cb42",
+      "tex_sha256": "7bcac52b86ba13c636c171d3b01357353f73a53c21ec0a0fc71d6d0308cd5d25",
+      "wedges": {
+        "in_stars": 234,
+        "out_stars": 276,
+        "paths": 323
+      },
+      "observed": 27,
+      "triangles": 40,
+      "triangle_band": [
+        38,
+        42
+      ],
+      "matched": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": -0.00625,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 616604,
+          "cycle": 30182,
+          "triangle": 343232,
+          "invalid": 33982
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 16.0,
+            "endpoint": 14.5
+          },
+          "triangles": {
+            "midpoint": 38.0,
+            "endpoint": 38.0
+          },
+          "diamonds": {
+            "midpoint": 6.0,
+            "endpoint": 8.0
+          }
+        },
+        "score_histogram": {
+          "1": 1,
+          "2": 1,
+          "3": 3,
+          "4": 6,
+          "5": 11,
+          "6": 6,
+          "7": 3,
+          "8": 6,
+          "9": 4,
+          "10": 3,
+          "11": 4,
+          "12": 3,
+          "13": 5,
+          "14": 2,
+          "16": 1,
+          "17": 2,
+          "18": 1,
+          "19": 1,
+          "21": 1
+        },
+        "p95": 17,
+        "p95_seed": 44
+      },
+      "control": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": 0.003125,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 952028,
+          "invalid": 32279,
+          "cycle": 39693
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 6.0,
+            "endpoint": 6.0
+          },
+          "triangles": {
+            "midpoint": 3.0,
+            "endpoint": 2.0
+          },
+          "diamonds": {
+            "midpoint": 1.0,
+            "endpoint": 1.0
+          }
+        },
+        "score_histogram": {
+          "0": 17,
+          "1": 22,
+          "2": 16,
+          "3": 4,
+          "4": 4,
+          "5": 1
+        },
+        "p95": 4,
+        "p95_seed": 14
+      },
+      "valid": true,
+      "supports": true
+    },
+    "con-nf": {
+      "nodes": 145,
+      "edges": 293,
+      "commit": "55b939a3acf947793e252ff330800bfe968cc172",
+      "tex_sha256": "3c476150685d8b04591e1aaac4596609509e23fd409eaa19a99a5a8c4eb3ab2d",
+      "wedges": {
+        "in_stars": 284,
+        "out_stars": 362,
+        "paths": 582
+      },
+      "observed": 74,
+      "triangles": 61,
+      "triangle_band": [
+        58,
+        64
+      ],
+      "matched": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": -0.013651877133105802,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "cycle": 318351,
+          "accepted": 286478,
+          "triangle": 275674,
+          "invalid": 57097
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 16.0,
+            "endpoint": 12.0
+          },
+          "triangles": {
+            "midpoint": 58.0,
+            "endpoint": 58.0
+          },
+          "diamonds": {
+            "midpoint": 12.0,
+            "endpoint": 11.5
+          }
+        },
+        "score_histogram": {
+          "4": 1,
+          "5": 3,
+          "6": 4,
+          "7": 3,
+          "8": 3,
+          "9": 4,
+          "10": 4,
+          "11": 10,
+          "12": 6,
+          "13": 4,
+          "14": 4,
+          "15": 2,
+          "16": 5,
+          "17": 6,
+          "18": 4,
+          "20": 1
+        },
+        "p95": 18,
+        "p95_seed": 17
+      },
+      "control": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": 0.0,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 567131,
+          "cycle": 315062,
+          "invalid": 55407
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 10.0,
+            "endpoint": 9.0
+          },
+          "triangles": {
+            "midpoint": 10.5,
+            "endpoint": 11.0
+          },
+          "diamonds": {
+            "midpoint": 12.0,
+            "endpoint": 11.0
+          }
+        },
+        "score_histogram": {
+          "3": 1,
+          "5": 2,
+          "6": 3,
+          "7": 5,
+          "8": 3,
+          "9": 8,
+          "10": 3,
+          "11": 8,
+          "12": 8,
+          "13": 8,
+          "14": 7,
+          "15": 3,
+          "17": 3,
+          "19": 2
+        },
+        "p95": 17,
+        "p95_seed": 50
+      },
+      "valid": true,
+      "supports": true
+    },
+    "LeanAPAP": {
+      "nodes": 49,
+      "edges": 74,
+      "commit": "afafc42a5326d770d0f853f060b2f63947c13f0f",
+      "tex_sha256": "6a30b7c8e65cc60fece41640bf169ded18a65ea054c5b7bbc243fb136ac1a900",
+      "wedges": {
+        "in_stars": 63,
+        "out_stars": 79,
+        "paths": 93
+      },
+      "observed": 11,
+      "triangles": 14,
+      "triangle_band": [
+        12,
+        16
+      ],
+      "matched": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": 0.0,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 95699,
+          "triangle": 59549,
+          "invalid": 42694,
+          "cycle": 38858
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 8.0,
+            "endpoint": 8.0
+          },
+          "triangles": {
+            "midpoint": 12.0,
+            "endpoint": 12.0
+          },
+          "diamonds": {
+            "midpoint": 3.0,
+            "endpoint": 3.0
+          }
+        },
+        "score_histogram": {
+          "0": 3,
+          "1": 12,
+          "2": 12,
+          "3": 18,
+          "4": 10,
+          "5": 1,
+          "6": 7,
+          "9": 1
+        },
+        "p95": 6,
+        "p95_seed": 43
+      },
+      "control": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": 0.0,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 155371,
+          "cycle": 39481,
+          "invalid": 41948
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 8.0,
+            "endpoint": 8.0
+          },
+          "triangles": {
+            "midpoint": 5.0,
+            "endpoint": 4.5
+          },
+          "diamonds": {
+            "midpoint": 2.0,
+            "endpoint": 3.0
+          }
+        },
+        "score_histogram": {
+          "0": 3,
+          "1": 11,
+          "2": 10,
+          "3": 17,
+          "4": 15,
+          "5": 4,
+          "6": 2,
+          "7": 2
+        },
+        "p95": 6,
+        "p95_seed": 15
+      },
+      "valid": true,
+      "supports": true
+    },
+    "equational_theories": {
+      "nodes": 150,
+      "edges": 195,
+      "commit": "7e276a2d05e84e3eef02432abfd0718e78f7abfa",
+      "tex_sha256": "8fb9cc34576415e94819e474130af3c62103d21d24e51138b532f28160a328a5",
+      "wedges": {
+        "in_stars": 108,
+        "out_stars": 1711,
+        "paths": 135
+      },
+      "observed": 57,
+      "triangles": 8,
+      "triangle_band": [
+        6,
+        10
+      ],
+      "matched": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": 0.005128205128205128,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "invalid": 138141,
+          "accepted": 435201,
+          "cycle": 6872,
+          "triangle": 43786
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 25.0,
+            "endpoint": 26.0
+          },
+          "triangles": {
+            "midpoint": 9.0,
+            "endpoint": 9.0
+          },
+          "diamonds": {
+            "midpoint": 5.0,
+            "endpoint": 5.0
+          }
+        },
+        "score_histogram": {
+          "0": 1,
+          "1": 4,
+          "2": 4,
+          "3": 9,
+          "4": 13,
+          "5": 2,
+          "6": 7,
+          "7": 3,
+          "8": 8,
+          "9": 1,
+          "10": 4,
+          "11": 1,
+          "13": 1,
+          "16": 1,
+          "20": 2,
+          "21": 3
+        },
+        "p95": 20,
+        "p95_seed": 31
+      },
+      "control": {
+        "chains": 64,
+        "qualified": 64,
+        "distinct": 64,
+        "median_retention_drift": 0.0,
+        "errors": [],
+        "valid": true,
+        "moves": {
+          "accepted": 475300,
+          "cycle": 6204,
+          "invalid": 142496
+        },
+        "all_chain_medians": {
+          "retained_edges": {
+            "midpoint": 25.5,
+            "endpoint": 25.0
+          },
+          "triangles": {
+            "midpoint": 14.0,
+            "endpoint": 15.0
+          },
+          "diamonds": {
+            "midpoint": 8.0,
+            "endpoint": 8.0
+          }
+        },
+        "score_histogram": {
+          "0": 1,
+          "2": 3,
+          "3": 6,
+          "4": 2,
+          "5": 6,
+          "6": 6,
+          "7": 5,
+          "8": 9,
+          "9": 4,
+          "10": 5,
+          "11": 5,
+          "12": 2,
+          "13": 5,
+          "14": 2,
+          "15": 1,
+          "16": 1,
+          "18": 1
+        },
+        "p95": 14,
+        "p95_seed": 42
+      },
+      "valid": true,
+      "supports": true
+    }
+  },
+  "input": "cloud50-wkg/blueprints.json",
+  "expected_input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "protocol_sha256": "2ad2e52395aa0c36ac33a6192500c5265facf1b84ce008b0ea1d6a19a8dcce42",
+  "versions": {
+    "python": "3.12.16",
+    "mathgraph": "0.1.0",
+    "networkx": "3.7",
+    "numpy": "2.5.1"
+  },
+  "input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "verdict": "PASS",
+  "error": null,
+  "elapsed_seconds": 116.053057628,
+  "max_rss_platform_units": 57636,
+  "valid_projects": 6,
+  "supporting_projects": 6,
+  "expected_projects": 6,
+  "skipped_projects": [],
+  "invalid_projects": []
+}

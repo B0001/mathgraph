@@ -1,0 +1,265 @@
+{
+  "bead": "mathgraph-wkg.12",
+  "checkout_sha": "7ca55b5f40927739f7a57a238f1f5a91c20af4b1",
+  "reproduce": "python3 experiments/cloud50/wkg-12/run.py > experiments/cloud50/wkg-12/results.json",
+  "generator": "two-pendant-paths-v1",
+  "preregistration_sha256": "3a58765165da7ab53e31cb8f59f1958e75165c615506d3d618a37ec1631e991b",
+  "versions": {
+    "python": "3.14.10",
+    "third_party": {}
+  },
+  "settings": {
+    "cycle_lengths": [
+      4,
+      5,
+      6
+    ],
+    "path_lengths": [
+      1,
+      2,
+      3
+    ],
+    "leaves": 2,
+    "max_seconds": 1500,
+    "max_address_space_bytes": 4294967296,
+    "threshold": 0.15,
+    "seed": "zero-based generation index within family"
+  },
+  "expected_instances": {
+    "4": 18,
+    "5": 18,
+    "6": 27
+  },
+  "processed_instances": {
+    "4": 18,
+    "5": 18,
+    "6": 27
+  },
+  "spectrum_checks": 126,
+  "relabel_checks": 63,
+  "relabel_failures": [],
+  "error": null,
+  "verdict": "PASS",
+  "skipped_instances": 0,
+  "strata": [
+    {
+      "cycle": 4,
+      "total_path_length": 2,
+      "classes": 2,
+      "pairs": 1,
+      "size": 0,
+      "distance": 1,
+      "candidate": 1
+    },
+    {
+      "cycle": 4,
+      "total_path_length": 3,
+      "classes": 2,
+      "pairs": 1,
+      "size": 0,
+      "distance": 1,
+      "candidate": 1
+    },
+    {
+      "cycle": 4,
+      "total_path_length": 4,
+      "classes": 4,
+      "pairs": 6,
+      "size": 4,
+      "distance": 4,
+      "candidate": 6
+    },
+    {
+      "cycle": 4,
+      "total_path_length": 5,
+      "classes": 2,
+      "pairs": 1,
+      "size": 0,
+      "distance": 1,
+      "candidate": 1
+    },
+    {
+      "cycle": 4,
+      "total_path_length": 6,
+      "classes": 2,
+      "pairs": 1,
+      "size": 0,
+      "distance": 1,
+      "candidate": 1
+    },
+    {
+      "cycle": 5,
+      "total_path_length": 2,
+      "classes": 2,
+      "pairs": 1,
+      "size": 0,
+      "distance": 1,
+      "candidate": 1
+    },
+    {
+      "cycle": 5,
+      "total_path_length": 3,
+      "classes": 2,
+      "pairs": 1,
+      "size": 0,
+      "distance": 1,
+      "candidate": 1
+    },
+    {
+      "cycle": 5,
+      "total_path_length": 4,
+      "classes": 4,
+      "pairs": 6,
+      "size": 4,
+      "distance": 4,
+      "candidate": 6
+    },
+    {
+      "cycle": 5,
+      "total_path_length": 5,
+      "classes": 2,
+      "pairs": 1,
+      "size": 0,
+      "distance": 1,
+      "candidate": 1
+    },
+    {
+      "cycle": 5,
+      "total_path_length": 6,
+      "classes": 2,
+      "pairs": 1,
+      "size": 0,
+      "distance": 1,
+      "candidate": 1
+    },
+    {
+      "cycle": 6,
+      "total_path_length": 2,
+      "classes": 3,
+      "pairs": 3,
+      "size": 0,
+      "distance": 3,
+      "candidate": 3
+    },
+    {
+      "cycle": 6,
+      "total_path_length": 3,
+      "classes": 3,
+      "pairs": 3,
+      "size": 0,
+      "distance": 3,
+      "candidate": 3
+    },
+    {
+      "cycle": 6,
+      "total_path_length": 4,
+      "classes": 6,
+      "pairs": 15,
+      "size": 9,
+      "distance": 12,
+      "candidate": 15
+    },
+    {
+      "cycle": 6,
+      "total_path_length": 5,
+      "classes": 3,
+      "pairs": 3,
+      "size": 0,
+      "distance": 3,
+      "candidate": 3
+    },
+    {
+      "cycle": 6,
+      "total_path_length": 6,
+      "classes": 3,
+      "pairs": 3,
+      "size": 0,
+      "distance": 3,
+      "candidate": 3
+    }
+  ],
+  "pooled": {
+    "pairs": 47,
+    "size": 17,
+    "distance": 40,
+    "candidate": 47
+  },
+  "separation_rates": {
+    "size": 0.3617021276595745,
+    "distance": 0.851063829787234,
+    "candidate": 1.0
+  },
+  "lift": 0.6382978723404256,
+  "candidate_collisions": [],
+  "smallest_separated_baseline_collision": {
+    "vertices": 6,
+    "labels": [
+      [
+        4,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        2,
+        1,
+        1
+      ]
+    ],
+    "edges": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    ]
+  }
+}

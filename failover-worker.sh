@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Host-side claim and review helpers are shared by the cloud runner. Worker
+# prompts receive a snapshot of the bead; the harness owns its state changes.
+worker_root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+city=(gc --city "$worker_root")
+
+claim_assignment() {
+  local reply assignment
+  reply=$("${city[@]}" hook --claim --drain-ack --json)
+  assignment=$(python3 -c '
+import json, sys
+reply = json.load(sys.stdin)
+if reply["action"] == "work":
+    print(reply["bead_id"], reply["assignee"], sep="\t")
+' <<< "$reply")
+  IFS=$'\t' read -r bead assignee <<< "$assignment"
+  [[ -z "$bead" ]] && return 0
+  [[ -n "$assignee" && "$bead" =~ ^mathgraph-[a-z0-9]+([.][a-z0-9]+)*$ ]] || {
+    echo "Invalid claim for bead: $bead" >&2; return 1;
+  }
+}
+
+heartbeat() {
+  "${city[@]}" bd heartbeat "$bead" >/dev/null
+}
+
+hold_for_review() {
+  local rc=$1 location=$2
+  echo "$bead worker exit=$rc review=$location"
+  "${city[@]}" bd update "$bead" --if-assignee "$assignee" --if-status in_progress \
+    --status open --assignee "" --unset-metadata gc.routed_to --unset-metadata mathgraph.swarm \
+    --add-label hold:mayor \
+    --append-notes "Worker exit $rc. Review evidence and integrate verified changes before closing. Run: $location"
+}
+
+write_prompt() {
+  cat "$worker_root/sandbox-prompt.md"
+  printf '\n# Current project instructions\n\n'
+  cat "$worker_root/AGENTS.md"
+  printf '\n# Assigned bead\n\n%s\n' "$issue"
+}
+
+run_harness() {
+  local prompt=$1 log=$2 state=${CLAUDE_FAILOVER_DIR:-$worker_root/.gc/failover}
+  local model=${CODEX_MODEL:-gpt-6.2-sol} cooldown=${CLAUDE_5H_COOLDOWN_SECONDS:-3600}
+  local until=0 now rc reason="" pending
+  local quota="^(Claude( Code)? (usage|session) limit reached|You('ve| have) hit your (session|usage|5-hour) limit|You've hit your limit|You've reached your (session|usage) limit|5[- ]hour (usage )?(cap|limit) (reached|exceeded)|Session limit reached|Usage limit reached|Out of extra usage)([[:space:].:!·—]|$)"
+  [[ "$cooldown" =~ ^[1-9][0-9]{0,8}$ ]] || { echo "Invalid Claude cooldown" >&2; return 2; }
+  mkdir -p "$state"
+  now=$(date +%s)
+  if [[ -f "$state/claude_5h_exhausted.until" ]]; then
+    read -r until < "$state/claude_5h_exhausted.until" || until=0
+  fi
+  if [[ "$until" =~ ^[0-9]{1,11}$ ]] && (( 10#$until > now )); then
+    reason="Claude's session cooldown is active"
+  else
+    if claude --permission-mode acceptEdits -p -- "$prompt" 2>&1 | tee "$log"; then
+      rc=0
+    else
+      rc=$?
+    fi
+    if tail -n 8 "$log" | grep -Ei "$quota" >/dev/null; then
+      pending=$(mktemp "$state/.claude_5h_exhausted.until.XXXXXX")
+      printf '%s\n' "$(( $(date +%s) + cooldown ))" > "$pending"
+      mv -f "$pending" "$state/claude_5h_exhausted.until"
+      reason="Claude reached its session quota"
+    else
+      return "$rc"
+    fi
+  fi
+  printf '%s\n' "$reason. Continuing in $PWD with $model."
+  {
+    printf '%s. Continue the same task in this worktree. Inspect git status, the existing diff, and any partial evidence before making changes.\n\n' "$reason"
+    printf '%s\n' "$prompt"
+  } | codex -a never exec --sandbox workspace-write -m "$model" -
+}
+
+local_cleanup() {
+  local rc=$?
+  trap - EXIT
+  if [[ -n "${monitor:-}" ]]; then kill "$monitor" 2>/dev/null || true; fi
+  hold_for_review "$rc" "$run" || { [[ "$rc" -ne 0 ]] || rc=1; }
+  exit "$rc"
+}
+
+local_main() {
+  parent=$$
+  case "${1:-}" in
+    -h|--help)
+      cat <<'HELP'
+Usage: ./failover-worker.sh [PROMPT]
+With no prompt, claim one Gas City assignment and run in an isolated worktree.
+With PROMPT, run in the current checkout without changing Beads state.
+CODEX_MODEL defaults to gpt-6.2-sol. Set gpt-6.2-astra for hard mathematics.
+MATHGRAPH_LOCAL_REF defaults to HEAD. CLAUDE_5H_COOLDOWN_SECONDS defaults to 3600.
+HELP
+      return ;;
+  esac
+  if [[ $# -eq 1 ]]; then
+    run=$(mktemp -d "${TMPDIR:-/tmp}/mathgraph-failover.XXXXXX")
+    trap 'rm -rf "$run"' EXIT
+    run_harness "$1" "$run/claude.log"
+    return
+  fi
+  [[ $# -eq 0 ]] || { echo "Expected zero arguments or one prompt" >&2; return 2; }
+
+  claim_assignment
+  [[ -n "$bead" ]] || return 0
+  run="$worker_root/.gc/artifacts/$bead"
+  trap local_cleanup EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM HUP
+  heartbeat
+  issue=$("${city[@]}" bd show "$bead" --json)
+  mkdir -p "$run"
+  run_dir=$(mktemp -d "$run/local-XXXXXX")
+  run=$run_dir
+  (
+    while sleep 30; do
+      heartbeat || { kill -TERM "$parent" 2>/dev/null || true; exit 1; }
+    done
+  ) &
+  monitor=$!
+  git -C "$worker_root" worktree add --detach "$run/worktree" "${MATHGRAPH_LOCAL_REF:-HEAD}"
+  git -C "$run/worktree" rev-parse HEAD > "$run/base"
+  mkdir -p "$run/results"
+  export MATHGRAPH_DATA="${MATHGRAPH_DATA:-$worker_root/mathgraph-data}"
+  export MATHGRAPH_ARTIFACT_DIR="$run/results"
+  prompt=$(write_prompt)
+  cd "$run/worktree"
+  run_harness "$prompt" "$run/claude.log" | tee "$run/worker.log"
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  local_main "$@"
+  exit 0
+fi

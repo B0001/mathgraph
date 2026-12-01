@@ -1,0 +1,8 @@
+description = "Run one mathgraph bead in an isolated laptop worktree with Claude-to-Codex failover"
+start_command = '"{{.ConfigDir}}/failover-worker.sh"'
+prompt_mode = "none"
+min_active_sessions = 0
+max_active_sessions = 2
+
+[env]
+CLAUDE_5H_COOLDOWN_SECONDS = "3600"

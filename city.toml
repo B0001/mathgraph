@@ -1,3 +1,5 @@
+# Interactive sessions use laptop Claude. The Pack v2 workers in agents/
+# implement the local default and opt-in cloud pool for sandbox.sh dispatch.
 [workspace]
 provider = "claude"
 

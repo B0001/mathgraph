@@ -1,9 +1,15 @@
-description = "Runs a bead in a disposable Docker cloud sandbox; patch lands in .gc/artifacts/<bead>/"
-start_command = "{{.ConfigDir}}/sandbox-cloud.sh"
+description = "Run a cloud-ready discovery bead and return its evidence to the host"
+start_command = '"{{.ConfigDir}}/sandbox-cloud.sh"'
 prompt_mode = "none"
-max_active_sessions = 4
 min_active_sessions = 0
+max_active_sessions = 8
 
 [env]
 REPO_URL = "https://github.com/B0001/mathgraph.git"
 BRANCH = "main"
+SBX_CPUS = "2"
+SBX_MEMORY = "4g"
+SBX_TTL_MINUTES = "45"
+SBX_ON_TIMEOUT = "delete"
+# The runner selects a provider-specific egress allowlist.
+SBX_AGENT = "codex"

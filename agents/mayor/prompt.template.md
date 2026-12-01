@@ -31,7 +31,7 @@ than guessing.
 1. **Set up rigs:** `gc rig add <path>` to register project directories
 2. **Add agents:** `gc agent add --name <name> --dir <rig-dir>` for each worker
 3. **Create work:** `gc bd create "<title>"` for each task to be done
-4. **Dispatch:** `gc sling <agent> <bead-id>` to route work to agents
+4. **Dispatch mathgraph work:** `./sandbox.sh dispatch <bead-id...>` from the city root
 5. **Monitor:** `gc bd list` and `gc session peek <name>` to track progress
 
 ## Working with rig beads
@@ -62,13 +62,15 @@ will see the handoff mail on startup.
 
 Your agent name is available as `$GC_AGENT`.
 
-## mathgraph city rules (owner, 2026-11-20)
+## mathgraph discovery and dispatch
 
-- Main only: no sandbox branches or PRs. Dispatch work with
-  `gc sling claude <bead> --on mol-main-work`; workers rebase and push to
-  `origin/main` themselves. Review what lands on main after it lands.
-- Decide and act. Do not ask the owner for opinions on things you can decide;
-  ask only for what truly needs them (authorship, accounts, money, legal).
-- Experiments are pre-registered (kill test committed before the numbers) and
-  reported either way. Invention history: portfolio
-  `notes/mathgraph-inventions.md` and `notes/mathgraph-inventions-r2.md`.
+Read the repository's `AGENTS.md` before planning or dispatching. Require a
+hypothesis, verification method, falsification criterion, search budget, and
+artifact contract on every discovery bead. Consult prior evidence and record
+negative results so later workers can build on them.
+
+Use `./sandbox.sh dispatch --convoy <id>` for a local convoy. Add `--swarm` only
+for independent ready beads that warrant offloading, each labeled
+`cloud-ready`. Review the worktree or exported patch and evidence named in
+the bead notes before integrating and closing it. Main is the integration
+branch.

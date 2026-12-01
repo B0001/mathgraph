@@ -5,7 +5,9 @@ description: Run, build, test, benchmark, or probe mathgraph — the LaTeX-paper
 
 # Running mathgraph
 
-A Python CLI, no GUI and no server. Retrieval is numpy-only; the corpus is
+Follow the discovery workflow in `AGENTS.md`: state the hypothesis and kill test, bound the run, and record positive, negative, or inconclusive evidence with a reproduction command.
+
+The Python CLI exposes the dependency and alignment pipeline. Retrieval is numpy-only; the corpus is
 ~1 GB of pre-built indices under `mathgraph-data/`.
 
 The cost that shapes everything: **loading an index takes 4s (`idx_mathlib`)
@@ -103,23 +105,12 @@ uv run mathgraph bench                                  # 18.5s
 Compare `bench` output against the expected block in QUICKSTART.md
 ("Reproduce the benchmark") and the present-arm table in README.md
 (Benchmarks). Those are the canonical figures, and this skill doesn't copy
-them. If they disagree with your run, follow the provenance rule in CLAUDE.md:
+them. If they disagree with your run, follow the provenance rule in AGENTS.md:
 fix the code or the document.
 
 ## Test
 
-```bash
-uv run python -m unittest discover -s tests          # unit tests; corpus tests skip
-MATHGRAPH_DATA=./mathgraph-data \
-  uv run python -m unittest discover -s tests 2>&1 | grep -qxE 'OK( \(expected failures=[0-9]+\))?'   # corpus run
-```
-
-The unit-only form takes seconds; the corpus run takes about four minutes.
-Without `MATHGRAPH_DATA` the corpus tests skip and the run still prints `OK
-(skipped=N)`. With it set, a missing artifact fails instead of skipping, and
-the `grep` (exit status is the verdict) rejects any remaining skip. **`python -m unittest discover tests` without `uv run` fails on this
-machine** — the ambient miniconda python raises `ImportError: Error importing
-numpy`. QUICKSTART.md gives the bare form; it does not work here.
+Use the verification commands in `AGENTS.md`.
 
 ## Rebuild an index
 
