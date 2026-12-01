@@ -1,0 +1,1699 @@
+{
+  "protocol_sha256": "3fabb37e8bff2aac105cf73a3c35318920012a2da1665ab7db1e0f0faabeb54b",
+  "projects": {
+    "pfr": {
+      "tip": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+      "months": [
+        {
+          "month": "2023-12",
+          "at_risk_events": 5,
+          "eligible_voids": 26,
+          "matched": 26,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-01",
+          "at_risk_events": 5,
+          "eligible_voids": 28,
+          "matched": 28,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-02",
+          "at_risk_events": 0,
+          "eligible_voids": 28,
+          "matched": 28,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-03",
+          "at_risk_events": 7,
+          "eligible_voids": 28,
+          "matched": 28,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-04",
+          "at_risk_events": 7,
+          "eligible_voids": 28,
+          "matched": 28,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-05",
+          "at_risk_events": 7,
+          "eligible_voids": 28,
+          "matched": 28,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-06",
+          "at_risk_events": 10,
+          "eligible_voids": 49,
+          "matched": 49,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-07",
+          "at_risk_events": 2,
+          "eligible_voids": 57,
+          "matched": 57,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-08",
+          "at_risk_events": 2,
+          "eligible_voids": 57,
+          "matched": 57,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-09",
+          "at_risk_events": 3,
+          "eligible_voids": 58,
+          "matched": 58,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-10",
+          "at_risk_events": 3,
+          "eligible_voids": 58,
+          "matched": 58,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-11",
+          "at_risk_events": 3,
+          "eligible_voids": 58,
+          "matched": 58,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-12",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-01",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-02",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-03",
+          "at_risk_events": 2,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-04",
+          "at_risk_events": 2,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-05",
+          "at_risk_events": 2,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-06",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-07",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-08",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-09",
+          "at_risk_events": 4,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-10",
+          "at_risk_events": 4,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-11",
+          "at_risk_events": 4,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-12",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-01",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-02",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-03",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-04",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-05",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-06",
+          "at_risk_events": 0,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-07",
+          "at_risk_events": 3,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-08",
+          "at_risk_events": 3,
+          "eligible_voids": 59,
+          "matched": 59,
+          "void_events": 0,
+          "control_events": 0
+        }
+      ],
+      "distinct_at_risk_events": 39,
+      "matched": 1742,
+      "void_events": 0,
+      "control_events": 0,
+      "eligible_voids": 1742
+    },
+    "carleson": {
+      "tip": "f7487cc9da4d1e73f009dc0280cd5b958f3e2c78",
+      "months": [
+        {
+          "month": "2024-04",
+          "at_risk_events": 0,
+          "eligible_voids": 0,
+          "matched": 0,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-05",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-06",
+          "at_risk_events": 7,
+          "eligible_voids": 8,
+          "matched": 8,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-07",
+          "at_risk_events": 4,
+          "eligible_voids": 8,
+          "matched": 8,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-08",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-09",
+          "at_risk_events": 1,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-10",
+          "at_risk_events": 1,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-11",
+          "at_risk_events": 1,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-12",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-01",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-02",
+          "at_risk_events": 5,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-03",
+          "at_risk_events": 5,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-04",
+          "at_risk_events": 5,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-05",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-06",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-07",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-08",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-09",
+          "at_risk_events": 1,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-10",
+          "at_risk_events": 1,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-11",
+          "at_risk_events": 1,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-12",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-01",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-02",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-03",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-04",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-05",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-06",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-07",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-08",
+          "at_risk_events": 0,
+          "eligible_voids": 10,
+          "matched": 10,
+          "void_events": 0,
+          "control_events": 0
+        }
+      ],
+      "distinct_at_risk_events": 14,
+      "matched": 266,
+      "void_events": 0,
+      "control_events": 0,
+      "eligible_voids": 266
+    },
+    "FLT": {
+      "tip": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+      "months": [
+        {
+          "month": "2023-12",
+          "at_risk_events": 0,
+          "eligible_voids": 0,
+          "matched": 0,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-01",
+          "at_risk_events": 0,
+          "eligible_voids": 1,
+          "matched": 1,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-02",
+          "at_risk_events": 1,
+          "eligible_voids": 1,
+          "matched": 1,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-03",
+          "at_risk_events": 1,
+          "eligible_voids": 1,
+          "matched": 1,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-04",
+          "at_risk_events": 18,
+          "eligible_voids": 1,
+          "matched": 1,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-05",
+          "at_risk_events": 1,
+          "eligible_voids": 6,
+          "matched": 6,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-06",
+          "at_risk_events": 0,
+          "eligible_voids": 7,
+          "matched": 6,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-07",
+          "at_risk_events": 0,
+          "eligible_voids": 7,
+          "matched": 6,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-08",
+          "at_risk_events": 0,
+          "eligible_voids": 7,
+          "matched": 6,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-09",
+          "at_risk_events": 0,
+          "eligible_voids": 7,
+          "matched": 6,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-10",
+          "at_risk_events": 10,
+          "eligible_voids": 7,
+          "matched": 6,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-11",
+          "at_risk_events": 0,
+          "eligible_voids": 13,
+          "matched": 12,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-12",
+          "at_risk_events": 2,
+          "eligible_voids": 13,
+          "matched": 12,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-01",
+          "at_risk_events": 2,
+          "eligible_voids": 13,
+          "matched": 12,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-02",
+          "at_risk_events": 10,
+          "eligible_voids": 13,
+          "matched": 12,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-03",
+          "at_risk_events": 4,
+          "eligible_voids": 15,
+          "matched": 14,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-04",
+          "at_risk_events": 10,
+          "eligible_voids": 15,
+          "matched": 14,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-05",
+          "at_risk_events": 17,
+          "eligible_voids": 15,
+          "matched": 14,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-06",
+          "at_risk_events": 6,
+          "eligible_voids": 21,
+          "matched": 20,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-07",
+          "at_risk_events": 2,
+          "eligible_voids": 22,
+          "matched": 21,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-08",
+          "at_risk_events": 2,
+          "eligible_voids": 22,
+          "matched": 21,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-09",
+          "at_risk_events": 1,
+          "eligible_voids": 22,
+          "matched": 21,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-10",
+          "at_risk_events": 1,
+          "eligible_voids": 22,
+          "matched": 21,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-11",
+          "at_risk_events": 1,
+          "eligible_voids": 22,
+          "matched": 21,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-12",
+          "at_risk_events": 0,
+          "eligible_voids": 22,
+          "matched": 21,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-01",
+          "at_risk_events": 0,
+          "eligible_voids": 17,
+          "matched": 16,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-02",
+          "at_risk_events": 0,
+          "eligible_voids": 17,
+          "matched": 16,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-03",
+          "at_risk_events": 0,
+          "eligible_voids": 17,
+          "matched": 16,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-04",
+          "at_risk_events": 0,
+          "eligible_voids": 17,
+          "matched": 16,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-05",
+          "at_risk_events": 0,
+          "eligible_voids": 17,
+          "matched": 16,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-06",
+          "at_risk_events": 0,
+          "eligible_voids": 17,
+          "matched": 16,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-07",
+          "at_risk_events": 0,
+          "eligible_voids": 17,
+          "matched": 16,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-08",
+          "at_risk_events": 0,
+          "eligible_voids": 17,
+          "matched": 16,
+          "void_events": 0,
+          "control_events": 0
+        }
+      ],
+      "distinct_at_risk_events": 60,
+      "matched": 404,
+      "void_events": 0,
+      "control_events": 0,
+      "eligible_voids": 431
+    },
+    "con-nf": {
+      "tip": "edbce7eb98351870f553cfab6ccb7cab327e4259",
+      "months": [
+        {
+          "month": "2022-06",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2022-07",
+          "at_risk_events": 1,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2022-08",
+          "at_risk_events": 0,
+          "eligible_voids": 18,
+          "matched": 18,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2022-09",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2022-10",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2022-11",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2022-12",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-01",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-02",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-03",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-04",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-05",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-06",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-07",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-08",
+          "at_risk_events": 0,
+          "eligible_voids": 19,
+          "matched": 19,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-09",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2023-10",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2023-11",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2023-12",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-01",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-02",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-03",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-04",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-05",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-06",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-07",
+          "skipped": "empty or cyclic graph"
+        },
+        {
+          "month": "2024-08",
+          "at_risk_events": 3,
+          "eligible_voids": 9,
+          "matched": 8,
+          "void_events": 0,
+          "control_events": 1
+        },
+        {
+          "month": "2024-09",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-10",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-11",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-12",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-01",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-02",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-03",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-04",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-05",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-06",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-07",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-08",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-09",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-10",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-11",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-12",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-01",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-02",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-03",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-04",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-05",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-06",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-07",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 50,
+          "void_events": 0,
+          "control_events": 0
+        }
+      ],
+      "distinct_at_risk_events": 4,
+      "matched": 1413,
+      "void_events": 0,
+      "control_events": 1,
+      "eligible_voids": 1460
+    },
+    "LeanAPAP": {
+      "tip": "fb5cb9c4f594cbeeb160c715618d13640984c521",
+      "months": [
+        {
+          "month": "2023-04",
+          "at_risk_events": 0,
+          "eligible_voids": 0,
+          "matched": 0,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-05",
+          "at_risk_events": 0,
+          "eligible_voids": 0,
+          "matched": 0,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-06",
+          "at_risk_events": 0,
+          "eligible_voids": 0,
+          "matched": 0,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-07",
+          "at_risk_events": 0,
+          "eligible_voids": 0,
+          "matched": 0,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-08",
+          "at_risk_events": 1,
+          "eligible_voids": 2,
+          "matched": 2,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-09",
+          "at_risk_events": 0,
+          "eligible_voids": 3,
+          "matched": 3,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-10",
+          "at_risk_events": 0,
+          "eligible_voids": 3,
+          "matched": 3,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-11",
+          "at_risk_events": 0,
+          "eligible_voids": 3,
+          "matched": 3,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2023-12",
+          "at_risk_events": 0,
+          "eligible_voids": 3,
+          "matched": 3,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-01",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-02",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-03",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-04",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-05",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-06",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-07",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-08",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-09",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-10",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-11",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-12",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-01",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-02",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-03",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-04",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-05",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-06",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-07",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-08",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-09",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-10",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-11",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-12",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-01",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-02",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-03",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-04",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-05",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-06",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-07",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-08",
+          "at_risk_events": 0,
+          "eligible_voids": 9,
+          "matched": 9,
+          "void_events": 0,
+          "control_events": 0
+        }
+      ],
+      "distinct_at_risk_events": 1,
+      "matched": 302,
+      "void_events": 0,
+      "control_events": 0,
+      "eligible_voids": 302
+    },
+    "equational_theories": {
+      "tip": "dbc9a2bf0c939e7c646841e679f0f7fb6cfe4e15",
+      "months": [
+        {
+          "month": "2024-10",
+          "at_risk_events": 6,
+          "eligible_voids": 24,
+          "matched": 20,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-11",
+          "at_risk_events": 0,
+          "eligible_voids": 51,
+          "matched": 51,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2024-12",
+          "at_risk_events": 0,
+          "eligible_voids": 51,
+          "matched": 51,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-01",
+          "at_risk_events": 4,
+          "eligible_voids": 51,
+          "matched": 51,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-02",
+          "at_risk_events": 4,
+          "eligible_voids": 51,
+          "matched": 51,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-03",
+          "at_risk_events": 4,
+          "eligible_voids": 51,
+          "matched": 51,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-04",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-05",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-06",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-07",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-08",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-09",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-10",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-11",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2025-12",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-01",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-02",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-03",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-04",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-05",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-06",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-07",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        },
+        {
+          "month": "2026-08",
+          "at_risk_events": 0,
+          "eligible_voids": 52,
+          "matched": 52,
+          "void_events": 0,
+          "control_events": 0
+        }
+      ],
+      "distinct_at_risk_events": 10,
+      "matched": 1159,
+      "void_events": 0,
+      "control_events": 0,
+      "eligible_voids": 1163
+    }
+  },
+  "errors": {},
+  "verdict": "KILL",
+  "distinct_at_risk_events": 128,
+  "eligible_projects": 6,
+  "matched_pairs_per_arm": 5286,
+  "void_events": 0,
+  "control_events": 1,
+  "void_rate": 0.0,
+  "control_rate": 0.00018917896329928113,
+  "difference": -0.00018917896329928113,
+  "cluster_ci": [
+    -0.0005028494803888703,
+    0.0
+  ]
+}

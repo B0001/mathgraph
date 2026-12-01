@@ -1352,6 +1352,19 @@ points of false accepts for them. The dominance was in-fold only. This is the
 same instinct that declined to move `permissive` for a one-statement gain
 earlier — now with the held-out arm that shows it was right.
 
+## Dependency discovery experiments
+
+The authored-edge ablation and the structural analogy detector missed their
+registered decision rules. Diamond counts showed enrichment against a
+degree-preserving null. In the follow-up first-parent replay, the detected
+voids did not meet the registered lift for predicting later authored edges.
+The current discovery CLI emits void candidates for structural analysis. Use
+`--include-benchmark-detectors` to include the historical bridge and analogy
+heuristics. The benchmark and Python APIs retain those implementations for
+reproduction. [Edge ablation](sandbox-handoffs/mathgraph-juw.2.md) ·
+[Structural null](sandbox-handoffs/mathgraph-juw.4.md) ·
+[Temporal replay](sandbox-handoffs/mathgraph-juw.5.md)
+
 ## The shipped benchmark
 
 `bench_release/` is not checked into this repo — it's produced on demand by

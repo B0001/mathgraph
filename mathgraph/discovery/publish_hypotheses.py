@@ -90,6 +90,7 @@ def publish_hypotheses(
     top_k: Optional[int] = 50,
     verify: bool = True,
     sources: Optional[Collection[str]] = None,
+    include_benchmark_detectors: bool = True,
 ) -> List[Dict[str, Any]]:
     """Generate hypotheses for `graph` (or the `mathgraph graph --json` file at
     `graph_path`), write them to `out_path`, and return the records."""
@@ -101,7 +102,11 @@ def publish_hypotheses(
         cycle = nx.find_cycle(graph)
         raise ValueError(f'dependency graph has a cycle: {cycle}')
 
-    candidates = run_discovery_pipeline(graph=graph, verify=verify, top_k=top_k)
+    candidates = run_discovery_pipeline(
+        graph=graph, verify=verify, top_k=top_k,
+        include_bridges=include_benchmark_detectors,
+        include_analogies=include_benchmark_detectors,
+    )
     records: List[Dict[str, Any]] = [
         {
             'source_node': c.source_node,
@@ -128,6 +133,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument('--out', type=str, default='hypotheses.json', help='Output JSON path')
     parser.add_argument('--top-k', type=int, default=50, help='Max number of hypotheses to output')
     parser.add_argument('--no-verify', dest='verify', action='store_false', help='Skip verification stage')
+    parser.add_argument('--include-benchmark-detectors', action='store_true',
+                        help='include bridge and analogy detectors for historical reproduction')
     args = parser.parse_args(argv)
     try:
         results = publish_hypotheses(
@@ -136,6 +143,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             top_k=args.top_k,
             verify=args.verify,
             sources={'uses'} if args.uses_only else None,
+            include_benchmark_detectors=args.include_benchmark_detectors,
         )
     except (OSError, ValueError) as e:
         print(f'publish_hypotheses: error: {e}', file=sys.stderr)
