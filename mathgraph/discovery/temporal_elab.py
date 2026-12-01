@@ -1,6 +1,7 @@
 """Preregistered elaborated-type tests: juw.8 (tip builds: build/score) and juw.12 (per-parent builds:
 build-parents/score-parents)."""
 import argparse
+import os
 import hashlib
 import json
 import random
@@ -308,7 +309,8 @@ def built_modules(work, roots):
 
 def build_parent(project, parent, tc, data, env, log_dir, out_dir):
     clone, _, roots = PROJECTS[project]
-    work = data / "elab-build" / key(project) / parent
+    # Case-sensitive scratch (Mathlib has case-only file renames; APFS bind mounts lose them).
+    work = Path(os.environ.get("JUW12_WORK", data / "elab-build")) / key(project) / parent
     stats = {"project": project, "parent": parent, "toolchain": tc, "status": "FAILED"}
     log_path = log_dir / f"{parent}-build.log"
     start, peak = time.monotonic(), 0
@@ -358,10 +360,9 @@ def build_parent(project, parent, tc, data, env, log_dir, out_dir):
 
 
 def build_parents(data, retry_failed=False):
-    import os
     rows = frozen_rows()
     plan = parent_plan(data, rows)
-    cache = data / "elab-build/cache"
+    cache = Path(os.environ.get("JUW12_WORK", data / "elab-build")) / "cache"
     env = {**os.environ, "XDG_CACHE_HOME": str(cache), "MATHLIB_CACHE_DIR": str(cache / "mathlib")}
     state_path = data / "elab/juw12-toolchains-before.json"
     state_path.parent.mkdir(parents=True, exist_ok=True)
