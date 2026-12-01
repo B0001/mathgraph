@@ -1,0 +1,196 @@
+{
+  "verdict": "SURVIVE",
+  "digests": {
+    "sandbox-handoffs/mathgraph-juw.17-prereg.md": "391806bc71de46109f910f17236088e43860d20fa402339449948a220b1c6749",
+    "results/juw6-events.jsonl": "be2454826a5efb41a664cb5d6307eecd1442552c368d878693a5945533901f43",
+    "results/juw6-rows.jsonl": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+    "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
+    "results/mathgraph-juw.14-rows.jsonl": "625315957539dced98e2f1df11237b623bd1a4a2241da8394c06b884d498633a",
+    "emb/bge-small-statements.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1"
+  },
+  "project_tips": {
+    "pfr": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+    "FLT": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+    "leanprover-community/sphere-eversion": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+    "RemyDegenne/brownian-motion": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f"
+  },
+  "parameters": {
+    "seed": 20261130,
+    "ratio": 10,
+    "lambda": 1.0,
+    "bootstrap_draws": 10000,
+    "permutation_draws": 1000,
+    "wall_seconds": 3600,
+    "memory_gib": 4,
+    "cpus": 2
+  },
+  "source_revision": "566c0367836616fa9c4064d14f1336225320886e",
+  "counts": {
+    "rows": 1841,
+    "positives": 144,
+    "controls": 1697,
+    "projects": 4
+  },
+  "positive_proof_coverage": {
+    "n": 144,
+    "covered": 125,
+    "fraction": 0.8680555555555556,
+    "endpoint_counts": [
+      19,
+      63,
+      62
+    ]
+  },
+  "project_proof_coverage": {
+    "pfr": {
+      "positives": {
+        "n": 53,
+        "covered": 48,
+        "fraction": 0.9056603773584906,
+        "endpoint_counts": [
+          5,
+          21,
+          27
+        ]
+      },
+      "controls": {
+        "n": 742,
+        "covered": 723,
+        "fraction": 0.9743935309973046,
+        "endpoint_counts": [
+          19,
+          181,
+          542
+        ]
+      }
+    },
+    "FLT": {
+      "positives": {
+        "n": 43,
+        "covered": 38,
+        "fraction": 0.8837209302325582,
+        "endpoint_counts": [
+          5,
+          13,
+          25
+        ]
+      },
+      "controls": {
+        "n": 450,
+        "covered": 431,
+        "fraction": 0.9577777777777777,
+        "endpoint_counts": [
+          19,
+          129,
+          302
+        ]
+      }
+    },
+    "RemyDegenne/brownian-motion": {
+      "positives": {
+        "n": 34,
+        "covered": 28,
+        "fraction": 0.8235294117647058,
+        "endpoint_counts": [
+          6,
+          23,
+          5
+        ]
+      },
+      "controls": {
+        "n": 370,
+        "covered": 311,
+        "fraction": 0.8405405405405405,
+        "endpoint_counts": [
+          59,
+          162,
+          149
+        ]
+      }
+    },
+    "leanprover-community/sphere-eversion": {
+      "positives": {
+        "n": 14,
+        "covered": 11,
+        "fraction": 0.7857142857142857,
+        "endpoint_counts": [
+          3,
+          6,
+          5
+        ]
+      },
+      "controls": {
+        "n": 135,
+        "covered": 94,
+        "fraction": 0.6962962962962963,
+        "endpoint_counts": [
+          41,
+          71,
+          23
+        ]
+      }
+    }
+  },
+  "project_ap_star": {
+    "MT": {
+      "pfr": 0.45192032288516126,
+      "FLT": 0.413860013088067,
+      "RemyDegenne/brownian-motion": 0.28452255907278257,
+      "leanprover-community/sphere-eversion": 0.31184764309764307
+    },
+    "MTP": {
+      "pfr": 0.4732484799213722,
+      "FLT": 0.48245996907978145,
+      "RemyDegenne/brownian-motion": 0.38168406169934604,
+      "leanprover-community/sphere-eversion": 0.4516185611773847
+    },
+    "MTP-has_proof": {
+      "pfr": 0.4529123282680787,
+      "FLT": 0.4609359869144735,
+      "RemyDegenne/brownian-motion": 0.38353496976689677,
+      "leanprover-community/sphere-eversion": 0.32270743145743147
+    }
+  },
+  "commits_scored": {
+    "pfr": 27,
+    "FLT": 14,
+    "RemyDegenne/brownian-motion": 16,
+    "leanprover-community/sphere-eversion": 10
+  },
+  "MTP_vs_MT": {
+    "delta": 0.08171513343355762,
+    "per_project": {
+      "pfr": 0.021328157036210937,
+      "FLT": 0.06859995599171442,
+      "RemyDegenne/brownian-motion": 0.09716150262656348,
+      "leanprover-community/sphere-eversion": 0.13977091807974162
+    },
+    "ci_95": [
+      0.04028649343379907,
+      0.12197817755773482
+    ]
+  },
+  "MTP_minus_has_proof_vs_MT": {
+    "delta": 0.039485044565806635,
+    "per_project": {
+      "pfr": 0.000992005382917438,
+      "FLT": 0.04707597382640649,
+      "RemyDegenne/brownian-motion": 0.0990124106941142,
+      "leanprover-community/sphere-eversion": 0.010859788359788403
+    },
+    "ci_95": [
+      0.00592589687135292,
+      0.07697425511053275
+    ]
+  },
+  "permutation_null": {
+    "draws": 1000,
+    "percentiles_2.5_50_97.5": [
+      -0.05623980055648157,
+      -0.001988486415173272,
+      0.06730966492615356
+    ],
+    "fraction_ge_observed": 0.008
+  },
+  "elapsed_seconds": 65.74245931600001
+}

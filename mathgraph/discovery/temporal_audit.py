@@ -44,8 +44,8 @@ def expected_ap(scores, labels):
     return ap / total
 
 
-def parse_mentions(repo, commit, directory):
-    """(unique statement labels, {label: refs of its statement}, {label: refs of its proofs}) at `commit`."""
+def read_origin_blocks(repo, commit, directory):
+    """Read blueprint blocks from exactly one historical snapshot."""
     blobs = repo.blobs(commit, ".tex", ("blueprint/src",))
     texts = repo.read(sorted({sha for sha, _ in blobs}))
     paths = []
@@ -54,7 +54,12 @@ def parse_mentions(repo, commit, directory):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(texts[sha])
         paths.append(str(target))
-    blocks = read_project(paths)
+    return read_project(paths)
+
+
+def parse_mentions(repo, commit, directory):
+    """(unique statement labels, {label: refs of its statement}, {label: refs of its proofs}) at `commit`."""
+    blocks = read_origin_blocks(repo, commit, directory)
     statements = [b for b in blocks if b.kind != "proof" and b.label]
     counts = Counter(b.label for b in statements)
     stmt = {b.label: set(b.refs) for b in statements if counts[b.label] == 1}
