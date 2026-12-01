@@ -5,6 +5,8 @@
     mathgraph verify  "<statement>" <Decl.name>
                                         audit a proposed alignment
     mathgraph graph   paper/*.tex       extract the paper's dependency graph
+    mathgraph review-queue paper/*.tex
+                                        rank candidate missing links
     mathgraph bench                     reproduce the PFR benchmark
     mathgraph elaborate                 [optional] use real Lean types
 
@@ -342,6 +344,33 @@ def cmd_setup(args):
     return setup_main(args)
 
 
+def cmd_review_queue(args):
+    from pathlib import Path
+    from .discovery.review_queue import _expand_tex, rank_review_queue
+
+    cache = Path(args.cache) if args.cache else (
+        Path(os.path.abspath(args.data_dir)) / "emb" / "bge-small-statements.npz"
+    )
+    if not cache.exists() and args.cache is not None:
+        raise CLIError(f"missing embedding cache {cache}")
+    try:
+        report = rank_review_queue(
+            _expand_tex(args.tex),
+            top_k=args.top_k,
+            cache_path=cache if cache.exists() else None,
+            structure_only=args.structure_only,
+        )
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise CLIError(str(exc)) from exc
+    payload = json.dumps(report, indent=2) + "\n"
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(payload, encoding="utf-8")
+    else:
+        sys.stdout.write(payload)
+
+
 # -- parser -----------------------------------------------------------------
 
 
@@ -386,6 +415,16 @@ def main(argv=None):
                         "graph only, offline, no corpus or index needed")
     s.add_argument("--corpus", default="idx_mathlib", choices=CORPORA)
     s.set_defaults(fn=cmd_graph)
+
+    s = sub.add_parser("review-queue",
+                       help="rank candidate unlinked dependencies for human review")
+    s.add_argument("tex", nargs="+", help=".tex files or blueprint directory")
+    s.add_argument("--top-k", type=int, default=50)
+    s.add_argument("--cache", default=None, help="bge-small .npz cache path")
+    s.add_argument("--structure-only", action="store_true",
+                   help="use M0 = S fallback without text embeddings")
+    s.add_argument("--out", default=None, help="write JSON report to path")
+    s.set_defaults(fn=cmd_review_queue)
 
     s = sub.add_parser("elaborate",
                        help="[optional] rebuild the index from real elaborated "

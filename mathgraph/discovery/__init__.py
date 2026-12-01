@@ -15,6 +15,7 @@ from .hypothesis_verifier import (
 from .homology_holes import HomologyVoidDetector, detect_topological_voids
 from .analogy_mapper import AnalogyMapper, map_structural_analogies
 from .publish_hypotheses import load_graph, publish_hypotheses, run_discovery_pipeline
+from .review_queue import rank_review_queue
 
 __all__ = [
     'HypothesisCandidate',
@@ -34,4 +35,5 @@ __all__ = [
     'load_graph',
     'publish_hypotheses',
     'run_discovery_pipeline',
+    'rank_review_queue',
 ]
