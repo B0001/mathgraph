@@ -1,4 +1,5 @@
-"""Preregistered juw.8: tip-elaborated project types vs line-scanned heads for authored-edge ranking."""
+"""Preregistered elaborated-type tests: juw.8 (tip builds: build/score) and juw.12 (per-parent builds:
+build-parents/score-parents)."""
 import argparse
 import hashlib
 import json
@@ -248,6 +249,280 @@ def score(data, out_path):
                                          "errors": errors}), flush=True)
 
 
+# ---------- juw.12: per-parent builds ----------
+
+PARENT_PREREG = ROOT / "sandbox-handoffs/mathgraph-juw.12-prereg.md"
+PARENT_PROTOCOL = "04d7dd7abc0a5f8bdd4779d0f23c268093a6c85a604072016b0786c914b0c3e7"
+PARENT_BUDGET, PARENTS_TOTAL = 20 * 60, 12 * 3600
+CACHE_CAP, MIN_FREE = 20 * 2**30, 40 * 2**30
+ORDER = ["pfr", "FLT", "RemyDegenne/brownian-motion", "leanprover-community/sphere-eversion"]
+
+
+def frozen_rows():
+    rows_path = ROOT / "results/juw6-rows.jsonl"
+    if hashlib.sha256(rows_path.read_bytes()).hexdigest() != ROWS_SHA:
+        raise SystemExit("frozen juw.6 rows digest mismatch")
+    mention = {(m["cohort"], m["commit"], tuple(m["pair"])): m["mention"]
+               for m in map(json.loads, (ROOT / "results/juw7-mentions.jsonl").open())}
+    return [r for r in map(json.loads, rows_path.open())
+            if r["cohort"] == "primary" and mention[(r["cohort"], r["commit"], tuple(r["pair"]))] is False]
+
+
+def history(data, project):
+    from .temporal_cohort import histories
+    return {name: path for name, path, _ in histories(data)}[project]
+
+
+def toolchain(git_dir, commit):
+    r = subprocess.run(["git", "-C", str(git_dir), "show", f"{commit}:lean-toolchain"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None  # None: Lean 3, excluded by the prereg
+
+
+def parent_plan(data, rows):
+    """[(project, parent, toolchain or None)], round-robin over ORDER, oldest first within a project."""
+    queues = []
+    for project in ORDER:
+        git_dir = history(data, project)
+        parents = {r["parent"] for r in rows if r["project"] == project}
+        when = {c: int(subprocess.check_output(["git", "-C", str(git_dir), "log", "-1", "--format=%ct", c]))
+                for c in parents}
+        queues.append([(project, c, toolchain(git_dir, c)) for c in sorted(parents, key=lambda c: (when[c], c))])
+    plan = []
+    while any(queues):
+        for q in queues:
+            if q:
+                plan.append(q.pop(0))
+    return plan
+
+
+def built_modules(work, roots):
+    """Project modules with an .olean after `lake build` (old lakes: build/lib, newer: .lake/build/lib[/lean])."""
+    mods = set()
+    for base in (work / ".lake/build/lib/lean", work / ".lake/build/lib", work / "build/lib"):
+        for f in base.rglob("*.olean") if base.exists() else []:
+            mod = ".".join(f.relative_to(base).with_suffix("").parts)
+            if mod.split(".")[0] in roots:
+                mods.add(mod)
+    return sorted(mods)
+
+
+def build_parent(project, parent, tc, data, env, log_dir, out_dir):
+    clone, _, roots = PROJECTS[project]
+    work = data / "elab-build" / key(project) / parent
+    stats = {"project": project, "parent": parent, "toolchain": tc, "status": "FAILED"}
+    log_path = log_dir / f"{parent}-build.log"
+    start, peak = time.monotonic(), 0
+    deadline = start + PARENT_BUDGET
+    with open(log_path, "w") as log:
+        try:
+            if work.exists():
+                shutil.rmtree(work)
+            run(["git", "clone", "--quiet", "--shared", "--no-checkout", str(history(data, project)), str(work)],
+                data, deadline, log)
+            run(["git", "checkout", "--quiet", "--detach", parent], work, deadline, log)
+            sources = sorted(".".join(f.relative_to(work).with_suffix("").parts)
+                             for r in roots for f in [*(work / r).rglob("*.lean"), work / f"{r}.lean"] if f.exists())
+            stats["source_modules"] = len(sources)
+            subprocess.run(["lake", "exe", "cache", "get"], cwd=work, stdout=log, stderr=subprocess.STDOUT,
+                           env=env, check=True, timeout=max(1, deadline - time.monotonic()))
+            subprocess.run(["lake", "build"], cwd=work, stdout=log, stderr=subprocess.STDOUT,
+                           env=env, check=True, timeout=max(1, deadline - time.monotonic()))
+            mods = built_modules(work, roots)
+            stats["built_modules"] = len(mods)
+            if not mods:
+                raise ValueError("no project modules built")
+            peak = du(work)
+            (work / "DumpDecls_juw12.lean").write_text(dumper(mods))
+            subprocess.run(["lake", "env", "lean", "DumpDecls_juw12.lean"], cwd=work, stdout=log,
+                           stderr=subprocess.STDOUT, env=env, check=True, timeout=max(1, deadline - time.monotonic()))
+            peak = max(peak, du(work))
+            dest = out_dir / f"{parent}-decls.jsonl"
+            kept = 0
+            with open(work / "decls_elab.jsonl") as src, open(dest, "w") as fh:
+                for line in src:
+                    if json.loads(line)["module"].split(".")[0] in roots:
+                        fh.write(line if line.endswith("\n") else line + "\n")
+                        kept += 1
+            if not kept:
+                raise ValueError("dump has no project declarations")
+            stats.update(status="OK", declarations=kept, sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
+        except (OSError, ValueError, AssertionError, subprocess.CalledProcessError,
+                subprocess.TimeoutExpired, TimeoutError) as exc:
+            stats["error"] = f"{type(exc).__name__}: {exc}"
+            log.write(f"\n{stats['error']}\n")
+    shutil.rmtree(work, ignore_errors=True)  # ponytail: drop the whole small checkout, not just .lake
+    stats.update(wall_seconds=round(time.monotonic() - start), peak_disk_bytes=peak)
+    if stats["status"] != "OK":
+        stats["log_tail"] = log_path.read_text(errors="replace")[-3000:]
+    return stats
+
+
+def build_parents(data, retry_failed=False):
+    import os
+    rows = frozen_rows()
+    plan = parent_plan(data, rows)
+    cache = data / "elab-build/cache"
+    env = {**os.environ, "XDG_CACHE_HOME": str(cache), "MATHLIB_CACHE_DIR": str(cache / "mathlib")}
+    state_path = data / "elab/juw12-toolchains-before.json"
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    if not state_path.exists():
+        state_path.write_text(json.dumps(subprocess.check_output(["elan", "toolchain", "list"], text=True).split()))
+    before = set(json.loads(state_path.read_text()))
+    stats_of = lambda project, parent: data / "elab" / key(project) / f"{parent}-build.json"
+    for i, (project, parent, tc) in enumerate(plan):
+        out_dir = stats_of(project, parent).parent
+        out_dir.mkdir(parents=True, exist_ok=True)
+        if tc is None:
+            continue
+        old = json.loads(stats_of(project, parent).read_text()) if stats_of(project, parent).exists() else None
+        if old and (old["status"] == "OK" or not retry_failed):
+            continue
+        spent = sum(json.loads(f.read_text())["wall_seconds"] for f in (data / "elab").glob("*/*-build.json"))
+        if spent >= PARENTS_TOTAL or shutil.disk_usage(data).free < MIN_FREE:
+            print("STOP: budget or disk floor reached", spent, flush=True)
+            (data / "elab/juw12-stopped.json").write_text(json.dumps(
+                {"spent_seconds": spent, "free_bytes": shutil.disk_usage(data).free}) + "\n")
+            return
+        stats = build_parent(project, parent, tc, data, env, out_dir, out_dir)
+        stats_of(project, parent).write_text(json.dumps(stats, indent=2) + "\n")
+        print(i, project, parent[:12], tc, stats["status"], stats.get("declarations"), stats["wall_seconds"],
+              flush=True)
+        if cache.exists() and du(cache) > CACHE_CAP:
+            shutil.rmtree(cache)
+        later = {t for _, _, t in plan[i + 1:]}
+        if tc not in before and tc not in later:
+            subprocess.run(["elan", "toolchain", "uninstall", tc], capture_output=True)
+    shutil.rmtree(cache, ignore_errors=True)
+
+
+def map_name(n, dump, by_last):
+    """juw.12 rule: full name in the p-dump, else a unique last-component match; else (None, cause)."""
+    if n in dump:
+        return n, None
+    hits = by_last.get(n.rsplit(".", 1)[-1], [])
+    if len(hits) == 1:
+        return hits[0], None
+    return None, "ambiguous" if hits else "absent"
+
+
+def parent_signature(scan_sig, decls_p, dump, by_last):
+    names, _, _ = scan_sig
+    mapped = [map_name(n, dump, by_last) for n in names]
+    heads = [f"{dump[m]['kind']} {m} : {dump[m]['type']}" if m else decls_p[n][3] for n, (m, _) in zip(names, mapped)]
+    modules = {dump[m]["module"] if m else decls_p[n][0] for n, (m, _) in zip(names, mapped)}
+    return (names, " ".join(heads), modules), [cause for _, cause in mapped]
+
+
+def score_parents(data, out_path):
+    from tempfile import TemporaryDirectory
+    from collections import Counter
+    from ..replay import Repo
+    from .temporal_audit import expected_ap
+    from .temporal_score import L, S, T, cluster_ci, delta, evaluate, lean_features, lean_index, mean_ap, \
+        permutation_null, signature, snapshot
+    rows = frozen_rows()
+    plan = parent_plan(data, rows)
+    lean3 = {(p, c) for p, c, tc in plan if tc is None}
+    builds = {}
+    for p, c, tc in plan:
+        f = data / "elab" / key(p) / f"{c}-build.json"
+        if tc is not None:
+            builds[p, c] = json.loads(f.read_text()) if f.exists() else {"status": "NOT_RUN"}
+    ok = {k for k, b in builds.items() if b["status"] == "OK"}
+    spent = sum(b.get("wall_seconds", 0) for b in builds.values())
+    result = {"protocol_sha256": PARENT_PROTOCOL, "rows_sha256": ROWS_SHA,
+              "lean3_excluded": {"parents": len(lean3), "rows": sum((r["project"], r["parent"]) in lean3 for r in rows),
+                                 "positives": sum(r["label"] for r in rows if (r["project"], r["parent"]) in lean3)},
+              "builds": {f"{p}@{c}": {k: v for k, v in b.items() if k != "log_tail"} for (p, c), b in builds.items()},
+              "build_status": dict(Counter(b["status"] for b in builds.values())),
+              "total_build_seconds": spent, "stopped": (data / "elab/juw12-stopped.json").exists()}
+    lean4 = [r for r in rows if (r["project"], r["parent"]) not in lean3]
+    out, coverage, causes, sanity, errors = [], {}, Counter(), {}, {}
+    try:
+        for project in ORDER:
+            repo = Repo(str(history(data, project)))
+            mine = [r for r in lean4 if r["project"] == project]
+            cov = coverage[project] = {"positive_endpoints": 2 * sum(r["label"] for r in mine), "covered": 0,
+                                       "names": 0, "fallback": 0}
+            with TemporaryDirectory() as tmp:
+                for parent in sorted({r["parent"] for r in mine}):
+                    if (project, parent) not in ok:
+                        continue
+                    dump = {d["name"]: d for d in map(json.loads,
+                            (data / "elab" / key(project) / f"{parent}-decls.jsonl").open())}
+                    by_last = {}
+                    for n in dump:
+                        by_last.setdefault(n.rsplit(".", 1)[-1], []).append(n)
+                    blobs = repo.blobs(parent, ".tex", ("blueprint/src",))
+                    texts = repo.read(sorted({sha for sha, _ in blobs}))
+                    _, blocks = snapshot([(src, texts[sha]) for sha, src in blobs], Path(tmp) / parent)
+                    decls_p = repo.decls(parent)
+                    resolve = lean_index(decls_p)
+                    for r in (r for r in mine if r["parent"] == parent):
+                        scan = [signature(blocks[x], decls_p, resolve) for x in r["pair"]]
+                        if lean_features(*scan) != {k: r[k] for k in L}:
+                            raise ValueError(f"frozen L mismatch {project} {parent} {r['pair']}")
+                        elab = [parent_signature(s, decls_p, dump, by_last) for s in scan]
+                        f = lean_features(elab[0][0], elab[1][0])
+                        covered = [any(c is None for c in cs) for _, cs in elab]
+                        for _, cs in elab:
+                            cov["names"] += len(cs)
+                            cov["fallback"] += sum(c is not None for c in cs)
+                            causes.update(c for c in cs if c)
+                        if r["label"]:
+                            cov["covered"] += sum(covered)
+                        out.append({**r, **{k + "_elab": v for k, v in f.items()}, "covered": covered,
+                                    "_sigs": [(s[1], e[0][1]) for s, e in zip(scan, elab)]})
+            cov["fallback_rate"] = cov["fallback"] / cov["names"] if cov["names"] else None
+    except (OSError, ValueError, KeyError) as exc:
+        errors["rows"] = f"{type(exc).__name__}: {exc}"
+    positives = Counter(r["project"] for r in out if r["label"])
+    projects = [p for p in ORDER if positives[p] >= 10]
+    pos_end = sum(c["positive_endpoints"] for c in coverage.values())
+    frac = sum(c["covered"] for c in coverage.values()) / pos_end if pos_end else 0.0
+    rng = random.Random(SEED)
+    for p in projects:
+        pool = [(r["pair"][i], *r["_sigs"][i]) for r in out if r["project"] == p for i in (0, 1) if r["covered"][i]]
+        pool = sorted(set(pool))
+        sanity[p] = [{"label": a, "scanned": s, "elaborated": e} for a, s, e in rng.sample(pool, min(20, len(pool)))]
+    for r in out:
+        del r["_sigs"]
+    result.update(coverage=coverage, covered_fraction=frac, fallback_causes=dict(causes), errors=errors,
+                  positives=dict(positives), evaluation_projects=projects, sanity=sanity)
+    if errors or len(projects) < 3 or sum(positives[p] for p in projects) < 60 or frac < 0.7 \
+            or spent > PARENTS_TOTAL or result["stopped"]:
+        result["verdict"] = "INCONCLUSIVE"
+    else:
+        rows_eval = [r for r in out if r["project"] in projects]
+        sets = {"M0": S, "M1": S + T + L, "M1_elab": S + T + LE, "ML": S + L, "ML_elab": S + LE,
+                **{f"M1_elab-{x}": [f for f in S + T + LE if f != x] for x in LE}}
+
+        def compare(aps, a, b):
+            per = delta(aps, a, b, projects)
+            d = float(np.mean(list(per.values())))
+            ci = cluster_ci(per.values())
+            return {"delta": d, "ci": ci, "per_project": per,
+                    "verdict": "SURVIVE" if d >= MARGIN and ci[0] > 0 else "KILL"}
+        aps = evaluate(rows_eval, projects, list(sets), metric=expected_ap, sets=sets)
+        result["primary"] = compare(aps, "M1_elab", "M1")
+        result["verdict"] = result["primary"]["verdict"]
+        result["per_project_ap_star"] = {m: {p: mean_ap(aps[m][p]) for p in projects} for m in sets}
+        result["reported"] = {f"{m}-M0": compare(aps, m, "M0")["delta"] for m in sets if m != "M0"}
+        both = [r for r in rows_eval if all(r["covered"])]
+        both_projects = [p for p in projects if any(r["label"] and r["project"] == p for r in both)]
+        if len(both_projects) >= 2:
+            result["covered_rows"] = {"rows": len(both), "positives": sum(r["label"] for r in both),
+                                      **compare(evaluate(both, both_projects, ["M1", "M1_elab"], metric=expected_ap,
+                                                         sets=sets), "M1_elab", "M1")}
+        null = permutation_null(rows_eval, projects, metric=expected_ap, sets=sets, pair=("M1_elab", "M1"))
+        result["permutation_null"] = {"n": len(null),
+                                      "percentiles_2.5_50_97.5": np.percentile(null, [2.5, 50, 97.5]).tolist(),
+                                      "p_ge_observed": sum(v >= result["primary"]["delta"] for v in null) / len(null)}
+    out_path.write_text(json.dumps(result, indent=2) + "\n")
+    print(result["verdict"], json.dumps({"projects": projects, "covered_fraction": frac, "errors": errors}),
+          flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -257,10 +532,21 @@ def main():
     s = sub.add_parser("score")
     s.add_argument("--data", type=Path, default=ROOT / "mathgraph-data")
     s.add_argument("--out", type=Path, required=True)
+    bp = sub.add_parser("build-parents")
+    bp.add_argument("--data", type=Path, default=ROOT / "mathgraph-data")
+    bp.add_argument("--retry-failed", action="store_true", help="rebuild FAILED parents after a mechanical fix")
+    sp = sub.add_parser("score-parents")
+    sp.add_argument("--data", type=Path, default=ROOT / "mathgraph-data")
+    sp.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if hashlib.sha256(PREREG.read_bytes()).hexdigest() != PROTOCOL:
+    prereg, protocol = (PARENT_PREREG, PARENT_PROTOCOL) if args.cmd.endswith("-parents") else (PREREG, PROTOCOL)
+    if hashlib.sha256(prereg.read_bytes()).hexdigest() != protocol:
         parser.error("registered protocol digest mismatch")
-    if args.cmd == "build":
+    if args.cmd == "build-parents":
+        build_parents(args.data.resolve(), args.retry_failed)
+    elif args.cmd == "score-parents":
+        score_parents(args.data.resolve(), args.out)
+    elif args.cmd == "build":
         total = time.monotonic() + TOTAL_BUDGET
         for project in args.projects:
             build_one(project, args.data.resolve(), total)
