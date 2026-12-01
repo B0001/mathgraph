@@ -1,0 +1,208 @@
+{
+  "protocol_sha256": "67ea1ddf75b7fbf1d7c0121694c8daa537ea2f1a08b7607f841244ab0cb1684f",
+  "rows_sha256": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+  "errors": {},
+  "positives_kept": {
+    "primary": {
+      "pfr": 77,
+      "FLT": 46,
+      "leanprover-community/sphere-eversion": 15,
+      "RemyDegenne/brownian-motion": 38
+    },
+    "secondary": {
+      "pfr": 294,
+      "carleson": 239,
+      "FLT": 121,
+      "con-nf": 110,
+      "equational_theories": 72
+    }
+  },
+  "controls": {
+    "primary": {
+      "pfr": 743,
+      "FLT": 453,
+      "leanprover-community/sphere-eversion": 135,
+      "RemyDegenne/brownian-motion": 372
+    },
+    "secondary": {
+      "pfr": 2832,
+      "carleson": 2376,
+      "FLT": 1180,
+      "con-nf": 1066,
+      "equational_theories": 716
+    }
+  },
+  "positives_dropped_no_control": {
+    "primary/pfr": 1,
+    "secondary/pfr": 8,
+    "secondary/carleson": 2,
+    "primary/FLT": 6,
+    "secondary/FLT": 3,
+    "secondary/con-nf": 17,
+    "secondary/equational_theories": 3,
+    "primary/leanprover-community/sphere-eversion": 1,
+    "primary/RemyDegenne/brownian-motion": 0
+  },
+  "primary": {
+    "per_project_ap": {
+      "M0": {
+        "pfr": 0.22996295854637216,
+        "FLT": 0.18004056505303587,
+        "RemyDegenne/brownian-motion": 0.17368035308925014,
+        "leanprover-community/sphere-eversion": 0.2835186319057286
+      },
+      "MT": {
+        "pfr": 0.40656083816256683,
+        "FLT": 0.41606235967096633,
+        "RemyDegenne/brownian-motion": 0.3121790332543548,
+        "leanprover-community/sphere-eversion": 0.3956636327625633
+      },
+      "ML": {
+        "pfr": 0.42018438998919244,
+        "FLT": 0.4519972406688423,
+        "RemyDegenne/brownian-motion": 0.37124970696683496,
+        "leanprover-community/sphere-eversion": 0.46836618585630435
+      },
+      "M1": {
+        "pfr": 0.4505140501769783,
+        "FLT": 0.5452001434167434,
+        "RemyDegenne/brownian-motion": 0.37153164678137124,
+        "leanprover-community/sphere-eversion": 0.4991787624140565
+      }
+    },
+    "commits_scored": {
+      "pfr": 36,
+      "FLT": 14,
+      "RemyDegenne/brownian-motion": 17,
+      "leanprover-community/sphere-eversion": 11
+    },
+    "delta": {
+      "MT-M0": {
+        "pfr": 0.17659787961619466,
+        "FLT": 0.23602179461793046,
+        "RemyDegenne/brownian-motion": 0.13849868016510467,
+        "leanprover-community/sphere-eversion": 0.11214500085683465
+      },
+      "ML-M0": {
+        "pfr": 0.19022143144282028,
+        "FLT": 0.2719566756158064,
+        "RemyDegenne/brownian-motion": 0.1975693538775848,
+        "leanprover-community/sphere-eversion": 0.18484755395057573
+      },
+      "M1-M0": {
+        "pfr": 0.22055109163060616,
+        "FLT": 0.3651595783637075,
+        "RemyDegenne/brownian-motion": 0.1978512936921211,
+        "leanprover-community/sphere-eversion": 0.21566013050832789
+      }
+    },
+    "primary_delta": 0.24980552354869065,
+    "primary_ci": [
+      0.20352624317674234,
+      0.3277847163998626
+    ],
+    "commit_ci": {
+      "pfr": [
+        0.1028806903019937,
+        0.33999242580793204
+      ],
+      "FLT": [
+        0.14947321702165536,
+        0.5775710266581952
+      ],
+      "RemyDegenne/brownian-motion": [
+        0.0682237746499281,
+        0.34990188042189957
+      ],
+      "leanprover-community/sphere-eversion": [
+        -0.08042073456846184,
+        0.49445892077274683
+      ]
+    },
+    "random_baseline_ap": {
+      "pfr": 0.10890960890960891,
+      "FLT": 0.09176136363636364,
+      "RemyDegenne/brownian-motion": 0.10516934046345809,
+      "leanprover-community/sphere-eversion": 0.115822447347374
+    }
+  },
+  "secondary": {
+    "per_project_ap": {
+      "M0": {
+        "pfr": 0.23541992047700494,
+        "carleson": 0.1381708047030829,
+        "FLT": 0.15333033336304525,
+        "con-nf": 0.20625623678189392,
+        "equational_theories": 0.17673737651743515
+      },
+      "MT": {
+        "pfr": 0.3599893280396151,
+        "carleson": 0.4836193531348228,
+        "FLT": 0.3217727416241964,
+        "con-nf": 0.47780165765357974,
+        "equational_theories": 0.2495225128697145
+      }
+    },
+    "commits_scored": {
+      "pfr": 64,
+      "carleson": 21,
+      "FLT": 26,
+      "con-nf": 26,
+      "equational_theories": 11
+    },
+    "delta": {
+      "MT-M0": {
+        "pfr": 0.12456940756261015,
+        "carleson": 0.3454485484317399,
+        "FLT": 0.16844240826115114,
+        "con-nf": 0.2715454208716858,
+        "equational_theories": 0.07278513635227934
+      }
+    },
+    "primary_delta": 0.19655818429589328,
+    "primary_ci": [
+      0.11263029921818601,
+      0.2864920947459031
+    ],
+    "commit_ci": {
+      "pfr": [
+        0.053038298263658426,
+        0.20072594765704083
+      ],
+      "carleson": [
+        0.1881971555248984,
+        0.5120095974060574
+      ],
+      "FLT": [
+        0.07109983732133829,
+        0.27544020241760936
+      ],
+      "con-nf": [
+        0.15331203700699256,
+        0.3973134928602663
+      ],
+      "equational_theories": [
+        -0.14886871731526968,
+        0.23842046832127095
+      ]
+    },
+    "random_baseline_ap": {
+      "pfr": 0.10878118346172497,
+      "carleson": 0.09230091929400265,
+      "FLT": 0.09329917489663543,
+      "con-nf": 0.10420434962435063,
+      "equational_theories": 0.0909911203166335
+    }
+  },
+  "permutation_null": {
+    "n": 1000,
+    "percentiles_2.5_50_97.5": [
+      0.008898147462398172,
+      0.0589219244300289,
+      0.1173399605927228
+    ],
+    "p_ge_observed": 0.0
+  },
+  "verdict": "SURVIVE",
+  "elapsed_within_budget": true
+}

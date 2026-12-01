@@ -1365,6 +1365,14 @@ reproduction. [Edge ablation](sandbox-handoffs/mathgraph-juw.2.md) ·
 [Structural null](sandbox-handoffs/mathgraph-juw.4.md) ·
 [Temporal replay](sandbox-handoffs/mathgraph-juw.5.md)
 
+Semantic signals did predict later authored edges. In a preregistered leave-one-project-out
+replay (184 first-link events across four blueprints, with 10 matched controls each), snapshot
+statement-text similarity plus line-scanned Lean signature features raised mean per-commit AP
+over structure-only by 0.25 (project-cluster interval [0.20, 0.33]). About 0.06 of that is a
+tie-breaking artifact of matched controls. These are source-scanned declaration heads, not
+elaborated types. [Cohort](sandbox-handoffs/mathgraph-juw.6-cohort.md) ·
+[Scoring](sandbox-handoffs/mathgraph-juw.6.md)
+
 ## The shipped benchmark
 
 `bench_release/` is not checked into this repo — it's produced on demand by
