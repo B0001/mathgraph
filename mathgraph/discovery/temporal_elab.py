@@ -255,7 +255,8 @@ def score(data, out_path):
 PARENT_PREREG = ROOT / "sandbox-handoffs/mathgraph-juw.12-prereg.md"
 PARENT_PROTOCOL = "04d7dd7abc0a5f8bdd4779d0f23c268093a6c85a604072016b0786c914b0c3e7"
 PARENT_BUDGET, PARENTS_TOTAL = 20 * 60, 12 * 3600
-CACHE_CAP, MIN_FREE = 20 * 2**30, 40 * 2**30
+CACHE_CAP = int(os.environ.get("JUW12_CACHE_CAP_GB", 20)) * 2**30  # Docker VM volume: 10 GB (note deviation)
+MIN_FREE = 40 * 2**30
 ORDER = ["pfr", "FLT", "RemyDegenne/brownian-motion", "leanprover-community/sphere-eversion"]
 
 
