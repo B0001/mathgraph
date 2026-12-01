@@ -1,0 +1,683 @@
+{
+  "protocol_sha256": "15e64d8b5e30a1346a1be73eb9a04b8cbf04489bdf45c646bb18da1701942657",
+  "rows_sha256": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+  "mentions_sha256": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
+  "builds": {
+    "pfr": {
+      "project": "pfr",
+      "tip": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+      "roots": [
+        "PFR",
+        "PFRPalomar"
+      ],
+      "status": "OK",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "declarations": 1275,
+      "sha256": "0dd7d585c7b4a81a7f2d0f77641726cc1b81b71dc2e8acd28a3694fa4961ab2e",
+      "wall_seconds": 192,
+      "peak_disk_bytes": 8089243648,
+      "over_disk_budget": false
+    },
+    "FLT": {
+      "project": "FLT",
+      "tip": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+      "roots": [
+        "FLT"
+      ],
+      "status": "OK",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "declarations": 4448,
+      "sha256": "28ad2920d4da00d6ba825f07c29eb5a0f07944dd6babf4cb138e8527e370ab44",
+      "wall_seconds": 435,
+      "peak_disk_bytes": 8538923008,
+      "over_disk_budget": false
+    },
+    "RemyDegenne/brownian-motion": {
+      "project": "RemyDegenne/brownian-motion",
+      "tip": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+      "roots": [
+        "BrownianMotion"
+      ],
+      "status": "OK",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "declarations": 2148,
+      "sha256": "5983e2c9d21ef24ff7db0a3811142c9fd4a71c45b4a1b71872bc7f7ddd6fae82",
+      "wall_seconds": 190,
+      "peak_disk_bytes": 8152989696,
+      "over_disk_budget": false
+    },
+    "leanprover-community/sphere-eversion": {
+      "project": "leanprover-community/sphere-eversion",
+      "tip": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+      "roots": [
+        "SphereEversion"
+      ],
+      "status": "OK",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "declarations": 1633,
+      "sha256": "2dae12a65e6229133bdcaa2c57362baaa0129e90f9bafb626ec1c126e4f685b2",
+      "wall_seconds": 192,
+      "peak_disk_bytes": 7975202816,
+      "over_disk_budget": false
+    }
+  },
+  "total_build_seconds": 1009,
+  "coverage": {
+    "pfr": {
+      "positive_endpoints": 106,
+      "covered": 5,
+      "names": 1922,
+      "fallback_rate": 0.7736732570239334
+    },
+    "FLT": {
+      "positive_endpoints": 86,
+      "covered": 30,
+      "names": 986,
+      "fallback_rate": 0.5588235294117647
+    },
+    "RemyDegenne/brownian-motion": {
+      "positive_endpoints": 68,
+      "covered": 13,
+      "names": 835,
+      "fallback_rate": 0.7604790419161677
+    },
+    "leanprover-community/sphere-eversion": {
+      "positive_endpoints": 28,
+      "covered": 6,
+      "names": 382,
+      "fallback_rate": 0.7643979057591623
+    }
+  },
+  "sanity": {
+    "pfr": {
+      "pool": 997,
+      "sample": [
+        {
+          "name": "dist_of_U_add_le",
+          "scanned_head": "lemma dist_of_U_add_le {G : Type*} [MeasurableFinGroup G] {\u03a9 : Type u} [h\u03a9 : MeasureSpace \u03a9] [IsProbabilityMeasure (\u2119 : Measure \u03a9)] {T\u2081 T\u2082 T\u2083 : \u03a9 \u2192 G} (hsum : T\u2081 + T\u2082 + T\u2083 = 0) (hmes\u2081 : Measurable T\u2081) (hmes\u2082 : Measurable T\u2082) (hmes\u2083 : Measurable T\u2083) {n : \u2115}",
+          "elab_type": "\u2200 {G : Type u_1} [inst : MeasurableFinGroup G] {\u03a9 : Type u} [h\u03a9 : MeasureTheory.MeasureSpace \u03a9]   [MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume] {T\u2081 T\u2082 T\u2083 : \u03a9 \u2192 G},   Eq (HAdd.hAdd (HAdd.hAdd T\u2081 T\u2082) T\u2083) 0 \u2192     Measurable T\u2081 \u2192       Measurable T\u2082 \u2192         Measurable T\u2083 \u2192           \u2200 {n : Nat} {\u03a9' : Fin n \u2192 Type u_2} (h\u03a9' : (i : Fin n) \u2192 MeasureTheory.MeasureSpace (\u03a9' i))             [\u2200 (i : Fin n), MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume]             {Y : (i : Fin n) \u2192 \u03a9' i \u2192 G},             (\u2200 (i : Fin n), Measurable (Y i)) \u2192               \u2200 {\u03b1 : Real},                 GT.gt \u03b1 0 \u2192                   Exists fun \u03a9'' \u21a6                     Exists fun h\u03a9'' \u21a6                       Exists fun U \u21a6                         And (MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume)                           (And (Measurable U)                             (LE.le                               (HAdd.hAdd (rdist U U MeasureTheory.MeasureSpace.volume MeasureTheory.MeasureSpace.volume)                                 (HMul.hMul \u03b1                                   (Finset.univ.sum fun i \u21a6                                     rdist (Y i) U MeasureTheory.MeasureSpace.volume MeasureTheory.MeasureSpace.volume)))                               (HAdd.hAdd                                 (HMul.hMul (HAdd.hAdd 2 (HDiv.hDiv (HMul.hMul \u03b1 \u2191n) 2))                                   (HAdd.hAdd                                     (HAdd.hAdd (ProbabilityTheory.mutualInfo T\u2081 T\u2082 MeasureTheory.MeasureSpace.volume)                                       (ProbabilityTheory.mutualInfo T\u2081 T\u2083 MeasureTheory.MeasureSpace.volume))                                     (ProbabilityTheory.mutualInfo T\u2082 T\u2083 MeasureTheory.MeasureSpace.volume)))                                 (HMul.hMul \u03b1                                   (Finset.univ.sum fun i \u21a6                                     rdist (Y i) T\u2082 MeasureTheory.MeasureSpace.volume                                       MeasureTheory.MeasureSpace.volume)))))",
+          "head_constant": "GT.gt",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ProbabilityTheory.IdentDistrib.fst_id",
+          "scanned_head": "lemma IdentDistrib.fst_id {\u03bc : Measure \u03b1} {\u03bd : Measure \u03b2} [IsProbabilityMeasure \u03bd] : IdentDistrib Prod.fst id (\u03bc.prod \u03bd) \u03bc := by",
+          "elab_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} [inst : MeasurableSpace \u03b1] [inst_1 : MeasurableSpace \u03b2] {\u03bc : MeasureTheory.Measure \u03b1}   {\u03bd : MeasureTheory.Measure \u03b2} [MeasureTheory.IsProbabilityMeasure \u03bd],   ProbabilityTheory.IdentDistrib Prod.fst id (\u03bc.prod \u03bd) \u03bc",
+          "head_constant": "ProbabilityTheory.IdentDistrib",
+          "in_scanned_head": true
+        },
+        {
+          "name": "ProbabilityTheory.measureMutualInfo_univ_smul",
+          "scanned_head": "lemma measureMutualInfo_univ_smul (\u03bc : Measure (S \u00d7 U)) : Im[(\u03bc Set.univ)\u207b\u00b9 \u2022 \u03bc] = Im[\u03bc] := by",
+          "elab_type": "\u2200 {S : Type u_2} {U : Type u_4} [inst : MeasurableSpace S] [inst_1 : MeasurableSpace U]   (\u03bc : MeasureTheory.Measure (Prod S U)),   Eq (ProbabilityTheory.measureMutualInfo (HSMul.hSMul (Inv.inv (\u03bc Set.univ)) \u03bc))     (ProbabilityTheory.measureMutualInfo \u03bc)",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "torsion_free_doubling",
+          "scanned_head": "lemma torsion_free_doubling [FiniteRange X] [FiniteRange Y] (hX : Measurable X) (hY : Measurable Y) [HasUniqueDiv G] : d[X; \u03bc # (Y + Y); \u03bc'] \u2264 5 * d[X; \u03bc # Y; \u03bc'] := by",
+          "elab_type": "\u2200 {G : Type u_1} [inst : AddCommGroup G] [inst_1 : MeasurableSpace G] [MeasurableSingletonClass G] [Countable G]   {\u03a9 : Type u_2} {\u03a9' : Type u_3} [inst_4 : MeasurableSpace \u03a9] [inst_5 : MeasurableSpace \u03a9'] (X : \u03a9 \u2192 G) (Y : \u03a9' \u2192 G)   (\u03bc : MeasureTheory.Measure \u03a9) (\u03bc' : MeasureTheory.Measure \u03a9') [MeasureTheory.IsProbabilityMeasure \u03bc]   [MeasureTheory.IsProbabilityMeasure \u03bc'] [FiniteRange X] [FiniteRange Y],   Measurable X \u2192 Measurable Y \u2192 \u2200 [HasUniqueDiv G], LE.le (rdist X (HAdd.hAdd Y Y) \u03bc \u03bc') (HMul.hMul 5 (rdist X Y \u03bc \u03bc'))",
+          "head_constant": "LE.le",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Mathlib.Tactic.RPowRing.Config",
+          "scanned_head": "structure Config where",
+          "elab_type": "Type",
+          "head_constant": "",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ProbabilityTheory.Kernel.rdist_triangle",
+          "scanned_head": "lemma rdist_triangle (\u03ba : Kernel T G) (\u03b7 : Kernel T' G) (\u03be : Kernel T'' G) [IsMarkovKernel \u03ba] [IsMarkovKernel \u03b7] [IsMarkovKernel \u03be] (\u03bc : Measure T) (\u03bc' : Measure T') (\u03bc'' : Measure T'')",
+          "elab_type": "\u2200 {T : Type u_1} {T' : Type u_2} {T'' : Type u_3} {G : Type u_4} [inst : MeasurableSpace T]   [inst_1 : MeasurableSpace T'] [inst_2 : MeasurableSpace T''] [inst_3 : MeasurableSpace G] [inst_4 : AddCommGroup G]   [MeasurableSingletonClass T] [MeasurableSingletonClass T'] [MeasurableSingletonClass T''] [MeasurableSingletonClass G]   [Countable G] [Countable T] [Countable T'] [Countable T''] (\u03ba : ProbabilityTheory.Kernel T G)   (\u03b7 : ProbabilityTheory.Kernel T' G) (\u03be : ProbabilityTheory.Kernel T'' G) [ProbabilityTheory.IsMarkovKernel \u03ba]   [ProbabilityTheory.IsMarkovKernel \u03b7] [ProbabilityTheory.IsMarkovKernel \u03be] (\u03bc : MeasureTheory.Measure T)   (\u03bc' : MeasureTheory.Measure T') (\u03bc'' : MeasureTheory.Measure T'') [MeasureTheory.IsProbabilityMeasure \u03bc]   [MeasureTheory.IsProbabilityMeasure \u03bc'] [MeasureTheory.IsProbabilityMeasure \u03bc''] [ProbabilityTheory.FiniteSupport \u03bc]   [ProbabilityTheory.FiniteSupport \u03bc'] [ProbabilityTheory.FiniteSupport \u03bc''],   \u03ba.FiniteKernelSupport \u2192     \u03b7.FiniteKernelSupport \u2192       \u03be.FiniteKernelSupport \u2192 LE.le (\u03ba.rdist \u03be \u03bc \u03bc'') (HAdd.hAdd (\u03ba.rdist \u03b7 \u03bc \u03bc') (\u03b7.rdist \u03be \u03bc' \u03bc''))",
+          "head_constant": "FiniteKernelSupport",
+          "in_scanned_head": false
+        },
+        {
+          "name": "prod_eq",
+          "scanned_head": "lemma prod_eq {\u03a9 S T : Type*} {X : \u03a9 \u2192 S} {Y : \u03a9 \u2192 T} {\u03c9 : \u03a9} : (\u27e8 X, Y \u27e9 : \u03a9 \u2192 S \u00d7 T) \u03c9 = (X \u03c9, Y \u03c9) := rfl",
+          "elab_type": "\u2200 {\u03a9 : Type u_1} {S : Type u_2} {T : Type u_3} {X : \u03a9 \u2192 S} {Y : \u03a9 \u2192 T} {\u03c9 : \u03a9}, Eq (prod X Y \u03c9) (Prod.mk (X \u03c9) (Y \u03c9))",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ProbabilityTheory.Kernel.swapRight_snd_reverse",
+          "scanned_head": "lemma swapRight_snd_reverse (\u03ba : Kernel \u03b1 (\u03b2 \u00d7 \u03b3 \u00d7 \u03b4)) : swapRight (snd (reverse \u03ba)) = deleteRight \u03ba := by",
+          "elab_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} {\u03b3 : Type u_3} {\u03b4 : Type u_4} {x : MeasurableSpace \u03b1} {x_1 : MeasurableSpace \u03b2}   {x_2 : MeasurableSpace \u03b4} [inst : MeasurableSpace \u03b3] (\u03ba : ProbabilityTheory.Kernel \u03b1 (Prod \u03b2 (Prod \u03b3 \u03b4))),   Eq \u03ba.reverse.snd.swapRight \u03ba.deleteRight",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ProbabilityTheory.Kernel.finiteSupport_of_compProd'",
+          "scanned_head": "lemma finiteSupport_of_compProd' [MeasurableSingletonClass S] [MeasurableSingletonClass T] {\u03bc : Measure T} [IsFiniteMeasure \u03bc] {\u03ba : Kernel T S} [IsZeroOrMarkovKernel \u03ba] [FiniteSupport \u03bc] (h\u03ba : FiniteKernelSupport \u03ba) :",
+          "elab_type": "\u2200 {S : Type u_2} {T : Type u_3} [inst : MeasurableSpace S] [inst_1 : MeasurableSpace T] [MeasurableSingletonClass S]   [MeasurableSingletonClass T] {\u03bc : MeasureTheory.Measure T} [MeasureTheory.IsFiniteMeasure \u03bc]   {\u03ba : ProbabilityTheory.Kernel T S} [ProbabilityTheory.IsZeroOrMarkovKernel \u03ba] [ProbabilityTheory.FiniteSupport \u03bc],   \u03ba.FiniteKernelSupport \u2192 ProbabilityTheory.FiniteSupport (\u03bc.compProd \u03ba)",
+          "head_constant": "FiniteKernelSupport",
+          "in_scanned_head": true
+        },
+        {
+          "name": "MeasureTheory.Measure.ae_of_ae_compProd",
+          "scanned_head": "lemma _root_.MeasureTheory.Measure.ae_of_ae_compProd {\u03b1 \u03b2 : Type*} {m\u03b1 : MeasurableSpace \u03b1} {m\u03b2 : MeasurableSpace \u03b2} {\u03bc : Measure \u03b1} [SFinite \u03bc] {\u03ba : Kernel \u03b1 \u03b2} [IsSFiniteKernel \u03ba]",
+          "elab_type": "\u2200 {\u03b1 : Type u_6} {\u03b2 : Type u_7} {m\u03b1 : MeasurableSpace \u03b1} {m\u03b2 : MeasurableSpace \u03b2} {\u03bc : MeasureTheory.Measure \u03b1}   [MeasureTheory.SFinite \u03bc] {\u03ba : ProbabilityTheory.Kernel \u03b1 \u03b2} [ProbabilityTheory.IsSFiniteKernel \u03ba]   {p : Prod \u03b1 \u03b2 \u2192 Prop},   Filter.Eventually (fun x \u21a6 p x) (MeasureTheory.ae (\u03bc.compProd \u03ba)) \u2192     Filter.Eventually (fun a \u21a6 Filter.Eventually (fun b \u21a6 p (Prod.mk a b)) (MeasureTheory.ae (\u03ba a)))       (MeasureTheory.ae \u03bc)",
+          "head_constant": "Filter.Eventually",
+          "in_scanned_head": false
+        },
+        {
+          "name": "cond_entropy_indep",
+          "scanned_head": "lemma cond_entropy_indep {\u03a9 : Type*} [h\u03a9 : MeasureSpace \u03a9] {S T U : Type*} {X : \u03a9 \u2192 S} {Y : \u03a9 \u2192 T} {Z : \u03a9 \u2192 U} [MeasurableSpace S] [MeasurableSingletonClass S] [Finite S]",
+          "elab_type": "\u2200 {\u03a9 : Type u_7} [h\u03a9 : MeasureTheory.MeasureSpace \u03a9] {S : Type u_8} {T : Type u_9} {U : Type u_10} {X : \u03a9 \u2192 S}   {Y : \u03a9 \u2192 T} {Z : \u03a9 \u2192 U} [inst : MeasurableSpace S] [MeasurableSingletonClass S] [Finite S]   [inst_3 : MeasurableSpace T] [MeasurableSingletonClass T] [Finite T] [inst_6 : MeasurableSpace U]   [MeasurableSingletonClass U] [Finite U],   Measurable X \u2192     Measurable Y \u2192       Measurable Z \u2192         \u2200 [MeasureTheory.IsZeroOrProbabilityMeasure MeasureTheory.MeasureSpace.volume],           ProbabilityTheory.IndepFun (prod X Y) Z MeasureTheory.MeasureSpace.volume \u2192             Eq (ProbabilityTheory.condEntropy X (prod Y Z) MeasureTheory.MeasureSpace.volume)               (ProbabilityTheory.condEntropy X Y MeasureTheory.MeasureSpace.volume)",
+          "head_constant": "ProbabilityTheory.IndepFun",
+          "in_scanned_head": false
+        },
+        {
+          "name": "condKLDiv_nonneg",
+          "scanned_head": "lemma condKLDiv_nonneg {S : Type*} [MeasurableSingletonClass G] [Finite G] {X : \u03a9 \u2192 G} {Y : \u03a9' \u2192 G} {Z : \u03a9 \u2192 S} [IsZeroOrProbabilityMeasure \u03bc'] (hX : Measurable X)",
+          "elab_type": "\u2200 {\u03a9 : Type u_1} {\u03a9' : Type u_2} {G : Type u_5} [m\u03a9 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9}   [m\u03a9' : MeasurableSpace \u03a9'] {\u03bc' : MeasureTheory.Measure \u03a9'} [hG : MeasurableSpace G] {S : Type u_6}   [MeasurableSingletonClass G] [Finite G] {X : \u03a9 \u2192 G} {Y : \u03a9' \u2192 G} {Z : \u03a9 \u2192 S}   [MeasureTheory.IsZeroOrProbabilityMeasure \u03bc'],   Measurable X \u2192     (\u2200 (x : G),         Eq ((MeasureTheory.Measure.map Y \u03bc') (Singleton.singleton x)) 0 \u2192           Eq ((MeasureTheory.Measure.map X \u03bc) (Singleton.singleton x)) 0) \u2192       LE.le 0 (condKLDiv X Y Z \u03bc \u03bc')",
+          "head_constant": "Measurable",
+          "in_scanned_head": true
+        },
+        {
+          "name": "multiTau_continuous",
+          "scanned_head": "lemma multiTau_continuous {G \u03a9\u2080 : Type u} [MeasurableFinGroup G] [TopologicalSpace G] [DiscreteTopology G] [BorelSpace G] [MeasureSpace \u03a9\u2080] (p : multiRefPackage G \u03a9\u2080) : Continuous (fun (\u03bc : Fin p.m \u2192 ProbabilityMeasure G) \u21a6",
+          "elab_type": "\u2200 {G \u03a9\u2080 : Type u} [inst : MeasurableFinGroup G] [inst_1 : TopologicalSpace G] [DiscreteTopology G]   [inst_3 : BorelSpace G] [inst_4 : MeasureTheory.MeasureSpace \u03a9\u2080] (p : multiRefPackage G \u03a9\u2080),   Continuous fun \u03bc \u21a6     multiTau p (fun x \u21a6 G) (fun i \u21a6 { toMeasurableSpace := inst.toMeasurableSpace, volume := \u2191(\u03bc i) }) fun x \u21a6 id",
+          "head_constant": "Continuous",
+          "in_scanned_head": true
+        },
+        {
+          "name": "continuous_measureEntropy_probabilityMeasure",
+          "scanned_head": "lemma continuous_measureEntropy_probabilityMeasure {\u03a9 : Type*} [Finite \u03a9] [TopologicalSpace \u03a9] [DiscreteTopology \u03a9] [MeasurableSpace \u03a9] [OpensMeasurableSpace \u03a9] : Continuous (fun (\u03bc : ProbabilityMeasure \u03a9) \u21a6 measureEntropy (S := \u03a9) \u03bc) := by",
+          "elab_type": "\u2200 {\u03a9 : Type u_8} [Finite \u03a9] [inst : TopologicalSpace \u03a9] [DiscreteTopology \u03a9] [inst_2 : MeasurableSpace \u03a9]   [inst_3 : OpensMeasurableSpace \u03a9], Continuous fun \u03bc \u21a6 ProbabilityTheory.measureEntropy \u2191\u03bc",
+          "head_constant": "Continuous",
+          "in_scanned_head": true
+        },
+        {
+          "name": "card_of_dual_constrained",
+          "scanned_head": "theorem card_of_dual_constrained [Finite G] (x : G) (hx : x \u2260 0) : 2 * Nat.card { \u03c6: G \u2192+ ZMod 2 | \u03c6 x = 1 } = Nat.card G := by",
+          "elab_type": "\u2200 {G : Type u_1} [inst : AddCommGroup G] [_root_.Module (ZMod 2) G] [Finite G] (x : G),   Ne x 0 \u2192 Eq (HMul.hMul 2 (Nat.card \u2191(Set.ofPred fun \u03c6 \u21a6 Eq (\u03c6 x) 1))) (Nat.card G)",
+          "head_constant": "Ne",
+          "in_scanned_head": false
+        },
+        {
+          "name": "phiMinimizer_exists_rdist_eq_zero",
+          "scanned_head": "lemma phiMinimizer_exists_rdist_eq_zero (hA : A.Nonempty) : \u2203 (\u03a9 : Type uG) (_ : MeasureSpace \u03a9) (X\u2081 : \u03a9 \u2192 G) (X\u2082 : \u03a9 \u2192 G), Measurable X\u2081 \u2227 Measurable X\u2082 \u2227 IsProbabilityMeasure (\u2119 : Measure \u03a9)",
+          "elab_type": "\u2200 {G : Type uG} [inst : AddCommGroup G] [Finite G] [hGm : MeasurableSpace G] [DiscreteMeasurableSpace G] {A : Finset G}   [_root_.Module (ZMod 2) G],   A.Nonempty \u2192     Exists fun \u03a9 \u21a6       Exists fun x \u21a6         Exists fun X\u2081 \u21a6           Exists fun X\u2082 \u21a6             And (Measurable X\u2081)               (And (Measurable X\u2082)                 (And (MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume)                   (And (phiMinimizes X\u2081 X\u2082 (1 / 8) A MeasureTheory.MeasureSpace.volume)                     (Eq (rdist X\u2081 X\u2082 MeasureTheory.MeasureSpace.volume MeasureTheory.MeasureSpace.volume) 0))))",
+          "head_constant": "A.Nonempty",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Submodule.exists_equiv_fst_sndModFst",
+          "scanned_head": "theorem exists_equiv_fst_sndModFst (E : Submodule R (B \u00d7 F)) : \u2203 (B' : Submodule R B) (F' : Submodule R F) (f : E \u2243\u2097[R] B' \u00d7 F') (\u03c6 : B \u2192\u2097[R] F), (\u2200 x, (f x).1.val = x.val.1 \u2227 (f x).2.val = x.val.2 - \u03c6 x.val.1) \u2227",
+          "elab_type": "\u2200 {B : Type u_1} {F : Type u_2} {R : Type u_3} [inst : DivisionRing R] [inst_1 : AddCommGroup B]   [inst_2 : AddCommGroup F] [inst_3 : _root_.Module R B] [inst_4 : _root_.Module R F] (E : Submodule R (Prod B F)),   Exists fun B' \u21a6     Exists fun F' \u21a6       Exists fun f \u21a6         Exists fun \u03c6 \u21a6           And             (\u2200 (x : Subtype fun x \u21a6 Membership.mem E x),               And (Eq (\u2191(f x).1) (\u2191x).1) (Eq (\u2191(f x).2) (HSub.hSub (\u2191x).2 (\u03c6 (\u2191x).1))))             (\u2200 (x\u2081 : Subtype fun x \u21a6 Membership.mem B' x) (x\u2082 : Subtype fun x \u21a6 Membership.mem F' x),               Eq (\u2191(f.symm (Prod.mk x\u2081 x\u2082))) (Prod.mk (\u2191x\u2081) (HAdd.hAdd (\u2191x\u2082) (\u03c6 \u2191x\u2081))))",
+          "head_constant": "Exists",
+          "in_scanned_head": false
+        },
+        {
+          "name": "independenceCondition4",
+          "scanned_head": "lemma independenceCondition4 : iIndepFun ![X\u2082, X\u2081', X\u2081 + X\u2082'] :=",
+          "elab_type": "\u2200 {G : Type u_1} [inst : AddCommGroup G] [Finite G] [hG : MeasurableSpace G] [MeasurableSingletonClass G] {\u03a9 : Type u_4}   [m\u03a9 : MeasureTheory.MeasureSpace \u03a9] {X\u2081 X\u2082 X\u2081' X\u2082' : \u03a9 \u2192 G},   Measurable X\u2081 \u2192     Measurable X\u2082 \u2192       Measurable X\u2081' \u2192         Measurable X\u2082' \u2192           ProbabilityTheory.iIndepFun               (Matrix.vecCons X\u2081 (Matrix.vecCons X\u2082 (Matrix.vecCons X\u2081' (Matrix.vecCons X\u2082' Matrix.vecEmpty))))               MeasureTheory.MeasureSpace.volume \u2192             ProbabilityTheory.iIndepFun               (Matrix.vecCons X\u2082 (Matrix.vecCons X\u2081' (Matrix.vecCons (HAdd.hAdd X\u2081 X\u2082') Matrix.vecEmpty)))               MeasureTheory.MeasureSpace.volume",
+          "head_constant": "Measurable",
+          "in_scanned_head": false
+        },
+        {
+          "name": "condRhoPlus",
+          "scanned_head": "noncomputable def condRhoPlus {S : Type*} (X : \u03a9 \u2192 G) (Y : \u03a9 \u2192 S) (A : Finset G) (\u03bc : Measure \u03a9) : \u211d :=",
+          "elab_type": "{G : Type uG} \u2192   [AddCommGroup G] \u2192     [hGm : MeasurableSpace G] \u2192       {\u03a9 : Type u_1} \u2192         [inst : MeasurableSpace \u03a9] \u2192 {S : Type u_2} \u2192 (\u03a9 \u2192 G) \u2192 (\u03a9 \u2192 S) \u2192 Finset G \u2192 MeasureTheory.Measure \u03a9 \u2192 Real",
+          "head_constant": "G",
+          "in_scanned_head": true
+        },
+        {
+          "name": "ProbabilityTheory.IsUniform.full_measure",
+          "scanned_head": "lemma IsUniform.full_measure (h : IsUniform H X \u03bc) (hX : Measurable X) : (\u03bc.map X) H = \u03bc Set.univ := by",
+          "elab_type": "\u2200 {\u03a9 : Type u\u03a9} {S : Type uS} [m\u03a9 : MeasurableSpace \u03a9] {X : \u03a9 \u2192 S} {\u03bc : MeasureTheory.Measure \u03a9} {H : Set S}   [inst : MeasurableSpace S] [DiscreteMeasurableSpace S],   ProbabilityTheory.IsUniform H X \u03bc \u2192 Measurable X \u2192 Eq ((MeasureTheory.Measure.map X \u03bc) H) (\u03bc Set.univ)",
+          "head_constant": "ProbabilityTheory.IsUniform",
+          "in_scanned_head": true
+        }
+      ]
+    },
+    "FLT": {
+      "pool": 2844,
+      "sample": [
+        {
+          "name": "Dickson.sylow_element_order_p",
+          "scanned_head": "theorem sylow_element_order_p (G : Subgroup (PGLOf (K p))) [Finite G] (P : Sylow p G) (g : G) (hg : g \u2208 (P : Subgroup G)) (hg_ne : g \u2260 1) :",
+          "elab_type": "\u2200 (p : Nat) [inst : Fact (Nat.Prime p)] [h_odd : Fact (GT.gt p 2)] (G : Subgroup (Dickson.PGLOf (Dickson.K p)))   [Finite (Subtype fun x \u21a6 Membership.mem G x)] (P : Sylow p (Subtype fun x \u21a6 Membership.mem G x))   (g : Subtype fun x \u21a6 Membership.mem G x), Membership.mem (\u2191P) g \u2192 Ne g 1 \u2192 Eq (orderOf \u2191g) p",
+          "head_constant": "Membership.mem",
+          "in_scanned_head": false
+        },
+        {
+          "name": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.inner_adicCompletion_smul",
+          "scanned_head": "lemma inner_adicCompletion_smul (f g : WeightTwoAutomorphicForm F D \u2102) {v : HeightOneSpectrum (\ud835\udcde F)} (a : GL\u2082(v.adicCompletion F)) : \u27eaa \u2022 f, g\u27eb = \u27eaf, a\u207b\u00b9 \u2022 g\u27eb :=",
+          "elab_type": "\u2200 {F : Type u_1} [inst : Field F] [inst_1 : NumberField F] {D : Type u_3} [inst_2 : DivisionRing D]   [inst_3 : Algebra F D] [inst_4 : IsQuaternionAlgebra.NumberField.WithRigidification F D]   [inst_5 : IsQuaternionAlgebra F D] [inst_6 : NumberField.IsTotallyReal F]   [inst_7 : IsQuaternionAlgebra.IsTotallyDefinite F D]   (f g : TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm F D Complex)   {v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)}   (a : Matrix.GeneralLinearGroup (Fin 2) (IsDedekindDomain.HeightOneSpectrum.adicCompletion F v)),   Eq (Inner.inner Complex (HSMul.hSMul a f) g) (Inner.inner Complex f (HSMul.hSMul (Inv.inv a) g))",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ContinuousMulEquiv.prodCongr",
+          "scanned_head": "def _root_.ContinuousMulEquiv.prodCongr (\u03c6 : A \u2243\u209c* B) (\u03c8 : C \u2243\u209c* D) : A \u00d7 C \u2243\u209c* B \u00d7 D where",
+          "elab_type": "{A : Type u_1} \u2192   {B : Type u_2} \u2192     {C : Type u_3} \u2192       {D : Type u_4} \u2192         [inst : Group A] \u2192           [inst_1 : Group B] \u2192             [inst_2 : Group C] \u2192               [inst_3 : Group D] \u2192                 [inst_4 : TopologicalSpace A] \u2192                   [inst_5 : TopologicalSpace B] \u2192                     [inst_6 : TopologicalSpace C] \u2192                       [inst_7 : TopologicalSpace D] \u2192                         ContinuousMulEquiv A B \u2192 ContinuousMulEquiv C D \u2192 ContinuousMulEquiv (Prod A C) (Prod B D)",
+          "head_constant": "A",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Matrix.Pivot.baseChange_existsListTransvecEtc",
+          "scanned_head": "lemma Pivot.baseChange_existsListTransvecEtc {n : Type*} {R : Type*} [CommRing R] [Fintype n] [DecidableEq n] (M : Matrix n n R) (hM : Pivot.ExistsListTransvecMulDiagonalMulListTransvec M)",
+          "elab_type": "\u2200 {n : Type u_1} {R : Type u_2} [inst : CommRing R] [inst_1 : Fintype n] [inst_2 : DecidableEq n] (M : Matrix n n R),   Matrix.Pivot.ExistsListTransvecMulDiagonalMulListTransvec M \u2192     \u2200 (S : Type u_3) [inst_3 : CommRing S] (f : RingHom R S),       Matrix.Pivot.ExistsListTransvecMulDiagonalMulListTransvec (f.mapMatrix M)",
+          "head_constant": "Matrix.Pivot.ExistsListTransvecMulDiagonalMulListTransvec",
+          "in_scanned_head": true
+        },
+        {
+          "name": "MeasureTheory.index_mul_haar_subgroup_eq_haar_subgroup",
+          "scanned_head": "lemma index_mul_haar_subgroup_eq_haar_subgroup [H.IsFiniteRelIndex K] (hHK : H \u2264 K) (hH : MeasurableSet (H : Set G)) (hK : MeasurableSet (K : Set G)) (\u03bc : Measure G) [\u03bc.IsMulLeftInvariant] : H.relIndex K * \u03bc H = \u03bc K := by",
+          "elab_type": "\u2200 {G : Type u_1} [inst : Group G] [inst_1 : MeasurableSpace G] {H K : Subgroup G} [MeasurableMul G]   [H.IsFiniteRelIndex K],   LE.le H K \u2192     MeasurableSet \u2191H \u2192       MeasurableSet \u2191K \u2192         \u2200 (\u03bc : MeasureTheory.Measure G) [\u03bc.IsMulLeftInvariant], Eq (HMul.hMul (\u2191(H.relIndex K)) (\u03bc \u2191H)) (\u03bc \u2191K)",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "IsIntegralClosure.isLocalizedModule",
+          "scanned_head": "lemma _root_.IsIntegralClosure.isLocalizedModule : IsLocalizedModule (nonZeroDivisors A) ((Algebra.linearMap B L).restrictScalars A) := by",
+          "elab_type": "\u2200 (A : Type u_1) (K : Type u_2) (L : Type u_3) (B : Type u_4) [inst : CommRing A] [inst_1 : CommRing B]   [inst_2 : Algebra A B] [inst_3 : Field K] [inst_4 : Field L] [inst_5 : Algebra A K] [IsFractionRing A K]   [inst_7 : Algebra B L] [IsDedekindDomain A] [inst_9 : Algebra K L] [inst_10 : Algebra A L]   [inst_11 : IsScalarTower A B L] [IsScalarTower A K L] [IsIntegralClosure B A L] [Algebra.IsAlgebraic K L],   IsLocalizedModule (nonZeroDivisors A) (\u2191A (Algebra.linearMap B L))",
+          "head_constant": "IsLocalizedModule",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Dickson.commute_of_orderOf_prime_fixesInfinity",
+          "scanned_head": "theorem commute_of_orderOf_prime_fixesInfinity (g h : PGLOf (K p)) (hg_order : orderOf g = p) (hh_order : orderOf h = p) (hg_fix : g \u2022 (infinity p) = (infinity p)) (hh_fix : h \u2022 (infinity p) = (infinity p)) :",
+          "elab_type": "\u2200 (p : Nat) [inst : Fact (Nat.Prime p)] [h_odd : Fact (GT.gt p 2)] (g h : Dickson.PGLOf (Dickson.K p)),   Eq (orderOf g) p \u2192     Eq (orderOf h) p \u2192       Eq (HSMul.hSMul g (Dickson.infinity p)) (Dickson.infinity p) \u2192         Eq (HSMul.hSMul h (Dickson.infinity p)) (Dickson.infinity p) \u2192 Eq (HMul.hMul g h) (HMul.hMul h g)",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "exists_continuous_and_indicator_le_of_isCompact",
+          "scanned_head": "lemma exists_continuous_and_indicator_le_of_isCompact {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] {K U : Set X} (hK : IsCompact K) (hU : IsOpen U) (hKU : K \u2286 U) :",
+          "elab_type": "\u2200 {X : Type u_1} [inst : TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] {K U : Set X},   IsCompact K \u2192     IsOpen U \u2192       LE.le K U \u2192         Exists fun f \u21a6           And (Continuous f) (And (HasCompactSupport f) (And (LE.le (K.indicator 1) f) (LE.le f (U.indicator 1))))",
+          "head_constant": "IsCompact",
+          "in_scanned_head": true
+        },
+        {
+          "name": "basis_eq",
+          "scanned_head": "lemma basis_eq (v : HeightOneSpectrum (\ud835\udcde K)) {w : Module.Free.ChooseBasisIndex K B \u2192 adicCompletion K v} : \u2211 (j : Module.Free.ChooseBasisIndex K B), (w j) \u2022 (bLocal K B v) j",
+          "elab_type": "\u2200 (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] (B : Type u_2) [inst_2 : Ring B] [inst_3 : Algebra K B]   [inst_4 : FiniteDimensional K B] (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))   {w : Module.Free.ChooseBasisIndex K B \u2192 IsDedekindDomain.HeightOneSpectrum.adicCompletion K v},   Eq (Finset.univ.sum fun j \u21a6 HSMul.hSMul (w j) ((bLocal K B v) j))     ((ContinuousLinearEquiv.chooseBasisPiScalarRight' K (IsDedekindDomain.HeightOneSpectrum.adicCompletion K v)             B).toContinuousAddEquiv.symm       w)",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "WeierstrassCurve.tateA\u2086",
+          "scanned_head": "noncomputable def WeierstrassCurve.tateA\u2086 (q : k) : k :=",
+          "elab_type": "{k : Type u_1} \u2192 [Field k] \u2192 [TopologicalSpace k] \u2192 k \u2192 k",
+          "head_constant": "k",
+          "in_scanned_head": true
+        },
+        {
+          "name": "maximalIdeal_pow_bound_le_smul_top",
+          "scanned_head": "lemma maximalIdeal_pow_bound_le_smul_top [IsTopologicalRing \u039b] (i) (\u03b1 : OpenIdeals \u039b) : (maximalIdeal (R i) ^ (Nat.card (\u039b \u29f8 \u03b1.1) ^ bound \u039b M) \u2022 \u22a4 : Submodule (R i) (M i)) \u2264 \u03b1.1 \u2022 \u22a4 := by",
+          "elab_type": "\u2200 (\u039b : Type u_1) [inst : CommRing \u039b] {\u03b9 : Type u_2} (R : \u03b9 \u2192 Type u_3) [inst_1 : (i : \u03b9) \u2192 CommRing (R i)]   [inst_2 : \u2200 (i : \u03b9), IsLocalRing (R i)] [inst_3 : (i : \u03b9) \u2192 Algebra \u039b (R i)] (M : \u03b9 \u2192 Type u_4)   [inst_4 : (i : \u03b9) \u2192 AddCommGroup (M i)] [inst_5 : (i : \u03b9) \u2192 _root_.Module \u039b (M i)]   [inst_6 : (i : \u03b9) \u2192 _root_.Module (R i) (M i)] [inst_7 : \u2200 (i : \u03b9), IsScalarTower \u039b (R i) (M i)]   [inst_8 : TopologicalSpace \u039b] [\u2200 (i : \u03b9), Module.Free (HasQuotient.Quotient \u039b (Module.annihilator \u039b (M i))) (M i)]   [inst_10 : Module.UniformlyBoundedRank \u039b M] [CompactSpace \u039b] [\u2200 (i : \u03b9), IsNoetherianRing (R i)] [IsTopologicalRing \u039b]   (i : \u03b9) (\u03b1 : OpenIdeals \u039b),   LE.le     (HSMul.hSMul       (HPow.hPow (IsLocalRing.maximalIdeal (R i))         (HPow.hPow (Nat.card (HasQuotient.Quotient \u039b \u2191\u03b1)) (Module.UniformlyBoundedRank.bound \u039b M)))       Top.top)     (HSMul.hSMul (\u2191\u03b1) Top.top)",
+          "head_constant": "LE.le",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Equiv.continuous_restrictedProductProd_symm",
+          "scanned_head": "lemma Equiv.continuous_restrictedProductProd_symm {S : Set \u03b9} [\u2200 i, TopologicalSpace (A i)] [\u2200 i, TopologicalSpace (B i)] : Continuous (Equiv.restrictedProductProd (C := C) (D := D) (\u2131 := .principal S)).symm := by",
+          "elab_type": "\u2200 {\u03b9 : Type u_4} {A : \u03b9 \u2192 Type u_5} {B : \u03b9 \u2192 Type u_6} {C : (i : \u03b9) \u2192 Set (A i)} {D : (i : \u03b9) \u2192 Set (B i)} {S : Set \u03b9}   [inst : (i : \u03b9) \u2192 TopologicalSpace (A i)] [inst_1 : (i : \u03b9) \u2192 TopologicalSpace (B i)],   Continuous \u21d1Equiv.restrictedProductProd.symm",
+          "head_constant": "Continuous",
+          "in_scanned_head": true
+        },
+        {
+          "name": "IsModuleTopology.t2Space",
+          "scanned_head": "theorem t2Space (R : Type*) {M : Type*} [Semiring R] [AddCommGroup M] [Module R M] [Module.Free R M] [TopologicalSpace R] [TopologicalSpace M] [T2Space R] [ContinuousAdd R] [ContinuousMul R] [IsModuleTopology R M]",
+          "elab_type": "\u2200 (R : Type u_1) {M : Type u_2} [inst : Semiring R] [inst_1 : AddCommGroup M] [inst_2 : _root_.Module R M]   [Module.Free R M] [inst_4 : TopologicalSpace R] [inst_5 : TopologicalSpace M] [T2Space R] [ContinuousAdd R]   [ContinuousMul R] [IsModuleTopology R M], T2Space M",
+          "head_constant": "T2Space",
+          "in_scanned_head": true
+        },
+        {
+          "name": "AbsoluteValue.exists_one_lt_lt_one_of_ne_rpow",
+          "scanned_head": "theorem exists_one_lt_lt_one_of_ne_rpow {v w : AbsoluteValue F \u211d} (hv : v.IsNontrivial) (hw : w.IsNontrivial)",
+          "elab_type": "\u2200 {F : Type u_1} [inst : Field F] {v w : AbsoluteValue F Real},   v.IsNontrivial \u2192     w.IsNontrivial \u2192       Not (Exists fun t \u21a6 Exists fun x \u21a6 \u2200 (x : F), Eq (v x) (HPow.hPow (w x) t)) \u2192         Exists fun a \u21a6 And (LT.lt 1 (v a)) (LT.lt (w a) 1)",
+          "head_constant": "v.IsNontrivial",
+          "in_scanned_head": true
+        },
+        {
+          "name": "eventuallyProd_mono_left",
+          "scanned_head": "lemma eventuallyProd_mono_left {N\u2081 N\u2082 : \u03a0 i, Submodule (R i) (M i)} (h : N\u2081 \u2264 N\u2082) : eventuallyProd N\u2081 F \u2264 eventuallyProd N\u2082 F := by",
+          "elab_type": "\u2200 {\u03b9 : Type u_2} {R : \u03b9 \u2192 Type u_3} {M : \u03b9 \u2192 Type u_4} [inst : (i : \u03b9) \u2192 CommRing (R i)]   [inst_1 : (i : \u03b9) \u2192 AddCommGroup (M i)] [inst_2 : (i : \u03b9) \u2192 _root_.Module (R i) (M i)] (F : Filter \u03b9)   {N\u2081 N\u2082 : (i : \u03b9) \u2192 Submodule (R i) (M i)}, LE.le N\u2081 N\u2082 \u2192 LE.le (eventuallyProd N\u2081 F) (eventuallyProd N\u2082 F)",
+          "head_constant": "LE.le",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Homeomorph.restrictedProductProd",
+          "scanned_head": "def Homeomorph.restrictedProductProd [\u2200 i, TopologicalSpace (A i)] [\u2200 i, TopologicalSpace (B i)] (hCopen : \u2200 (i : \u03b9), IsOpen (C i)) (hDopen : \u2200 (i : \u03b9), IsOpen (D i)) : \u03a0\u02b3 i, [A i \u00d7 B i, C i \u00d7\u02e2 D i] \u2243\u209c (\u03a0\u02b3 i, [A i, C i]) \u00d7 (\u03a0\u02b3 i, [B i, D i]) where",
+          "elab_type": "{\u03b9 : Type u_4} \u2192   {A : \u03b9 \u2192 Type u_5} \u2192     {B : \u03b9 \u2192 Type u_6} \u2192       {C : (i : \u03b9) \u2192 Set (A i)} \u2192         {D : (i : \u03b9) \u2192 Set (B i)} \u2192           [inst : (i : \u03b9) \u2192 TopologicalSpace (A i)] \u2192             [inst_1 : (i : \u03b9) \u2192 TopologicalSpace (B i)] \u2192               (\u2200 (i : \u03b9), IsOpen (C i)) \u2192                 (\u2200 (i : \u03b9), IsOpen (D i)) \u2192                   Homeomorph                     (RestrictedProduct (fun i \u21a6 Prod (A i) (B i)) (fun i \u21a6 SProd.sprod (C i) (D i)) Filter.cofinite)                     (Prod (RestrictedProduct (fun i \u21a6 A i) (fun i \u21a6 C i) Filter.cofinite)                       (RestrictedProduct (fun i \u21a6 B i) (fun i \u21a6 D i) Filter.cofinite))",
+          "head_constant": "u_4",
+          "in_scanned_head": false
+        },
+        {
+          "name": "Dickson.disjoint_fixedPairs",
+          "scanned_head": "lemma disjoint_fixedPairs (G : Subgroup (PGLOf (K p))) [Fintype G] (hG_tame : \u00ac (p : \u2115) \u2223 Nat.card G) (x y x' y' : ProjectiveLine p) (hxy : x \u2260 y) (hx'y' : x' \u2260 y')",
+          "elab_type": "\u2200 (p : Nat) [inst : Fact (Nat.Prime p)] [h_odd : Fact (GT.gt p 2)] (G : Subgroup (Dickson.PGLOf (Dickson.K p)))   [Fintype (Subtype fun x \u21a6 Membership.mem G x)],   Not (Dvd.dvd p (Nat.card (Subtype fun x \u21a6 Membership.mem G x))) \u2192     \u2200 (x y x' y' : Dickson.ProjectiveLine p),       Ne x y \u2192         Ne x' y' \u2192           Ne (Insert.insert x (Singleton.singleton y)) (Insert.insert x' (Singleton.singleton y')) \u2192             \u2200 (g : Dickson.PGLOf (Dickson.K p)),               Membership.mem G g \u2192                 Ne g 1 \u2192                   Eq (HSMul.hSMul g x) x \u2192                     Eq (HSMul.hSMul g y) y \u2192 Eq (HSMul.hSMul g x') x' \u2192 Eq (HSMul.hSMul g y') y' \u2192 False",
+          "head_constant": "Membership.mem",
+          "in_scanned_head": false
+        },
+        {
+          "name": "WithZero.lt_ofAdd_one",
+          "scanned_head": "lemma WithZero.lt_ofAdd_one {a : WithZero (Multiplicative \u2124)} : a < \u2191(Multiplicative.ofAdd (1 : \u2124)) \u2194 a \u2264 1 := by",
+          "elab_type": "\u2200 {a : WithZero (Multiplicative Int)}, Iff (LT.lt a \u2191(Multiplicative.ofAdd 1)) (LE.le a 1)",
+          "head_constant": "Iff",
+          "in_scanned_head": false
+        },
+        {
+          "name": "InverseLimit.ext_lemma",
+          "scanned_head": "lemma ext_lemma (h : \u2200 i, x.1 i = y.1 i) : x = y := by",
+          "elab_type": "\u2200 {\u03b9 : Type u_2} [inst : Preorder \u03b9] {G : \u03b9 \u2192 Type u_3} {T : \u2983i j : \u03b9\u2984 \u2192 LE.le i j \u2192 Type u_4}   {f : (x x_1 : \u03b9) \u2192 (h : LE.le x x_1) \u2192 T h} [inst_1 : (i j : \u03b9) \u2192 (h : LE.le i j) \u2192 FunLike (T h) (G j) (G i)]   (x y : InverseLimit G f), (\u2200 (i : \u03b9), Eq (\u2191x i) (\u2191y i)) \u2192 Eq x y",
+          "head_constant": "i",
+          "in_scanned_head": true
+        },
+        {
+          "name": "MeasureTheory.Measure.measurable_ofQuotientIntegrand",
+          "scanned_head": "lemma Measure.measurable_ofQuotientIntegrand (f : G \u2192 \u211d\u22650\u221e) (hf : Measurable f) : Measurable (ofQuotientIntegrand \u03bcN f) := by",
+          "elab_type": "\u2200 {G : Type u_1} [inst : Group G] [inst_1 : MeasurableSpace G] {N : Subgroup G}   (\u03bcN : MeasureTheory.Measure (Subtype fun x \u21a6 Membership.mem N x)) [inst_2 : MeasurableMul\u2082 G]   [inst_3 : \u03bcN.IsMulLeftInvariant] [MeasureTheory.SFinite \u03bcN] (f : G \u2192 ENNReal),   Measurable f \u2192 Measurable (\u03bcN.ofQuotientIntegrand f)",
+          "head_constant": "Measurable",
+          "in_scanned_head": true
+        }
+      ]
+    },
+    "RemyDegenne/brownian-motion": {
+      "pool": 1770,
+      "sample": [
+        {
+          "name": "isStoppingTime_tauMesh",
+          "scanned_head": "lemma isStoppingTime_tauMesh {\u03b9 \u03a9 : Type*} [TopologicalSpace \u03b9] [SecondCountableTopology \u03b9] [LinearOrder \u03b9] [OrderBot \u03b9] [OrderTop \u03b9] [OrderTopology \u03b9] {m\u03a9 : MeasurableSpace \u03a9} (S : \u03b9 \u2192 \u03a9 \u2192 \u211d) (\ud835\udcd5 : Filtration \u03b9 m\u03a9) (P : Measure \u03a9) (n : \u2115) (c : \u211d) :",
+          "elab_type": "\u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} [inst : TopologicalSpace \u03b9] [inst_1 : SecondCountableTopology \u03b9]   [inst_2 : LinearOrder \u03b9] [inst_3 : OrderBot \u03b9] [inst_4 : OrderTop \u03b9] [inst_5 : OrderTopology \u03b9]   {m\u03a9 : MeasurableSpace \u03a9} (S : \u03b9 \u2192 \u03a9 \u2192 Real) (\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9) (P : MeasureTheory.Measure \u03a9)   (n : Nat) (c : Real), MeasureTheory.IsStoppingTime (meshFiltration \ud835\udcd5 n) (tauMesh S \ud835\udcd5 P n c)",
+          "head_constant": "MeasureTheory.IsStoppingTime",
+          "in_scanned_head": false
+        },
+        {
+          "name": "MeasureTheory.Capacity.compFst",
+          "scanned_head": "def Capacity.compFst (hp_empty : \u2205 \u2208 p) (hp_union : SupClosed p) (m : Capacity p) (hq : IsCompactSystem q) : Capacity (supClosure (Set.image2 (\u00b7 \u00d7\u02e2 \u00b7) p q)) where",
+          "elab_type": "{\ud835\udce7 : Type u_1} \u2192   {\ud835\udcda : Type u_2} \u2192     {p : Set (Set \ud835\udce7)} \u2192       {q : Set (Set \ud835\udcda)} \u2192         Membership.mem p EmptyCollection.emptyCollection \u2192           SupClosed p \u2192             MeasureTheory.Capacity p \u2192               IsCompactSystem q \u2192 MeasureTheory.Capacity (supClosure (Set.image2 (fun x1 x2 \u21a6 SProd.sprod x1 x2) p q))",
+          "head_constant": "u_1",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ProbabilityTheory.isCadlag_cadlagModifReal",
+          "scanned_head": "theorem isCadlag_cadlagModifReal (\u03c9 : \u03a9) : IsCadlag (cadlagModifReal X \u00b7 \u03c9) :=",
+          "elab_type": "\u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} [inst : LinearOrder \u03b9] [inst_1 : TopologicalSpace \u03b9] [OrderTopology \u03b9]   [inst_3 : SecondCountableTopology \u03b9] {X : \u03b9 \u2192 \u03a9 \u2192 Real} (\u03c9 : \u03a9),   IsCadlag fun x \u21a6 ProbabilityTheory.cadlagModifReal X x \u03c9",
+          "head_constant": "IsCadlag",
+          "in_scanned_head": true
+        },
+        {
+          "name": "HolderOnWith.congr_edist",
+          "scanned_head": "lemma _root_.HolderOnWith.congr_edist {T E : Type*} [PseudoEMetricSpace T] [PseudoEMetricSpace E] {f g : T \u2192 E} {U : Set T} {C : \u211d\u22650} {\u03b2 : \u211d\u22650} (hfg : \u2200 s t, s \u2208 U \u2192 t \u2208 U \u2192 edist (g s) (g t) = edist (f s) (f t))",
+          "elab_type": "\u2200 {T : Type u_4} {E : Type u_5} [inst : PseudoEMetricSpace T] [inst_1 : PseudoEMetricSpace E] {f g : T \u2192 E} {U : Set T}   {C \u03b2 : NNReal},   (\u2200 (s t : T), Membership.mem U s \u2192 Membership.mem U t \u2192 Eq (EDist.edist (g s) (g t)) (EDist.edist (f s) (f t))) \u2192     HolderOnWith C \u03b2 f U \u2192 HolderOnWith C \u03b2 g U",
+          "head_constant": "s",
+          "in_scanned_head": true
+        },
+        {
+          "name": "MeasureTheory.upcrossingsBefore_congr",
+          "scanned_head": "lemma upcrossingsBefore_congr (hIic : \u2200 i \u03c9, f i \u03c9 \u2264 a \u2194 g i \u03c9 \u2264 a) (hIci : \u2200 i \u03c9, b \u2264 f i \u03c9 \u2194 b \u2264 g i \u03c9) : upcrossingsBefore a b f N \u03c9 = upcrossingsBefore a b g N \u03c9 := by",
+          "elab_type": "\u2200 {\u03a9 : Type u_2} {f g : Nat \u2192 \u03a9 \u2192 Real} {a b : Real} {N : Nat} {\u03c9 : \u03a9},   (\u2200 (i : Nat) (\u03c9 : \u03a9), Iff (LE.le (f i \u03c9) a) (LE.le (g i \u03c9) a)) \u2192     (\u2200 (i : Nat) (\u03c9 : \u03a9), Iff (LE.le b (f i \u03c9)) (LE.le b (g i \u03c9))) \u2192       Eq (MeasureTheory.upcrossingsBefore a b f N \u03c9) (MeasureTheory.upcrossingsBefore a b g N \u03c9)",
+          "head_constant": "i",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Monotone.leftLimWithin_le_rightLimWithin",
+          "scanned_head": "lemma leftLimWithin_le_rightLimWithin (h : x \u2264 y) : leftLimWithin f s x \u2264 rightLimWithin f s y :=",
+          "elab_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} [inst : LinearOrder \u03b1] [inst_1 : ConditionallyCompleteLinearOrder \u03b2]   [inst_2 : TopologicalSpace \u03b2] [OrderTopology \u03b2] {f : \u03b1 \u2192 \u03b2},   Monotone f \u2192 \u2200 {s : Set \u03b1} {x y : \u03b1}, LE.le x y \u2192 LE.le (Function.leftLimWithin f s x) (Function.rightLimWithin f s y)",
+          "head_constant": "LE.le",
+          "in_scanned_head": true
+        },
+        {
+          "name": "MeasureTheory.isPavingAnalytic_of_mem_countableSupClosure_of_imp",
+          "scanned_head": "lemma isPavingAnalytic_of_mem_countableSupClosure_of_imp {p' : Set (Set \ud835\udce7)} (hs : s \u2208 countableSupClosure p') (hqp : \u2200 x, x \u2208 p' \u2192 IsPavingAnalytic p x) : IsPavingAnalytic p s := by",
+          "elab_type": "\u2200 {\ud835\udce7 : Type u_1} {p : Set (Set \ud835\udce7)} {s : Set \ud835\udce7} {p' : Set (Set \ud835\udce7)},   Membership.mem (countableSupClosure p') s \u2192     (\u2200 (x : Set \ud835\udce7), Membership.mem p' x \u2192 MeasureTheory.IsPavingAnalytic p x) \u2192 MeasureTheory.IsPavingAnalytic p s",
+          "head_constant": "Membership.mem",
+          "in_scanned_head": true
+        },
+        {
+          "name": "MeasureTheory.AEEqProcess.coeFn_const_eq",
+          "scanned_head": "lemma coeFn_const_eq [NeZero \u03bc] (b : \u03b2) (t : \u03b9) (x : \u03b1) : (const \u03b1 b : \u03b1 \u2192\u209a[\u03bc, \ud835\udcd5] \u03b2) t x = b := by",
+          "elab_type": "\u2200 {\u03b9 : Type u_1} (\u03b1 : Type u_2) {\u03b2 : Type u_3} {m\u03b1 : MeasurableSpace \u03b1} {\u03bc : MeasureTheory.Measure \u03b1}   [inst : Preorder \u03b9] {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03b1} [inst_1 : TopologicalSpace \u03b2] [NeZero \u03bc] (b : \u03b2) (t : \u03b9)   (x : \u03b1), Eq (\u2191(MeasureTheory.AEEqProcess.const \u03b1 b) t x) b",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "denseEnum_mem_mesh",
+          "scanned_head": "lemma denseEnum_mem_mesh (\u03b9 : Type*) [LinearOrder \u03b9] [OrderBot \u03b9] [OrderTop \u03b9] [TopologicalSpace \u03b9] [OrderTopology \u03b9] [SecondCountableTopology \u03b9] {k n : \u2115} (hkn : k < n) : denseEnum \u03b9 k \u2208 mesh \u03b9 n := by",
+          "elab_type": "\u2200 (\u03b9 : Type u_1) [inst : LinearOrder \u03b9] [inst_1 : OrderBot \u03b9] [inst_2 : OrderTop \u03b9] [inst_3 : TopologicalSpace \u03b9]   [inst_4 : OrderTopology \u03b9] [inst_5 : SecondCountableTopology \u03b9] {k n : Nat},   LT.lt k n \u2192 Membership.mem (mesh \u03b9 n) (denseEnum \u03b9 k)",
+          "head_constant": "LT.lt",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ProbabilityTheory.rightContModifOf_eq_zero",
+          "scanned_head": "lemma rightContModifOf_eq_zero {x : \u03b9} {\u03c9 : \u03a9} (h\u03c9 : \u03c9 \u2209 regularitySetRight (regularityTimes \u03b9) R x) : (rightContModifOf R X \u00b7 \u03c9) =\u1da0[\ud835\udcdd[>] x] 0 := by",
+          "elab_type": "\u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} [inst : LinearOrder \u03b9] [inst_1 : TopologicalSpace \u03b9]   [inst_2 : SecondCountableTopology \u03b9] {E : Type u_3} [inst_3 : NormedAddCommGroup E] {X : \u03b9 \u2192 \u03a9 \u2192 E} {R : \u03b9 \u2192 Set \u03a9}   {x : \u03b9} {\u03c9 : \u03a9},   Not (Membership.mem (ProbabilityTheory.regularitySetRight (ProbabilityTheory.regularityTimes \u03b9) R x) \u03c9) \u2192     (nhdsWithin x (Set.Ioi x)).EventuallyEq (fun x \u21a6 ProbabilityTheory.rightContModifOf R X x \u03c9) 0",
+          "head_constant": "Not",
+          "in_scanned_head": false
+        },
+        {
+          "name": "stronglyAdapted_predictablePart'",
+          "scanned_head": "lemma stronglyAdapted_predictablePart' {\u03b9 \u03a9 E : Type*} [LinearOrder \u03b9] [LocallyFiniteOrderBot \u03b9] [SuccOrder \u03b9] {m\u03a9 : MeasurableSpace \u03a9} [NormedAddCommGroup E] [NormedSpace \u211d E] (S : \u03b9 \u2192 \u03a9 \u2192 E) (\ud835\udcd5 : Filtration \u03b9 m\u03a9) (P : Measure \u03a9) :",
+          "elab_type": "\u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} {E : Type u_3} [inst : LinearOrder \u03b9] [inst_1 : LocallyFiniteOrderBot \u03b9]   [inst_2 : SuccOrder \u03b9] {m\u03a9 : MeasurableSpace \u03a9} [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace Real E]   (S : \u03b9 \u2192 \u03a9 \u2192 E) (\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9) (P : MeasureTheory.Measure \u03a9),   MeasureTheory.StronglyAdapted \ud835\udcd5 fun t \u03c9 \u21a6 predictablePart S \ud835\udcd5 P (Order.succ t) \u03c9",
+          "head_constant": "MeasureTheory.StronglyAdapted",
+          "in_scanned_head": false
+        },
+        {
+          "name": "edist_nearestPt_nearestPt_le_add",
+          "scanned_head": "lemma edist_nearestPt_nearestPt_le_add (hC\u2081 : IsCover \u03b5\u2081 A C\u2081) (hC\u2082 : IsCover \u03b5\u2082 A C\u2082) (hxA : x \u2208 A) : edist (C\u2081.nearestPt x) (C\u2082.nearestPt x) \u2264 \u03b5\u2081 + \u03b5\u2082 := by",
+          "elab_type": "\u2200 {E : Type u_1} [inst : PseudoEMetricSpace E] {x : E} {A : Set E} {C\u2081 C\u2082 : Finset E} {\u03b5\u2081 \u03b5\u2082 : NNReal},   Metric.IsCover \u03b5\u2081 A \u2191C\u2081 \u2192     Metric.IsCover \u03b5\u2082 A \u2191C\u2082 \u2192       Membership.mem A x \u2192 LE.le (EDist.edist (C\u2081.nearestPt x) (C\u2082.nearestPt x)) (HAdd.hAdd \u2191\u03b5\u2081 \u2191\u03b5\u2082)",
+          "head_constant": "Metric.IsCover",
+          "in_scanned_head": true
+        },
+        {
+          "name": "ProbabilityTheory.regularitySet",
+          "scanned_head": "def regularitySet (T : Set \u03b9) (X : \u03b9 \u2192 \u03a9 \u2192 \u211d) (d : \u03b9) : Set \u03a9 :=",
+          "elab_type": "{\u03b9 : Type u_1} \u2192 {\u03a9 : Type u_2} \u2192 [LinearOrder \u03b9] \u2192 Set \u03b9 \u2192 (\u03b9 \u2192 \u03a9 \u2192 Real) \u2192 \u03b9 \u2192 Set \u03a9",
+          "head_constant": "u_1",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ProbabilityTheory.measurePreserving_equiv_gaussianProjectiveFamily",
+          "scanned_head": "lemma measurePreserving_equiv_gaussianProjectiveFamily (I : Finset \u211d\u22650) : MeasurePreserving (MeasurableEquiv.toLp 2 (I \u2192 \u211d)).symm.symm (gaussianProjectiveFamily I) (multivariateGaussian 0 (brownianCovMatrix I)) where",
+          "elab_type": "\u2200 (I : Finset NNReal),   MeasureTheory.MeasurePreserving (\u21d1(MeasurableEquiv.toLp 2 ((Subtype fun x \u21a6 Membership.mem I x) \u2192 Real)).symm.symm)     (ProbabilityTheory.gaussianProjectiveFamily I)     (ProbabilityTheory.multivariateGaussian 0 (ProbabilityTheory.brownianCovMatrix I))",
+          "head_constant": "MeasureTheory.MeasurePreserving",
+          "in_scanned_head": true
+        },
+        {
+          "name": "measure_tauMesh_lt_top_le",
+          "scanned_head": "lemma measure_tauMesh_lt_top_le {\u03b9 \u03a9 : Type*} [TopologicalSpace \u03b9] [SecondCountableTopology \u03b9] [LinearOrder \u03b9] [OrderBot \u03b9] [OrderTop \u03b9] [OrderTopology \u03b9] {m\u03a9 : MeasurableSpace \u03a9} {P : Measure \u03a9} {S : \u03b9 \u2192 \u03a9 \u2192 \u211d} {\ud835\udcd5 : Filtration \u03b9 m\u03a9}",
+          "elab_type": "\u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} [inst : TopologicalSpace \u03b9] [inst_1 : SecondCountableTopology \u03b9]   [inst_2 : LinearOrder \u03b9] [inst_3 : OrderBot \u03b9] [inst_4 : OrderTop \u03b9] [inst_5 : OrderTopology \u03b9]   {m\u03a9 : MeasurableSpace \u03a9} {P : MeasureTheory.Measure \u03a9} {S : \u03b9 \u2192 \u03a9 \u2192 Real} {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9}   [MeasureTheory.SigmaFiniteFiltration P \ud835\udcd5],   MeasureTheory.Submartingale S \ud835\udcd5 P \u2192     (MeasureTheory.ae P).EventuallyEq (S Top.top) 0 \u2192       \u2200 (n : Nat) {c : Real},         LT.lt 0 c \u2192           LE.le (P (Set.ofPred fun \u03c9 \u21a6 LT.lt (tauMesh S \ud835\udcd5 P n c \u03c9) \u2191Top.top))             (HDiv.hDiv (ENNReal.ofReal (Neg.neg (MeasureTheory.integral P fun \u03c9 \u21a6 S Bot.bot \u03c9))) (ENNReal.ofReal c))",
+          "head_constant": "LT.lt",
+          "in_scanned_head": true
+        },
+        {
+          "name": "ProbabilityTheory.stoppedAtNorm_of_nonpos",
+          "scanned_head": "lemma stoppedAtNorm_of_nonpos {\u03b9 : Type*} [ConditionallyCompleteLinearOrderBot \u03b9] (X : \u03b9 \u2192 \u03a9 \u2192 E) {r : \u211d} (hr : r \u2264 0) : stoppedAtNorm X r = fun _ _ \u21a6 0 := by",
+          "elab_type": "\u2200 {\u03a9 : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] {\u03b9 : Type u_3}   [inst_1 : ConditionallyCompleteLinearOrderBot \u03b9] (X : \u03b9 \u2192 \u03a9 \u2192 E) {r : Real},   LE.le r 0 \u2192 Eq (ProbabilityTheory.stoppedAtNorm X r) fun x x_1 \u21a6 0",
+          "head_constant": "LE.le",
+          "in_scanned_head": true
+        },
+        {
+          "name": "MeasureTheory.IsPavingAnalytic.mono",
+          "scanned_head": "lemma IsPavingAnalytic.mono {p' : Set (Set \ud835\udce7)} (hp : p \u2286 p') (hs : IsPavingAnalytic p s) : IsPavingAnalytic p' s :=",
+          "elab_type": "\u2200 {\ud835\udce7 : Type u_1} {p : Set (Set \ud835\udce7)} {s : Set \ud835\udce7} {p' : Set (Set \ud835\udce7)},   LE.le p p' \u2192 MeasureTheory.IsPavingAnalytic p s \u2192 MeasureTheory.IsPavingAnalytic p' s",
+          "head_constant": "LE.le",
+          "in_scanned_head": true
+        },
+        {
+          "name": "MeasureTheory.notMem_of_lt_debut",
+          "scanned_head": "lemma notMem_of_lt_debut (ht : t < debut E n \u03c9) (hnt : n \u2264 t) : (t, \u03c9) \u2209 E :=",
+          "elab_type": "\u2200 {\u03a9 : Type u_1} {\u03b9 : Type u_2} [inst : ConditionallyCompleteLinearOrder \u03b9] {E : Set (Prod \u03b9 \u03a9)} {n t : \u03b9} {\u03c9 : \u03a9},   LT.lt (\u2191t) (MeasureTheory.debut E n \u03c9) \u2192 LE.le n t \u2192 Not (Membership.mem E (Prod.mk t \u03c9))",
+          "head_constant": "LT.lt",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Antitone.continuousWithinAt_iff_leftLimWithin_eq_rightLimWithin",
+          "scanned_head": "lemma continuousWithinAt_iff_leftLimWithin_eq_rightLimWithin : ContinuousWithinAt f s x \u2194 leftLimWithin f s x = rightLimWithin f s x :=",
+          "elab_type": "\u2200 {\u03b1 : Type u_1} {\u03b2 : Type u_2} [inst : LinearOrder \u03b1] [inst_1 : ConditionallyCompleteLinearOrder \u03b2]   [inst_2 : TopologicalSpace \u03b2] [OrderTopology \u03b2] {f : \u03b1 \u2192 \u03b2},   Antitone f \u2192     \u2200 {s : Set \u03b1} {x : \u03b1} [inst_4 : TopologicalSpace \u03b1] [OrderTopology \u03b1],       Iff (ContinuousWithinAt f s x) (Eq (Function.leftLimWithin f s x) (Function.rightLimWithin f s x))",
+          "head_constant": "Iff",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ProbabilityTheory.rightContModifOf_ae_eq_of_rightLimWithin_ae_eq",
+          "scanned_head": "lemma rightContModifOf_ae_eq_of_rightLimWithin_ae_eq {t : \u03b9} (ht : (fun \u03c9 \u21a6 rightLimWithin (X \u00b7 \u03c9) (regularityTimes \u03b9) t) =\u1d50[\u03bc] X t) : rightContModifOf R X t =\u1d50[\u03bc] X t := by",
+          "elab_type": "\u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} [inst : LinearOrder \u03b9] {m\u03a9 : MeasurableSpace \u03a9} {\u03bc : MeasureTheory.Measure \u03a9}   [inst_1 : TopologicalSpace \u03b9] [inst_2 : SecondCountableTopology \u03b9] {E : Type u_3} [inst_3 : NormedAddCommGroup E]   {X : \u03b9 \u2192 \u03a9 \u2192 E} {R : \u03b9 \u2192 Set \u03a9},   Filter.Eventually       (fun \u03c9 \u21a6         \u2200 (t : \u03b9), Membership.mem (ProbabilityTheory.regularitySetRight (ProbabilityTheory.regularityTimes \u03b9) R t) \u03c9)       (MeasureTheory.ae \u03bc) \u2192     \u2200 {t : \u03b9},       (MeasureTheory.ae \u03bc).EventuallyEq           (fun \u03c9 \u21a6 Function.rightLimWithin (fun x \u21a6 X x \u03c9) (ProbabilityTheory.regularityTimes \u03b9) t) (X t) \u2192         (MeasureTheory.ae \u03bc).EventuallyEq (ProbabilityTheory.rightContModifOf R X t) (X t)",
+          "head_constant": "MeasureTheory.ae",
+          "in_scanned_head": true
+        }
+      ]
+    },
+    "leanprover-community/sphere-eversion": {
+      "pool": 1069,
+      "sample": [
+        {
+          "name": "JetSec.sliceAt",
+          "scanned_head": "def sliceAt (\ud835\udcd5 : JetSec E F) (R : RelLoc E F) (p : DualPair E) (x : E) : Set F :=",
+          "elab_type": "{E : Type u_1} \u2192   [inst : NormedAddCommGroup E] \u2192     [inst_1 : NormedSpace Real E] \u2192       {F : Type u_2} \u2192         [inst_2 : NormedAddCommGroup F] \u2192           [inst_3 : NormedSpace Real F] \u2192 JetSec E F \u2192 RelLoc E F \u2192 DualPair E \u2192 E \u2192 Set F",
+          "head_constant": "E",
+          "in_scanned_head": true
+        },
+        {
+          "name": "EquivariantEquiv.ext",
+          "scanned_head": "theorem ext {e\u2081 e\u2082 : EquivariantEquiv} (h : \u2200 x, e\u2081 x = e\u2082 x) : e\u2081 = e\u2082 :=",
+          "elab_type": "\u2200 {e\u2081 e\u2082 : EquivariantEquiv}, (\u2200 (x : Real), Eq (e\u2081.toFun x) (e\u2082.toFun x)) \u2192 Eq e\u2081 e\u2082",
+          "head_constant": "x",
+          "in_scanned_head": true
+        },
+        {
+          "name": "SurroundingPts.mem_affineBases",
+          "scanned_head": "theorem SurroundingPts.mem_affineBases [FiniteDimensional \u211d F] {f : F} {p : \u03b9 \u2192 F} {w : \u03b9 \u2192 \u211d} (h : SurroundingPts f p w) : p \u2208 affineBases \u03b9 \u211d F :=",
+          "elab_type": "\u2200 {F : Type u_2} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace Real F] [FiniteDimensional Real F] {f : F}   {p : Fin (HAdd.hAdd (Module.finrank Real F) 1) \u2192 F} {w : Fin (HAdd.hAdd (Module.finrank Real F) 1) \u2192 Real},   SurroundingPts f p w \u2192 Membership.mem (affineBases (Fin (HAdd.hAdd (Module.finrank Real F) 1)) Real F) p",
+          "head_constant": "SurroundingPts",
+          "in_scanned_head": true
+        },
+        {
+          "name": "contDiff_parametric_primitive_of_contDiff",
+          "scanned_head": "theorem contDiff_parametric_primitive_of_contDiff {F : H \u2192 \u211d \u2192 E} {n : \u2115\u221e} (hF : ContDiff \u211d n \u21bfF) {s : H \u2192 \u211d} (hs : ContDiff \u211d n s) (a : \u211d) : ContDiff \u211d n fun x : H \u21a6 \u222b t in a..s x, F x t := by",
+          "elab_type": "\u2200 {E : Type u} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace Real E] [CompleteSpace E] {H : Type v}   [inst_3 : NormedAddCommGroup H] [inst_4 : NormedSpace Real H] [FiniteDimensional Real H] {F : H \u2192 Real \u2192 E}   {n : ENat},   ContDiff Real (\u2191n) (Function.HasUncurry.uncurry F) \u2192     \u2200 {s : H \u2192 Real},       ContDiff Real (\u2191n) s \u2192         \u2200 (a : Real),           ContDiff Real \u2191n fun x \u21a6 intervalIntegral (fun t \u21a6 F x t) a (s x) MeasureTheory.MeasureSpace.volume",
+          "head_constant": "ContDiff",
+          "in_scanned_head": true
+        },
+        {
+          "name": "SmoothSurroundingFamily.surroundingWeightsAt",
+          "scanned_head": "def surroundingWeightsAt : \u03b9 \u2192 \u211d :=",
+          "elab_type": "{E : Type u_1} \u2192   {F : Type u_2} \u2192     [inst : NormedAddCommGroup F] \u2192       [inst_1 : NormedSpace Real F] \u2192         [inst_2 : NormedAddCommGroup E] \u2192           [inst_3 : NormedSpace Real E] \u2192             {g : E \u2192 F} \u2192 SmoothSurroundingFamily g \u2192 E \u2192 Fin (HAdd.hAdd (Module.finrank Real F) 1) \u2192 Real",
+          "head_constant": "E",
+          "in_scanned_head": false
+        },
+        {
+          "name": "Filter.Eventually.closed_neighborhood",
+          "scanned_head": "theorem Filter.Eventually.closed_neighborhood {\u03b1} [TopologicalSpace \u03b1] [NormalSpace \u03b1] {C : Set \u03b1} {P : \u03b1 \u2192 Prop} (hP : \u2200\u1da0 x in \ud835\udcdd\u02e2 C, P x) (hC : IsClosed C) : \u2203 C' \u2208 \ud835\udcdd\u02e2 C, IsClosed C' \u2227 \u2200\u1da0 x in \ud835\udcdd\u02e2 C', P x := by",
+          "elab_type": "\u2200 {\u03b1 : Type u_1} [inst : TopologicalSpace \u03b1] [NormalSpace \u03b1] {C : Set \u03b1} {P : \u03b1 \u2192 Prop},   Filter.Eventually (fun x \u21a6 P x) (nhdsSet C) \u2192     IsClosed C \u2192       Exists fun C' \u21a6         And (Membership.mem (nhdsSet C) C') (And (IsClosed C') (Filter.Eventually (fun x \u21a6 P x) (nhdsSet C')))",
+          "head_constant": "Filter.Eventually",
+          "in_scanned_head": true
+        },
+        {
+          "name": "Loop.roundTrip",
+          "scanned_head": "def roundTrip {x y : X} (\u03b3 : Path x y) : Loop X :=",
+          "elab_type": "{X : Type u_2} \u2192 [inst : TopologicalSpace X] \u2192 {x y : X} \u2192 Path x y \u2192 _root_.Loop X",
+          "head_constant": "X",
+          "in_scanned_head": true
+        },
+        {
+          "name": "StepLandscape.loop_C1",
+          "scanned_head": "theorem loop_C1 (L : StepLandscape E) {\ud835\udcd5 : FormalSol R} (h : L.Accepts R \ud835\udcd5) : \u2200 t, \ud835\udc9e 1 \u21bf(L.loop h t) := fun _ \u21a6",
+          "elab_type": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace Real E] {F : Type u_2}   [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace Real F] {R : RelLoc E F} [inst_4 : FiniteDimensional Real E]   [inst_5 : FiniteDimensional Real F] (L : StepLandscape E) {\ud835\udcd5 : R.FormalSol} (h : StepLandscape.Accepts R L \u2191\ud835\udcd5)   (t : Real), ContDiff Real 1 (Function.HasUncurry.uncurry (L.loop h t))",
+          "head_constant": "ContDiff",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ChartPair.compat'",
+          "scanned_head": "structure ChartPair.compat' (F : FormalSol R) (\ud835\udcd5 : (R.localize p.\u03c6 p.\u03c8).relLoc.HtpyFormalSol) : Prop where",
+          "elab_type": "{E : Type u\u2081} \u2192   [inst : NormedAddCommGroup E] \u2192     [inst_1 : NormedSpace Real E] \u2192       {H : Type u\u2082} \u2192         [inst_2 : TopologicalSpace H] \u2192           {I : ModelWithCorners Real E H} \u2192             {M : Type u\u2083} \u2192               [inst_3 : TopologicalSpace M] \u2192                 [inst_4 : ChartedSpace H M] \u2192                   [inst_5 : IsManifold I (\u2191Top.top) M] \u2192                     {E' : Type u\u2084} \u2192                       [inst_6 : NormedAddCommGroup E'] \u2192                         [inst_7 : NormedSpace Real E'] \u2192                           {H' : Type u\u2085} \u2192                             [inst_8 : TopologicalSpace H'] \u2192                               {I' : ModelWithCorners Real E' H'} \u2192                                 {M' : Type u\u2086} \u2192                                   [inst_9 : MetricSpace M'] \u2192                                     [inst_10 : ChartedSpace H' M'] \u2192                                       [inst_11 : IsManifold I' (\u2191Top.top) M'] \u2192                                         {R : RelMfld I M I' M'} \u2192                                           (p : ChartPair I M I' M') \u2192                                             FormalSol R \u2192 (RelMfld.localize p.\u03c6 p.\u03c8 R).relLoc.HtpyFormalSol \u2192 Prop",
+          "head_constant": "E",
+          "in_scanned_head": false
+        },
+        {
+          "name": "OpenSmoothEmbedding.contMDiffAt_inv'",
+          "scanned_head": "theorem contMDiffAt_inv' {x : M} : CMDiffAt \u221e f.invFun (f x) :=",
+          "elab_type": "\u2200 {\ud835\udd5c : Type u_1} [inst : NontriviallyNormedField \ud835\udd5c] {E : Type u_2} [inst_1 : NormedAddCommGroup E]   [inst_2 : NormedSpace \ud835\udd5c E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners \ud835\udd5c E H} {M : Type u_4}   [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {E' : Type u_5} [inst_6 : NormedAddCommGroup E']   [inst_7 : NormedSpace \ud835\udd5c E'] {H' : Type u_6} [inst_8 : TopologicalSpace H'] {I' : ModelWithCorners \ud835\udd5c E' H'}   {M' : Type u_7} [inst_9 : TopologicalSpace M'] [inst_10 : ChartedSpace H' M'] (f : OpenSmoothEmbedding I M I' M')   {x : M}, ContMDiffAt I' I (\u2191Top.top) f.invFun (\u2191f x)",
+          "head_constant": "ContMDiffAt",
+          "in_scanned_head": false
+        },
+        {
+          "name": "FormalSol",
+          "scanned_head": "structure FormalSol (R : RelMfld I M I' M') extends OneJetSec I M I' M' where",
+          "elab_type": "{E : Type u_1} \u2192   [inst : NormedAddCommGroup E] \u2192     [inst_1 : NormedSpace Real E] \u2192       {H : Type u_2} \u2192         [inst_2 : TopologicalSpace H] \u2192           {I : ModelWithCorners Real E H} \u2192             {M : Type u_3} \u2192               [inst_3 : TopologicalSpace M] \u2192                 [inst_4 : ChartedSpace H M] \u2192                   [IsManifold I (\u2191Top.top) M] \u2192                     {E' : Type u_4} \u2192                       [inst_6 : NormedAddCommGroup E'] \u2192                         [inst_7 : NormedSpace Real E'] \u2192                           {H' : Type u_5} \u2192                             [inst_8 : TopologicalSpace H'] \u2192                               {I' : ModelWithCorners Real E' H'} \u2192                                 {M' : Type u_6} \u2192                                   [inst_9 : TopologicalSpace M'] \u2192                                     [inst_10 : ChartedSpace H' M'] \u2192                                       [IsManifold I' (\u2191Top.top) M'] \u2192                                         RelMfld I M I' M' \u2192 Type (max (max (max u_1 u_3) u_4) u_6)",
+          "head_constant": "E",
+          "in_scanned_head": false
+        },
+        {
+          "name": "Path.Continuous.path_strans",
+          "scanned_head": "theorem Continuous.path_strans {X Y : Type*} [UniformSpace X] [LocallyCompactSpace X] [UniformSpace Y] {f : X \u2192 Y} {t : X \u2192 I} {s : X \u2192 I} {\u03b3 \u03b3' : \u2200 x, Path (f x) (f x)} (h\u03b3 : Continuous \u21bf\u03b3) (h\u03b3' : Continuous \u21bf\u03b3')",
+          "elab_type": "\u2200 {X : Type u_5} {Y : Type u_6} [inst : UniformSpace X] [LocallyCompactSpace X] [inst_2 : UniformSpace Y] {f : X \u2192 Y}   {t s : X \u2192 \u2191unitInterval} {\u03b3 \u03b3' : (x : X) \u2192 Path (f x) (f x)},   Continuous (Function.HasUncurry.uncurry \u03b3) \u2192     Continuous (Function.HasUncurry.uncurry \u03b3') \u2192       (\u2200 \u2983x : X\u2984 \u2983s : \u2191unitInterval\u2984, Eq (t x) 0 \u2192 Eq ((\u03b3 x) s) (f x)) \u2192         (\u2200 \u2983x : X\u2984 \u2983s : \u2191unitInterval\u2984, Eq (t x) 1 \u2192 Eq ((\u03b3' x) s) (f x)) \u2192           Continuous t \u2192 Continuous s \u2192 Continuous fun x \u21a6 ((\u03b3 x).strans (\u03b3' x) (t x)) (s x)",
+          "head_constant": "Continuous",
+          "in_scanned_head": true
+        },
+        {
+          "name": "coe_openSmoothEmbOfDiffeoSubsetChartTarget",
+          "scanned_head": "theorem coe_openSmoothEmbOfDiffeoSubsetChartTarget (x : M) {f : OpenPartialHomeomorph F F} (hf\u2081 : f.source = univ) (hf\u2082 : ContDiff \u211d \u221e f) (hf\u2083 : ContDiffOn \u211d \u221e f.symm f.target) (hf\u2084 : range f \u2286 IF '' (chartAt H x).target) :",
+          "elab_type": "\u2200 {F : Type u_1} {H : Type u_2} (M : Type u) [inst : NormedAddCommGroup F] [inst_1 : NormedSpace Real F]   [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M]   (IF : ModelWithCorners Real F H) [inst_5 : IsManifold IF (\u2191Top.top) M] (x : M) {f : OpenPartialHomeomorph F F}   (hf\u2081 : Eq f.source Set.univ) (hf\u2082 : ContDiff Real \u2191Top.top \u2191f) (hf\u2083 : ContDiffOn Real (\u2191Top.top) (\u2191f.symm) f.target)   (hf\u2084 : LE.le (Set.range \u2191f) (Set.image (\u2191IF) (chartAt H x).target)),   Eq (\u2191(openSmoothEmbOfDiffeoSubsetChartTarget M IF x hf\u2081 hf\u2082 hf\u2083 hf\u2084)) (Function.comp \u2191(extChartAt IF x).symm \u2191f)",
+          "head_constant": "Eq",
+          "in_scanned_head": false
+        },
+        {
+          "name": "exist_loops",
+          "scanned_head": "theorem exist_loops [FiniteDimensional \u211d E] (hK : IsCompact K) (h\u03a9_op : IsOpen \u03a9) (hg : \ud835\udc9e \u221e g) (hb : \ud835\udc9e \u221e b) (hgK : \u2200\u1da0 x near K, g x = b x) (hconv : \u2200 x, g x \u2208 hull (connectedComponentIn (Prod.mk x \u207b\u00b9' \u03a9) <| b x)) :",
+          "elab_type": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace Real E] {F : Type u_2}   [inst_2 : NormedAddCommGroup F] {g b : E \u2192 F} {\u03a9 : Set (Prod E F)} {K : Set E} [inst_3 : NormedSpace Real F]   [FiniteDimensional Real F] [FiniteDimensional Real E],   IsCompact K \u2192     IsOpen \u03a9 \u2192       ContDiff Real (\u2191Top.top) g \u2192         ContDiff Real (\u2191Top.top) b \u2192           Filter.Eventually (fun x \u21a6 Eq (g x) (b x)) (nhdsSet K) \u2192             (\u2200 (x : E),                 Membership.mem ((convexHull Real) (connectedComponentIn (Set.preimage (Prod.mk x) \u03a9) (b x))) (g x)) \u2192               Exists fun \u03b3 \u21a6 NiceLoop g b \u03a9 K \u03b3",
+          "head_constant": "IsCompact",
+          "in_scanned_head": true
+        },
+        {
+          "name": "RelMfld.Ample.relativize",
+          "scanned_head": "theorem RelMfld.Ample.relativize (hR : R.Ample) : (R.relativize IP P).Ample := by",
+          "elab_type": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace Real E] {H : Type u_2}   [inst_2 : TopologicalSpace H] {I : ModelWithCorners Real E H} {M : Type u_3} [inst_3 : TopologicalSpace M]   [inst_4 : ChartedSpace H M] {E' : Type u_4} [inst_5 : NormedAddCommGroup E'] [inst_6 : NormedSpace Real E']   {H' : Type u_5} [inst_7 : TopologicalSpace H'] {I' : ModelWithCorners Real E' H'} {M' : Type u_6}   [inst_8 : TopologicalSpace M'] [inst_9 : ChartedSpace H' M'] {EP : Type u_7} [inst_10 : NormedAddCommGroup EP]   [inst_11 : NormedSpace Real EP] {HP : Type u_8} [inst_12 : TopologicalSpace HP] (IP : ModelWithCorners Real EP HP)   (P : Type u_9) [inst_13 : TopologicalSpace P] [inst_14 : ChartedSpace HP P] {R : RelMfld I M I' M'},   R.Ample \u2192 (RelMfld.relativize IP P R).Ample",
+          "head_constant": "R.Ample",
+          "in_scanned_head": true
+        },
+        {
+          "name": "FamilyJetSec.curry_mem",
+          "scanned_head": "theorem FamilyJetSec.curry_mem (S : FamilyJetSec (P \u00d7 E) F G) {p : G \u00d7 P} {x : E} (hR : ((p.2, x), S p.1 (p.2, x)) \u2208 R.relativize P) : (x, S.curry p x) \u2208 R := by",
+          "elab_type": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace Real E] {F : Type u_2}   [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace Real F] {G : Type u_3} [inst_4 : NormedAddCommGroup G]   [inst_5 : NormedSpace Real G] {P : Type u_4} [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace Real P]   {R : RelLoc E F} (S : FamilyJetSec (Prod P E) F G) {p : Prod G P} {x : E},   Membership.mem (RelLoc.relativize P R) (Prod.mk (Prod.mk p.2 x) ((S p.1) (Prod.mk p.2 x))) \u2192     Membership.mem R (Prod.mk x ((S.curry p) x))",
+          "head_constant": "Membership.mem",
+          "in_scanned_head": true
+        },
+        {
+          "name": "target_diffeomorphToNhd_subset_ball",
+          "scanned_head": "theorem target_diffeomorphToNhd_subset_ball (hr : 0 < r) : (diffeomorphToNhd c r).target \u2286 ball c r :=",
+          "elab_type": "\u2200 {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace Real F] [inst_2 : FiniteDimensional Real F] (c : F)   {r : Real}, LT.lt 0 r \u2192 LE.le (diffeomorphToNhd c r).target (Metric.ball c r)",
+          "head_constant": "LT.lt",
+          "in_scanned_head": false
+        },
+        {
+          "name": "ContMDiffAt.one_jet_eucl_bundle_mk'",
+          "scanned_head": "theorem ContMDiffAt.one_jet_eucl_bundle_mk' {f : N \u2192 M} {\u03d5 : N \u2192 E \u2192L[\ud835\udd5c] V} {x\u2080 : N} (hf : CMDiffAt \u221e f x\u2080) (h\u03d5 : CMDiffAt \u221e (fun x \u21a6 show E \u2192L[\ud835\udd5c] V from",
+          "elab_type": "\u2200 {\ud835\udd5c : Type u_1} [inst : NontriviallyNormedField \ud835\udd5c] {E : Type u} [inst_1 : NormedAddCommGroup E]   [inst_2 : NormedSpace \ud835\udd5c E] {H : Type u_2} [inst_3 : TopologicalSpace H] {I : ModelWithCorners \ud835\udd5c E H} {M : Type u_3}   [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] [inst_6 : IsManifold I (\u2191Top.top) M] {F : Type u_4}   [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace \ud835\udd5c F] {G : Type u_5} [inst_9 : TopologicalSpace G]   {J : ModelWithCorners \ud835\udd5c F G} {N : Type u_6} [inst_10 : TopologicalSpace N] [inst_11 : ChartedSpace G N] {V : Type u_7}   [inst_12 : NormedAddCommGroup V] [inst_13 : NormedSpace \ud835\udd5c V] {f : N \u2192 M}   {\u03d5 : N \u2192 ContinuousLinearMap (RingHom.id \ud835\udd5c) E V} {x\u2080 : N},   ContMDiffAt J I (\u2191Top.top) f x\u2080 \u2192     ContMDiffAt J (modelWithCornersSelf \ud835\udd5c (ContinuousLinearMap (RingHom.id \ud835\udd5c) E V)) (\u2191Top.top)         (fun x \u21a6           have this :=             (\u03d5 x).comp (Bundle.Trivialization.symmL \ud835\udd5c (FiberBundle.trivializationAt E (TangentSpace I) (f x\u2080)) (f x));           this)         x\u2080 \u2192       ContMDiffAt J (I.prod (modelWithCornersSelf \ud835\udd5c (ContinuousLinearMap (RingHom.id \ud835\udd5c) E V))) (\u2191Top.top)         (fun x \u21a6 { proj := f x, snd := \u03d5 x }) x\u2080",
+          "head_constant": "ContMDiffAt",
+          "in_scanned_head": true
+        },
+        {
+          "name": "FamilyJetSec.contDiff_\u03c6",
+          "scanned_head": "theorem contDiff_\u03c6 (\ud835\udcd5 : FamilyJetSec E F P) {n : \u2115\u221e} : \ud835\udc9e n \u21bf\ud835\udcd5.\u03c6 :=",
+          "elab_type": "\u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace Real E] {F : Type u_2}   [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace Real F] {P : Type u_3} [inst_4 : NormedAddCommGroup P]   [inst_5 : NormedSpace Real P] (\ud835\udcd5 : FamilyJetSec E F P) {n : ENat},   ContDiff Real (\u2191n) (Function.HasUncurry.uncurry \ud835\udcd5.\u03c6)",
+          "head_constant": "ContDiff",
+          "in_scanned_head": false
+        },
+        {
+          "name": "OnePeriodic.lift",
+          "scanned_head": "def OnePeriodic.lift {f : \u211d \u2192 \u03b1} (h : OnePeriodic f) : \ud835\udd4a\u2081 \u2192 \u03b1 :=",
+          "elab_type": "{\u03b1 : Type u_1} \u2192 {f : Real \u2192 \u03b1} \u2192 OnePeriodic f \u2192 \ud835\udd4a\u2081 \u2192 \u03b1",
+          "head_constant": "u_1",
+          "in_scanned_head": false
+        }
+      ]
+    }
+  },
+  "errors": {},
+  "covered_fraction": 0.1875,
+  "positives": 144,
+  "projects_ok": [
+    "pfr",
+    "FLT",
+    "RemyDegenne/brownian-motion",
+    "leanprover-community/sphere-eversion"
+  ],
+  "verdict": "INCONCLUSIVE"
+}
