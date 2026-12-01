@@ -265,14 +265,15 @@ def average_precision(scores, labels):
     return ap
 
 
-def evaluate(rows, projects, models, labels=None):
-    """LOPO: {model: {project: {commit: AP}}}."""
+def evaluate(rows, projects, models, labels=None, metric=None, sets=None):
+    """LOPO: {model: {project: {commit: metric}}}; juw.6 defaults are AP over MODELS."""
+    metric, sets = metric or average_precision, sets or MODELS
     y_all = np.array([r["label"] for r in rows], float) if labels is None else labels
     proj = np.array([r["project"] for r in rows])
     commits = np.array([r["commit"] for r in rows])
     out = {}
     for model in models:
-        X = np.array([[r[f] for f in MODELS[model]] for r in rows], float)
+        X = np.array([[r[f] for f in sets[model]] for r in rows], float)
         out[model] = {}
         for held in projects:
             train, test = proj != held, proj == held
@@ -285,7 +286,7 @@ def evaluate(rows, projects, models, labels=None):
             for c in dict.fromkeys(cs):
                 m = cs == c
                 if 0 < ys[m].sum() < m.sum():
-                    per[c] = average_precision(scores[m], ys[m])
+                    per[c] = metric(scores[m], ys[m])
             out[model][held] = per
     return out
 
@@ -327,7 +328,7 @@ def arm(rows, projects, models, primary_pair):
     }
 
 
-def permutation_null(rows, projects, n=1000):
+def permutation_null(rows, projects, n=1000, metric=None, sets=None, pair=("M1", "M0")):
     rng = random.Random(SEED)
     by_commit = defaultdict(list)
     for i, r in enumerate(rows):
@@ -340,8 +341,8 @@ def permutation_null(rows, projects, n=1000):
             vals = [labels[i] for i in idx]
             rng.shuffle(vals)
             shuffled[idx] = vals
-        aps = evaluate(rows, projects, ("M0", "M1"), shuffled)
-        null.append(float(np.mean(list(delta(aps, "M1", "M0", projects).values()))))
+        aps = evaluate(rows, projects, pair, shuffled, metric, sets)
+        null.append(float(np.mean(list(delta(aps, *pair, projects).values()))))
     return null
 
 

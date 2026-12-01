@@ -1373,6 +1373,11 @@ tie-breaking artifact of matched controls. These are source-scanned declaration 
 elaborated types. [Cohort](sandbox-handoffs/mathgraph-juw.6-cohort.md) ·
 [Scoring](sandbox-handoffs/mathgraph-juw.6.md)
 
+A preregistered audit scored ties at their expected random order, removed pairs already
+linked by a `\ref`, and dropped the Lean signature cross-reference. The gain remained 0.16
+(interval [0.10, 0.22]). The Lean signatures carry most of it; text alone gives 0.11.
+[Audit](sandbox-handoffs/mathgraph-juw.7.md)
+
 ## The shipped benchmark
 
 `bench_release/` is not checked into this repo — it's produced on demand by
