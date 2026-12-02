@@ -1,0 +1,62 @@
+diff --git a/PFR/ForMathlib/Entropy/RuzsaDist.lean b/PFR/ForMathlib/Entropy/RuzsaDist.lean
+index 568b902..78fcd2b 100644
+--- a/PFR/ForMathlib/Entropy/RuzsaDist.lean
++++ b/PFR/ForMathlib/Entropy/RuzsaDist.lean
+@@ -1101,6 +1101,18 @@ lemma condRuzsaDist'_of_inj_map' [Module (ZMod 2) G] [IsProbabilityMeasure μ]
+   · exact hB.prodMk hC
+   simp [μ']
+ 
++/-- If `X, Y` are independent, then `H[X, X + Y] = H[X] + H[Y]`. -/
++lemma IndepFun.entropy_pair_add_eq_add {X Y : Ω → G} (h : IndepFun X Y μ)
++    (hX : Measurable X) (hY : Measurable Y) [IsProbabilityMeasure μ] [FiniteRange X] [FiniteRange Y] :
++    H[⟨X, X + Y⟩ ; μ] = H[X ; μ] + H[Y ; μ] :=
++  (entropy_add_right hX hY μ).trans (h.entropy_pair_eq_add hX hY)
++
++/-- If `X, Y` are independent, then `H[X, Y + X] = H[X] + H[Y]`. -/
++lemma IndepFun.entropy_pair_add_eq_add' {X Y : Ω → G} (h : IndepFun X Y μ)
++    (hX : Measurable X) (hY : Measurable Y) [IsProbabilityMeasure μ] [FiniteRange X] [FiniteRange Y] :
++    H[⟨X, Y + X⟩ ; μ] = H[X ; μ] + H[Y ; μ] :=
++  (entropy_add_right' hX hY μ).trans (h.entropy_pair_eq_add hX hY)
++
+ /-- The **Kaimanovich-Vershik inequality**. `H[X + Y + Z] - H[X + Y] ≤ H[Y + Z] - H[Y]`. -/
+ lemma kaimanovich_vershik {X Y Z : Ω → G} (h : iIndepFun ![X, Y, Z] μ)
+     (hX : Measurable X) (hY : Measurable Y) (hZ : Measurable Z)
+@@ -1125,13 +1137,11 @@ lemma kaimanovich_vershik {X Y Z : Ω → G} (h : iIndepFun ![X, Y, Z] μ)
+         all_goals { funext ω; dsimp [prod]; ext <;> dsimp; abel }
+   · rw [add_assoc]
+   · symm
+-    refine (entropy_add_right hX (by fun_prop) _).trans <|
+-      IndepFun.entropy_pair_eq_add hX (by fun_prop) ?_
+-    exact h.indepFun_add_right this 0 1 2 (by decide) (by decide)
++    exact IndepFun.entropy_pair_add_eq_add
++      (h.indepFun_add_right this 0 1 2 (by decide) (by decide)) hX (by fun_prop)
+   · rw [eq_comm, ← add_assoc]
+-    refine (entropy_add_right' hZ (by fun_prop) _).trans <|
+-      IndepFun.entropy_pair_eq_add hZ (by fun_prop) ?_
+-    exact h.indepFun_add_right this 2 0 1 (by decide) (by decide)
++    exact IndepFun.entropy_pair_add_eq_add'
++      (h.indepFun_add_right this 2 0 1 (by decide) (by decide)) hZ (by fun_prop)
+ 
+ /-- A version of the **Kaimanovich-Vershik inequality** with some variables negated. -/
+ lemma kaimanovich_vershik' {X Y Z : Ω → G} (h : iIndepFun ![X, Y, Z] μ)
+diff --git a/PFR/RhoFunctional.lean b/PFR/RhoFunctional.lean
+index af3f89f..10c38f3 100644
+--- a/PFR/RhoFunctional.lean
++++ b/PFR/RhoFunctional.lean
+@@ -1071,14 +1071,12 @@ lemma condRho_of_sum_le [IsProbabilityMeasure μ]
+   have I : ρ[X | X + Y ; μ # A] ≤ ρ[X ; μ # A] + (H[X ; μ] - H[X | X + Y ; μ]) / 2 :=
+     condRho_le hX (by fun_prop) hA
+   have I' : H[X ; μ] - H[X | X + Y ; μ] = H[X + Y ; μ] - H[Y ; μ] := by
+-    rw [ProbabilityTheory.chain_rule'' _ hX (by fun_prop), entropy_add_right hX hY,
+-      IndepFun.entropy_pair_eq_add hX hY h_indep]
++    rw [ProbabilityTheory.chain_rule'' _ hX (by fun_prop), IndepFun.entropy_pair_add_eq_add h_indep hX hY]
+     abel
+   have J : ρ[Y | Y + X ; μ # A] ≤ ρ[Y ; μ # A] + (H[Y ; μ] - H[Y | Y + X ; μ]) / 2 :=
+     condRho_le hY (by fun_prop) hA
+   have J' : H[Y ; μ] - H[Y | Y + X ; μ] = H[Y + X ; μ] - H[X ; μ] := by
+-    rw [ProbabilityTheory.chain_rule'' _ hY (by fun_prop), entropy_add_right hY hX,
+-      IndepFun.entropy_pair_eq_add hY hX h_indep.symm]
++    rw [ProbabilityTheory.chain_rule'' _ hY (by fun_prop), IndepFun.entropy_pair_add_eq_add h_indep.symm hY hX]
+     abel
+   have : Y + X = X + Y := by abel
+   simp only [this] at J J'
