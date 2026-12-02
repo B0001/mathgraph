@@ -1,9 +1,21 @@
 # Upstream PR drafts: pfr `kv` and FLT `Y_compact`
 
-**Status: drafted locally, not pushed or opened.** Both branches are
-committed in clones under `mathgraph-data/upstream-prs/`, which is
-gitignored. Opening them publishes under your GitHub account, so the
-commands are left for you to run.
+**Status: opened on 2026-12-02, awaiting maintainer review.**
+
+- **pfr:** [teorth/pfr#332](https://github.com/teorth/pfr/pull/332),
+  against `master`. pfr's default branch is `master`, not `main`.
+- **FLT:** [ImperialCollegeLondon/FLT#1219](https://github.com/ImperialCollegeLondon/FLT/pull/1219),
+  against `main`.
+
+Both were opened as ready for review, not as drafts, from forks
+`B0001/pfr` and `B0001/FLT`. GitHub reported both as mergeable. Before
+pushing, the commits were re-authored to the GitHub noreply address
+`6807493+B0001@users.noreply.github.com`. That address is set only in
+the two clones' local git config; the global identity is unchanged.
+
+The FLT PR has no task issue. Its body offers to open one. Commenting
+`awaiting-review` on it would add FLT's review label, under that project's
+CONTRIBUTING process. That comment has not been posted.
 
 | | pfr | FLT |
 |---|---|---|
@@ -88,33 +100,36 @@ The LaTeX blueprint is still the canonical one. `blueprint-verso/` is a
 one-chapter pilot that does not include the Fujisaki chapter.
 
 **Identity.**
-- Both commits are authored as B0001, with the same email as your
-  mathgraph commits. That is not GitHub's noreply address, and pushing
-  publishes it in the upstream history.
-- If you would rather use your noreply address, run
-  `git commit --amend --reset-author --no-edit` on each commit after
-  changing `user.email`. For pfr, there are 2 commits:
-  `git rebase -x 'git commit --amend --reset-author --no-edit' HEAD~2`.
-- The commit messages end with a `Co-Authored-By: Claude` line. Remove it
-  if you prefer.
+- The commits were first drafted with your regular git email.
+- Before pushing, they were re-authored to the GitHub noreply address:
+  `git config user.email 6807493+B0001@users.noreply.github.com`, set
+  locally in each clone, then
+  `git rebase -x 'git commit --amend --reset-author --no-edit' HEAD~2`
+  for pfr and `git commit --amend --reset-author --no-edit` for FLT.
+- The commit messages end with a `Co-Authored-By: Claude` line.
 
-**Auth.** `gh` currently fails, because `GITHUB_TOKEN` in the environment
-is invalid. Unset it or run `gh auth login` first.
+**Auth.** `gh` fails with the exported `GITHUB_TOKEN`, which is invalid.
+The keyring login works with it unset.
 
-## Commands to open them (as GitHub draft PRs)
+## Commands as run
+
+`gh` needs `env -u GITHUB_TOKEN`, because the exported token is invalid and
+the keyring login works. Pushes went over SSH.
 
 ```bash
 cd mathgraph-data/upstream-prs/pfr
-gh repo fork teorth/pfr --remote --remote-name fork
+env -u GITHUB_TOKEN gh repo fork teorth/pfr --clone=false
+git remote add fork git@github.com:B0001/pfr.git
 git push fork blueprint-kv-alt-submodularity
-gh pr create --repo teorth/pfr --base main --head B0001:blueprint-kv-alt-submodularity --draft \
+env -u GITHUB_TOKEN gh pr create --repo teorth/pfr --base master --head B0001:blueprint-kv-alt-submodularity \
   --title 'blueprint: cite `alt-submodularity` in the proofs of `kv` and `entropic-bsg`' \
   --body-file ../../../sandbox-handoffs/upstream-prs/pfr-alt-submodularity.md
 
 cd ../FLT
-gh repo fork ImperialCollegeLondon/FLT --remote --remote-name fork
+env -u GITHUB_TOKEN gh repo fork ImperialCollegeLondon/FLT --clone=false
+git remote add fork git@github.com:B0001/FLT.git
 git push fork blueprint-y-compact-uses-x-compact
-gh pr create --repo ImperialCollegeLondon/FLT --base main --head B0001:blueprint-y-compact-uses-x-compact --draft \
+env -u GITHUB_TOKEN gh pr create --repo ImperialCollegeLondon/FLT --base main --head B0001:blueprint-y-compact-uses-x-compact \
   --title 'blueprint: `Y_compact` uses `X_compact`' \
   --body-file ../../../sandbox-handoffs/upstream-prs/FLT-Y_compact.md
 ```
