@@ -46,7 +46,8 @@ path must use that edge. Thus the new strict relations are exactly
 relation. The harness cross-checks the five largest changes by constructing
 the transitive closure after each insertion. The top five gains were 511,
 343, 313, 310 and 128. These counts describe separate insertions and can
-overlap.
+overlap. Lean checks the reachability identity and cycle criterion for
+arbitrary directed relations. [Lean proof and reproduction](mathgraph-juw.31.md)
 
 ```bash
 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 uv run --offline python -m mathgraph.discovery.certified_reachability --out results/mathgraph-juw.29.json
