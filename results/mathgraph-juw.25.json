@@ -1,0 +1,532 @@
+{
+  "source_revision": "c02cb93c442e1309301591d2760787f82ba772ca",
+  "prereg_sha256": "9b0ee57d0bdd3d93e2bd3512c86055713ecaefe0dd22a3b6021f1f56a0cca4df",
+  "rows14_or_rows6_sha256": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+  "juw12_verdict": "INCONCLUSIVE",
+  "branch": "B",
+  "digests": {
+    "emb/bge-small-tips-juw24.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+    "emb/bge-small-types-juw25.npz": "65bb49ee640fa4bf9d8e4b3bedef2fb72b558ff9fe2a6c3e980d917494204a68"
+  },
+  "primary": {
+    "delta": 0.0023608599557966535,
+    "ci": [
+      -0.016955266955266956,
+      0.018987341772151875
+    ],
+    "per_project": {
+      "pfr": 0.0,
+      "FLT": 0.010101010101010083,
+      "RemyDegenne/brownian-motion": -0.02597402597402597,
+      "leanprover-community/sphere-eversion": 0.0253164556962025
+    }
+  },
+  "verdict": "KILL",
+  "metrics": {
+    "pfr": {
+      "S": {
+        "ap_star": 0.17977930857364,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.54,
+        "recall@50": 0.06,
+        "expected_hits@50": 27.0,
+        "precision@200": 0.28,
+        "recall@200": 0.12444444444444444,
+        "expected_hits@200": 56.0,
+        "reviews_per_true_edge@50": 1.8518518518518519
+      },
+      "ST": {
+        "ap_star": 0.179411507862093,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.48,
+        "recall@50": 0.05333333333333334,
+        "expected_hits@50": 24.0,
+        "precision@200": 0.27,
+        "recall@200": 0.12,
+        "expected_hits@200": 54.0,
+        "reviews_per_true_edge@50": 2.0833333333333335
+      },
+      "STE": {
+        "ap_star": 0.1693326559392957,
+        "precision@10": 0.9,
+        "recall@10": 0.02,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.48,
+        "recall@50": 0.05333333333333334,
+        "expected_hits@50": 24.0,
+        "precision@200": 0.26,
+        "recall@200": 0.11555555555555555,
+        "expected_hits@200": 52.0,
+        "reviews_per_true_edge@50": 2.0833333333333335
+      },
+      "ST+E_cross": {
+        "ap_star": 0.176783573540812,
+        "precision@10": 0.9,
+        "recall@10": 0.02,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.5,
+        "recall@50": 0.05555555555555555,
+        "expected_hits@50": 25.0,
+        "precision@200": 0.255,
+        "recall@200": 0.11333333333333333,
+        "expected_hits@200": 51.0,
+        "reviews_per_true_edge@50": 2.0
+      },
+      "ST+E_type": {
+        "ap_star": 0.16965791357776325,
+        "precision@10": 0.9,
+        "recall@10": 0.02,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.48,
+        "recall@50": 0.05333333333333334,
+        "expected_hits@50": 24.0,
+        "precision@200": 0.26,
+        "recall@200": 0.11555555555555555,
+        "expected_hits@200": 52.0,
+        "reviews_per_true_edge@50": 2.0833333333333335
+      },
+      "S+E_cross": {
+        "ap_star": 0.17531501093112598,
+        "precision@10": 0.9,
+        "recall@10": 0.02,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.5,
+        "recall@50": 0.05555555555555555,
+        "expected_hits@50": 25.0,
+        "precision@200": 0.26,
+        "recall@200": 0.11555555555555555,
+        "expected_hits@200": 52.0,
+        "reviews_per_true_edge@50": 2.0
+      },
+      "S+E_type": {
+        "ap_star": 0.16745717644103494,
+        "precision@10": 0.8,
+        "recall@10": 0.017777777777777778,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.48,
+        "recall@50": 0.05333333333333334,
+        "expected_hits@50": 24.0,
+        "precision@200": 0.25,
+        "recall@200": 0.1111111111111111,
+        "expected_hits@200": 50.0,
+        "reviews_per_true_edge@50": 2.0833333333333335
+      },
+      "S+E": {
+        "ap_star": 0.167066551768435,
+        "precision@10": 0.9,
+        "recall@10": 0.02,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.48,
+        "recall@50": 0.05333333333333334,
+        "expected_hits@50": 24.0,
+        "precision@200": 0.255,
+        "recall@200": 0.11333333333333333,
+        "expected_hits@200": 51.0,
+        "reviews_per_true_edge@50": 2.0833333333333335
+      }
+    },
+    "FLT": {
+      "S": {
+        "ap_star": 0.17897834629736553,
+        "precision@10": 0.4,
+        "recall@10": 0.04040404040404041,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.26,
+        "recall@50": 0.13131313131313133,
+        "expected_hits@50": 13.0,
+        "precision@200": 0.23,
+        "recall@200": 0.46464646464646464,
+        "expected_hits@200": 46.0,
+        "reviews_per_true_edge@50": 3.8461538461538463
+      },
+      "ST": {
+        "ap_star": 0.16912363899408023,
+        "precision@10": 0.3,
+        "recall@10": 0.030303030303030304,
+        "expected_hits@10": 3.0,
+        "precision@50": 0.32,
+        "recall@50": 0.16161616161616163,
+        "expected_hits@50": 16.0,
+        "precision@200": 0.235,
+        "recall@200": 0.47474747474747475,
+        "expected_hits@200": 47.0,
+        "reviews_per_true_edge@50": 3.125
+      },
+      "STE": {
+        "ap_star": 0.1843873097980378,
+        "precision@10": 0.5,
+        "recall@10": 0.050505050505050504,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.34,
+        "recall@50": 0.1717171717171717,
+        "expected_hits@50": 17.0,
+        "precision@200": 0.225,
+        "recall@200": 0.45454545454545453,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.9411764705882355
+      },
+      "ST+E_cross": {
+        "ap_star": 0.18247655512775526,
+        "precision@10": 0.4,
+        "recall@10": 0.04040404040404041,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.34,
+        "recall@50": 0.1717171717171717,
+        "expected_hits@50": 17.0,
+        "precision@200": 0.225,
+        "recall@200": 0.45454545454545453,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.9411764705882355
+      },
+      "ST+E_type": {
+        "ap_star": 0.1761986633965982,
+        "precision@10": 0.4,
+        "recall@10": 0.04040404040404041,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.34,
+        "recall@50": 0.1717171717171717,
+        "expected_hits@50": 17.0,
+        "precision@200": 0.235,
+        "recall@200": 0.47474747474747475,
+        "expected_hits@200": 47.0,
+        "reviews_per_true_edge@50": 2.9411764705882355
+      },
+      "S+E_cross": {
+        "ap_star": 0.1790661172235119,
+        "precision@10": 0.4,
+        "recall@10": 0.04040404040404041,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.24,
+        "recall@50": 0.12121212121212122,
+        "expected_hits@50": 12.0,
+        "precision@200": 0.23,
+        "recall@200": 0.46464646464646464,
+        "expected_hits@200": 46.0,
+        "reviews_per_true_edge@50": 4.166666666666667
+      },
+      "S+E_type": {
+        "ap_star": 0.17845404968287867,
+        "precision@10": 0.4,
+        "recall@10": 0.04040404040404041,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.26,
+        "recall@50": 0.13131313131313133,
+        "expected_hits@50": 13.0,
+        "precision@200": 0.23,
+        "recall@200": 0.46464646464646464,
+        "expected_hits@200": 46.0,
+        "reviews_per_true_edge@50": 3.8461538461538463
+      },
+      "S+E": {
+        "ap_star": 0.1788412850358949,
+        "precision@10": 0.4,
+        "recall@10": 0.04040404040404041,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.24,
+        "recall@50": 0.12121212121212122,
+        "expected_hits@50": 12.0,
+        "precision@200": 0.23,
+        "recall@200": 0.46464646464646464,
+        "expected_hits@200": 46.0,
+        "reviews_per_true_edge@50": 4.166666666666667
+      }
+    },
+    "RemyDegenne/brownian-motion": {
+      "S": {
+        "ap_star": 0.16556455055041655,
+        "precision@10": 0.7,
+        "recall@10": 0.045454545454545456,
+        "expected_hits@10": 7.0,
+        "precision@50": 0.4,
+        "recall@50": 0.12987012987012986,
+        "expected_hits@50": 20.0,
+        "precision@200": 0.18,
+        "recall@200": 0.23376623376623376,
+        "expected_hits@200": 36.0,
+        "reviews_per_true_edge@50": 2.5
+      },
+      "ST": {
+        "ap_star": 0.15828325641983,
+        "precision@10": 0.5,
+        "recall@10": 0.032467532467532464,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.34,
+        "recall@50": 0.11038961038961038,
+        "expected_hits@50": 17.0,
+        "precision@200": 0.185,
+        "recall@200": 0.24025974025974026,
+        "expected_hits@200": 37.0,
+        "reviews_per_true_edge@50": 2.9411764705882355
+      },
+      "STE": {
+        "ap_star": 0.13063923637013095,
+        "precision@10": 0.5,
+        "recall@10": 0.032467532467532464,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.26,
+        "recall@50": 0.08441558441558442,
+        "expected_hits@50": 13.0,
+        "precision@200": 0.175,
+        "recall@200": 0.22727272727272727,
+        "expected_hits@200": 35.0,
+        "reviews_per_true_edge@50": 3.8461538461538463
+      },
+      "ST+E_cross": {
+        "ap_star": 0.13722471723263102,
+        "precision@10": 0.5,
+        "recall@10": 0.032467532467532464,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.3,
+        "recall@50": 0.09740259740259741,
+        "expected_hits@50": 15.0,
+        "precision@200": 0.175,
+        "recall@200": 0.22727272727272727,
+        "expected_hits@200": 35.0,
+        "reviews_per_true_edge@50": 3.3333333333333335
+      },
+      "ST+E_type": {
+        "ap_star": 0.15890235444437273,
+        "precision@10": 0.5,
+        "recall@10": 0.032467532467532464,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.34,
+        "recall@50": 0.11038961038961038,
+        "expected_hits@50": 17.0,
+        "precision@200": 0.175,
+        "recall@200": 0.22727272727272727,
+        "expected_hits@200": 35.0,
+        "reviews_per_true_edge@50": 2.9411764705882355
+      },
+      "S+E_cross": {
+        "ap_star": 0.15822057372356316,
+        "precision@10": 0.4,
+        "recall@10": 0.025974025974025976,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.44,
+        "recall@50": 0.14285714285714285,
+        "expected_hits@50": 22.0,
+        "precision@200": 0.2,
+        "recall@200": 0.2597402597402597,
+        "expected_hits@200": 40.0,
+        "reviews_per_true_edge@50": 2.272727272727273
+      },
+      "S+E_type": {
+        "ap_star": 0.16579199724651153,
+        "precision@10": 0.7,
+        "recall@10": 0.045454545454545456,
+        "expected_hits@10": 7.0,
+        "precision@50": 0.4,
+        "recall@50": 0.12987012987012986,
+        "expected_hits@50": 20.0,
+        "precision@200": 0.185,
+        "recall@200": 0.24025974025974026,
+        "expected_hits@200": 37.0,
+        "reviews_per_true_edge@50": 2.5
+      },
+      "S+E": {
+        "ap_star": 0.15615883998070768,
+        "precision@10": 0.4,
+        "recall@10": 0.025974025974025976,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.4,
+        "recall@50": 0.12987012987012986,
+        "expected_hits@50": 20.0,
+        "precision@200": 0.19,
+        "recall@200": 0.24675324675324675,
+        "expected_hits@200": 38.0,
+        "reviews_per_true_edge@50": 2.5
+      }
+    },
+    "leanprover-community/sphere-eversion": {
+      "S": {
+        "ap_star": 0.3205229274536908,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.42666666666666664,
+        "recall@50": 0.270042194092827,
+        "expected_hits@50": 21.333333333333332,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.34375
+      },
+      "ST": {
+        "ap_star": 0.30471305929372083,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.4,
+        "recall@50": 0.25316455696202533,
+        "expected_hits@50": 20.0,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.5
+      },
+      "STE": {
+        "ap_star": 0.3105419369758845,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.44,
+        "recall@50": 0.27848101265822783,
+        "expected_hits@50": 22.0,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.272727272727273
+      },
+      "ST+E_cross": {
+        "ap_star": 0.3119351080538053,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.42,
+        "recall@50": 0.26582278481012656,
+        "expected_hits@50": 21.0,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.380952380952381
+      },
+      "ST+E_type": {
+        "ap_star": 0.3040772301768571,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.44,
+        "recall@50": 0.27848101265822783,
+        "expected_hits@50": 22.0,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.272727272727273
+      },
+      "S+E_cross": {
+        "ap_star": 0.31220335793232523,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.44,
+        "recall@50": 0.27848101265822783,
+        "expected_hits@50": 22.0,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.272727272727273
+      },
+      "S+E_type": {
+        "ap_star": 0.320202519889678,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.44,
+        "recall@50": 0.27848101265822783,
+        "expected_hits@50": 22.0,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.272727272727273
+      },
+      "S+E": {
+        "ap_star": 0.31221983876863,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.44,
+        "recall@50": 0.27848101265822783,
+        "expected_hits@50": 22.0,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.272727272727273
+      }
+    }
+  },
+  "reported": {
+    "ST+E_cross_minus_ST": {
+      "delta": 0.002998611796080136,
+      "ci": [
+        -0.007215007215007212,
+        0.011379618974555653
+      ],
+      "per_project": {
+        "pfr": 0.0022222222222222157,
+        "FLT": 0.010101010101010083,
+        "RemyDegenne/brownian-motion": -0.012987012987012977,
+        "leanprover-community/sphere-eversion": 0.012658227848101222
+      }
+    },
+    "ST+E_type_minus_ST": {
+      "delta": 0.008854366449303146,
+      "ci": [
+        0.0,
+        0.018987341772151875
+      ],
+      "per_project": {
+        "pfr": 0.0,
+        "FLT": 0.010101010101010083,
+        "RemyDegenne/brownian-motion": 0.0,
+        "leanprover-community/sphere-eversion": 0.0253164556962025
+      }
+    },
+    "S+E_cross_minus_ST": {
+      "delta": 0.0049005424954791914,
+      "ci": [
+        -0.023973916378979686,
+        0.028891994081867482
+      ],
+      "per_project": {
+        "pfr": 0.0022222222222222157,
+        "FLT": -0.040404040404040414,
+        "RemyDegenne/brownian-motion": 0.032467532467532464,
+        "leanprover-community/sphere-eversion": 0.0253164556962025
+      }
+    },
+    "S+E_type_minus_ST": {
+      "delta": 0.0036234862184229173,
+      "ci": [
+        -0.01785714285714286,
+        0.022398487588360987
+      ],
+      "per_project": {
+        "pfr": 0.0,
+        "FLT": -0.030303030303030304,
+        "RemyDegenne/brownian-motion": 0.019480519480519473,
+        "leanprover-community/sphere-eversion": 0.0253164556962025
+      }
+    },
+    "S+E_minus_ST": {
+      "delta": 0.0010982336931703897,
+      "ci": [
+        -0.025432900432900443,
+        0.022398487588360987
+      ],
+      "per_project": {
+        "pfr": 0.0,
+        "FLT": -0.040404040404040414,
+        "RemyDegenne/brownian-motion": 0.019480519480519473,
+        "leanprover-community/sphere-eversion": 0.0253164556962025
+      }
+    },
+    "S+E_minus_S": {
+      "delta": -0.00208221455056898,
+      "ci": [
+        -0.008383838383838386,
+        0.004662447257383974
+      ],
+      "per_project": {
+        "pfr": -0.006666666666666661,
+        "FLT": -0.01010101010101011,
+        "RemyDegenne/brownian-motion": 0.0,
+        "leanprover-community/sphere-eversion": 0.008438818565400852
+      }
+    }
+  },
+  "spearman_E_type_vs_text_cos": 0.21411297659817202
+}
