@@ -1,0 +1,419 @@
+{
+  "protocol_sha256": "f08a244541e7253b37a73d1b4f705995f661e5688a496dfefa0840957254ac7f",
+  "rows6_sha256": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+  "digests": {
+    "results/mathgraph-juw.14-rows.jsonl": "625315957539dced98e2f1df11237b623bd1a4a2241da8394c06b884d498633a",
+    "emb/bge-small-tips-juw24.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1"
+  },
+  "projects": {
+    "pfr": {
+      "tip": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+      "statements": 219,
+      "lean_resolved": 202,
+      "lean_mapped": 202,
+      "candidates": 19830,
+      "certified": 450,
+      "skipped": {
+        "adjacent": 438,
+        "mention": 32,
+        "shared_declaration": 1
+      },
+      "dump_constants": 2658,
+      "blueprint_edges_between_mapped": 435,
+      "blueprint_edges_lean_certified": 306,
+      "random_k_over_candidates": {
+        "10": 0.0005042864346949068,
+        "50": 0.0025214321734745334,
+        "200": 0.010085728693898134
+      }
+    },
+    "FLT": {
+      "tip": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+      "statements": 264,
+      "lean_resolved": 148,
+      "lean_mapped": 148,
+      "candidates": 10713,
+      "certified": 99,
+      "skipped": {
+        "adjacent": 155,
+        "mention": 8,
+        "shared_declaration": 2
+      },
+      "dump_constants": 9794,
+      "blueprint_edges_between_mapped": 155,
+      "blueprint_edges_lean_certified": 102,
+      "random_k_over_candidates": {
+        "10": 0.0009334453467749463,
+        "50": 0.004667226733874732,
+        "200": 0.018668906935498927
+      }
+    },
+    "RemyDegenne/brownian-motion": {
+      "tip": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+      "statements": 663,
+      "lean_resolved": 295,
+      "lean_mapped": 295,
+      "candidates": 42892,
+      "certified": 154,
+      "skipped": {
+        "adjacent": 460,
+        "mention": 11,
+        "shared_declaration": 2
+      },
+      "dump_constants": 4014,
+      "blueprint_edges_between_mapped": 458,
+      "blueprint_edges_lean_certified": 313,
+      "random_k_over_candidates": {
+        "10": 0.00023314370978271006,
+        "50": 0.0011657185489135503,
+        "200": 0.004662874195654201
+      }
+    },
+    "leanprover-community/sphere-eversion": {
+      "tip": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+      "statements": 73,
+      "lean_resolved": 63,
+      "lean_mapped": 63,
+      "candidates": 1861,
+      "certified": 79,
+      "skipped": {
+        "adjacent": 90,
+        "mention": 2
+      },
+      "dump_constants": 2692,
+      "blueprint_edges_between_mapped": 89,
+      "blueprint_edges_lean_certified": 47,
+      "random_k_over_candidates": {
+        "10": 0.0053734551316496505,
+        "50": 0.026867275658248254,
+        "200": 0.10746910263299302
+      }
+    }
+  },
+  "builds": {
+    "pfr": {
+      "project": "pfr",
+      "parent": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "status": "OK",
+      "source_modules": 76,
+      "built_modules": 76,
+      "declarations": 2658,
+      "sha256": "0dd95574ca4647b0c769293c917a6d3486d56054d9c0676acd6aff76315d4acc",
+      "wall_seconds": 267,
+      "peak_disk_bytes": 8468393984
+    },
+    "FLT": {
+      "project": "FLT",
+      "parent": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "status": "OK",
+      "source_modules": 261,
+      "built_modules": 261,
+      "declarations": 9794,
+      "sha256": "ae63e0b364a59a444b88a191622f2025f09158bf63aa1c7f4b9f1482d068a339",
+      "wall_seconds": 948,
+      "peak_disk_bytes": 8806879232
+    },
+    "RemyDegenne/brownian-motion": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "status": "OK",
+      "source_modules": 88,
+      "built_modules": 88,
+      "declarations": 4014,
+      "sha256": "a58ef6237addafcc9e36b892d6a2dbcc538f1c8d3064ab393fd47fc4a3e25d0b",
+      "wall_seconds": 507,
+      "peak_disk_bytes": 8534040576
+    },
+    "leanprover-community/sphere-eversion": {
+      "project": "leanprover-community/sphere-eversion",
+      "parent": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "status": "OK",
+      "source_modules": 65,
+      "built_modules": 61,
+      "declarations": 2692,
+      "sha256": "0068c95b7db09737c05757f585c3caad006a8141d827988cc0e70c222cf8d833",
+      "wall_seconds": 268,
+      "peak_disk_bytes": 8372826112
+    }
+  },
+  "certified_total": 782,
+  "certified_by_project": {
+    "pfr": 450,
+    "FLT": 99,
+    "RemyDegenne/brownian-motion": 154,
+    "leanprover-community/sphere-eversion": 79
+  },
+  "metrics": {
+    "pfr": {
+      "M0": {
+        "ap_star": 0.0588334825573789,
+        "precision@10": 0.3,
+        "recall@10": 0.006666666666666667,
+        "expected_hits@10": 3.0,
+        "precision@50": 0.2,
+        "recall@50": 0.022222222222222223,
+        "expected_hits@50": 10.0,
+        "precision@200": 0.155,
+        "recall@200": 0.06888888888888889,
+        "expected_hits@200": 31.0,
+        "reviews_per_true_edge@50": 5.0
+      },
+      "MT": {
+        "ap_star": 0.04403224040837529,
+        "precision@10": 0.2,
+        "recall@10": 0.0044444444444444444,
+        "expected_hits@10": 2.0,
+        "precision@50": 0.22,
+        "recall@50": 0.024444444444444446,
+        "expected_hits@50": 11.0,
+        "precision@200": 0.125,
+        "recall@200": 0.05555555555555555,
+        "expected_hits@200": 25.0,
+        "reviews_per_true_edge@50": 4.545454545454546
+      },
+      "M1": {
+        "ap_star": 0.05460248954293661,
+        "precision@10": 0.8,
+        "recall@10": 0.017777777777777778,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.3,
+        "recall@50": 0.03333333333333333,
+        "expected_hits@50": 15.0,
+        "precision@200": 0.115,
+        "recall@200": 0.051111111111111114,
+        "expected_hits@200": 23.0,
+        "reviews_per_true_edge@50": 3.3333333333333335
+      }
+    },
+    "FLT": {
+      "M0": {
+        "ap_star": 0.09513133964583687,
+        "precision@10": 0.4,
+        "recall@10": 0.04040404040404041,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.26,
+        "recall@50": 0.13131313131313133,
+        "expected_hits@50": 13.0,
+        "precision@200": 0.12523809523809523,
+        "recall@200": 0.253006253006253,
+        "expected_hits@200": 25.047619047619047,
+        "reviews_per_true_edge@50": 3.8461538461538463
+      },
+      "MT": {
+        "ap_star": 0.033008879105358824,
+        "precision@10": 0.1,
+        "recall@10": 0.010101010101010102,
+        "expected_hits@10": 1.0,
+        "precision@50": 0.1,
+        "recall@50": 0.050505050505050504,
+        "expected_hits@50": 5.0,
+        "precision@200": 0.05,
+        "recall@200": 0.10101010101010101,
+        "expected_hits@200": 10.0,
+        "reviews_per_true_edge@50": 10.0
+      },
+      "M1": {
+        "ap_star": 0.14051172187928399,
+        "precision@10": 0.3,
+        "recall@10": 0.030303030303030304,
+        "expected_hits@10": 3.0,
+        "precision@50": 0.42,
+        "recall@50": 0.21212121212121213,
+        "expected_hits@50": 21.0,
+        "precision@200": 0.155,
+        "recall@200": 0.31313131313131315,
+        "expected_hits@200": 31.0,
+        "reviews_per_true_edge@50": 2.380952380952381
+      }
+    },
+    "RemyDegenne/brownian-motion": {
+      "M0": {
+        "ap_star": 0.04168805369551015,
+        "precision@10": 0.2,
+        "recall@10": 0.012987012987012988,
+        "expected_hits@10": 2.0,
+        "precision@50": 0.06,
+        "recall@50": 0.01948051948051948,
+        "expected_hits@50": 3.0,
+        "precision@200": 0.095,
+        "recall@200": 0.12337662337662338,
+        "expected_hits@200": 19.0,
+        "reviews_per_true_edge@50": 16.666666666666668
+      },
+      "MT": {
+        "ap_star": 0.02055508112594479,
+        "precision@10": 0.0,
+        "recall@10": 0.0,
+        "expected_hits@10": 0.0,
+        "precision@50": 0.02,
+        "recall@50": 0.006493506493506494,
+        "expected_hits@50": 1.0,
+        "precision@200": 0.055,
+        "recall@200": 0.07142857142857142,
+        "expected_hits@200": 11.0,
+        "reviews_per_true_edge@50": 50.0
+      },
+      "M1": {
+        "ap_star": 0.09557053417609139,
+        "precision@10": 0.7,
+        "recall@10": 0.045454545454545456,
+        "expected_hits@10": 7.0,
+        "precision@50": 0.26,
+        "recall@50": 0.08441558441558442,
+        "expected_hits@50": 13.0,
+        "precision@200": 0.135,
+        "recall@200": 0.17532467532467533,
+        "expected_hits@200": 27.0,
+        "reviews_per_true_edge@50": 3.8461538461538463
+      }
+    },
+    "leanprover-community/sphere-eversion": {
+      "M0": {
+        "ap_star": 0.20564533122723744,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.32,
+        "recall@50": 0.20253164556962025,
+        "expected_hits@50": 16.0,
+        "precision@200": 0.165,
+        "recall@200": 0.4177215189873418,
+        "expected_hits@200": 33.0,
+        "reviews_per_true_edge@50": 3.125
+      },
+      "MT": {
+        "ap_star": 0.08560602017976009,
+        "precision@10": 0.4,
+        "recall@10": 0.05063291139240506,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.14,
+        "recall@50": 0.08860759493670886,
+        "expected_hits@50": 7.0,
+        "precision@200": 0.075,
+        "recall@200": 0.189873417721519,
+        "expected_hits@200": 15.0,
+        "reviews_per_true_edge@50": 7.142857142857143
+      },
+      "M1": {
+        "ap_star": 0.2426052010247377,
+        "precision@10": 0.7,
+        "recall@10": 0.08860759493670886,
+        "expected_hits@10": 7.0,
+        "precision@50": 0.5,
+        "recall@50": 0.31645569620253167,
+        "expected_hits@50": 25.0,
+        "precision@200": 0.155,
+        "recall@200": 0.3924050632911392,
+        "expected_hits@200": 31.0,
+        "reviews_per_true_edge@50": 2.0
+      }
+    }
+  },
+  "primary": {
+    "delta": -0.05137423055144574,
+    "ci": [
+      -0.09736606572049611,
+      -0.005382395382395382
+    ],
+    "per_project": {
+      "pfr": 0.0022222222222222227,
+      "FLT": -0.08080808080808083,
+      "RemyDegenne/brownian-motion": -0.012987012987012986,
+      "leanprover-community/sphere-eversion": -0.11392405063291139
+    }
+  },
+  "verdict": "KILL",
+  "reported": {
+    "M1-M0_recall@50": {
+      "delta": 0.06769457687179206,
+      "ci": [
+        0.028535353535353532,
+        0.1016768042084498
+      ],
+      "per_project": {
+        "pfr": 0.01111111111111111,
+        "FLT": 0.0808080808080808,
+        "RemyDegenne/brownian-motion": 0.06493506493506493,
+        "leanprover-community/sphere-eversion": 0.11392405063291142
+      }
+    },
+    "MT-M0_ap_star": {
+      "delta": -0.054523996576631095,
+      "ci": [
+        -0.09531272642799934,
+        -0.017967107359284487
+      ],
+      "per_project": {
+        "pfr": -0.014801242149003607,
+        "FLT": -0.06212246054047804,
+        "RemyDegenne/brownian-motion": -0.021132972569565363,
+        "leanprover-community/sphere-eversion": -0.12003931104747735
+      }
+    },
+    "M1-M0_ap_star": {
+      "delta": 0.032997934874271585,
+      "ci": [
+        0.008171850797530062,
+        0.04965182780981099
+      ],
+      "per_project": {
+        "pfr": -0.00423099301444229,
+        "FLT": 0.04538038223344712,
+        "RemyDegenne/brownian-motion": 0.05388248048058124,
+        "leanprover-community/sphere-eversion": 0.03695986979750027
+      }
+    },
+    "MT-M0_recall@10": {
+      "delta": -0.017707180302117015,
+      "ci": [
+        -0.02780974299961642,
+        -0.007604617604617605
+      ],
+      "per_project": {
+        "pfr": -0.0022222222222222227,
+        "FLT": -0.030303030303030304,
+        "RemyDegenne/brownian-motion": -0.012987012987012988,
+        "leanprover-community/sphere-eversion": -0.025316455696202535
+      }
+    },
+    "MT-M0_recall@200": {
+      "delta": -0.11128140963584002,
+      "ci": [
+        -0.1899221266309874,
+        -0.032640692640692644
+      ],
+      "per_project": {
+        "pfr": -0.013333333333333336,
+        "FLT": -0.15199615199615202,
+        "RemyDegenne/brownian-motion": -0.05194805194805195,
+        "leanprover-community/sphere-eversion": -0.22784810126582278
+      }
+    }
+  },
+  "grounding_ablation_recall@50": {
+    "per_project": {
+      "pfr": {
+        "S+T": 0.05333333333333334,
+        "S+T+Lc": 0.051111111111111114
+      },
+      "FLT": {
+        "S+T": 0.16161616161616163,
+        "S+T+Lc": 0.1717171717171717
+      },
+      "RemyDegenne/brownian-motion": {
+        "S+T": 0.11038961038961038,
+        "S+T+Lc": 0.12987012987012986
+      },
+      "leanprover-community/sphere-eversion": {
+        "S+T": 0.25316455696202533,
+        "S+T+Lc": 0.25316455696202533
+      }
+    },
+    "delta_Lc": 0.006839826839826833
+  },
+  "direction_later_uses_earlier": 0.9028132992327366
+}
