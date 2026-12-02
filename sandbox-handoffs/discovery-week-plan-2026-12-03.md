@@ -89,21 +89,27 @@ This is the direct test of "semantic representations grounded against
 elaborated types". If juw.12 is INCONCLUSIVE, C runs on the tip dumps from
 B instead, with B's Lean-proof labels.
 
-### D. Prospective record (host; Thursday, 30 min)
+### D. Prospective record (frozen Wednesday)
 
-- Freeze the MT queue's top 50 unlinked pairs at the current tip of every
-  active project, with the commit hashes and a timestamp:
-  `results/prospective-2026-12-03.jsonl`.
-- File a deferred bead to score them against authored edges on 2027-03-03.
+- The MT queue was frozen at 12 upstream HEADs on December 2 in
+  `results/prospective-2026-12-02.jsonl` with its `.meta.json` manifest.
+- Deferred bead mathgraph-juw.26 will score later authored edges on 2027-03-03.
 
-Nothing about these pairs can leak, because their outcome does not exist
-yet.
+### E. juw.27: proof text grounded in elaborated Lean types (host; Thursday)
 
-### E. Synthesis (Thursday night)
+Measure whether a blueprint proof's similarity to the other endpoint's
+elaborated Lean type adds to statement/type and proof/statement similarities.
+Use juw.24's complete candidate set and certify the retrieved pairs against
+Lean references. Compare against proof availability and permuted type
+assignments. Save the actual witness paths and high-ranked negative pairs.
 
-- Update the README discovery section for juw.12–25.
-- Write one note on what grounding in elaborated Lean types does and does
-  not add, with every falsified and inconclusive result included.
+### F. Synthesis (Thursday by 21:00 Eastern)
+
+- Update the README discovery section, with historical and tip evidence each
+  tied to its own corpus and command.
+- Report which dependencies were recovered and how to reproduce their Lean
+  witnesses. Include negative and inconclusive results, the observed build
+  and coverage gates, and any inputs still missing at the cutoff.
 
 ## Budget and token use
 
@@ -111,9 +117,15 @@ yet.
   - Docker builds, about 4 min per commit: the juw.12 remainder, plus 4 tip
     rebuilds with proof-term dumps (about 30 min).
   - Scoring runs under 15 min each.
-- **Model tokens** go to building the harnesses for B and C, prereg
-  discipline and the review of each result. Every bead is preregistered
-  with a pinned sha256 before its outcome is inspected.
-- **Cloud:** B and C need local Lean dumps, which can be staged as
-  `mathgraph-data/elab`. Their scoring can go to the cloud convoy if the
-  host is busy; the Lean builds stay on the host.
+- **Remaining model tokens:** allocate roughly 40% to getting certified
+  edges and auditing the exact witnesses, 30% to the statement/type and
+  proof/type comparisons, 20% to inspecting recovered edges and hard
+  negatives, and 10% to reproduction checks and synthesis. These shares are
+  planning targets. The thread has no measured weekly account balance.
+- **Wednesday:** finish or diagnose the historic build, start the four
+  tip dumps, and finish the scoring harnesses while the host compiles.
+  **Thursday morning:** score the registered experiments as inputs clear.
+  **Thursday afternoon:** rerun decisive checks and inspect witness paths.
+  Reserve 19:00–21:00 Eastern for verification and synthesis.
+- **Compute:** keep Lean builds and cached scoring on the host. Reassess
+  available capacity if a measured host bottleneck threatens the cutoff.
