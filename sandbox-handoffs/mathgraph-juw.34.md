@@ -45,7 +45,9 @@ cross-project gains on both corpora. [Tip type embeddings](mathgraph-juw.25.md) 
 
 - Preregistration: [mathgraph-juw.34-prereg.md](mathgraph-juw.34-prereg.md) (SHA-256 `a33e11c3813d1ffe4d441102c9865de6e7384b402f1c9b9f17305d96ab1f977f`)
 - Type cache (`mathgraph-data/emb/bge-small-types-juw34.npz`, `979` unique strings, `43.5s`): SHA-256 `d32c38fdddcf080866e3f328d1e7d387bf2e346a5200a363d885ff29b9d445c9`
-- Scoring: `8.3s`
+- Canonical scoring: `5.9s` at `ac7f3d6`. The scorer checked the pinned
+  juw.28 summary, all `62` retained dump digests, and each scored row's
+  frozen statement cosine. The rows and both-covered baseline match juw.28.
 
 ```bash
 HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MATHGRAPH_DATA="$PWD/mathgraph-data" \

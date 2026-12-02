@@ -1,14 +1,16 @@
 {
-  "source_revision": "383e68114c3fc2dfa07b91b4733ef424f85027b6",
+  "source_revision": "ac7f3d635f53eae56922cdbbd93aa3bf87dce7eb",
   "prereg": "juw34",
   "prereg_sha256": "a33e11c3813d1ffe4d441102c9865de6e7384b402f1c9b9f17305d96ab1f977f",
   "rows14_or_rows6_sha256": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
-  "parent_summary_verdict": "SURVIVE",
-  "branch": "A",
   "digests": {
     "emb/bge-small-statements.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
     "emb/bge-small-types-juw34.npz": "d32c38fdddcf080866e3f328d1e7d387bf2e346a5200a363d885ff29b9d445c9"
   },
+  "parent_summary_verdict": "SURVIVE",
+  "branch": "A",
+  "parent_summary_sha256": "d5ff2dc7194a0e7e81b18e4b67c3da45eb45c801d48b15683322ac9db7021851",
+  "verified_parent_dumps": 62,
   "both_covered_rows": 1472,
   "positives_by_project": {
     "pfr": 49,

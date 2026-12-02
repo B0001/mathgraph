@@ -1,4 +1,4 @@
-# What grounding against elaborated Lean adds: synthesis, juw.5–30
+# What grounding against elaborated Lean adds
 
 This note is the synthesis for the [Thursday plan](discovery-week-plan-2026-12-03.md).
 
