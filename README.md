@@ -1403,6 +1403,25 @@ not beat document order (`77.52%` vs `77.63%`). [Horizon queue](sandbox-handoffs
 [CSLS queue](sandbox-handoffs/mathgraph-juw.22.md) ·
 [Encoder scale](sandbox-handoffs/mathgraph-juw.23.md)
 
+Lean proof terms give a second dependency benchmark. At four pinned project
+tips, 782 pairs without a direct blueprint link had an exact declaration
+reference in an elaborated Lean value, sometimes through an auxiliary. Of
+these, 267 would individually extend blueprint reachability and one would
+create a cycle. The largest individual extension adds 511 ordered relations
+to the Brownian-motion blueprint. The statement-text queue's project-mean
+Recall@50 fell by 0.051 versus structure alone (95% interval [−0.097, −0.005]).
+Type-to-type and statement-to-type embeddings added 0.002, and adding
+proof-to-type similarity added 0.004 over its proof-aware baseline. Both
+missed the registered +0.05 threshold. The earlier per-parent comparison of
+elaborated and source-scanned signatures was inconclusive at 63.4% endpoint
+coverage. These measurements concern dependencies in the existing proofs
+and definitions at the pinned revisions.
+[Historical types](sandbox-handoffs/mathgraph-juw.12.md) ·
+[Certified references](sandbox-handoffs/mathgraph-juw.24.md) ·
+[Type embeddings](sandbox-handoffs/mathgraph-juw.25.md) ·
+[Proof-to-type embeddings](sandbox-handoffs/mathgraph-juw.27.md) ·
+[Reachability audit](sandbox-handoffs/mathgraph-juw.29.md)
+
 ## The shipped benchmark
 
 `bench_release/` is not checked into this repo — it's produced on demand by
