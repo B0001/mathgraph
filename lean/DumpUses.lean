@@ -25,12 +25,16 @@ def juw24Dump : CommandElabM Unit := liftTermElabM do
     let some modName := projectModule? env name | continue
     let typeStr ← try
         let fmt ← withOptions (fun o =>
-            (((o.set `format.width (10000 : Nat)).set `pp.unicode.fun true).set `pp.notation false)
-              .set `pp.fullNames true) do
+            let o := o.set `format.width (10000 : Nat)
+            let o := o.set `pp.unicode.fun true
+            let o := o.set `pp.notation false
+            o.set `pp.fullNames true) do
           ppExpr info.type
         pure ((toString fmt).replace "\n" " ")
       catch _ => pure ""
-    let uses : List Json := match info.value? with
+    -- Proof-bearing theorems and opaque declarations have values even though
+    -- their bodies are unavailable to kernel reduction.
+    let uses : List Json := match info.value? (allowOpaque := true) with
       | some v => (v.getUsedConstants.filter fun c => (projectModule? env c).isSome).toList.map
           fun c => Json.str c.toString
       | none => []
