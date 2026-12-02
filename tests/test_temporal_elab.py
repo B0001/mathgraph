@@ -47,3 +47,14 @@ def test_juw12_named_dumper_shim():
     src = named_dumper(["PFR.Main"])
     assert "def juw12Dump : CommandElabM Unit := liftTermElabM do\n" in src and src.endswith("run_cmd juw12Dump\n")
     assert "run_cmd liftTermElabM" not in src and "pp.notation false" in src and "import PFR.Main\n" in src
+
+
+def test_juw28_mirror_env_and_network_class():
+    from mathgraph.discovery.temporal_elab import mirror_env, network_failed
+    env = mirror_env({"JUW28_MIRROR": "/work/mathlib4.git"})
+    assert env["GIT_CONFIG_COUNT"] == "2" and env["GIT_CONFIG_KEY_0"] == "url./work/mathlib4.git.insteadOf"
+    assert {env["GIT_CONFIG_VALUE_0"], env["GIT_CONFIG_VALUE_1"]} == {
+        "https://github.com/leanprover-community/mathlib4.git", "https://github.com/leanprover-community/mathlib4"}
+    assert mirror_env({}) == {}
+    assert network_failed({"status": "FAILED", "error": "CalledProcessError: Command '['lake', 'exe', 'cache', 'get']'"})
+    assert not network_failed({"status": "FAILED", "error": "CalledProcessError: Command '['lake', 'build']'"})

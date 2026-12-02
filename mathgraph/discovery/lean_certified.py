@@ -67,13 +67,13 @@ def uses_source(roots):
 
 
 def build(data):
-    from .temporal_elab import PROJECTS, build_parent, du, history, key, toolchain
+    from .temporal_elab import PROJECTS, build_parent, du, history, key, mirror_env, toolchain
     from .temporal_cohort import histories
     tips = {name: tip for name, _, tip in histories(data)}
     out_dir = data / "elab/uses"
     out_dir.mkdir(parents=True, exist_ok=True)
     work = Path(os.environ.get("JUW12_WORK", data / "elab-build"))
-    env = {**os.environ, "XDG_CACHE_HOME": str(work / "cache"), "MATHLIB_CACHE_DIR": str(work / "cache/mathlib")}
+    env = mirror_env({**os.environ, "XDG_CACHE_HOME": str(work / "cache"), "MATHLIB_CACHE_DIR": str(work / "cache/mathlib")})
     for project, (_, _, roots) in PROJECTS.items():
         stats_path = out_dir / f"{key(project)}-build.json"
         if stats_path.exists() and json.loads(stats_path.read_text())["status"] == "OK":

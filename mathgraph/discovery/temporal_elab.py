@@ -258,6 +258,24 @@ PARENT_BUDGET, PARENTS_TOTAL = 20 * 60, 12 * 3600
 CACHE_CAP = int(os.environ.get("JUW12_CACHE_CAP_GB", 20)) * 2**30  # Docker VM volume: 10 GB (note deviation)
 MIN_FREE = 40 * 2**30
 ORDER = ["pfr", "FLT", "RemyDegenne/brownian-motion", "leanprover-community/sphere-eversion"]
+JUW28_PREREG = ROOT / "sandbox-handoffs/mathgraph-juw.28-prereg.md"
+JUW28_PROTOCOL = "5b130961527e013af3575c737ae0f3d9c0f4825b1f9c9c732f0d11a5cf305d1b"
+MATHLIB_URLS = ("https://github.com/leanprover-community/mathlib4.git", "https://github.com/leanprover-community/mathlib4")
+
+
+def mirror_env(env):
+    """juw.28: resolve upstream Mathlib clones to a local bare mirror (JUW28_MIRROR) via git url.insteadOf."""
+    mirror = env.get("JUW28_MIRROR")
+    if not mirror:
+        return env
+    out = {**env, "GIT_CONFIG_COUNT": str(len(MATHLIB_URLS))}
+    for k, url in enumerate(MATHLIB_URLS):
+        out[f"GIT_CONFIG_KEY_{k}"], out[f"GIT_CONFIG_VALUE_{k}"] = f"url.{mirror}.insteadOf", url
+    return out
+
+
+def network_failed(stats):
+    return stats.get("status") == "FAILED" and "'cache', 'get'" in stats.get("error", "")
 
 
 def frozen_rows():
@@ -371,11 +389,11 @@ def build_parent(project, parent, tc, data, env, log_dir, out_dir, source=None, 
     return stats
 
 
-def build_parents(data, retry_failed=False):
+def build_parents(data, retry_failed=False, network_only=False):
     rows = frozen_rows()
     plan = parent_plan(data, rows)
     cache = Path(os.environ.get("JUW12_WORK", data / "elab-build")) / "cache"
-    env = {**os.environ, "XDG_CACHE_HOME": str(cache), "MATHLIB_CACHE_DIR": str(cache / "mathlib")}
+    env = mirror_env({**os.environ, "XDG_CACHE_HOME": str(cache), "MATHLIB_CACHE_DIR": str(cache / "mathlib")})
     state_path = data / "elab/juw12-toolchains-before.json"
     state_path.parent.mkdir(parents=True, exist_ok=True)
     if not state_path.exists():
@@ -388,7 +406,7 @@ def build_parents(data, retry_failed=False):
         if tc is None:
             continue
         old = json.loads(stats_of(project, parent).read_text()) if stats_of(project, parent).exists() else None
-        if old and (old["status"] == "OK" or not retry_failed):
+        if old and (old["status"] == "OK" or not retry_failed or (network_only and not network_failed(old))):
             continue
         spent = sum(json.loads(f.read_text())["wall_seconds"] for f in (data / "elab").glob("*/*-build.json"))
         if spent >= PARENTS_TOTAL or shutil.disk_usage(data).free < MIN_FREE:
@@ -548,15 +566,20 @@ def main():
     bp = sub.add_parser("build-parents")
     bp.add_argument("--data", type=Path, default=ROOT / "mathgraph-data")
     bp.add_argument("--retry-failed", action="store_true", help="rebuild FAILED parents after a mechanical fix")
+    bp.add_argument("--network-failed-only", action="store_true", help="juw.28: retry only cache-get failures")
+    bp.add_argument("--prereg", choices=("juw12", "juw28"), default="juw12")
     sp = sub.add_parser("score-parents")
     sp.add_argument("--data", type=Path, default=ROOT / "mathgraph-data")
     sp.add_argument("--out", type=Path, required=True)
+    sp.add_argument("--prereg", choices=("juw12", "juw28"), default="juw12")
     args = parser.parse_args()
     prereg, protocol = (PARENT_PREREG, PARENT_PROTOCOL) if args.cmd.endswith("-parents") else (PREREG, PROTOCOL)
+    if getattr(args, "prereg", None) == "juw28":
+        prereg, protocol = JUW28_PREREG, JUW28_PROTOCOL
     if hashlib.sha256(prereg.read_bytes()).hexdigest() != protocol:
         parser.error("registered protocol digest mismatch")
     if args.cmd == "build-parents":
-        build_parents(args.data.resolve(), args.retry_failed)
+        build_parents(args.data.resolve(), args.retry_failed, args.network_failed_only)
     elif args.cmd == "score-parents":
         score_parents(args.data.resolve(), args.out)
     elif args.cmd == "build":
