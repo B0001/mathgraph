@@ -20,7 +20,7 @@ The registered bar was Δ ≥ 0.05 with a lower bound above 0
 
 ## The discovery output
 
-**782 blueprint omissions, each certified by Lean.**
+**782 missing direct blueprint links with a reference in an elaborated Lean value.**
 `results/mathgraph-juw.24-certified.jsonl` lists every pair {a, b} that
 is unlinked and unmentioned in the blueprint, where a mapped Lean
 declaration of one endpoint directly uses a mapped declaration of the
@@ -39,10 +39,8 @@ the build can recheck it.
 - In 90.3%, the later statement in blueprint document order is the user.
 
 **Blueprint–Lean agreement.** Of the blueprint's own `\uses` edges between
-Lean-mapped statements, 768 of 1,137 (67.5%) are also direct Lean proof
-uses. The other third are presumably conceptual dependencies with no
-direct term-level use. Conversely, the blueprint omits 782 direct uses.
-That is comparable in size to the 1,137 edges it records.
+Lean-mapped statements, 768 of 1,137 (67.5%) also occur in the Lean reference
+relation. The extracted relation records 782 additional pairs with no direct blueprint edge.
 
 **What the omissions look like.** The top of each project's list (by M1
 rank) is dominated by lemma → definition uses. The statement's own type
@@ -102,8 +100,10 @@ Formal features are the right one.
   (8 GB for the brownian-motion retry).
 - The `DumpUses.lean` value read uses `allowOpaque := true`. That edit
   came from a concurrent session, and it was committed before the builds.
-- The verdict is empirical. Each certified pair is exact, but the ranking
-  claim is not a proof.
+- The label certifies a reference in an elaborated value. The harness does
+  not filter `sorryAx` or other axioms. In particular, the Brownian-motion
+  cycle witness calls a Doob–Meyer theorem admitted with `sorry` at the
+  pinned revision. See the [witness replay](mathgraph-juw.29.md).
 
 ## Reproduction
 

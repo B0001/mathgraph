@@ -172,3 +172,7 @@ signatures for predicting the next authored edge at its parent snapshot.
 **Remaining before Thursday night:**
 - juw.28: build, then one scoring pass. It tests elaborated against
   scanned L on authored edges.
+- juw.32: audit transitive axioms on the 782 recorded witness paths. The
+  Brownian-motion cycle refers to an admitted theorem at the pinned tip.
+  The audit checks how many other reference paths rely on admissions.
+  [Axiom audit protocol](mathgraph-juw.32-prereg.md)

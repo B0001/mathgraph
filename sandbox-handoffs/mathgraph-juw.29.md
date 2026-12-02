@@ -30,13 +30,24 @@ may avoid that reference, and a blueprint may intentionally omit it.
   change in this audit. MT ranked it 7,161st in that project.
 - **Doob–Meyer decomposition.** The Lean value of
   `ProbabilityTheory.IsLocalSubmartingale.monotone_predictablePart` directly
-  refers to `ProbabilityTheory.IsLocalSubmartingale.doob_meyer`. The authored
+  refers to `ProbabilityTheory.IsLocalSubmartingale.doob_meyer`. The latter
+  theorem is admitted with `sorry` at the pinned tip. The authored
   blueprint already has a three-edge path pointing the other way, from
   `lem:Submartingale.monotone_predictablePart` through
   `lem:limsup_A_n_tau_is_A_tau_ae` and `thm:Doob_Meyer` to
   `thm:local_doobMeyer`. This is a discrepancy between existing proof
   organization and the exposition. Inserting that edge into the blueprint
-  unchanged would create a cycle.
+  unchanged would create a cycle. The result certifies the reference to the
+  admitted theorem. The transitive axiom status of the other witnesses was
+  outside this audit.
+
+Inspect the pinned source for both witnesses:
+
+```bash
+git -C mathgraph-data/r3/fresh-clones/RemyDegenne__brownian-motion \
+  grep -n -A8 -E '^theorem doob_meyer |^lemma monotone_predictablePart |^noncomputable def continuousPart ' \
+  8fd8dc52830cdd07cf9cc8eadd533e284425fa6f -- BrownianMotion/StochasticIntegral
+```
 
 ## Verification
 

@@ -1403,7 +1403,7 @@ not beat document order (`77.52%` vs `77.63%`). [Horizon queue](sandbox-handoffs
 [CSLS queue](sandbox-handoffs/mathgraph-juw.22.md) ·
 [Encoder scale](sandbox-handoffs/mathgraph-juw.23.md)
 
-Lean proof terms give a second dependency benchmark. At four pinned project
+Elaborated Lean values give a second dependency benchmark. At four pinned project
 tips, 782 pairs without a direct blueprint link had an exact declaration
 reference in an elaborated Lean value, sometimes through an auxiliary. Of
 these, 267 would individually extend blueprint reachability and one would
@@ -1418,7 +1418,9 @@ the Lean-certified labels, elaborated signatures improved Recall@50 by
 the feature that matches declaration-name suffixes erased that gain. The
 earlier per-parent comparison of elaborated and scanned signatures was
 inconclusive at 63.4% endpoint coverage. These measurements concern
-dependencies in the existing proofs and definitions at the pinned revisions.
+references in the existing declarations at the pinned revisions. The
+reference benchmark includes admitted declarations. The Brownian-motion
+cycle witness uses a Doob–Meyer theorem whose body is `sorry` at its tip.
 [Historical types](sandbox-handoffs/mathgraph-juw.12.md) ·
 [Certified references](sandbox-handoffs/mathgraph-juw.24.md) ·
 [Type embeddings](sandbox-handoffs/mathgraph-juw.25.md) ·

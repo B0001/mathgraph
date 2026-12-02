@@ -37,7 +37,10 @@ same rule. [Certificate experiment](mathgraph-juw.24.md)
   create a cycle. The greatest extension adds 511 ordered prerequisite
   relations. In the Brownian-motion proof, `ProbabilityTheory.continuousPart`
   reaches `ProbabilityTheory.instCompleteSpaceSquareIntegrable` through an
-  auxiliary proof. [Witness and reachability audit](mathgraph-juw.29.md)
+  auxiliary proof. The cycle uses a Doob–Meyer theorem admitted with `sorry`
+  at the pinned revision. The witness audit certifies references in the
+  environment. Proof completion requires a transitive axiom check.
+  [Witness and reachability audit](mathgraph-juw.29.md)
 - **Statement text does not find these omissions** (juw.24 MT − M0:
   ΔR@50 = −0.051).
 - Dense embeddings of elaborated types (+0.002 Recall@50) and of proof text
@@ -53,10 +56,10 @@ same rule. [Certificate experiment](mathgraph-juw.24.md)
 
 ## What "grounded against elaborated Lean types" buys
 
-- **A second, machine-checked label set,** with exact witnesses. It turns
-  "missing dependency" from a judgement into a fact that can be checked.
-  `results/mathgraph-juw.24-certified.jsonl` is directly usable as a
-  blueprint-maintenance queue.
+- **A reproducible reference label set,** with declaration witnesses.
+  Each label records a reference in an elaborated value and an absent direct
+  link in the pinned blueprint. `results/mathgraph-juw.24-certified.jsonl`
+  can support blueprint review alongside each theorem's proof status.
 - **Better symbolic features.** Fully qualified, notation-expanded type
   text exposes more declaration names to the suffix-matching feature.
   The witness check uses full Lean names and references extracted from
