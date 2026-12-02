@@ -317,7 +317,9 @@ def named_dumper(imports):
     return src.replace(head, "def juw12Dump : CommandElabM Unit := liftTermElabM do\n") + "\nrun_cmd juw12Dump\n"
 
 
-def build_parent(project, parent, tc, data, env, log_dir, out_dir):
+def build_parent(project, parent, tc, data, env, log_dir, out_dir, source=None, produced="decls_elab.jsonl",
+                 suffix="-decls.jsonl"):
+    """Build `parent` and dump project declarations; juw.24 passes its own dumper `source(modules)`."""
     clone, _, roots = PROJECTS[project]
     # Case-sensitive scratch (Mathlib has case-only file renames; APFS bind mounts lose them).
     work = Path(os.environ.get("JUW12_WORK", data / "elab-build")) / key(project) / parent
@@ -344,13 +346,13 @@ def build_parent(project, parent, tc, data, env, log_dir, out_dir):
             if not mods:
                 raise ValueError("no project modules built")
             peak = du(work)
-            (work / "DumpDecls_juw12.lean").write_text(named_dumper(mods))
+            (work / "DumpDecls_juw12.lean").write_text((source or named_dumper)(mods))
             subprocess.run(["lake", "env", "lean", "DumpDecls_juw12.lean"], cwd=work, stdout=log,
                            stderr=subprocess.STDOUT, env=env, check=True, timeout=max(1, deadline - time.monotonic()))
             peak = max(peak, du(work))
-            dest = out_dir / f"{parent}-decls.jsonl"
+            dest = out_dir / f"{parent}{suffix}"
             kept = 0
-            with open(work / "decls_elab.jsonl") as src, open(dest, "w") as fh:
+            with open(work / produced) as src, open(dest, "w") as fh:
                 for line in src:
                     if json.loads(line)["module"].split(".")[0] in roots:
                         fh.write(line if line.endswith("\n") else line + "\n")
