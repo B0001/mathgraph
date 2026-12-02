@@ -127,13 +127,29 @@ def collect_project_inputs(data, project):
     }
 
 
+def witness_path(using_decl, used_decl, uses):
+    """Return shortest Lean constant dependency chain [using_decl, ..., used_decl] through aux decls."""
+    queue = [[using_decl]]
+    seen = {using_decl}
+    while queue:
+        path = queue.pop(0)
+        cur = path[-1]
+        for nxt in sorted(uses.get(cur, ())):
+            if nxt == used_decl:
+                return path + [nxt]
+            if is_aux(nxt) and nxt not in seen:
+                seen.add(nxt)
+                queue.append(path + [nxt])
+    return [using_decl, used_decl]
+
+
 def cmd_embed(data):
     texts = set()
     for project in PROJECTS:
         info = collect_project_inputs(data, project)
-        texts.update(info["proof_texts"].values())
+        texts.update(t for t in info["proof_texts"].values() if t)
         texts.update(info["type_texts"].values())
-    texts = sorted(t for t in texts if t)
+    texts = sorted(texts)
     cache_path = data / PT_CACHE
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     enc = Encoder(cache=str(cache_path))
@@ -280,6 +296,7 @@ def cmd_score(data, out_path):
                 "has_proof": has_proof,
                 "p_mat": p_mat,
                 "e_mat": e_mat,
+                "uses": uses,
                 "y": y_arr,
             }
     except (OSError, ValueError, KeyError, TimeoutError, MemoryError, np.linalg.LinAlgError) as exc:
@@ -383,6 +400,7 @@ def cmd_score(data, out_path):
 
     witness_rows = []
     for p in scored_projects:
+        uses_p = per[p]["uses"]
         rank_base = ranks_from_scores(scores_by[p]["base"])
         rank_aug = ranks_from_scores(scores_by[p]["aug"])
         pairs = per[p]["pairs"]
@@ -400,6 +418,7 @@ def cmd_score(data, out_path):
                     "used_decl": w["used_decl"],
                     "using_module": w["using_module"],
                     "used_module": w["used_module"],
+                    "witness_path": witness_path(w["using_decl"], w["used_decl"], uses_p),
                     "rank_base": int(rank_base[k]),
                     "rank_aug": int(rank_aug[k]),
                 })

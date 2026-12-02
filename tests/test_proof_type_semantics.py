@@ -41,3 +41,15 @@ def test_directional_max_handles_negative_and_absent_proofs():
     assert vec[1] == 0.0
     assert vec[2] == 0.0
     assert abs(pts.directional_max_cos(True, False, src[0], tgt[1], src[1], tgt[0]) - (-0.5)) < 1e-12
+
+
+def test_witness_path_through_auxiliaries():
+    uses = {
+        "A.thm": ["A.thm._aux_1", "B.other"],
+        "A.thm._aux_1": ["A.thm.proof_2"],
+        "A.thm.proof_2": ["C.lemma"],
+    }
+    assert pts.witness_path("A.thm", "C.lemma", uses) == [
+        "A.thm", "A.thm._aux_1", "A.thm.proof_2", "C.lemma"
+    ]
+    assert pts.witness_path("A.thm", "B.other", uses) == ["A.thm", "B.other"]
