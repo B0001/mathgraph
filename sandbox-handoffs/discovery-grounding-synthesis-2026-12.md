@@ -94,9 +94,13 @@ just clearing the 0.03 bar. The per-project gains:
 Dropping `sig_xref_elab`, the declaration-name suffix comparison, reduced
 the gain over structure from +0.260 to +0.147 AP*. Eight percent of
 within-commit label permutations matched or exceeded the primary gain.
-The gain on rows covered at both ends was +0.029 AP*.
+The gain on rows covered at both ends was +0.029 AP*. Adding dense
+statement/type and type/type cosine to M1_elab on the same 1,472 authored
+rows yielded −0.010 AP* (95% interval [−0.063, +0.039]). That missed the
+registered margin. The Spearman correlation between type/type cosine and
+statement cosine was 0.306.
 
-[Per-parent re-run](mathgraph-juw.28.md)
+[Per-parent re-run](mathgraph-juw.28.md) · [Authored type embeddings](mathgraph-juw.34.md)
 
 ## Practical split
 

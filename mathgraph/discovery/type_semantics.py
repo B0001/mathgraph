@@ -20,7 +20,8 @@ from .lean_certified import AUX, certified, is_aux, tip_snapshot
 from .temporal_audit import expected_ap
 from .temporal_cohort import histories
 from .temporal_elab import (
-    ORDER, PROJECTS, ROWS_SHA, frozen_rows, history, key, map_name, parent_plan,
+    LE, ORDER, PROJECTS, ROWS_SHA, frozen_rows, history, key, map_name,
+    parent_signature,
 )
 from .temporal_queue import FEATURES, pair_features, queue_metrics
 from .temporal_score import L, MODELS, S, T, Origin, evaluate, fit, lean_features, lean_index, mean_ap, signature, snapshot
@@ -28,11 +29,16 @@ from .temporal_score import L, MODELS, S, T, Origin, evaluate, fit, lean_feature
 ROOT = Path(__file__).resolve().parents[2]
 PREREG = ROOT / "sandbox-handoffs/mathgraph-juw.25-prereg.md"
 PREREG_SHA256 = "9b0ee57d0bdd3d93e2bd3512c86055713ecaefe0dd22a3b6021f1f56a0cca4df"
+JUW34_PREREG = ROOT / "sandbox-handoffs/mathgraph-juw.34-prereg.md"
+JUW34_PREREG_SHA256 = "a33e11c3813d1ffe4d441102c9865de6e7384b402f1c9b9f17305d96ab1f977f"
 JUW12_JSON = ROOT / "results/mathgraph-juw.12.json"
+JUW28_JSON = ROOT / "results/mathgraph-juw.28.json"
+JUW28_SHA256 = "d5ff2dc7194a0e7e81b18e4b67c3da45eb45c801d48b15683322ac9db7021851"
 JUW24_JSON = ROOT / "results/mathgraph-juw.24.json"
 STMT_CACHE = "emb/bge-small-statements.npz"
 TIP_CACHE = "emb/bge-small-tips-juw24.npz"
 TYPE_CACHE = "emb/bge-small-types-juw25.npz"
+JUW34_TYPE_CACHE = "emb/bge-small-types-juw34.npz"
 BUDGET = 1200
 BOOT_SEED = 20261130
 E_FEATS = ["E_cross", "E_type"]
@@ -102,27 +108,39 @@ def by_last_index(dump):
     return by_last
 
 
-def branch_a_texts(data):
-    """Collect unique type texts across covered endpoints on juw.12 built Lean-4 parents."""
-    juw12 = json.loads(JUW12_JSON.read_text())
+def parent_summary(prereg):
+    historical = prereg == "juw34"
+    raw = (JUW28_JSON if historical else JUW12_JSON).read_bytes()
+    if historical and hashlib.sha256(raw).hexdigest() != JUW28_SHA256:
+        raise ValueError("frozen juw.28 build summary digest mismatch")
+    return json.loads(raw)
+
+
+def historical_dumps(data, summary):
+    dumps = {}
+    for entry, stats in summary["builds"].items():
+        if stats["status"] != "OK":
+            continue
+        project, parent = entry.split("@", 1)
+        path = data / "elab" / key(project) / f"{parent}-decls.jsonl"
+        if hashlib.sha256(path.read_bytes()).hexdigest() != stats["sha256"]:
+            raise ValueError(f"elaborated dump digest mismatch for {entry}")
+        dumps[project, parent] = path
+    return dumps
+
+
+def branch_a_texts(data, summary):
+    """Collect unique type texts across covered endpoints on built Lean-4 parents."""
     rows = frozen_rows()
-    plan = parent_plan(data, rows)
-    lean3 = {(p, c) for p, c, tc in plan if tc is None}
-    ok = {
-        (p, c)
-        for p, c, tc in plan
-        if tc is not None
-        and (data / "elab" / key(p) / f"{c}-build.json").exists()
-        and json.loads((data / "elab" / key(p) / f"{c}-build.json").read_text())["status"] == "OK"
-    }
-    lean4 = [r for r in rows if (r["project"], r["parent"]) not in lean3 and (r["project"], r["parent"]) in ok]
+    dumps = historical_dumps(data, summary)
+    lean4 = [r for r in rows if (r["project"], r["parent"]) in dumps]
     texts = set()
     with TemporaryDirectory() as tmp:
-        for project in juw12["evaluation_projects"]:
+        for project in summary["evaluation_projects"]:
             repo = Repo(str(history(data, project)))
             mine = [r for r in lean4 if r["project"] == project]
             for parent in sorted({r["parent"] for r in mine}):
-                dump = load_dump(data / "elab" / key(project) / f"{parent}-decls.jsonl")
+                dump = load_dump(dumps[project, parent])
                 by_last = by_last_index(dump)
                 blobs = repo.blobs(parent, ".tex", ("blueprint/src",))
                 bl_texts = repo.read(sorted({sha for sha, _ in blobs}))
@@ -162,21 +180,20 @@ def branch_b_texts(data):
     return sorted(texts)
 
 
-def cmd_embed(data):
-    if not JUW12_JSON.exists():
-        raise FileNotFoundError(f"missing {JUW12_JSON}; run juw.12 score-parents first")
-    juw12 = json.loads(JUW12_JSON.read_text())
-    verdict = juw12.get("verdict")
+def cmd_embed(data, prereg="juw25"):
+    cache_rel = JUW34_TYPE_CACHE if prereg == "juw34" else TYPE_CACHE
+    juw_meta = parent_summary(prereg)
+    verdict = juw_meta.get("verdict")
     if verdict in ("SURVIVE", "KILL"):
         branch = "A"
-        texts = branch_a_texts(data)
-    elif verdict == "INCONCLUSIVE":
+        texts = branch_a_texts(data, juw_meta)
+    elif verdict == "INCONCLUSIVE" and prereg != "juw34":
         branch = "B"
         texts = branch_b_texts(data)
     else:
-        raise ValueError(f"unexpected juw.12 verdict: {verdict}")
+        raise ValueError(f"unexpected parent verdict: {verdict}")
 
-    cache_path = data / TYPE_CACHE
+    cache_path = data / cache_rel
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     enc = Encoder(cache=str(cache_path))
     before = len(enc.vec)
@@ -188,32 +205,24 @@ def cmd_embed(data):
     print(f"branch={branch} texts={len(texts)} new={len(enc.vec) - before} total_cache={len(enc.vec)} sha256={sha}")
 
 
-def score_branch_a(data, juw12, result):
+def score_branch_a(data, juw_meta, result, cache_rel=TYPE_CACHE, prereg="juw25"):
     rows = frozen_rows()
-    plan = parent_plan(data, rows)
-    lean3 = {(p, c) for p, c, tc in plan if tc is None}
-    ok = {
-        (p, c)
-        for p, c, tc in plan
-        if tc is not None
-        and (data / "elab" / key(p) / f"{c}-build.json").exists()
-        and json.loads((data / "elab" / key(p) / f"{c}-build.json").read_text())["status"] == "OK"
-    }
-    eval_projects = juw12["evaluation_projects"]
-    lean4 = [r for r in rows if (r["project"], r["parent"]) not in lean3 and r["project"] in eval_projects]
+    dumps = historical_dumps(data, juw_meta)
+    eval_projects = juw_meta["evaluation_projects"]
+    result["verified_parent_dumps"] = len(dumps)
 
     stmt_enc = Encoder(cache=str(data / STMT_CACHE))
-    type_enc = Encoder(cache=str(data / TYPE_CACHE))
+    type_enc = Encoder(cache=str(data / cache_rel))
     result["digests"][STMT_CACHE] = hashlib.sha256((data / STMT_CACHE).read_bytes()).hexdigest()
-    result["digests"][TYPE_CACHE] = hashlib.sha256((data / TYPE_CACHE).read_bytes()).hexdigest()
+    result["digests"][cache_rel] = hashlib.sha256((data / cache_rel).read_bytes()).hexdigest()
 
     both_rows = []
     with TemporaryDirectory() as tmp:
         for project in eval_projects:
             repo = Repo(str(history(data, project)))
-            mine = [r for r in lean4 if r["project"] == project and (project, r["parent"]) in ok]
+            mine = [r for r in rows if r["project"] == project and (project, r["parent"]) in dumps]
             for parent in sorted({r["parent"] for r in mine}):
-                dump = load_dump(data / "elab" / key(project) / f"{parent}-decls.jsonl")
+                dump = load_dump(dumps[project, parent])
                 by_last = by_last_index(dump)
                 blobs = repo.blobs(parent, ".tex", ("blueprint/src",))
                 bl_texts = repo.read(sorted({sha for sha, _ in blobs}))
@@ -226,9 +235,11 @@ def score_branch_a(data, juw12, result):
                     scan = [signature(blocks[x], decls_p, resolve) for x in r["pair"]]
                     if lean_features(*scan) != {k: r[k] for k in L}:
                         raise ValueError(f"frozen L mismatch {project} {parent} {r['pair']}")
+                    elab = [parent_signature(s, decls_p, dump, by_last) for s in scan]
                     mapped_pair = [{m for n in sc[0] if (m := map_name(n, dump, by_last)[0])} for sc in scan]
                     if not all(mapped_pair):
                         continue
+                    f_elab = lean_features(elab[0][0], elab[1][0])
                     s_keys = [hashlib.sha1(f"{blocks[x].title} {blocks[x].text}".encode()).hexdigest() for x in r["pair"]]
                     t_keys = [hashlib.sha1(format_type_text(m, dump).encode()).hexdigest() for m in mapped_pair]
                     for sk in s_keys:
@@ -238,14 +249,21 @@ def score_branch_a(data, juw12, result):
                         if tk not in type_enc.vec:
                             raise ValueError(f"type embedding miss: {project} {parent} {tk}")
                     ta, tb = stmt_enc.vec[s_keys[0]], stmt_enc.vec[s_keys[1]]
+                    if prereg == "juw34" and abs(float(ta @ tb) - r["text_cos"]) > 1e-6:
+                        raise ValueError(f"frozen statement cosine mismatch {project} {parent} {r['pair']}")
                     ea, eb = type_enc.vec[t_keys[0]], type_enc.vec[t_keys[1]]
                     e_cross, e_type = cross_modal_features(ta, tb, ea, eb)
-                    both_rows.append({**r, "E_cross": e_cross, "E_type": e_type})
+                    both_rows.append({**r, **{k + "_elab": v for k, v in f_elab.items()},
+                                      "E_cross": e_cross, "E_type": e_type})
 
     pos_counts = Counter(r["project"] for r in both_rows if r["label"])
     active_projects = [p for p in eval_projects if pos_counts[p] >= 10]
     result["both_covered_rows"] = len(both_rows)
     result["positives_by_project"] = {p: int(pos_counts[p]) for p in eval_projects}
+    if prereg == "juw34" and (len(both_rows), sum(pos_counts.values())) != (
+        juw_meta["covered_rows"]["rows"], juw_meta["covered_rows"]["positives"]
+    ):
+        raise ValueError("both-covered cohort differs from the frozen juw.28 cohort")
     if sum(pos_counts.values()) < 60 or len(active_projects) < 3:
         result["verdict"] = "INCONCLUSIVE"
         return
@@ -253,7 +271,13 @@ def score_branch_a(data, juw12, result):
     sets = {
         "M0": S,
         "SL": S + L,
+        "SLE": S + LE,
         "M1": S + T + L,
+        "M1_elab": S + T + LE,
+        "M1_elabE": S + T + LE + E_FEATS,
+        "M1_elab+E_cross": S + T + LE + ["E_cross"],
+        "M1_elab+E_type": S + T + LE + ["E_type"],
+        "SLE+E": S + LE + E_FEATS,
         "M1E": S + T + L + E_FEATS,
         "M1+E_cross": S + T + L + ["E_cross"],
         "M1+E_type": S + T + L + ["E_type"],
@@ -268,12 +292,16 @@ def score_branch_a(data, juw12, result):
         d = float(np.mean(list(per.values())))
         return {"delta": d, "ci": bootstrap_ci(per.values()), "per_project": per}
 
-    primary = contrast("M1E", "M1")
+    primary_pair = ("M1_elabE", "M1_elab") if prereg == "juw34" else ("M1E", "M1")
+    primary = contrast(*primary_pair)
     result["primary"] = primary
     result["verdict"] = "SURVIVE" if primary["delta"] >= 0.03 and primary["ci"][0] > 0 else "KILL"
     result["per_project_ap_star"] = {m: {p: mean_ap(aps[m][p]) for p in eval_projects} for m in sets}
     result["reported"] = {
-        **{f"{m}_minus_M1": contrast(m, "M1") for m in ("M1+E_cross", "M1+E_type", "SL+E_cross", "SL+E_type", "SL+E")},
+        **{f"{m}_minus_M1": contrast(m, "M1") for m in ("M1E", "M1+E_cross", "M1+E_type", "SL+E_cross", "SL+E_type", "SL+E")},
+        **{f"{m}_minus_M1_elab": contrast(m, "M1_elab") for m in ("M1_elab+E_cross", "M1_elab+E_type", "SLE+E")},
+        "M1_elab_minus_M1": contrast("M1_elab", "M1"),
+        "SLE+E_minus_SLE": contrast("SLE+E", "SLE"),
         "SL+E_minus_SL": contrast("SL+E", "SL"),
     }
     result["spearman_E_type_vs_text_cos"] = spearman_corr(
@@ -418,21 +446,30 @@ def score_branch_b(data, juw24, result):
     result["spearman_E_type_vs_text_cos"] = spearman_corr(np.concatenate(all_e_type), np.concatenate(all_t_cos))
 
 
-def cmd_score(data, out_path):
-    juw12 = json.loads(JUW12_JSON.read_text())
-    verdict = juw12.get("verdict")
+def cmd_score(data, out_path, prereg="juw25"):
+    cache_rel = JUW34_TYPE_CACHE if prereg == "juw34" else TYPE_CACHE
+    prereg_sha = JUW34_PREREG_SHA256 if prereg == "juw34" else PREREG_SHA256
     revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     result = {
         "source_revision": revision,
-        "prereg_sha256": PREREG_SHA256,
+        "prereg": prereg,
+        "prereg_sha256": prereg_sha,
         "rows14_or_rows6_sha256": ROWS_SHA,
-        "juw12_verdict": verdict,
-        "branch": "A" if verdict in ("SURVIVE", "KILL") else "B",
         "digests": {},
     }
     try:
+        juw_meta = parent_summary(prereg)
+        verdict = juw_meta["verdict"]
+        result["parent_summary_verdict"] = verdict
+        result["branch"] = "A" if verdict in ("SURVIVE", "KILL") else "B"
+        if prereg == "juw34":
+            result["parent_summary_sha256"] = JUW28_SHA256
+            if result["branch"] != "A":
+                raise ValueError("juw.34 requires the preregistered historical branch")
+        else:
+            result["juw12_verdict"] = verdict
         if result["branch"] == "A":
-            score_branch_a(data, juw12, result)
+            score_branch_a(data, juw_meta, result, cache_rel=cache_rel, prereg=prereg)
         else:
             juw24 = json.loads(JUW24_JSON.read_text())
             score_branch_b(data, juw24, result)
@@ -441,7 +478,7 @@ def cmd_score(data, out_path):
         result["error"] = f"{type(exc).__name__}: {exc}"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, indent=2) + "\n")
-    print(result["branch"], result["verdict"], json.dumps(result.get("primary")), result.get("error", ""), flush=True)
+    print(result.get("branch", ""), result["verdict"], json.dumps(result.get("primary")), result.get("error", ""), flush=True)
 
 
 def timeout(_signum, _frame):
@@ -454,19 +491,22 @@ def main():
     for name in ("embed", "score"):
         p = sub.add_parser(name)
         p.add_argument("--data", type=Path, default=Path(os.environ.get("MATHGRAPH_DATA", ROOT / "mathgraph-data")))
+        p.add_argument("--prereg", choices=("juw25", "juw34"), default="juw25")
         if name == "score":
             p.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if hashlib.sha256(PREREG.read_bytes()).hexdigest() != PREREG_SHA256:
+    prereg_path = JUW34_PREREG if args.prereg == "juw34" else PREREG
+    prereg_sha = JUW34_PREREG_SHA256 if args.prereg == "juw34" else PREREG_SHA256
+    if hashlib.sha256(prereg_path.read_bytes()).hexdigest() != prereg_sha:
         parser.error("registered prereg sha256 mismatch")
     start = time.monotonic()
     signal.signal(signal.SIGALRM, timeout)
     signal.alarm(BUDGET)
     try:
         if args.cmd == "embed":
-            cmd_embed(args.data.resolve())
+            cmd_embed(args.data.resolve(), prereg=args.prereg)
         else:
-            cmd_score(args.data.resolve(), args.out)
+            cmd_score(args.data.resolve(), args.out, prereg=args.prereg)
     finally:
         signal.alarm(0)
     print(f"elapsed={time.monotonic() - start:.1f}s peak_rss_kib={resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}")

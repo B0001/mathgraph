@@ -1422,12 +1422,22 @@ the feature that matches declaration-name suffixes erased that gain.
 With the same candidate pools and fits, the gain was 0.054 (95% interval
 [+0.037, +0.070]) when recall counted only the 698 paths using standard
 axioms. Adding proof availability and proof-to-statement cosine then
-added 0.006 (interval [0, +0.013]). The earlier per-parent comparison of
-elaborated and scanned signatures was inconclusive at 63.4% endpoint
-coverage.
-[Historical types](sandbox-handoffs/mathgraph-juw.12.md) ·
+added 0.006 (interval [0, +0.013]).
+
+In next-authored-edge prediction, retrying the historical Lean builds
+raised positive endpoint coverage from 63.4% to 89.2%. At each event's
+parent revision, replacing scanned signatures with elaborated ones
+improved AP* by 0.033 across three evaluation projects (95% project-cluster
+interval [+0.007, +0.055]). The estimate on rows with both endpoints
+covered was +0.029, and 8% of within-commit permutation draws matched or
+exceeded the primary gain. Adding dense statement/type and type/type cosine
+to elaborated signatures on those 1,472 rows yielded −0.010 AP* (95%
+interval [−0.063, +0.039]), below the registered margin.
+[Original historical run](sandbox-handoffs/mathgraph-juw.12.md) ·
+[Per-parent retry](sandbox-handoffs/mathgraph-juw.28.md) ·
 [Certified references](sandbox-handoffs/mathgraph-juw.24.md) ·
 [Type embeddings](sandbox-handoffs/mathgraph-juw.25.md) ·
+[Authored type embeddings](sandbox-handoffs/mathgraph-juw.34.md) ·
 [Proof-to-type embeddings](sandbox-handoffs/mathgraph-juw.27.md) ·
 [Reachability audit](sandbox-handoffs/mathgraph-juw.29.md) ·
 [Elaborated signatures](sandbox-handoffs/mathgraph-juw.30.md) ·

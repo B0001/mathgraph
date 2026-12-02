@@ -2,12 +2,28 @@
 import hashlib
 from pathlib import Path
 import numpy as np
+import pytest
 
 from mathgraph.discovery import type_semantics as ts
 
 
 def test_prereg_sha256_matches():
     assert hashlib.sha256(Path(ts.PREREG).read_bytes()).hexdigest() == ts.PREREG_SHA256
+    assert hashlib.sha256(Path(ts.JUW34_PREREG).read_bytes()).hexdigest() == ts.JUW34_PREREG_SHA256
+
+
+def test_historical_dumps_obey_frozen_parent_records(tmp_path):
+    directory = tmp_path / "elab" / "pfr"
+    directory.mkdir(parents=True)
+    dump = directory / "a-decls.jsonl"
+    dump.write_text('{}\n')
+    summary = {"builds": {"pfr@a": {"status": "OK", "sha256": hashlib.sha256(dump.read_bytes()).hexdigest()},
+                          "pfr@b": {"status": "FAILED"}}}
+    (directory / "b-decls.jsonl").write_text('{}\n')
+    assert ts.historical_dumps(tmp_path, summary) == {("pfr", "a"): dump}
+    dump.write_text('changed\n')
+    with pytest.raises(ValueError, match="digest mismatch for pfr@a"):
+        ts.historical_dumps(tmp_path, summary)
 
 
 def test_format_type_text_sorted_and_cross_modal():

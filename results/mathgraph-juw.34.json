@@ -1,0 +1,255 @@
+{
+  "source_revision": "383e68114c3fc2dfa07b91b4733ef424f85027b6",
+  "prereg": "juw34",
+  "prereg_sha256": "a33e11c3813d1ffe4d441102c9865de6e7384b402f1c9b9f17305d96ab1f977f",
+  "rows14_or_rows6_sha256": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+  "parent_summary_verdict": "SURVIVE",
+  "branch": "A",
+  "digests": {
+    "emb/bge-small-statements.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+    "emb/bge-small-types-juw34.npz": "d32c38fdddcf080866e3f328d1e7d387bf2e346a5200a363d885ff29b9d445c9"
+  },
+  "both_covered_rows": 1472,
+  "positives_by_project": {
+    "pfr": 49,
+    "FLT": 33,
+    "RemyDegenne/brownian-motion": 33
+  },
+  "primary": {
+    "delta": -0.009611605464839431,
+    "ci": [
+      -0.06301073534892743,
+      0.039313640008354356
+    ],
+    "per_project": {
+      "pfr": -0.005137721053945221,
+      "FLT": -0.06301073534892743,
+      "RemyDegenne/brownian-motion": 0.039313640008354356
+    }
+  },
+  "verdict": "KILL",
+  "per_project_ap_star": {
+    "M0": {
+      "pfr": 0.209337658938609,
+      "FLT": 0.26986426378392053,
+      "RemyDegenne/brownian-motion": 0.21692930766441818
+    },
+    "SL": {
+      "pfr": 0.4448974417370763,
+      "FLT": 0.5055042885602505,
+      "RemyDegenne/brownian-motion": 0.3978697911986931
+    },
+    "SLE": {
+      "pfr": 0.46100055734613543,
+      "FLT": 0.46669710123754243,
+      "RemyDegenne/brownian-motion": 0.4822316011787456
+    },
+    "M1": {
+      "pfr": 0.461915248514341,
+      "FLT": 0.5657153651327606,
+      "RemyDegenne/brownian-motion": 0.36181926055588803
+    },
+    "M1_elab": {
+      "pfr": 0.49734709899722707,
+      "FLT": 0.6094691909636439,
+      "RemyDegenne/brownian-motion": 0.3683336393816787
+    },
+    "M1_elabE": {
+      "pfr": 0.49220937794328185,
+      "FLT": 0.5464584556147165,
+      "RemyDegenne/brownian-motion": 0.40764727939003303
+    },
+    "M1_elab+E_cross": {
+      "pfr": 0.512107603076106,
+      "FLT": 0.5391239453739454,
+      "RemyDegenne/brownian-motion": 0.39790163677068213
+    },
+    "M1_elab+E_type": {
+      "pfr": 0.4871094038070587,
+      "FLT": 0.5966260537090871,
+      "RemyDegenne/brownian-motion": 0.37602800441447987
+    },
+    "SLE+E": {
+      "pfr": 0.4953187297731308,
+      "FLT": 0.4710083926907176,
+      "RemyDegenne/brownian-motion": 0.4170079934019128
+    },
+    "M1E": {
+      "pfr": 0.4310446322069497,
+      "FLT": 0.5202202597317539,
+      "RemyDegenne/brownian-motion": 0.3945628005369967
+    },
+    "M1+E_cross": {
+      "pfr": 0.49036707226733184,
+      "FLT": 0.5320988553627443,
+      "RemyDegenne/brownian-motion": 0.393773569419626
+    },
+    "M1+E_type": {
+      "pfr": 0.4248935824102986,
+      "FLT": 0.5634778336651906,
+      "RemyDegenne/brownian-motion": 0.39565667357893614
+    },
+    "SL+E_cross": {
+      "pfr": 0.5144524281625632,
+      "FLT": 0.5157050581628058,
+      "RemyDegenne/brownian-motion": 0.40759898047926585
+    },
+    "SL+E_type": {
+      "pfr": 0.42161729071349535,
+      "FLT": 0.5181815808460545,
+      "RemyDegenne/brownian-motion": 0.4059337017673344
+    },
+    "SL+E": {
+      "pfr": 0.4345448953811062,
+      "FLT": 0.4996668866186688,
+      "RemyDegenne/brownian-motion": 0.4108243280889052
+    }
+  },
+  "reported": {
+    "M1E_minus_M1": {
+      "delta": -0.014540727242429755,
+      "ci": [
+        -0.04549510540100665,
+        0.03274353998110868
+      ],
+      "per_project": {
+        "pfr": -0.030870616307391296,
+        "FLT": -0.04549510540100665,
+        "RemyDegenne/brownian-motion": 0.03274353998110868
+      }
+    },
+    "M1+E_cross_minus_M1": {
+      "delta": 0.008929874282237496,
+      "ci": [
+        -0.03361650977001629,
+        0.03195430886373796
+      ],
+      "per_project": {
+        "pfr": 0.028451823752990824,
+        "FLT": -0.03361650977001629,
+        "RemyDegenne/brownian-motion": 0.03195430886373796
+      }
+    },
+    "M1+E_type_minus_M1": {
+      "delta": -0.0018072615161880967,
+      "ci": [
+        -0.037021666104042394,
+        0.0338374130230481
+      ],
+      "per_project": {
+        "pfr": -0.037021666104042394,
+        "FLT": -0.0022375314675699975,
+        "RemyDegenne/brownian-motion": 0.0338374130230481
+      }
+    },
+    "SL+E_cross_minus_M1": {
+      "delta": 0.01610219753388174,
+      "ci": [
+        -0.05001030696995479,
+        0.05253717964822219
+      ],
+      "per_project": {
+        "pfr": 0.05253717964822219,
+        "FLT": -0.05001030696995479,
+        "RemyDegenne/brownian-motion": 0.045779719923377815
+      }
+    },
+    "SL+E_type_minus_M1": {
+      "delta": -0.014572433625368456,
+      "ci": [
+        -0.04753378428670607,
+        0.044114441211446365
+      ],
+      "per_project": {
+        "pfr": -0.04029795780084566,
+        "FLT": -0.04753378428670607,
+        "RemyDegenne/brownian-motion": 0.044114441211446365
+      }
+    },
+    "SL+E_minus_M1": {
+      "delta": -0.01480458803810314,
+      "ci": [
+        -0.06604847851409174,
+        0.049005067533017144
+      ],
+      "per_project": {
+        "pfr": -0.027370353133234826,
+        "FLT": -0.06604847851409174,
+        "RemyDegenne/brownian-motion": 0.049005067533017144
+      }
+    },
+    "M1_elab+E_cross_minus_M1_elab": {
+      "delta": -0.008672248040605382,
+      "ci": [
+        -0.07034524558969857,
+        0.029567997389003453
+      ],
+      "per_project": {
+        "pfr": 0.014760504078878967,
+        "FLT": -0.07034524558969857,
+        "RemyDegenne/brownian-motion": 0.029567997389003453
+      }
+    },
+    "M1_elab+E_type_minus_M1_elab": {
+      "delta": -0.005128822470641355,
+      "ci": [
+        -0.01284313725455688,
+        0.007694365032801187
+      ],
+      "per_project": {
+        "pfr": -0.010237695190168372,
+        "FLT": -0.01284313725455688,
+        "RemyDegenne/brownian-motion": 0.007694365032801187
+      }
+    },
+    "SLE+E_minus_M1_elab": {
+      "delta": -0.030604937825596163,
+      "ci": [
+        -0.13846079827292634,
+        0.04867435402023412
+      ],
+      "per_project": {
+        "pfr": -0.0020283692240962714,
+        "FLT": -0.13846079827292634,
+        "RemyDegenne/brownian-motion": 0.04867435402023412
+      }
+    },
+    "M1_elab_minus_M1": {
+      "delta": 0.02856668504652003,
+      "ci": [
+        0.006514378825790645,
+        0.043753825830883386
+      ],
+      "per_project": {
+        "pfr": 0.03543185048288605,
+        "FLT": 0.043753825830883386,
+        "RemyDegenne/brownian-motion": 0.006514378825790645
+      }
+    },
+    "SLE+E_minus_SLE": {
+      "delta": -0.008864714632220752,
+      "ci": [
+        -0.06522360777683278,
+        0.034318172426995364
+      ],
+      "per_project": {
+        "pfr": 0.034318172426995364,
+        "FLT": 0.004311291453175159,
+        "RemyDegenne/brownian-motion": -0.06522360777683278
+      }
+    },
+    "SL+E_minus_SL": {
+      "delta": -0.0010784704691132463,
+      "ci": [
+        -0.010352546355970105,
+        0.012954536890212087
+      ],
+      "per_project": {
+        "pfr": -0.010352546355970105,
+        "FLT": -0.005837401941581721,
+        "RemyDegenne/brownian-motion": 0.012954536890212087
+      }
+    }
+  },
+  "spearman_E_type_vs_text_cos": 0.3061140198578784
+}

@@ -174,27 +174,14 @@ elaborated signatures improved Recall@50 by +0.054 on that subset, with
 a positive change in each project. [Axiom audit](mathgraph-juw.32.md) ·
 [Ranking sensitivity](mathgraph-juw.33.md) · [Synthesis](discovery-grounding-synthesis-2026-12.md)
 
-**Remaining before Thursday night:**
-- juw.34: the recovered historic dumps now make the authored-edge test of
-  dense statement/type embeddings feasible. Compare against elaborated
-  signatures on the frozen, both-covered rows. [Preregistered comparison](mathgraph-juw.34-prereg.md)
+**Authored-edge type-embedding follow-up (completed):**
+- `juw.34`: ran dense statement/type embeddings (`E_cross`, `E_type`) on the
+  1,472 both-covered authored rows from `juw.28`: **KILL** (−0.010 AP\*, 95%
+  interval [−0.063, +0.039]). [Authored type embeddings](mathgraph-juw.34.md)
 
-## Status, 2026-12-02 16:45. The plan is complete.
+**Deferred (scheduled after freeze window):**
+- `juw.26`: score `results/prospective-2026-12-02.jsonl` on or after 2027-03-02.
 
-| Track | Result |
-|---|---|
-| A | **juw.28 SURVIVE, narrowly** (`84c5879`). Elaborated signatures beat scanned ones on authored edges by +0.033 AP\* [0.007, 0.055], with 89.2% coverage. The gain comes from `sig_xref_elab`. Permutation p = 0.08. |
-| B | **juw.24.** 782 certified omissions. KILL for text; M1 +0.068. juw.29 (reachability) and juw.30 (elaborated signatures on certified labels, SURVIVE +0.039) came from a concurrent session. |
-| C | **juw.25 and juw.27 KILL.** Dense type and proof-to-type embeddings add nothing. |
-| D | **Prospective record frozen.** juw.26 is deferred to 2027-03-02. |
-| E | **Synthesis written:** `discovery-grounding-synthesis-2026-12.md`. |
-
-**Answer to the week's question.** Grounding semantic representations
-against elaborated Lean helps through *exact symbolic references*:
-- elaborated cross-references on authored edges (juw.28);
-- elaborated signatures on Lean-certified omissions (juw.30).
-
-It also yields a machine-checked omission list (juw.24). It does not help
-through dense embeddings of types or proofs (juw.25 and juw.27). Statement
-text remains the signal for authored edges, but not for Lean-certified
-omissions.
+The research scheduled for Thursday night finished on Wednesday.
+The prospective follow-up starts after the frozen observation window.
+[Synthesis and reproduction notes](discovery-grounding-synthesis-2026-12.md)
