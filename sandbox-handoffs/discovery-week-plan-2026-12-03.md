@@ -176,3 +176,7 @@ signatures for predicting the next authored edge at its parent snapshot.
   Brownian-motion cycle refers to an admitted theorem at the pinned tip.
   The audit checks how many other reference paths rely on admissions.
   [Axiom audit protocol](mathgraph-juw.32-prereg.md)
+- juw.33: once the axiom audit resolves all paths, test whether the
+  elaborated-signature gain persists when recall counts only paths that
+  use standard axioms. The fitted rankings and queues are held fixed.
+  [Ranking sensitivity protocol](mathgraph-juw.33-prereg.md)

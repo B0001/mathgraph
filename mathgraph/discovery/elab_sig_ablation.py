@@ -85,7 +85,7 @@ def audit_le(elab_sigs, nodes, ci, cj, le_mat, labels, rng):
     return len(sample), max_diff
 
 
-def run_study(data, out_path):
+def run_study(data, out_path, observe_ranking=None):
     if not JUW24_JSON.exists() or not JUW24_CERT.exists():
         raise FileNotFoundError("missing juw.24 outputs")
     juw24 = json.loads(JUW24_JSON.read_text())
@@ -200,6 +200,10 @@ def run_study(data, out_path):
                 },
                 "y": y_arr,
             }
+            if observe_ranking is not None:
+                positive_indices = np.flatnonzero(y_arr)
+                per[project]["positive_indices"] = positive_indices
+                per[project]["positive_pairs"] = [(nodes[ci[k]], nodes[cj[k]]) for k in positive_indices]
     except (OSError, ValueError, KeyError, TimeoutError, MemoryError, np.linalg.LinAlgError) as exc:
         result["verdict"] = "INCONCLUSIVE"
         result["error"] = f"{type(exc).__name__}: {exc}"
@@ -232,6 +236,8 @@ def run_study(data, out_path):
             w = fit((Xt - mu) / sd, yt)
             Xh = feat_mat(held, cols)
             s = np.column_stack((np.ones(len(Xh)), (Xh - mu) / sd)) @ w
+            if observe_ranking is not None:
+                observe_ranking(held, m_name, per[held]["positive_indices"], per[held]["positive_pairs"], s)
             metrics[held][m_name] = {
                 **queue_metrics(s, per[held]["y"]),
                 "ap_star": expected_ap(s, per[held]["y"]),
