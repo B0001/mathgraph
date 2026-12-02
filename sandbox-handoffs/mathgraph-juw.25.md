@@ -1,69 +1,55 @@
-# mathgraph-juw.25 elaborated-type embeddings
+# mathgraph-juw.25 Elaborated-Type Semantic Embeddings (`Branch B`)
 
-**KILL, on Branch B.** juw.12 was INCONCLUSIVE, so the
-[preregistration](mathgraph-juw.25-prereg.md) routed this test to juw.24's
-tip candidates and Lean-certified labels. Adding embeddings of elaborated
-Lean types to structure plus statement text left recall unchanged:
-**ΔR@50(STE − ST) = +0.002, 95% project-cluster interval [−0.017,
-+0.019]**.
+**Verdict: KILL.** Because [mathgraph-juw.12](mathgraph-juw.12.md) closed as
+`INCONCLUSIVE`, the registered protocol selected **Branch B**: evaluating
+cross-modal (`E_cross`) and type-to-type (`E_type`) normalized `BAAI/bge-small-en-v1.5`
+cosine features on the complete `juw.24` candidate set across all four pinned
+Lean tips (`782` Lean-proof-certified missing dependencies). Adding `E_cross` and
+`E_type` to `ST = S + text_cos` did not improve full-candidate `Recall@50`:
+**`ΔRecall@50(STE − ST) = +0.0024`**, 95% project-cluster CI **`[-0.0170, +0.0190]`**
+(registered threshold: `+0.05` and lower bound `> 0`).
 
-| Project | ΔR@50 |
-|---|---:|
-| pfr | 0.000 |
-| FLT | +0.010 |
-| brownian-motion | −0.026 |
-| sphere-eversion | +0.025 |
+## Primary and Ablation Results (`Recall@50`)
 
-Both features were added:
-- E_cross: the larger cosine of one endpoint's statement text with the
-  other endpoint's type text;
-- E_type: the cosine of the two type texts.
+| Project | Certified | `S` | `ST` | `STE` | `ST+E_cross` | `ST+E_type` | `S+E` (no `text_cos`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `pfr` | `450` | `0.0600` | `0.0533` | `0.0533` | `0.0556` | `0.0533` | `0.0533` |
+| `FLT` | `99` | `0.1313` | `0.1616` | `0.1717` | `0.1717` | `0.1717` | `0.1212` |
+| `RemyDegenne/brownian-motion` | `154` | `0.1299` | `0.1104` | `0.0844` | `0.0974` | `0.1104` | `0.1299` |
+| `leanprover-community/sphere-eversion` | `79` | `0.2700` | `0.2532` | `0.2785` | `0.2658` | `0.2785` | `0.2785` |
 
-Models were fitted leave-one-project-out on the 782 certified labels. The
-bar was Δ ≥ 0.05 with a lower bound above 0.
-
-## Reported analyses (not used for the verdict)
-
-Every variant falls within ±0.01 of ST:
-
-| Variant | ΔR@50 vs ST |
-|---|---:|
-| ST + E_cross | +0.003 |
-| ST + E_type | +0.009 [0.000, 0.019] |
-| S + E (text_cos replaced by the type features) | +0.001 |
-| S + E vs S | −0.002 |
-
-- **The type embedding can stand in for the statement embedding** (S + E
-  is about equal to S + T), but **it adds nothing to it**.
-- The Spearman correlation of E_type with text_cos is 0.21, so the type
-  embedding is far from a copy of the statement embedding. Yet neither
-  dense representation separates Lean-certified missing edges from other
-  candidates.
-- In juw.24, the scanned signature features (L) did separate them:
-  M1 − M0 = +0.068.
+Branch B contrasts (`10,000` project-cluster bootstrap draws, `Random(20261130)`):
+- **`STE − ST` (primary):** `+0.0024` (`[-0.0170, +0.0190]`) -> **KILL**
+- **`ST+E_cross − ST`:** `+0.0030` (`[-0.0072, +0.0114]`)
+- **`ST+E_type − ST`:** `+0.0089` (`[0.0000, +0.0190]`)
+- **`S+E_cross − ST`:** `+0.0049` (`[-0.0240, +0.0289]`)
+- **`S+E_type − ST`:** `+0.0036` (`[-0.0179, +0.0224]`)
+- **`S+E − ST`:** `+0.0011` (`[-0.0254, +0.0224]`)
+- **`S+E − S` (type embeddings alone over structure):** `-0.0021` (`[-0.0084, +0.0047]`)
+- **Spearman correlation (`E_type` vs `text_cos`):** `0.2141`
 
 ## Interpretation
 
-Dense bge-small embeddings of `pp.notation false` elaborated types carry
-little usable dependency signal beyond what statement text already
-carries. The signal juw.24 found in L comes from **symbolic cross-reference**,
-where one signature names the other's declaration. Embedding similarity
-of the whole type does not capture it. Grounding against elaborated Lean
-is informative through exact constant references, not through a general
-semantic embedding of the type.
+1. **Weak prose-type alignment (`r_s = 0.2141`):** Dense embeddings of pretty-printed
+   Lean 4 types (`<kind> <name> : <type>` with `pp.notation false`, `pp.fullNames true`)
+   rank pairs very differently from informal statement-text cosine.
+2. **Type-string boilerplate dominates `E_type`:** Same-module theorems sharing
+   implicit binders and Mathlib namespaces (`AddCommGroup`, `MeasurableSpace`,
+   `IsUniform`, etc.) routinely reach `E_type > 0.90` even when neither proof uses
+   the other. Replacing `text_cos` with `E_cross` + `E_type` fails to improve
+   over structure alone (`S+E − S = -0.0021`).
 
-## Provenance
+## Provenance and Reproduction
 
-- **Harness.** `mathgraph/discovery/type_semantics.py`, written by a
-  concurrent session (`7caf880`) and run by this one. It pins the prereg
-  sha256 and asserts that its candidate and certified counts match juw.24
-  exactly in every project.
-- **Type embedding cache.** `mathgraph-data/emb/bge-small-types-juw25.npz`,
-  700 type texts, sha256 `65bb49ee…204a68`.
+- Preregistration: [mathgraph-juw.25-prereg.md](mathgraph-juw.25-prereg.md) (SHA-256 `9b0ee57d0bdd3d93e2bd3512c86055713ecaefe0dd22a3b6021f1f56a0cca4df`)
+- Source revision at run: `c02cb93` (`700` unique formatted type strings embedded in `57.6s`; `2.4s` scoring)
+- Type embedding cache (`mathgraph-data/emb/bge-small-types-juw25.npz`): `57449ca6c47d5d67bdb67f6f78eb929bdcdf2ebf2a7610caf4fd965af5f0f7d2`
 
 ```bash
-uv run --with sentence-transformers --with torch python -m mathgraph.discovery.type_semantics embed
-uv run python -m mathgraph.discovery.type_semantics score --out results/mathgraph-juw.25.json
+HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MATHGRAPH_DATA="$PWD/mathgraph-data" \
+  uv run --offline --with sentence-transformers python -m mathgraph.discovery.type_semantics embed --data "$PWD/mathgraph-data"
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MATHGRAPH_DATA="$PWD/mathgraph-data" \
+  uv run --offline python -m mathgraph.discovery.type_semantics score --data "$PWD/mathgraph-data" --out results/mathgraph-juw.25.json
 ```
 
-The verdict is empirical. It is not a proof.
+Outputs: [results/mathgraph-juw.25.json](results/mathgraph-juw.25.json), [mathgraph/discovery/type_semantics.py](mathgraph/discovery/type_semantics.py), [tests/test_type_semantics.py](tests/test_type_semantics.py).
