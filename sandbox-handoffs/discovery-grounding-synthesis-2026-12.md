@@ -80,6 +80,24 @@ same rule. [Certificate experiment](mathgraph-juw.24.md)
   clean test of elaborated features on *authored* edges is juw.12, which
   was INCONCLUSIVE at 63.4% coverage, and its re-run juw.28.
 
+**Next authored edges, juw.28: SURVIVE.** The comparison used per-parent
+elaboration with 89.2% coverage. Elaborated signatures beat scanned ones
+at predicting the next *authored* edge by **+0.033 AP\* [+0.007, +0.055]**,
+just clearing the 0.03 bar. The per-project gains:
+
+| Project | ΔAP\* |
+|---|---:|
+| pfr | +0.037 |
+| FLT | +0.055 |
+| brownian-motion | +0.007 |
+
+Dropping `sig_xref_elab`, the declaration-name suffix comparison, reduced
+the gain over structure from +0.260 to +0.147 AP*. Eight percent of
+within-commit label permutations matched or exceeded the primary gain.
+The gain on rows covered at both ends was +0.029 AP*.
+
+[Per-parent re-run](mathgraph-juw.28.md)
+
 ## Practical split
 
 The two signals are complementary, not competing:
@@ -92,9 +110,10 @@ A blueprint tool should show both, labelled separately.
 
 ## Open items
 
-- **juw.28:** elaborated against scanned L on authored next-commit edges,
-  with per-parent builds. It is rebuilding the 17 parents that failed on
-  the network. Its result is appended below when scored.
+- **Replicating juw.28 beyond three projects.** Its margin is thin.
+  carleson, con-nf and the other text-cohort projects have too few
+  Lean-resolved endpoints today. Full-candidate queues with
+  `sig_xref_elab` at past parents would be the next, larger test.
 - **juw.26:** the prospective queue frozen on 2026-12-02 (600 suggestions
   at 12 upstream HEADs), scored on or after 2027-03-02.
 - **Not tried:**

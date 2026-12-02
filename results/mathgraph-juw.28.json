@@ -1,0 +1,1276 @@
+{
+  "protocol_sha256": "04d7dd7abc0a5f8bdd4779d0f23c268093a6c85a604072016b0786c914b0c3e7",
+  "rows_sha256": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+  "lean3_excluded": {
+    "parents": 9,
+    "rows": 107,
+    "positives": 10
+  },
+  "builds": {
+    "pfr@055b5f830b0003db6503cb6df5e8594bd384a9f2": {
+      "project": "pfr",
+      "parent": "055b5f830b0003db6503cb6df5e8594bd384a9f2",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "FAILED",
+      "source_modules": 6,
+      "error": "CalledProcessError: Command '['lake', 'build']' returned non-zero exit status 1.",
+      "wall_seconds": 46,
+      "peak_disk_bytes": 0
+    },
+    "FLT@73f83802ba02d3a08aaa97c8e452285d0a3e585d": {
+      "project": "FLT",
+      "parent": "73f83802ba02d3a08aaa97c8e452285d0a3e585d",
+      "toolchain": "leanprover/lean4:v4.7.0",
+      "status": "OK",
+      "source_modules": 11,
+      "built_modules": 11,
+      "declarations": 151,
+      "sha256": "16e9bddc34f5ba0c36ff594dea829d09ce03abfcef0b9a01661db7de9fa67932",
+      "wall_seconds": 186,
+      "peak_disk_bytes": 4653891584
+    },
+    "RemyDegenne/brownian-motion@bbf7d818db18ce1086f97be49cbf3c9ea8ac8649": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "bbf7d818db18ce1086f97be49cbf3c9ea8ac8649",
+      "toolchain": "leanprover/lean4:v4.21.0-rc3",
+      "status": "OK",
+      "source_modules": 16,
+      "built_modules": 16,
+      "declarations": 194,
+      "sha256": "cfeb9f96a7c3db8ef7c2d2728bff679c88463eb66e81ab8efb14e7df2d7febdc",
+      "wall_seconds": 413,
+      "peak_disk_bytes": 6323187712
+    },
+    "pfr@42aa575eedd6a807f40d706cf97bd037b5ac365c": {
+      "project": "pfr",
+      "parent": "42aa575eedd6a807f40d706cf97bd037b5ac365c",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 8,
+      "built_modules": 8,
+      "declarations": 101,
+      "sha256": "61dfcba397059f7607c8d4dadaa72f34ab658c69c748d4e2c9c66682a9b270df",
+      "wall_seconds": 207,
+      "peak_disk_bytes": 4559437824
+    },
+    "FLT@70b4fccf18c8cdd7d40c72320c2cd2153c928d5b": {
+      "project": "FLT",
+      "parent": "70b4fccf18c8cdd7d40c72320c2cd2153c928d5b",
+      "toolchain": "leanprover/lean4:v4.7.0",
+      "status": "OK",
+      "source_modules": 11,
+      "built_modules": 11,
+      "declarations": 151,
+      "sha256": "16e9bddc34f5ba0c36ff594dea829d09ce03abfcef0b9a01661db7de9fa67932",
+      "wall_seconds": 176,
+      "peak_disk_bytes": 4653907968
+    },
+    "RemyDegenne/brownian-motion@87ae1d2c0eb74af9270cf9b8b878bdd192273d92": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "87ae1d2c0eb74af9270cf9b8b878bdd192273d92",
+      "toolchain": "leanprover/lean4:v4.21.0-rc3",
+      "status": "OK",
+      "source_modules": 22,
+      "built_modules": 22,
+      "declarations": 294,
+      "sha256": "69547e71bc2da8e157e0dfb827f51c3bac319c52d529951d0ad664bcd5f81134",
+      "wall_seconds": 422,
+      "peak_disk_bytes": 6327021568
+    },
+    "pfr@ab757c1077e01bb24ff09343c0f7775b88174d12": {
+      "project": "pfr",
+      "parent": "ab757c1077e01bb24ff09343c0f7775b88174d12",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 14,
+      "built_modules": 14,
+      "declarations": 213,
+      "sha256": "514d4b867c4a12d1d4f8165331d97d4ffed47112dde38fff5451ee456dc660b7",
+      "wall_seconds": 188,
+      "peak_disk_bytes": 4562341888
+    },
+    "FLT@4288e93382d8133b73d9253581b9e95991ebf869": {
+      "project": "FLT",
+      "parent": "4288e93382d8133b73d9253581b9e95991ebf869",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 15,
+      "built_modules": 15,
+      "declarations": 316,
+      "sha256": "b210e50479dc2f31a93d9d87acea76d1a0321ef2992f9126e31729d0dcd694b3",
+      "wall_seconds": 192,
+      "peak_disk_bytes": 4645027840
+    },
+    "RemyDegenne/brownian-motion@dfb38db7d114c2132a3c79009cb8d6720046a529": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "dfb38db7d114c2132a3c79009cb8d6720046a529",
+      "toolchain": "leanprover/lean4:v4.21.0-rc3",
+      "status": "OK",
+      "source_modules": 23,
+      "built_modules": 23,
+      "declarations": 318,
+      "sha256": "e69843f1839c8fed82aedb4479899c084370ea0e40c31eac64b241b485f746c2",
+      "wall_seconds": 404,
+      "peak_disk_bytes": 6328856576
+    },
+    "pfr@c5aeafc01bfaec31af1799461fc59765e8b9686d": {
+      "project": "pfr",
+      "parent": "c5aeafc01bfaec31af1799461fc59765e8b9686d",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 14,
+      "built_modules": 14,
+      "declarations": 215,
+      "sha256": "f3a11b6441b6651cfee8a4965ee50d8e902e4338e2d1d75acf3cd632fdca7a54",
+      "wall_seconds": 189,
+      "peak_disk_bytes": 4562616320
+    },
+    "FLT@b4729f5473b319182812563c9258b24187af98b4": {
+      "project": "FLT",
+      "parent": "b4729f5473b319182812563c9258b24187af98b4",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 15,
+      "built_modules": 15,
+      "declarations": 317,
+      "sha256": "ac9a823e9e477d0c8d7dfe4683e0350c5c41cd6bb83dd76f491cbe9f0ccacd0c",
+      "wall_seconds": 181,
+      "peak_disk_bytes": 4645257216
+    },
+    "RemyDegenne/brownian-motion@32ce3c37b1ca7de361553f418e8a56e6dfd44138": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "32ce3c37b1ca7de361553f418e8a56e6dfd44138",
+      "toolchain": "leanprover/lean4:v4.21.0-rc3",
+      "status": "OK",
+      "source_modules": 28,
+      "built_modules": 28,
+      "declarations": 413,
+      "sha256": "d2bce1668484b20a8a31a5a3dd631de9d42284b9d1931be85263a53f446932d8",
+      "wall_seconds": 421,
+      "peak_disk_bytes": 6363090944
+    },
+    "pfr@534153d5cc1c5d2abc8e93363a4213eca582f32a": {
+      "project": "pfr",
+      "parent": "534153d5cc1c5d2abc8e93363a4213eca582f32a",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 15,
+      "built_modules": 15,
+      "declarations": 277,
+      "sha256": "b02119c30cd4875dc60f44747f48494dcffd02b153c52895b55493b1006a6ca8",
+      "wall_seconds": 195,
+      "peak_disk_bytes": 4563910656
+    },
+    "FLT@5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c": {
+      "project": "FLT",
+      "parent": "5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 16,
+      "built_modules": 16,
+      "declarations": 455,
+      "sha256": "345d60ced1b625f4f438a3b8f376338f5cd03feb378f7fe16fb1ed4919cbbfdd",
+      "wall_seconds": 187,
+      "peak_disk_bytes": 4648824832
+    },
+    "RemyDegenne/brownian-motion@05f98dd92170d2ce7a38e758eacb45f59e4b18dd": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "05f98dd92170d2ce7a38e758eacb45f59e4b18dd",
+      "toolchain": "leanprover/lean4:v4.21.0-rc3",
+      "status": "OK",
+      "source_modules": 28,
+      "built_modules": 28,
+      "declarations": 488,
+      "sha256": "d59a71d29745e5dde6eb380ec026a98e020b77fc066c02e0d5995cf6d14d768e",
+      "wall_seconds": 251,
+      "peak_disk_bytes": 6305247232
+    },
+    "pfr@c08ccc99ace7aa925b606bbe0c059f6e288f6a4c": {
+      "project": "pfr",
+      "parent": "c08ccc99ace7aa925b606bbe0c059f6e288f6a4c",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 15,
+      "built_modules": 15,
+      "declarations": 291,
+      "sha256": "2e93b4f19a83ef3ef6eb192b31f39a418ec6462d21744b545cdde05de574d217",
+      "wall_seconds": 210,
+      "peak_disk_bytes": 4564561920
+    },
+    "FLT@a8c8a84d2d275c0bbeb6c3baf1a1b5b57642e1af": {
+      "project": "FLT",
+      "parent": "a8c8a84d2d275c0bbeb6c3baf1a1b5b57642e1af",
+      "toolchain": "leanprover/lean4:v4.8.0-rc2",
+      "status": "FAILED",
+      "source_modules": 17,
+      "error": "CalledProcessError: Command '['lake', 'build']' returned non-zero exit status 1.",
+      "wall_seconds": 115,
+      "peak_disk_bytes": 0
+    },
+    "RemyDegenne/brownian-motion@d26c8dbf41cc3136d294473cb9dd89570f2b3969": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "d26c8dbf41cc3136d294473cb9dd89570f2b3969",
+      "toolchain": "leanprover/lean4:v4.25.0-rc2",
+      "status": "OK",
+      "source_modules": 55,
+      "built_modules": 55,
+      "declarations": 909,
+      "sha256": "f56afefed6be02d29cb82f20b62319a206409554b6c52d93bb5f65292fe2da76",
+      "wall_seconds": 590,
+      "peak_disk_bytes": 7104503808
+    },
+    "pfr@46d4a2866331a3b0cb559fd4aacea91d799331b8": {
+      "project": "pfr",
+      "parent": "46d4a2866331a3b0cb559fd4aacea91d799331b8",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 15,
+      "built_modules": 15,
+      "declarations": 291,
+      "sha256": "aed3e541db0ed0ed3fcf46d0820636f8c9bbc960724c88bb9ec4a36ff50cc187",
+      "wall_seconds": 215,
+      "peak_disk_bytes": 4564561920
+    },
+    "FLT@7c470bcf3ee37ef505ffc7a9fe422c3aae706445": {
+      "project": "FLT",
+      "parent": "7c470bcf3ee37ef505ffc7a9fe422c3aae706445",
+      "toolchain": "leanprover/lean4:v4.12.0-rc1",
+      "status": "FAILED",
+      "source_modules": 32,
+      "built_modules": 32,
+      "error": "CalledProcessError: Command '['lake', 'env', 'lean', 'DumpDecls_juw12.lean']' returned non-zero exit status 1.",
+      "wall_seconds": 316,
+      "peak_disk_bytes": 6260076544
+    },
+    "RemyDegenne/brownian-motion@7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+      "toolchain": "leanprover/lean4:v4.25.0",
+      "status": "OK",
+      "source_modules": 56,
+      "built_modules": 56,
+      "declarations": 1061,
+      "sha256": "3ca86728b9deb4fa5af6241584feb5cf24493b342392e8ac9296ca0ad69dc94b",
+      "wall_seconds": 559,
+      "peak_disk_bytes": 8180027392
+    },
+    "pfr@9bb897d7c873714917bc2e587297dc703e61fa38": {
+      "project": "pfr",
+      "parent": "9bb897d7c873714917bc2e587297dc703e61fa38",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 15,
+      "built_modules": 15,
+      "declarations": 295,
+      "sha256": "ff72710ee201ddc3b5e840d5157003e4c82e92ed629a6fbe3cd86edf61d9442b",
+      "wall_seconds": 200,
+      "peak_disk_bytes": 4564692992
+    },
+    "FLT@463dc90535f39bcb4f3ec8ed7937fe2585c306ac": {
+      "project": "FLT",
+      "parent": "463dc90535f39bcb4f3ec8ed7937fe2585c306ac",
+      "toolchain": "leanprover/lean4:v4.16.0-rc2",
+      "status": "OK",
+      "source_modules": 58,
+      "built_modules": 58,
+      "declarations": 1042,
+      "sha256": "c05b4dbcea3fd45e20f6181ab2d0725795f0d7d1efc22f3c15005cdc068f2d64",
+      "wall_seconds": 486,
+      "peak_disk_bytes": 5892734976
+    },
+    "RemyDegenne/brownian-motion@6bbd7dd98a975b4dab60115312b09897bd94bb94": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+      "toolchain": "leanprover/lean4:v4.25.0",
+      "status": "OK",
+      "source_modules": 56,
+      "built_modules": 56,
+      "declarations": 1088,
+      "sha256": "11fcbebce89b2470a865107bc53072b8e1b573c60cb8ce274685e1497352ad31",
+      "wall_seconds": 575,
+      "peak_disk_bytes": 7135604736
+    },
+    "pfr@09ab5afbc7551c1920e1ce890a1e487f3e2e0270": {
+      "project": "pfr",
+      "parent": "09ab5afbc7551c1920e1ce890a1e487f3e2e0270",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 15,
+      "built_modules": 15,
+      "declarations": 294,
+      "sha256": "9bb2bb7d9f4dbe305dba90d9a19b7f549a10a5f2eda7759b9b08f6fac4edc20a",
+      "wall_seconds": 231,
+      "peak_disk_bytes": 4564721664
+    },
+    "FLT@0ccc92ab7ca9bf4c673908e7c589d7647648da2a": {
+      "project": "FLT",
+      "parent": "0ccc92ab7ca9bf4c673908e7c589d7647648da2a",
+      "toolchain": "leanprover/lean4:v4.19.0-rc3",
+      "status": "OK",
+      "source_modules": 100,
+      "built_modules": 100,
+      "declarations": 1367,
+      "sha256": "8b67295eefedbb158f008a2a0e1a63d00681c761fee4e2ab0b2ca633536b58c1",
+      "wall_seconds": 510,
+      "peak_disk_bytes": 6125432832
+    },
+    "RemyDegenne/brownian-motion@337813d43755b585d38f604386f7bcc759a404df": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "337813d43755b585d38f604386f7bcc759a404df",
+      "toolchain": "leanprover/lean4:v4.25.0",
+      "status": "OK",
+      "source_modules": 56,
+      "built_modules": 56,
+      "declarations": 1094,
+      "sha256": "f0159d7193d0ae82f32d7cf7aac6ffc579edd886f631a1db848be96344812c3f",
+      "wall_seconds": 603,
+      "peak_disk_bytes": 7136804864
+    },
+    "pfr@786512fe69cd99050dcd92e0724c56e22039775d": {
+      "project": "pfr",
+      "parent": "786512fe69cd99050dcd92e0724c56e22039775d",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 18,
+      "built_modules": 18,
+      "declarations": 308,
+      "sha256": "9d0532e359835a9cfe1be31693d766e27a9959c63582e8c209022af5f3f9513e",
+      "wall_seconds": 230,
+      "peak_disk_bytes": 4566732800
+    },
+    "FLT@439f19cb905e71934e3a1ab0ea724821cfb4c06e": {
+      "project": "FLT",
+      "parent": "439f19cb905e71934e3a1ab0ea724821cfb4c06e",
+      "toolchain": "leanprover/lean4:v4.19.0",
+      "status": "OK",
+      "source_modules": 112,
+      "built_modules": 112,
+      "declarations": 1628,
+      "sha256": "1d306208baf5ec0d72daa0f2b5442d7d94469743196a2ac9836855551817dfb8",
+      "wall_seconds": 590,
+      "peak_disk_bytes": 6131011584
+    },
+    "RemyDegenne/brownian-motion@736565226dc666ad01b2b5de15c890f7e389dc06": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+      "toolchain": "leanprover/lean4:v4.25.0",
+      "status": "OK",
+      "source_modules": 57,
+      "built_modules": 57,
+      "declarations": 1111,
+      "sha256": "609fb4a4ea933db6ab3f6aa93f6475a5bef2397ab382f39fe28c2f3b9f6ebc01",
+      "wall_seconds": 417,
+      "peak_disk_bytes": 7137882112
+    },
+    "leanprover-community/sphere-eversion@1809bedd184d0153629f3e531ed6aaaca32633d0": {
+      "project": "leanprover-community/sphere-eversion",
+      "parent": "1809bedd184d0153629f3e531ed6aaaca32633d0",
+      "toolchain": "leanprover/lean4:v4.6.0-rc1",
+      "status": "OK",
+      "source_modules": 76,
+      "built_modules": 72,
+      "declarations": 2069,
+      "sha256": "d263e10a42d4f9d1f5884a1ed37a1fee5cf43eba1ab8988a87e8dcec7db152f9",
+      "wall_seconds": 349,
+      "peak_disk_bytes": 4566163456
+    },
+    "pfr@61fbca1a5afcf0aede80c8e0f215fe0488b6c455": {
+      "project": "pfr",
+      "parent": "61fbca1a5afcf0aede80c8e0f215fe0488b6c455",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 18,
+      "built_modules": 18,
+      "declarations": 309,
+      "sha256": "bd62bf0b7dde110b10adf285c031c39774f959638c6a61e885e3798983d99934",
+      "wall_seconds": 202,
+      "peak_disk_bytes": 4566781952
+    },
+    "FLT@4e191a6995a24f78472cb938a7aa2c6a92c3d459": {
+      "project": "FLT",
+      "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+      "toolchain": "leanprover/lean4:v4.20.0-rc5",
+      "status": "OK",
+      "source_modules": 116,
+      "built_modules": 116,
+      "declarations": 1683,
+      "sha256": "ee60e5f7827a341f039e981d66b83201d845024266b44e133b8862cf72b81a99",
+      "wall_seconds": 476,
+      "peak_disk_bytes": 6178529280
+    },
+    "RemyDegenne/brownian-motion@f21dca2040c4e20f7e38f8a5fc051fda1a6216dd": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+      "toolchain": "leanprover/lean4:v4.25.0",
+      "status": "OK",
+      "source_modules": 58,
+      "built_modules": 58,
+      "declarations": 1113,
+      "sha256": "833f2891f464cded76239ab095eb0e4f428abc60d0ea733e9ce0c7eed7a52333",
+      "wall_seconds": 730,
+      "peak_disk_bytes": 8186028032
+    },
+    "leanprover-community/sphere-eversion@e7efe2b1aefbda197f9b30ad7e5ba0cb9630fcf0": {
+      "project": "leanprover-community/sphere-eversion",
+      "parent": "e7efe2b1aefbda197f9b30ad7e5ba0cb9630fcf0",
+      "toolchain": "leanprover/lean4:v4.8.0-rc2",
+      "status": "OK",
+      "source_modules": 74,
+      "built_modules": 70,
+      "declarations": 1984,
+      "sha256": "9d23972a2dc9a7da411542eb1ea77a80e53bef60ff6c2152bfcfccacddb7c2e7",
+      "wall_seconds": 290,
+      "peak_disk_bytes": 4788215808
+    },
+    "pfr@9391b1b636ee20a828ee90221251b82293d41e9a": {
+      "project": "pfr",
+      "parent": "9391b1b636ee20a828ee90221251b82293d41e9a",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 18,
+      "built_modules": 18,
+      "declarations": 310,
+      "sha256": "8fcea5f82b53d48841a809d459d8da81a41f0e53fe5060908c045ee31d575049",
+      "wall_seconds": 203,
+      "peak_disk_bytes": 5613973504
+    },
+    "FLT@26999f5ea05944613e3d0bb6baaae2b655d89e2d": {
+      "project": "FLT",
+      "parent": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+      "toolchain": "leanprover/lean4:v4.20.0-rc5",
+      "status": "OK",
+      "source_modules": 116,
+      "built_modules": 116,
+      "declarations": 1683,
+      "sha256": "389169ae62797f2e4979a6a7b07913fda92edd3d3fc5a60486ff1029602f6d7b",
+      "wall_seconds": 478,
+      "peak_disk_bytes": 7225704448
+    },
+    "RemyDegenne/brownian-motion@331382e7c9da07fe8adecdda23ab614ebf2ffbc7": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "331382e7c9da07fe8adecdda23ab614ebf2ffbc7",
+      "toolchain": "leanprover/lean4:v4.26.0",
+      "status": "FAILED",
+      "source_modules": 60,
+      "error": "CalledProcessError: Command '['lake', 'build']' returned non-zero exit status 1.",
+      "wall_seconds": 233,
+      "peak_disk_bytes": 0
+    },
+    "pfr@9b718cd2e18298f4c227a58a439c743a04d317f4": {
+      "project": "pfr",
+      "parent": "9b718cd2e18298f4c227a58a439c743a04d317f4",
+      "toolchain": "leanprover/lean4:v4.3.0-rc1",
+      "status": "OK",
+      "source_modules": 18,
+      "built_modules": 18,
+      "declarations": 316,
+      "sha256": "f5965aeb61e6a01e9a9f86b19c303a5e5d9e128d83e2e3fabc236f7d4a5f6c9b",
+      "wall_seconds": 180,
+      "peak_disk_bytes": 5614829568
+    },
+    "FLT@2c5f6576c0a681aeac63edd8ad3e8deea234f274": {
+      "project": "FLT",
+      "parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+      "toolchain": "leanprover/lean4:v4.20.0-rc5",
+      "status": "OK",
+      "source_modules": 116,
+      "built_modules": 116,
+      "declarations": 1681,
+      "sha256": "aab4377f8b5501364eb870704edd70a15eb9496197d56989c353247a7bec33a6",
+      "wall_seconds": 431,
+      "peak_disk_bytes": 7241084928
+    },
+    "RemyDegenne/brownian-motion@75a129d35e5a2e77091d3b4edc3ac1c735d980ee": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "75a129d35e5a2e77091d3b4edc3ac1c735d980ee",
+      "toolchain": "leanprover/lean4:v4.28.0-rc1",
+      "status": "OK",
+      "source_modules": 65,
+      "built_modules": 65,
+      "declarations": 1278,
+      "sha256": "84661b14ed61ca9a9f1c9bf7becd9b2db96bdbfc06a26fec2009413d49836f14",
+      "wall_seconds": 807,
+      "peak_disk_bytes": 7673556992
+    },
+    "pfr@fd8101c40fe27e770d0de3f7aa660557c449835e": {
+      "project": "pfr",
+      "parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+      "toolchain": "leanprover/lean4:v4.3.0-rc2",
+      "status": "OK",
+      "source_modules": 27,
+      "built_modules": 24,
+      "declarations": 451,
+      "sha256": "e7446afb787494da412b64ad071b8cd8961e245507013399d399ae5fa2d86155",
+      "wall_seconds": 282,
+      "peak_disk_bytes": 4538122240
+    },
+    "FLT@656d5ca3b8127872342256d38c62f2dfc9723205": {
+      "project": "FLT",
+      "parent": "656d5ca3b8127872342256d38c62f2dfc9723205",
+      "toolchain": "leanprover/lean4:v4.22.0-rc3",
+      "status": "OK",
+      "source_modules": 134,
+      "built_modules": 134,
+      "declarations": 2136,
+      "sha256": "7fdff1eabb118cae064de7ae5e201d2ee8cdeb6d12e76062b2b75e27c1b90dd4",
+      "wall_seconds": 723,
+      "peak_disk_bytes": 6300352512
+    },
+    "RemyDegenne/brownian-motion@e153b85d737050465ab12319ef08383e1a7adfc2": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "e153b85d737050465ab12319ef08383e1a7adfc2",
+      "toolchain": "leanprover/lean4:v4.29.0-rc6",
+      "status": "OK",
+      "source_modules": 65,
+      "built_modules": 65,
+      "declarations": 1262,
+      "sha256": "2737c8e31ba03cf3ef2db8401c447cbee42117cf57e2703f91edfed2e88831d0",
+      "wall_seconds": 573,
+      "peak_disk_bytes": 7697424384
+    },
+    "pfr@90b337d69627b918c08b792e801176105dcf1d48": {
+      "project": "pfr",
+      "parent": "90b337d69627b918c08b792e801176105dcf1d48",
+      "toolchain": "leanprover/lean4:v4.3.0-rc2",
+      "status": "OK",
+      "source_modules": 27,
+      "built_modules": 26,
+      "declarations": 507,
+      "sha256": "3d41195782e2d93ed173787f7b30be6987b2fe10fb843e3e58a8c08704b3e94b",
+      "wall_seconds": 262,
+      "peak_disk_bytes": 4541714432
+    },
+    "RemyDegenne/brownian-motion@51807683c5130238fd4013b2fbee314135e3d8d9": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "51807683c5130238fd4013b2fbee314135e3d8d9",
+      "toolchain": "leanprover/lean4:v4.30.0-rc1",
+      "status": "OK",
+      "source_modules": 70,
+      "built_modules": 70,
+      "declarations": 1324,
+      "sha256": "e165296885a20e4992f73c7721084ea15c935a4ae6df7c17ab402e8f8a055671",
+      "wall_seconds": 853,
+      "peak_disk_bytes": 8777322496
+    },
+    "pfr@e5222fb6458c0d7809b14ea2a8273ec40740dad2": {
+      "project": "pfr",
+      "parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+      "toolchain": "leanprover/lean4:v4.3.0-rc2",
+      "status": "OK",
+      "source_modules": 28,
+      "built_modules": 27,
+      "declarations": 551,
+      "sha256": "b2f314d3142708b2b768e344e72a7e54435d2b09ed0ddb495a0b97c15d306d95",
+      "wall_seconds": 516,
+      "peak_disk_bytes": 5590765568
+    },
+    "RemyDegenne/brownian-motion@62df9fdf929642afcbc77e880135b468328b86c6": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "62df9fdf929642afcbc77e880135b468328b86c6",
+      "toolchain": "leanprover/lean4:v4.31.0",
+      "status": "OK",
+      "source_modules": 69,
+      "built_modules": 69,
+      "declarations": 1414,
+      "sha256": "ca6b4c57d69fdf71bd8510405fbbc72c6bf2b2afc9ac2791aa4d2116776b2f21",
+      "wall_seconds": 463,
+      "peak_disk_bytes": 8078270464
+    },
+    "pfr@97283e5a278930ee68a8afe4b2ea4311d0eb843a": {
+      "project": "pfr",
+      "parent": "97283e5a278930ee68a8afe4b2ea4311d0eb843a",
+      "toolchain": "leanprover/lean4:v4.3.0-rc2",
+      "status": "OK",
+      "source_modules": 29,
+      "built_modules": 28,
+      "declarations": 629,
+      "sha256": "ae7463418d1ae7a445db67a414eb39e8576ec39aeed3e42532ba4cdaa09002fd",
+      "wall_seconds": 423,
+      "peak_disk_bytes": 5594124288
+    },
+    "RemyDegenne/brownian-motion@db5ac678620b707c5d7a4a136af44d32e435c48e": {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "db5ac678620b707c5d7a4a136af44d32e435c48e",
+      "toolchain": "leanprover/lean4:v4.31.0",
+      "status": "OK",
+      "source_modules": 83,
+      "built_modules": 83,
+      "declarations": 1984,
+      "sha256": "5f6827d8c79db64a215fb1366f07728a7de0187d3619daffff3a8fb852a54204",
+      "wall_seconds": 662,
+      "peak_disk_bytes": 9155698688
+    },
+    "pfr@c4cdeac4f5ae80298fb95039715ee6e68b734a99": {
+      "project": "pfr",
+      "parent": "c4cdeac4f5ae80298fb95039715ee6e68b734a99",
+      "toolchain": "leanprover/lean4:v4.3.0-rc2",
+      "status": "OK",
+      "source_modules": 33,
+      "built_modules": 30,
+      "declarations": 648,
+      "sha256": "af676415f7568151b1460c3a44b59096dfdd3935975ced78016cca1e6b0f8dfe",
+      "wall_seconds": 271,
+      "peak_disk_bytes": 5595512832
+    },
+    "pfr@b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0": {
+      "project": "pfr",
+      "parent": "b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0",
+      "toolchain": "leanprover/lean4:v4.3.0-rc2",
+      "status": "OK",
+      "source_modules": 33,
+      "built_modules": 30,
+      "declarations": 648,
+      "sha256": "af676415f7568151b1460c3a44b59096dfdd3935975ced78016cca1e6b0f8dfe",
+      "wall_seconds": 240,
+      "peak_disk_bytes": 5595475968
+    },
+    "pfr@8f3cbc35247e22a9c5e183a3a92c4ab0215fc776": {
+      "project": "pfr",
+      "parent": "8f3cbc35247e22a9c5e183a3a92c4ab0215fc776",
+      "toolchain": "leanprover/lean4:v4.3.0-rc2",
+      "status": "OK",
+      "source_modules": 33,
+      "built_modules": 32,
+      "declarations": 686,
+      "sha256": "1a34681369ae35f11b60a9ae61597f2c7d19a92069d2cc8776084cfebdd635d6",
+      "wall_seconds": 370,
+      "peak_disk_bytes": 4549505024
+    },
+    "pfr@a2fbfc7b7711e49dfdc95c0d38392061daac750e": {
+      "project": "pfr",
+      "parent": "a2fbfc7b7711e49dfdc95c0d38392061daac750e",
+      "toolchain": "leanprover/lean4:v4.4.0-rc1",
+      "status": "OK",
+      "source_modules": 75,
+      "built_modules": 75,
+      "declarations": 1203,
+      "sha256": "c73da35f7dbd004548cad218d5119955705eff2beab7b9362e962a92ed08c73e",
+      "wall_seconds": 425,
+      "peak_disk_bytes": 4681666560
+    },
+    "pfr@a2554afdb08d2eda30e6b5cab54d8ebb6863450b": {
+      "project": "pfr",
+      "parent": "a2554afdb08d2eda30e6b5cab54d8ebb6863450b",
+      "toolchain": "leanprover/lean4:v4.4.0-rc1",
+      "status": "OK",
+      "source_modules": 75,
+      "built_modules": 75,
+      "declarations": 1224,
+      "sha256": "dae8090b215e4949782406ac9b93c7a3a3a6413bac23b661516959508589c2f6",
+      "wall_seconds": 413,
+      "peak_disk_bytes": 4682440704
+    },
+    "pfr@698800add7446195be9f42d5d7db5d52cb508a90": {
+      "project": "pfr",
+      "parent": "698800add7446195be9f42d5d7db5d52cb508a90",
+      "toolchain": "leanprover/lean4:v4.4.0-rc1",
+      "status": "OK",
+      "source_modules": 75,
+      "built_modules": 75,
+      "declarations": 1225,
+      "sha256": "747a97bbc4f59dd5e1eddd01c1be6c12eae649c7635afdde31eb20fa2ef57eaa",
+      "wall_seconds": 425,
+      "peak_disk_bytes": 4681850880
+    },
+    "pfr@c6ba7568d35fb4f3f78f93fd8770eacdc73b4b1a": {
+      "project": "pfr",
+      "parent": "c6ba7568d35fb4f3f78f93fd8770eacdc73b4b1a",
+      "toolchain": "leanprover/lean4:v4.5.0-rc1",
+      "status": "OK",
+      "source_modules": 68,
+      "built_modules": 68,
+      "declarations": 1241,
+      "sha256": "f5fd74cd83ff7d9038e44c865c4f22c347e99885b4f50b6b29ef92dc1239b922",
+      "wall_seconds": 467,
+      "peak_disk_bytes": 4472193024
+    },
+    "pfr@33e6772bd05702e0514c3305e466fdf61c306f46": {
+      "project": "pfr",
+      "parent": "33e6772bd05702e0514c3305e466fdf61c306f46",
+      "toolchain": "leanprover/lean4:v4.7.0",
+      "status": "OK",
+      "source_modules": 63,
+      "built_modules": 62,
+      "declarations": 1176,
+      "sha256": "8acfb5e458d554ed5e9c25ca788f2030ac237bbcf022ecd0b96da9d1d387d93b",
+      "wall_seconds": 349,
+      "peak_disk_bytes": 5732642816
+    },
+    "pfr@8d2c65ff7fb5ae9b2bf51d98c8da5f3e513b77bc": {
+      "project": "pfr",
+      "parent": "8d2c65ff7fb5ae9b2bf51d98c8da5f3e513b77bc",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 63,
+      "built_modules": 63,
+      "declarations": 1220,
+      "sha256": "f20d4604afcedd5f9106b080c4ed841e77c0fe9b69d1b52459d90df7d8609895",
+      "wall_seconds": 368,
+      "peak_disk_bytes": 5811732480
+    },
+    "pfr@57e7927568e7d9b394b93e02183d4c1e80d20db4": {
+      "project": "pfr",
+      "parent": "57e7927568e7d9b394b93e02183d4c1e80d20db4",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 63,
+      "built_modules": 63,
+      "declarations": 1222,
+      "sha256": "4988ac8347c959282f315b5036b685d97479d6bf43e6a38bdf3a046486ababc7",
+      "wall_seconds": 395,
+      "peak_disk_bytes": 4765851648
+    },
+    "pfr@b4ddd57d70ddecaf09b90a9bba664e714feae987": {
+      "project": "pfr",
+      "parent": "b4ddd57d70ddecaf09b90a9bba664e714feae987",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 78,
+      "built_modules": 65,
+      "declarations": 1249,
+      "sha256": "40735314e4cbb2f173db0826e507d089cc3369e17b1923cbf1750a8f34252534",
+      "wall_seconds": 370,
+      "peak_disk_bytes": 4766867456
+    },
+    "pfr@399573eba9798b4f7568418fc9ab7f3de8cae170": {
+      "project": "pfr",
+      "parent": "399573eba9798b4f7568418fc9ab7f3de8cae170",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 81,
+      "built_modules": 68,
+      "declarations": 1276,
+      "sha256": "ed262cb11dd310504bfc23191c28813c96711b20403b6bd1242bc4180c544b59",
+      "wall_seconds": 432,
+      "peak_disk_bytes": 4768010240
+    },
+    "pfr@5be33d365f8caba8efb778ab41be4eb05a1dbf5b": {
+      "project": "pfr",
+      "parent": "5be33d365f8caba8efb778ab41be4eb05a1dbf5b",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 81,
+      "built_modules": 68,
+      "declarations": 1276,
+      "sha256": "a0c6572514d46551a36264e930e8538561b2f87e81e3f9c8e677f3e3da126abb",
+      "wall_seconds": 386,
+      "peak_disk_bytes": 4767289344
+    },
+    "pfr@9b8563b8b0933113be4be3e218aba262023bb892": {
+      "project": "pfr",
+      "parent": "9b8563b8b0933113be4be3e218aba262023bb892",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 81,
+      "built_modules": 68,
+      "declarations": 1316,
+      "sha256": "9408ff0c18a1feb07edba5e1214f6ed63d392591e87b0515ada4ed3413db7124",
+      "wall_seconds": 358,
+      "peak_disk_bytes": 4770340864
+    },
+    "pfr@0036ea0ccee301c873bbcc9ce26a29e8e8f381f7": {
+      "project": "pfr",
+      "parent": "0036ea0ccee301c873bbcc9ce26a29e8e8f381f7",
+      "toolchain": "leanprover/lean4:v4.8.0-rc1",
+      "status": "OK",
+      "source_modules": 81,
+      "built_modules": 68,
+      "declarations": 1318,
+      "sha256": "2caa82cbc1abb8b535cd7820a9f00e9c8c57c65d8cde9f82dd16ce44c79123c5",
+      "wall_seconds": 330,
+      "peak_disk_bytes": 4770816000
+    },
+    "pfr@f6ad480e5a7e773d1560f0b0a958910f14054e30": {
+      "project": "pfr",
+      "parent": "f6ad480e5a7e773d1560f0b0a958910f14054e30",
+      "toolchain": "leanprover/lean4:v4.11.0-rc2",
+      "status": "OK",
+      "source_modules": 67,
+      "built_modules": 67,
+      "declarations": 1316,
+      "sha256": "b927d24678e7b234bfae9c5ced9eb58dd6f440ef024763bbfbb038265ae1de39",
+      "wall_seconds": 360,
+      "peak_disk_bytes": 5072310272
+    },
+    "pfr@fc915be6eee5c1874a118760033e0dd92b9fe72a": {
+      "project": "pfr",
+      "parent": "fc915be6eee5c1874a118760033e0dd92b9fe72a",
+      "toolchain": "leanprover/lean4:v4.14.0-rc1",
+      "status": "FAILED",
+      "source_modules": 64,
+      "error": "CalledProcessError: Command '['lake', 'exe', 'cache', 'get']' returned non-zero exit status 1.",
+      "wall_seconds": 24,
+      "peak_disk_bytes": 0
+    },
+    "pfr@5223844f9b5abe58376e07a42587cbbf325700c2": {
+      "project": "pfr",
+      "parent": "5223844f9b5abe58376e07a42587cbbf325700c2",
+      "toolchain": "leanprover/lean4:v4.19.0",
+      "status": "FAILED",
+      "source_modules": 66,
+      "error": "CalledProcessError: Command '['lake', 'build']' returned non-zero exit status 1.",
+      "wall_seconds": 196,
+      "peak_disk_bytes": 0
+    },
+    "pfr@3ccb3cf33a6c156298019a39334b957bf837b618": {
+      "project": "pfr",
+      "parent": "3ccb3cf33a6c156298019a39334b957bf837b618",
+      "toolchain": "leanprover/lean4:v4.34.0-rc2",
+      "status": "FAILED",
+      "source_modules": 75,
+      "built_modules": 75,
+      "error": "CalledProcessError: Command '['lake', 'env', 'lean', 'DumpDecls_juw12.lean']' died with <Signals.SIGTERM: 15>.",
+      "wall_seconds": 483,
+      "peak_disk_bytes": 8700362752
+    }
+  },
+  "build_status": {
+    "FAILED": 7,
+    "OK": 62
+  },
+  "total_build_seconds": 25303,
+  "stopped": false,
+  "coverage": {
+    "pfr": {
+      "positive_endpoints": 106,
+      "covered": 99,
+      "names": 1715,
+      "fallback": 23,
+      "fallback_rate": 0.013411078717201166
+    },
+    "FLT": {
+      "positive_endpoints": 86,
+      "covered": 66,
+      "names": 766,
+      "fallback": 0,
+      "fallback_rate": 0.0
+    },
+    "RemyDegenne/brownian-motion": {
+      "positive_endpoints": 68,
+      "covered": 66,
+      "names": 829,
+      "fallback": 0,
+      "fallback_rate": 0.0
+    },
+    "leanprover-community/sphere-eversion": {
+      "positive_endpoints": 8,
+      "covered": 8,
+      "names": 99,
+      "fallback": 0,
+      "fallback_rate": 0.0
+    }
+  },
+  "covered_fraction": 0.8917910447761194,
+  "fallback_causes": {
+    "absent": 23
+  },
+  "errors": {},
+  "positives": {
+    "pfr": 50,
+    "FLT": 33,
+    "RemyDegenne/brownian-motion": 33,
+    "leanprover-community/sphere-eversion": 4
+  },
+  "evaluation_projects": [
+    "pfr",
+    "FLT",
+    "RemyDegenne/brownian-motion"
+  ],
+  "sanity": {
+    "pfr": [
+      {
+        "label": "tau-def",
+        "scanned": "noncomputable def tau {\u03a9\u2081 \u03a9\u2082 : Type*} [MeasurableSpace \u03a9\u2081] [MeasurableSpace \u03a9\u2082] (X\u2081 : \u03a9\u2081 \u2192 G) (X\u2082 : \u03a9\u2082 \u2192 G) (\u03bc\u2081 : Measure \u03a9\u2081) (\u03bc\u2082 : Measure \u03a9\u2082) : \u211d :=",
+        "elaborated": "def tau : {\u03a9\u2080\u2081 : Type u_1} \u2192   {\u03a9\u2080\u2082 : Type u_2} \u2192     [inst : MeasureTheory.MeasureSpace \u03a9\u2080\u2081] \u2192       [inst_1 : MeasureTheory.MeasureSpace \u03a9\u2080\u2082] \u2192         {G : Type uG} \u2192           [inst_2 : AddCommGroup G] \u2192             [inst_3 : MeasurableSpace G] \u2192               refPackage \u03a9\u2080\u2081 \u03a9\u2080\u2082 G \u2192                 {\u03a9\u2081 : Type u_7} \u2192                   {\u03a9\u2082 : Type u_8} \u2192                     [inst : MeasurableSpace \u03a9\u2081] \u2192                       [inst_4 : MeasurableSpace \u03a9\u2082] \u2192                         (\u03a9\u2081 \u2192 G) \u2192 (\u03a9\u2082 \u2192 G) \u2192 MeasureTheory.Measure \u03a9\u2081 \u2192 MeasureTheory.Measure \u03a9\u2082 \u2192 Real"
+      },
+      {
+        "label": "conditional-chain-rule",
+        "scanned": "lemma cond_chain_rule (\u03bc : Measure \u03a9) [IsProbabilityMeasure \u03bc] (hX : Measurable X) (hY : Measurable Y) (hZ : Measurable Z) : H[\u27e8 X, Y \u27e9 | Z ; \u03bc] = H[Y | Z ; \u03bc] + H[X | \u27e8 Y, Z \u27e9 ; \u03bc] := by",
+        "elaborated": "theorem ProbabilityTheory.cond_chain_rule : \u2200 {\u03a9 : Type u_1} {S : Type u_2} {T : Type u_3} [m\u03a9 : MeasurableSpace \u03a9] [inst : Fintype S] [inst_1 : Fintype T]   [inst_2 : MeasurableSpace S] [inst_3 : MeasurableSpace T] {U : Type u_5} {X : \u03a9 \u2192 S} {Y : \u03a9 \u2192 T} {Z : \u03a9 \u2192 U}   [inst_4 : Fintype U] [inst_5 : MeasurableSpace U] [inst_6 : MeasurableSingletonClass S]   [inst_7 : MeasurableSingletonClass T] [inst_8 : MeasurableSingletonClass U] (\u03bc : MeasureTheory.Measure \u03a9)   [inst_9 : MeasureTheory.IsProbabilityMeasure \u03bc],   Measurable X \u2192     Measurable Y \u2192       Measurable Z \u2192         Eq (ProbabilityTheory.condEntropy (ProbabilityTheory.prod X Y) Z)           (HAdd.hAdd (ProbabilityTheory.condEntropy Y Z) (ProbabilityTheory.condEntropy X (ProbabilityTheory.prod Y Z)))"
+      },
+      {
+        "label": "rho-subgroup",
+        "scanned": "lemma rho_of_subgroup : 0 = 1 := by sorry",
+        "elaborated": "theorem rho_of_subgroup : Eq 0 1"
+      },
+      {
+        "label": "bsg",
+        "scanned": "lemma bsg (A : Finset G) (K : \u211d) (hK: 0 < K) (hE: E[A] \u2265 (A.card)^3 / K): \u2203 A' : Finset G, A' \u2286 A \u2227 A'.card \u2265 A.card / (C\u2081 * K^C\u2082) \u2227 (A' - A').card \u2264 C\u2083 * K^C\u2084 * A'.card := sorry",
+        "elaborated": "theorem bsg : \u2200 {G : Type u_1} [inst : AddCommGroup G] (A : Finset G) (K : Real),   LT.lt 0 K \u2192     GE.ge (\u2191(Finset.additiveEnergy A A)) (HDiv.hDiv (HPow.hPow (\u2191(Finset.card A)) 3) K) \u2192       Exists fun A' \u21a6         And (HasSubset.Subset A' A)           (And (GE.ge (\u2191(Finset.card A')) (HDiv.hDiv (\u2191(Finset.card A)) (HMul.hMul (\u2191C\u2081) (HPow.hPow K C\u2082))))             (LE.le (\u2191(Finset.card (HSub.hSub A' A'))) (HMul.hMul (HMul.hMul (\u2191C\u2083) (HPow.hPow K C\u2084)) \u2191(Finset.card A'))))"
+      },
+      {
+        "label": "fibring-ineq",
+        "scanned": "lemma rdist_of_hom_le {Z_1 : \u03a9 \u2192 H} {Z_2 : \u03a9' \u2192 H} (h1 : Measurable Z_1) (h2 : Measurable Z_2) [FiniteRange Z_1] [FiniteRange Z_2] : d[\u03c0 \u2218 Z_1; \u03bc # \u03c0 \u2218 Z_2; \u03bc'] \u2264 d[Z_1; \u03bc # Z_2; \u03bc'] := by",
+        "elaborated": "theorem rdist_of_hom_le : \u2200 {H : Type u_1} [inst : AddCommGroup H] [inst_1 : Countable H] [hH : MeasurableSpace H]   [inst_2 : MeasurableSingletonClass H] {H' : Type u_2} [inst_3 : AddCommGroup H'] [inst_4 : Countable H']   [hH' : MeasurableSpace H'] [inst_5 : MeasurableSingletonClass H'] (\u03c0 : AddMonoidHom H H') {\u03a9 : Type u_3}   {\u03a9' : Type u_4} [m\u03a9 : MeasurableSpace \u03a9] [m\u03a9' : MeasurableSpace \u03a9'] {\u03bc : MeasureTheory.Measure \u03a9}   {\u03bc' : MeasureTheory.Measure \u03a9'} [inst_6 : MeasureTheory.IsProbabilityMeasure \u03bc]   [inst_7 : MeasureTheory.IsProbabilityMeasure \u03bc'] {Z_1 : \u03a9 \u2192 H} {Z_2 : \u03a9' \u2192 H},   Measurable Z_1 \u2192     Measurable Z_2 \u2192       \u2200 [inst_8 : FiniteRange Z_1] [inst_9 : FiniteRange Z_2],         LE.le (rdist (Function.comp (\u21d1\u03c0) Z_1) (Function.comp (\u21d1\u03c0) Z_2) \u03bc \u03bc') (rdist Z_1 Z_2 \u03bc \u03bc')"
+      },
+      {
+        "label": "first-estimate",
+        "scanned": "lemma first_estimate : I\u2081 \u2264 2 * p.\u03b7 * k := by",
+        "elaborated": "theorem first_estimate : \u2200 {G : Type u_1} [addgroup : AddCommGroup G] [inst : Fintype G] [hG : MeasurableSpace G]   [inst : MeasurableSingletonClass G] [elem : ElementaryAddCommGroup G 2] [inst : MeasurableAdd\u2082 G] {\u03a9\u2080\u2081 : Type u_2}   {\u03a9\u2080\u2082 : Type u_3} [inst : MeasureTheory.MeasureSpace \u03a9\u2080\u2081] [inst_1 : MeasureTheory.MeasureSpace \u03a9\u2080\u2082]   [inst_2 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume]   [inst_3 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume] (p : refPackage \u03a9\u2080\u2081 \u03a9\u2080\u2082 G)   {\u03a9 : Type u_4} [inst_4 : MeasureTheory.MeasureSpace \u03a9]   [inst_5 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume] (X\u2081 X\u2082 X\u2081' X\u2082' : \u03a9 \u2192 G),   Measurable X\u2081 \u2192     Measurable X\u2082 \u2192       Measurable X\u2081' \u2192         Measurable X\u2082' \u2192           ProbabilityTheory.IdentDistrib X\u2081 X\u2081' \u2192             ProbabilityTheory.IdentDistrib X\u2082 X\u2082' \u2192               ProbabilityTheory.iIndepFun (fun _i \u21a6 hG)                   (Matrix.vecCons X\u2081 (Matrix.vecCons X\u2082 (Matrix.vecCons X\u2082' (Matrix.vecCons X\u2081' Matrix.vecEmpty)))) \u2192                 tau_minimizes p X\u2081 X\u2082 \u2192                   LE.le                     (ProbabilityTheory.condMutualInfo (HAdd.hAdd X\u2081 X\u2082) (HAdd.hAdd X\u2081' X\u2082)                       (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd X\u2081 X\u2082) X\u2081') X\u2082'))                     (HMul.hMul (HMul.hMul 2 p.\u03b7) (rdist X\u2081 X\u2082))"
+      },
+      {
+        "label": "entropic-bsg",
+        "scanned": "lemma ent_bsg [IsProbabilityMeasure \u03bc] {A B : \u03a9 \u2192 G} (hA : Measurable A) (hB : Measurable B) [Fintype G] : (\u03bc.map (A + B))[fun z \u21a6 d[A ; \u03bc[|(A + B) \u207b\u00b9' {z}] # B ; \u03bc[|(A + B) \u207b\u00b9' {z}]]]",
+        "elaborated": "theorem ent_bsg : \u2200 {\u03a9 : Type u_1} {G : Type u_5} [m\u03a9 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9} [hG : MeasurableSpace G]   [inst : MeasurableSingletonClass G] [inst : AddCommGroup G] [inst_1 : MeasurableSub\u2082 G] [inst_2 : MeasurableAdd\u2082 G]   [inst_3 : Countable G] [inst_4 : MeasureTheory.IsProbabilityMeasure \u03bc] {A B : \u03a9 \u2192 G},   Measurable A \u2192     Measurable B \u2192       \u2200 [inst_5 : Fintype G],         LE.le           (MeasureTheory.integral (MeasureTheory.Measure.map (HAdd.hAdd A B) \u03bc) fun x \u21a6             (fun z \u21a6                 rdist A B (ProbabilityTheory.cond \u03bc (Set.preimage (HAdd.hAdd A B) (Singleton.singleton z)))                   (ProbabilityTheory.cond \u03bc (Set.preimage (HAdd.hAdd A B) (Singleton.singleton z))))               x)           (HSub.hSub             (HSub.hSub               (HAdd.hAdd (HMul.hMul 3 (ProbabilityTheory.mutualInfo A B \u03bc))                 (HMul.hMul 2 (ProbabilityTheory.entropy (HAdd.hAdd A B) \u03bc)))               (ProbabilityTheory.entropy A \u03bc))             (ProbabilityTheory.entropy B \u03bc))"
+      },
+      {
+        "label": "cond-dist-fact",
+        "scanned": "lemma condRuzsaDist_le {X : \u03a9 \u2192 G} {Z : \u03a9 \u2192 S} {Y : \u03a9' \u2192 G} {W : \u03a9' \u2192 T} [IsProbabilityMeasure \u03bc] [IsProbabilityMeasure \u03bc'] [Nonempty S] (hX : Measurable X) (hZ : Measurable Z) (hY : Measurable Y) (hW : Measurable W) lemma condRuzsaDist_le' {X : \u03a9 \u2192 G} {Y : \u03a9' \u2192 G} {W : \u03a9' \u2192 T} [IsProbabilityMeasure \u03bc] [IsProbabilityMeasure \u03bc'] (hX : Measurable X) (hY : Measurable Y) (hW : Measurable W)",
+        "elaborated": "theorem condRuzsaDist_le : \u2200 {S : Type u_7} {\u03a9 : Type u_1} {\u03a9' : Type u_2} {G : Type u_5} {T : Type u_6} [m\u03a9 : MeasurableSpace \u03a9]   (\u03bc : MeasureTheory.Measure \u03a9) [m\u03a9' : MeasurableSpace \u03a9'] (\u03bc' : MeasureTheory.Measure \u03a9') [hG : MeasurableSpace G]   [inst : MeasurableSingletonClass G] [inst_1 : AddCommGroup G] [inst_2 : MeasurableSub\u2082 G] [inst_3 : Countable G]   [inst_4 : Countable S] [inst_5 : MeasurableSpace S] [inst_6 : Countable T] [inst_7 : Nonempty T]   [inst_8 : MeasurableSpace T] [inst_9 : MeasurableSingletonClass S] [inst_10 : MeasurableSingletonClass T] {X : \u03a9 \u2192 G}   {Z : \u03a9 \u2192 S} {Y : \u03a9' \u2192 G} {W : \u03a9' \u2192 T} [inst_11 : MeasureTheory.IsProbabilityMeasure \u03bc]   [inst_12 : MeasureTheory.IsProbabilityMeasure \u03bc'] [inst_13 : Nonempty S],   Measurable X \u2192     Measurable Z \u2192       Measurable Y \u2192         Measurable W \u2192           \u2200 [inst_14 : FiniteRange X] [inst_15 : FiniteRange Z] [inst_16 : FiniteRange Y] [inst_17 : FiniteRange W],             LE.le (condRuzsaDist X Z Y W)               (HAdd.hAdd (HAdd.hAdd (rdist X Y) (HDiv.hDiv (ProbabilityTheory.mutualInfo X Z) 2))                 (HDiv.hDiv (ProbabilityTheory.mutualInfo Y W) 2)) theorem condRuzsaDist_le' : \u2200 {\u03a9 : Type u_1} {\u03a9' : Type u_2} {G : Type u_5} {T : Type u_6} [m\u03a9 : MeasurableSpace \u03a9] (\u03bc : MeasureTheory.Measure \u03a9)   [m\u03a9' : MeasurableSpace \u03a9'] (\u03bc' : MeasureTheory.Measure \u03a9') [hG : MeasurableSpace G]   [inst : MeasurableSingletonClass G] [inst_1 : AddCommGroup G] [inst_2 : MeasurableSub\u2082 G] [inst_3 : Countable G]   [inst_4 : Countable T] [inst_5 : Nonempty T] [inst_6 : MeasurableSpace T] [inst_7 : MeasurableSingletonClass T]   {X : \u03a9 \u2192 G} {Y : \u03a9' \u2192 G} {W : \u03a9' \u2192 T} [inst_8 : MeasureTheory.IsProbabilityMeasure \u03bc]   [inst_9 : MeasureTheory.IsProbabilityMeasure \u03bc'],   Measurable X \u2192     Measurable Y \u2192       Measurable W \u2192         \u2200 [inst_10 : FiniteRange X] [inst_11 : FiniteRange Y] [inst_12 : FiniteRange W],           LE.le (condRuzsaDist' X Y W) (HAdd.hAdd (rdist X Y) (HDiv.hDiv (ProbabilityTheory.mutualInfo Y W) 2))"
+      },
+      {
+        "label": "sumset-lower-gen",
+        "scanned": "lemma ent_of_diff_lower {Y : \u03a9 \u2192 G} (hX : Measurable X) (hY : Measurable Y) [IsProbabilityMeasure \u03bc] : (max H[X; \u03bc] H[Y; \u03bc]) - I[X : Y; \u03bc] \u2264 H[X - Y; \u03bc] := by lemma ent_of_sum_lower {Y : \u03a9 \u2192 G} (hX : Measurable X) (hY : Measurable Y) [IsProbabilityMeasure \u03bc] : (max H[X; \u03bc] H[Y; \u03bc]) - I[X : Y; \u03bc] \u2264 H[X + Y; \u03bc] := by",
+        "elaborated": "theorem ent_of_diff_lower : \u2200 {\u03a9 : Type u_1} {G : Type u_5} [m\u03a9 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9} [hG : MeasurableSpace G]   [inst : MeasurableSingletonClass G] [inst : AddCommGroup G] [inst_1 : MeasurableSub\u2082 G] [inst_2 : Fintype G]   {X Y : \u03a9 \u2192 G},   Measurable X \u2192     Measurable Y \u2192       \u2200 [inst_3 : MeasureTheory.IsProbabilityMeasure \u03bc],         LE.le           (HSub.hSub (Max.max (ProbabilityTheory.entropy X) (ProbabilityTheory.entropy Y))             (ProbabilityTheory.mutualInformation X Y))           (ProbabilityTheory.entropy (HSub.hSub X Y)) theorem ent_of_sum_lower : \u2200 {\u03a9 : Type u_1} {G : Type u_5} [m\u03a9 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9} [hG : MeasurableSpace G]   [inst : MeasurableSingletonClass G] [inst : AddCommGroup G] [inst_1 : MeasurableAdd\u2082 G] [inst_2 : Fintype G]   {X Y : \u03a9 \u2192 G},   Measurable X \u2192     Measurable Y \u2192       \u2200 [inst_3 : MeasureTheory.IsProbabilityMeasure \u03bc],         LE.le           (HSub.hSub (Max.max (ProbabilityTheory.entropy X) (ProbabilityTheory.entropy Y))             (ProbabilityTheory.mutualInformation X Y))           (ProbabilityTheory.entropy (HAdd.hAdd X Y))"
+      },
+      {
+        "label": "second-estimate",
+        "scanned": "lemma second_estimate : 0 = 1 := by sorry",
+        "elaborated": "theorem second_estimate : Eq 0 1"
+      },
+      {
+        "label": "vanish-entropy",
+        "scanned": "lemma mutualInfo_eq_zero (hX : Measurable X) (hY : Measurable Y) {\u03bc : Measure \u03a9} [IsProbabilityMeasure \u03bc] [FiniteRange X] [FiniteRange Y] : I[X : Y ; \u03bc] = 0 \u2194 IndepFun X Y \u03bc := by",
+        "elaborated": "theorem ProbabilityTheory.mutualInfo_eq_zero : \u2200 {\u03a9 : Type u\u03a9} {S : Type uS} {T : Type uT} [m\u03a9 : MeasurableSpace \u03a9] [inst : MeasurableSpace S]   [inst_1 : MeasurableSpace T] [inst_2 : MeasurableSingletonClass S] [inst_3 : MeasurableSingletonClass T] {X : \u03a9 \u2192 S}   {Y : \u03a9 \u2192 T},   Measurable X \u2192     Measurable Y \u2192       \u2200 {\u03bc : MeasureTheory.Measure \u03a9} [inst_4 : MeasureTheory.IsProbabilityMeasure \u03bc] [inst_5 : FiniteRange X]         [inst_6 : FiniteRange Y], Iff (Eq (ProbabilityTheory.mutualInfo X Y) 0) (ProbabilityTheory.IndepFun X Y)"
+      },
+      {
+        "label": "sym-group",
+        "scanned": "def symmGroup (X : \u03a9 \u2192 G) (hX : Measurable X) : AddSubgroup G where",
+        "elaborated": "def symmGroup : {\u03a9 : Type u_1} \u2192   {G : Type u_2} \u2192     [inst : MeasureTheory.MeasureSpace \u03a9] \u2192       [inst_1 : AddCommGroup G] \u2192         [inst_2 : MeasurableSpace G] \u2192 [inst_3 : MeasurableAdd\u2082 G] \u2192 (X : \u03a9 \u2192 G) \u2192 Measurable X \u2192 AddSubgroup G"
+      },
+      {
+        "label": "ruzsa-triangle",
+        "scanned": "lemma rdist_triangle {X : \u03a9 \u2192 G} {Y : \u03a9' \u2192 G} {Z : \u03a9'' \u2192 G} (hX : Measurable X) (hY : Measurable Y) (hZ : Measurable Z) [h\u03bc : IsProbabilityMeasure \u03bc] [h\u03bc' : IsProbabilityMeasure \u03bc'] [h\u03bc'' : IsProbabilityMeasure \u03bc''] [FiniteRange X] [FiniteRange Y] [FiniteRange Z]:",
+        "elaborated": "theorem rdist_triangle : \u2200 {\u03a9 : Type u_1} {\u03a9' : Type u_2} {\u03a9'' : Type u_3} {G : Type u_5} [m\u03a9 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9}   [m\u03a9' : MeasurableSpace \u03a9'] {\u03bc' : MeasureTheory.Measure \u03a9'} [m\u03a9'' : MeasurableSpace \u03a9'']   {\u03bc'' : MeasureTheory.Measure \u03a9''} [hG : MeasurableSpace G] [inst : MeasurableSingletonClass G] [inst : AddCommGroup G]   [inst_1 : MeasurableSub\u2082 G] [inst_2 : Countable G] {X : \u03a9 \u2192 G} {Y : \u03a9' \u2192 G} {Z : \u03a9'' \u2192 G},   Measurable X \u2192     Measurable Y \u2192       Measurable Z \u2192         \u2200 [h\u03bc : MeasureTheory.IsProbabilityMeasure \u03bc] [h\u03bc' : MeasureTheory.IsProbabilityMeasure \u03bc']           [h\u03bc'' : MeasureTheory.IsProbabilityMeasure \u03bc''] [inst_3 : FiniteRange X] [inst_4 : FiniteRange Y]           [inst_5 : FiniteRange Z], LE.le (rdist X Z \u03bc \u03bc'') (HAdd.hAdd (rdist X Y \u03bc \u03bc') (rdist Y Z \u03bc' \u03bc''))"
+      },
+      {
+        "label": "ruzsa-nonneg",
+        "scanned": "lemma rdist_nonneg : 0 \u2264 d[ X ; \u03bc # Y ; \u03bc' ] := by sorry",
+        "elaborated": "theorem rdist_nonneg : \u2200 {\u03a9 : Type u_1} {\u03a9' : Type u_2} {G : Type u_5} [m\u03a9 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9}   [m\u03a9' : MeasurableSpace \u03a9'] {\u03bc' : MeasureTheory.Measure \u03a9'} [hG : MeasurableSpace G] [inst : AddCommGroup G]   [inst_1 : Fintype G] {X : \u03a9 \u2192 G} {Y : \u03a9' \u2192 G}, LE.le 0 (rdist X Y)"
+      },
+      {
+        "label": "unif-exist",
+        "scanned": "lemma exists_uniform (H : Finset S) [h: Nonempty H] : \u2203 X : S \u2192 S, \u2203 \u03bc: Measure S, IsProbabilityMeasure \u03bc \u2227 Measurable X \u2227 isUniform H X \u03bc \u2227 \u2200 \u03c9 : S, X \u03c9 \u2208 H := by sorry",
+        "elaborated": "theorem ProbabilityTheory.exists_uniform : \u2200 {S : Type u_2} [inst : MeasurableSpace S] (H : Finset S) [h : Nonempty (Subtype fun x \u21a6 Membership.mem x H)],   Exists fun X \u21a6     Exists fun \u03bc \u21a6       And (MeasureTheory.IsProbabilityMeasure \u03bc)         (And (Measurable X) (And (ProbabilityTheory.isUniform (\u2191H) X \u03bc) (\u2200 (\u03c9 : S), Membership.mem (X \u03c9) H)))"
+      },
+      {
+        "label": "second-estimate-aux",
+        "scanned": "lemma second_estimate_aux : d[X\u2081 # X\u2081] + d[X\u2082 # X\u2082] \u2264 2 * (k + (2 * p.\u03b7 * k - I\u2081) / (1 - p.\u03b7)) := by",
+        "elaborated": "theorem second_estimate_aux : \u2200 {G : Type u_1} [addgroup : AddCommGroup G] [inst : Fintype G] [hG : MeasurableSpace G]   [inst : MeasurableSingletonClass G] [elem : ElementaryAddCommGroup G 2] [inst : MeasurableAdd\u2082 G] {\u03a9\u2080\u2081 : Type u_2}   {\u03a9\u2080\u2082 : Type u_3} [inst : MeasureTheory.MeasureSpace \u03a9\u2080\u2081] [inst_1 : MeasureTheory.MeasureSpace \u03a9\u2080\u2082]   [inst_2 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume]   [inst_3 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume] (p : refPackage \u03a9\u2080\u2081 \u03a9\u2080\u2082 G)   {\u03a9 : Type u_4} [inst_4 : MeasureTheory.MeasureSpace \u03a9]   [inst_5 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume] (X\u2081 X\u2082 X\u2081' X\u2082' : \u03a9 \u2192 G),   Measurable X\u2081 \u2192     Measurable X\u2082 \u2192       Measurable X\u2081' \u2192         Measurable X\u2082' \u2192           ProbabilityTheory.IdentDistrib X\u2081 X\u2081' \u2192             ProbabilityTheory.IdentDistrib X\u2082 X\u2082' \u2192               ProbabilityTheory.iIndepFun (fun _i \u21a6 hG)                   (Matrix.vecCons X\u2081 (Matrix.vecCons X\u2082 (Matrix.vecCons X\u2081' (Matrix.vecCons X\u2082' Matrix.vecEmpty)))) \u2192                 tau_minimizes p X\u2081 X\u2082 \u2192                   LE.le (HAdd.hAdd (rdist X\u2081 X\u2081) (rdist X\u2082 X\u2082))                     (HMul.hMul 2                       (HAdd.hAdd (rdist X\u2081 X\u2082)                         (HDiv.hDiv                           (HSub.hSub (HMul.hMul (HMul.hMul 2 p.\u03b7) (rdist X\u2081 X\u2082))                             (ProbabilityTheory.condMutualInfo (HAdd.hAdd X\u2081 X\u2082) (HAdd.hAdd X\u2081' X\u2082)                               (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd X\u2081 X\u2082) X\u2081') X\u2082')))                           (HSub.hSub 1 p.\u03b7))))"
+      },
+      {
+        "label": "conditional-mutual-def",
+        "scanned": "def condMutualInfo (X : \u03a9 \u2192 S) (Y : \u03a9 \u2192 T) (Z : \u03a9 \u2192 U) (\u03bc : Measure \u03a9 := by volume_tac) :",
+        "elaborated": "def ProbabilityTheory.condMutualInfo : {\u03a9 : Type u\u03a9} \u2192   {S : Type uS} \u2192     {T : Type uT} \u2192       {U : Type uU} \u2192         [m\u03a9 : MeasurableSpace \u03a9] \u2192           [inst : MeasurableSpace S] \u2192             [inst : MeasurableSpace T] \u2192               [inst : MeasurableSpace U] \u2192                 (\u03a9 \u2192 S) \u2192 (\u03a9 \u2192 T) \u2192 (\u03a9 \u2192 U) \u2192 autoParam (MeasureTheory.Measure \u03a9) _auto\u271d \u2192 Real"
+      },
+      {
+        "label": "entropy-def",
+        "scanned": "def entropy (X : \u03a9 \u2192 S) (\u03bc : Measure \u03a9 := by volume_tac) := Hm[\u03bc.map X]",
+        "elaborated": "def ProbabilityTheory.entropy : {\u03a9 : Type u\u03a9} \u2192   {S : Type uS} \u2192     [m\u03a9 : MeasurableSpace \u03a9] \u2192 [inst : MeasurableSpace S] \u2192 (\u03a9 \u2192 S) \u2192 autoParam (MeasureTheory.Measure \u03a9) _auto\u271d \u2192 Real"
+      },
+      {
+        "label": "Gibbs",
+        "scanned": "lemma KL_div_nonneg : KL[X ; \u03bc # Y ; \u03bc'] \u2265 0 := sorry",
+        "elaborated": "theorem KL_div_nonneg : \u2200 {\u03a9 : Type u_1} {\u03a9' : Type u_2} {G : Type u_5} [m\u03a9 : MeasurableSpace \u03a9] {\u03bc : MeasureTheory.Measure \u03a9}   [m\u03a9' : MeasurableSpace \u03a9'] {\u03bc' : MeasureTheory.Measure \u03a9'} [hG : MeasurableSpace G] {X : \u03a9 \u2192 G} {Y : \u03a9' \u2192 G},   GE.ge (KL_div X Y \u03bc \u03bc') 0"
+      },
+      {
+        "label": "construct-good-prelim",
+        "scanned": "lemma construct_good_prelim : k \u2264 \u03b4 + p.\u03b7 * c[T\u2081 # T\u2082] + p.\u03b7 * (I[T\u2081: T\u2083] + I[T\u2082 : T\u2083])/2 := by",
+        "elaborated": "theorem construct_good_prelim : \u2200 {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [hG : MeasurableSpace G]   [inst_2 : MeasurableSingletonClass G] [elem : ElementaryAddCommGroup G 2] [inst_3 : MeasurableAdd\u2082 G] {\u03a9\u2080\u2081 : Type u_2}   {\u03a9\u2080\u2082 : Type u_3} [inst_4 : MeasureTheory.MeasureSpace \u03a9\u2080\u2081] [inst_5 : MeasureTheory.MeasureSpace \u03a9\u2080\u2082]   [inst_6 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume]   [inst_7 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume] (p : refPackage \u03a9\u2080\u2081 \u03a9\u2080\u2082 G)   {\u03a9 : Type u_4} [m\u03a9 : MeasureTheory.MeasureSpace \u03a9] (X\u2081 X\u2082 : \u03a9 \u2192 G),   tau_minimizes p X\u2081 X\u2082 \u2192     \u2200 {\u03a9' : Type u_5} [inst_8 : MeasureTheory.MeasureSpace \u03a9']       [inst_9 : MeasureTheory.IsProbabilityMeasure MeasureTheory.MeasureSpace.volume] {T\u2081 T\u2082 T\u2083 : \u03a9' \u2192 G},       Eq (HAdd.hAdd (HAdd.hAdd T\u2081 T\u2082) T\u2083) 0 \u2192         Measurable T\u2081 \u2192           Measurable T\u2082 \u2192             Measurable T\u2083 \u2192               LE.le (rdist X\u2081 X\u2082 MeasureTheory.MeasureSpace.volume MeasureTheory.MeasureSpace.volume)                 (HAdd.hAdd                   (HAdd.hAdd                     (HAdd.hAdd                       (HAdd.hAdd (ProbabilityTheory.mutualInfo T\u2081 T\u2082 MeasureTheory.MeasureSpace.volume)                         (ProbabilityTheory.mutualInfo T\u2082 T\u2083 MeasureTheory.MeasureSpace.volume))                       (ProbabilityTheory.mutualInfo T\u2083 T\u2081 MeasureTheory.MeasureSpace.volume))                     (HMul.hMul p.\u03b7                       (HAdd.hAdd                         (HSub.hSub (rdist p.X\u2080\u2081 T\u2081 MeasureTheory.MeasureSpace.volume MeasureTheory.MeasureSpace.volume)                           (rdist p.X\u2080\u2081 X\u2081 MeasureTheory.MeasureSpace.volume MeasureTheory.MeasureSpace.volume))                         (HSub.hSub (rdist p.X\u2080\u2082 T\u2082 MeasureTheory.MeasureSpace.volume MeasureTheory.MeasureSpace.volume)                           (rdist p.X\u2080\u2082 X\u2082 MeasureTheory.MeasureSpace.volume MeasureTheory.MeasureSpace.volume)))))                   (HDiv.hDiv                     (HMul.hMul p.\u03b7                       (HAdd.hAdd (ProbabilityTheory.mutualInfo T\u2081 T\u2083 MeasureTheory.MeasureSpace.volume)                         (ProbabilityTheory.mutualInfo T\u2082 T\u2083 MeasureTheory.MeasureSpace.volume)))                     2))"
+      }
+    ],
+    "FLT": [
+      {
+        "label": "FLT.Mazur_Frey",
+        "scanned": "theorem Mazur_Frey (P : FreyPackage) : IsSimpleModule (ZMod P.p) (P.FreyCurve.torsionGaloisRepresentation P.p Qbar).asModule := sorry",
+        "elaborated": "theorem FLT.Mazur_Frey : \u2200 (P : FLT.FreyPackage), IsSimpleModule (ZMod P.p) (P.FreyCurve.torsionGaloisRepresentation P.p FLT.Qbar).asModule"
+      },
+      {
+        "label": "distribHaarChar_real",
+        "scanned": "lemma distribHaarChar_real (x : \u211d\u02e3) : distribHaarChar \u211d x = \u2016(x : \u211d)\u2016\u208a :=",
+        "elaborated": "theorem distribHaarChar_real : \u2200 (x : Units Real), Eq ((MeasureTheory.Measure.distribHaarChar Real) x) (NNNorm.nnnorm \u2191x)"
+      },
+      {
+        "label": "IsDedekindDomain.HeightOneSpectrum.adicCompletionComapSemialgHom'",
+        "scanned": "noncomputable def adicCompletionComapSemialgHom' (v : HeightOneSpectrum A) : v.adicCompletion K \u2192\u209b\u2090[algebraMap K L] \u2200 w : v.Extension B, w.1.adicCompletion L :=",
+        "elaborated": "def IsDedekindDomain.HeightOneSpectrum.adicCompletionComapSemialgHom' : (A : Type u_1) \u2192   (K : Type u_2) \u2192     (L : Type u_3) \u2192       (B : Type u_4) \u2192         [inst : CommRing A] \u2192           [inst_1 : CommRing B] \u2192             [inst_2 : Algebra A B] \u2192               [inst_3 : Field K] \u2192                 [inst_4 : Field L] \u2192                   [inst_5 : Algebra A K] \u2192                     [inst_6 : IsFractionRing A K] \u2192                       [inst_7 : Algebra B L] \u2192                         [inst_8 : IsDedekindDomain A] \u2192                           [inst_9 : Algebra K L] \u2192                             [inst_10 : Algebra A L] \u2192                               [IsScalarTower A B L] \u2192                                 [IsScalarTower A K L] \u2192                                   [inst_13 : Algebra.IsIntegral A B] \u2192                                     [inst_14 : IsDedekindDomain B] \u2192                                       [inst_15 : IsFractionRing B L] \u2192                                         (v : IsDedekindDomain.HeightOneSpectrum A) \u2192                                           SemialgHom (algebraMap K L)                                             (IsDedekindDomain.HeightOneSpectrum.adicCompletion K v)                                             ((w : IsDedekindDomain.HeightOneSpectrum.Extension B v) \u2192                                               IsDedekindDomain.HeightOneSpectrum.adicCompletion L \u2191w)"
+      },
+      {
+        "label": "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel'",
+        "scanned": "lemma X_meets_kernel' {\u03b2 : D_\ud835\udd38\u02e3} (h\u03b2 : \u03b2 \u2208 ringHaarChar_ker D_\ud835\udd38) : \u2203 x \u2208 X K D, \u2203 d \u2208 Set.range (incl K D : D\u02e3 \u2192 D_\ud835\udd38\u02e3), x * \u03b2\u207b\u00b9 = d := sorry",
+        "elaborated": "theorem NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel' : \u2200 (K : Type u_1) [inst : Field K] [inst_1 : NumberField K] (D : Type u_2) [inst_2 : DivisionRing D]   [inst_3 : Algebra K D] [inst_4 : FiniteDimensional K D]   [inst_5 : MeasurableSpace (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))]   [inst_6 : BorelSpace (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))]   {\u03b2 : Units (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))},   Membership.mem       (MeasureTheory.ringHaarChar_ker (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))) \u03b2 \u2192     Exists fun x \u21a6       And (Membership.mem (NumberField.AdeleRing.DivisionAlgebra.Aux.X K D) x)         (Exists fun d \u21a6           And (Membership.mem (Set.range \u21d1(NumberField.AdeleRing.DivisionAlgebra.incl K D)) d)             (Eq (HMul.hMul x \u2191(Inv.inv \u03b2)) \u2191d))"
+      },
+      {
+        "label": "ZHat.torsionfree",
+        "scanned": "lemma torsionfree (N : \u2115+) : Function.Injective (fun z : ZHat \u21a6 N * z) := by",
+        "elaborated": "theorem ZHat.torsionfree : \u2200 (N : PNat), Function.Injective fun z \u21a6 HMul.hMul (\u2191\u2191N) z"
+      },
+      {
+        "label": "NumberField.AdeleRing.locallyCompactSpace",
+        "scanned": "instance NumberField.AdeleRing.locallyCompactSpace : LocallyCompactSpace (AdeleRing (\ud835\udcde K) K) :=",
+        "elaborated": "theorem NumberField.AdeleRing.locallyCompactSpace : \u2200 (K : Type u_1) [inst : Field K] [inst_1 : NumberField K],   LocallyCompactSpace (NumberField.AdeleRing (NumberField.RingOfIntegers K) K)"
+      },
+      {
+        "label": "IsDedekindDomain.HeightOneSpectrum.valuation_comap",
+        "scanned": "lemma valuation_comap (w : HeightOneSpectrum B) (x : K) : (comap A w).valuation K x ^ (Ideal.ramificationIdx (algebraMap A B) (comap A w).asIdeal w.asIdeal) =",
+        "elaborated": "theorem IsDedekindDomain.HeightOneSpectrum.valuation_comap : \u2200 (A : Type u_1) (K : Type u_2) (L : Type u_3) (B : Type u_4) [inst : CommRing A] [inst_1 : CommRing B]   [inst_2 : Algebra A B] [inst_3 : Field K] [inst_4 : Field L] [inst_5 : Algebra A K] [inst_6 : IsFractionRing A K]   [inst_7 : Algebra B L] [inst_8 : IsDedekindDomain A] [inst_9 : Algebra K L] [inst_10 : Algebra A L]   [IsScalarTower A B L] [IsScalarTower A K L] [inst_13 : Algebra.IsIntegral A B] [inst_14 : IsDedekindDomain B]   [inst_15 : IsFractionRing B L] (w : IsDedekindDomain.HeightOneSpectrum B) (x : K),   Eq     (HPow.hPow ((IsDedekindDomain.HeightOneSpectrum.valuation K (IsDedekindDomain.HeightOneSpectrum.comap A w)) x)       (Ideal.ramificationIdx (algebraMap A B) (IsDedekindDomain.HeightOneSpectrum.comap A w).asIdeal w.asIdeal))     ((IsDedekindDomain.HeightOneSpectrum.valuation L w) ((algebraMap K L) x))"
+      },
+      {
+        "label": "FLT.FreyPackage.false",
+        "scanned": "theorem FreyPackage.false (P : FreyPackage) : False := by",
+        "elaborated": "theorem FLT.FreyPackage.false : FLT.FreyPackage \u2192 False"
+      },
+      {
+        "label": "WeierstrassCurve.torsionGaloisRepresentation",
+        "scanned": "def WeierstrassCurve.torsionGaloisRepresentation (n : \u2115) (K : Type u) [Field K] [Algebra k K] : Representation (ZMod n) (K \u2243\u2090[k] K) (E.n_torsion n) := sorry",
+        "elaborated": "def WeierstrassCurve.torsionGaloisRepresentation : {k : Type u} \u2192   [inst : Field k] \u2192     (E : WeierstrassCurve k) \u2192       (n : Nat) \u2192         (K : Type u) \u2192           [inst_1 : Field K] \u2192 [inst_2 : Algebra k K] \u2192 Representation (ZMod n) (AlgEquiv k K K) (E.n_torsion n)"
+      },
+      {
+        "label": "Rat.AdeleRing.cocompact",
+        "scanned": "theorem Rat.AdeleRing.cocompact : CompactSpace (AdeleRing (\ud835\udcde \u211a) \u211a \u29f8 AdeleRing.principalSubgroup (\ud835\udcde \u211a) \u211a) :=",
+        "elaborated": "theorem Rat.AdeleRing.cocompact : CompactSpace   (HasQuotient.Quotient (NumberField.AdeleRing (NumberField.RingOfIntegers Rat) Rat)     (NumberField.AdeleRing.principalSubgroup (NumberField.RingOfIntegers Rat) Rat))"
+      },
+      {
+        "label": "WeierstrassCurve.n_torsion_card",
+        "scanned": "theorem WeierstrassCurve.n_torsion_card [IsSepClosed k] {n : \u2115} (hn : (n : k) \u2260 0) : Nat.card (E.n_torsion n) = n^2 := sorry",
+        "elaborated": "theorem WeierstrassCurve.n_torsion_card : \u2200 {k : Type u} [inst : Field k] (E : WeierstrassCurve k) [E.IsElliptic] [IsSepClosed k] {n : Nat},   Ne (\u2191n) 0 \u2192 Eq (Nat.card (E.n_torsion n)) (HPow.hPow n 2)"
+      },
+      {
+        "label": "ZHat.nontrivial",
+        "scanned": "instance nontrivial : Nontrivial ZHat := \u27e80, 1, zeroNeOne\u27e9",
+        "elaborated": "def ZHat.nontrivial : Nontrivial ZHat"
+      },
+      {
+        "label": "EllipticCurve.galoisRepresentation",
+        "scanned": "def EllipticCurve.galoisRepresentation (K : Type u) [Field K] [Algebra k K] : DistribMulAction (K \u2243\u2090[k] K) (E.toWeierstrassCurve \u27eeK\u27ef) := sorry",
+        "elaborated": "def EllipticCurve.galoisRepresentation : {k : Type u} \u2192   [inst : Field k] \u2192     (E : EllipticCurve k) \u2192       (K : Type u) \u2192         [inst_1 : Field K] \u2192           [inst_2 : Algebra k K] \u2192 DistribMulAction (AlgEquiv k K K) (WeierstrassCurve.Affine.Point (E.baseChange K))"
+      },
+      {
+        "label": "IsDedekindDomain.FiniteAdeleRing.baseChangeContinuousAlgEquiv",
+        "scanned": "noncomputable def FiniteAdeleRing.baseChangeContinuousAlgEquiv : L \u2297[K] FiniteAdeleRing A K \u2243A[L] FiniteAdeleRing B L where",
+        "elaborated": "def IsDedekindDomain.FiniteAdeleRing.baseChangeContinuousAlgEquiv : (A : Type u_1) \u2192   (K : Type u_2) \u2192     (L : Type u_3) \u2192       (B : Type u_4) \u2192         [inst : CommRing A] \u2192           [inst_1 : CommRing B] \u2192             [inst_2 : Algebra A B] \u2192               [inst_3 : Field K] \u2192                 [inst_4 : Field L] \u2192                   [inst_5 : Algebra A K] \u2192                     [inst_6 : IsFractionRing A K] \u2192                       [inst_7 : Algebra B L] \u2192                         [inst_8 : IsDedekindDomain A] \u2192                           [inst_9 : Algebra K L] \u2192                             [inst_10 : Algebra A L] \u2192                               [inst_11 : IsScalarTower A B L] \u2192                                 [inst_12 : IsScalarTower A K L] \u2192                                   [inst_13 : IsDomain B] \u2192                                     [inst_14 : Algebra.IsIntegral A B] \u2192                                       [inst_15 : IsDedekindDomain B] \u2192                                         [inst_16 : IsFractionRing B L] \u2192                                           ContinuousAlgEquiv L                                             (TensorProduct K L (IsDedekindDomain.FiniteAdeleRing A K))                                             (IsDedekindDomain.FiniteAdeleRing B L)"
+      },
+      {
+        "label": "NumberField.InfiniteAdeleRing.baseChangeEquiv",
+        "scanned": "def baseChangeEquiv : L \u2297[K] InfiniteAdeleRing K \u2243A[L] InfiniteAdeleRing L :=",
+        "elaborated": "def NumberField.InfiniteAdeleRing.baseChangeEquiv : (K : Type u_1) \u2192   (L : Type u_2) \u2192     [inst : Field K] \u2192       [NumberField K] \u2192         [inst_2 : Field L] \u2192           [NumberField L] \u2192             [inst_4 : Algebra K L] \u2192               ContinuousAlgEquiv L (TensorProduct K L (NumberField.InfiniteAdeleRing K))                 (NumberField.InfiniteAdeleRing L)"
+      },
+      {
+        "label": "NumberField.AdeleRing.DivisionAlgebra.Aux.X",
+        "scanned": "def X : Set D_\ud835\udd38 := E K D - E K D",
+        "elaborated": "def NumberField.AdeleRing.DivisionAlgebra.Aux.X : (K : Type u_1) \u2192   [inst : Field K] \u2192     [inst_1 : NumberField K] \u2192       (D : Type u_2) \u2192         [inst_2 : DivisionRing D] \u2192           [inst_3 : Algebra K D] \u2192             [inst_4 : FiniteDimensional K D] \u2192               [inst_5 : MeasurableSpace (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))] \u2192                 [inst_6 : BorelSpace (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))] \u2192                   Set (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))"
+      },
+      {
+        "label": "IsCentralSimple",
+        "scanned": "structure IsCentralSimple (K : Type u) [Field K] (D : Type v) [Ring D] [Algebra K D] : Prop where",
+        "elaborated": "inductive IsCentralSimple : (K : Type u) \u2192 [inst : Field K] \u2192 (D : Type v) \u2192 [inst_1 : Ring D] \u2192 [inst : Algebra K D] \u2192 Prop"
+      },
+      {
+        "label": "FLT.FreyPackage.FreyCurve.j_valuation_of_bad_prime",
+        "scanned": "lemma FreyCurve.j_valuation_of_bad_prime (P : FreyPackage) {q : \u2115} (hqPrime : q.Prime) (hqbad : (q : \u2124) \u2223 P.a * P.b * P.c) (hqodd : 2 < q) : (P.p : \u2124) \u2223 padicValRat q P.FreyCurve.j := by",
+        "elaborated": "theorem FLT.FreyPackage.FreyCurve.j_valuation_of_bad_prime : \u2200 (P : FLT.FreyPackage) {q : Nat},   Nat.Prime q \u2192     Dvd.dvd (\u2191q) (HMul.hMul (HMul.hMul P.a P.b) P.c) \u2192 LT.lt 2 q \u2192 Dvd.dvd (\u2191P.p) (padicValRat q P.FreyCurve.j)"
+      },
+      {
+        "label": "IsDedekindDomain.HeightOneSpectrum.adicCompletionComapAlgEquiv_integral",
+        "scanned": "theorem adicCompletionComapAlgEquiv_integral : AlgHom.range (((tensorAdicCompletionComapAlgHom A K L B v).restrictScalars B).comp (tensorAdicCompletionIntegersTo A K L B v)) =",
+        "elaborated": "theorem IsDedekindDomain.HeightOneSpectrum.adicCompletionComapAlgEquiv_integral : \u2200 (A : Type u_1) (K : Type u_2) (L : Type u_3) (B : Type u_4) [inst : CommRing A] [inst_1 : CommRing B]   [inst_2 : Algebra A B] [inst_3 : Field K] [inst_4 : Field L] [inst_5 : Algebra A K] [inst_6 : IsFractionRing A K]   [inst_7 : Algebra B L] [inst_8 : IsDedekindDomain A] [inst_9 : Algebra K L] [inst_10 : Algebra A L]   [inst_11 : IsScalarTower A B L] [inst_12 : IsScalarTower A K L] [IsIntegralClosure B A L] [FiniteDimensional K L]   [inst_15 : Algebra.IsIntegral A B] [inst_16 : IsDedekindDomain B] [inst_17 : IsFractionRing B L]   (v : IsDedekindDomain.HeightOneSpectrum A),   Eq     ((AlgHom.restrictScalars B (IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionComapAlgHom A K L B v)).comp         (IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo A K L B v)).range     (Subalgebra.pi Set.univ fun x \u21a6 IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSubalgebra L \u2191x)"
+      },
+      {
+        "label": "NumberField.AdeleRing.DivisionAlgebra.Aux.Y",
+        "scanned": "def Y : Set D_\ud835\udd38 := X K D * X K D",
+        "elaborated": "def NumberField.AdeleRing.DivisionAlgebra.Aux.Y : (K : Type u_1) \u2192   [inst : Field K] \u2192     [inst_1 : NumberField K] \u2192       (D : Type u_2) \u2192         [inst_2 : DivisionRing D] \u2192           [inst_3 : Algebra K D] \u2192             [FiniteDimensional K D] \u2192               [inst_5 : MeasurableSpace (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))] \u2192                 [BorelSpace (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))] \u2192                   Set (TensorProduct K D (NumberField.AdeleRing (NumberField.RingOfIntegers K) K))"
+      }
+    ],
+    "RemyDegenne/brownian-motion": [
+      {
+        "label": "def:RightContinuous",
+        "scanned": "abbrev Function.RightContinuous [PartialOrder \u03b9] (f : \u03b9 \u2192 E) :=",
+        "elaborated": "def Function.RightContinuous : {\u03b9 : Type u_1} \u2192 {E : Type u_2} \u2192 [TopologicalSpace \u03b9] \u2192 [TopologicalSpace E] \u2192 [PartialOrder \u03b9] \u2192 (\u03b9 \u2192 E) \u2192 Prop"
+      },
+      {
+        "label": "lem:Martingale.classD_iff_uniformIntegrable",
+        "scanned": "lemma _root_.MeasureTheory.Martingale.classD_iff_uniformIntegrable [PseudoMetrizableSpace \u03b9] [BorelSpace \u03b9] [IsFiniteMeasure P] (hX1 : Martingale X \ud835\udcd5 P) (hX2 : \u2200 \u03c9, RightContinuous (X \u00b7 \u03c9)) :",
+        "elaborated": "theorem MeasureTheory.Martingale.classD_iff_uniformIntegrable : \u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} {E : Type u_3} [inst : NormedAddCommGroup E] {m\u03a9 : MeasurableSpace \u03a9}   {P : MeasureTheory.Measure \u03a9} {X : \u03b9 \u2192 \u03a9 \u2192 E} [inst_1 : LinearOrder \u03b9] {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9}   [inst_2 : TopologicalSpace \u03b9] [SecondCountableTopology \u03b9] [OrderTopology \u03b9] [inst_5 : OrderBot \u03b9]   [inst_6 : MeasurableSpace \u03b9] [inst_7 : NormedSpace Real E] [inst_8 : CompleteSpace E]   [TopologicalSpace.PseudoMetrizableSpace \u03b9] [BorelSpace \u03b9] [MeasureTheory.IsFiniteMeasure P],   MeasureTheory.Martingale X \ud835\udcd5 P \u2192     (\u2200 (\u03c9 : \u03a9), Function.RightContinuous fun x \u21a6 X x \u03c9) \u2192       Iff (ProbabilityTheory.ClassD X \ud835\udcd5 P) (MeasureTheory.UniformIntegrable X 1 P)"
+      },
+      {
+        "label": "thm:localized_holder_modification_sup",
+        "scanned": "lemma exists_modification_holder_iSup {C : \u2115 \u2192 Set T} {c : \u2115 \u2192 \u211d\u22650\u221e} {p q : \u2115 \u2192 \u211d} {M : \u2115 \u2192 \u211d\u22650} (hC : IsCoverWithBoundedCoveringNumber C (Set.univ : Set T) c (fun _ \u21a6 d)) (hX : \u2200 n, IsKolmogorovProcess X P (p n) (q n) (M n))",
+        "elaborated": "theorem ProbabilityTheory.exists_modification_holder_iSup : \u2200 {T : Type u_1} {\u03a9 : Type u_2} {E : Type u_3} [inst : PseudoEMetricSpace T] {m\u03a9 : MeasurableSpace \u03a9} {X : T \u2192 \u03a9 \u2192 E}   {d : Real} {P : MeasureTheory.Measure \u03a9} [inst_1 : EMetricSpace E] [inst_2 : MeasurableSpace E] [BorelSpace E]   [Nonempty E] [SecondCountableTopology T] [CompleteSpace E] [SecondCountableTopology E]   [MeasureTheory.IsFiniteMeasure P] {C : Nat \u2192 Set T} {c : Nat \u2192 ENNReal} {p q : Nat \u2192 Real} {M : Nat \u2192 NNReal},   (IsCoverWithBoundedCoveringNumber C Set.univ c fun x \u21a6 d) \u2192     (\u2200 (n : Nat), ProbabilityTheory.IsKolmogorovProcess X P (p n) (q n) (M n)) \u2192       (\u2200 (n : Nat), LT.lt 0 (p n)) \u2192         (\u2200 (n : Nat), LT.lt d (q n)) \u2192           Exists fun Y \u21a6             And (\u2200 (t : T), Measurable (Y t))               (And (\u2200 (t : T), (MeasureTheory.ae P).EventuallyEq (Y t) (X t))                 (\u2200 (\u03b2 : NNReal),                   LT.lt 0 \u03b2 \u2192                     LT.lt (\u2191\u03b2) (iSup fun n \u21a6 HDiv.hDiv (HSub.hSub (q n) d) (p n)) \u2192                       \u2200 (\u03c9 : \u03a9), Exists fun C \u21a6 HolderWith C \u03b2 fun x \u21a6 Y x \u03c9))"
+      },
+      {
+        "label": "lem:maximal_ineq",
+        "scanned": "theorem maximal_ineq (hsub : Submartingale Y \ud835\udcd5 P) (hnonneg : 0 \u2264 Y) (\u03b5 : \u211d) (n : \u03b9) (hY_cont : \u2200 \u03c9, IsRightContinuous (Y \u00b7 \u03c9)) : \u03b5 * P.real {\u03c9 | \u03b5 \u2264 \u2a06 i : Set.Iic n, Y i \u03c9} \u2264",
+        "elaborated": "theorem ProbabilityTheory.maximal_ineq : \u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} [inst : LinearOrder \u03b9] {m\u03a9 : MeasurableSpace \u03a9} {P : MeasureTheory.Measure \u03a9}   {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9} {Y : \u03b9 \u2192 \u03a9 \u2192 Real} [MeasureTheory.IsFiniteMeasure P] [inst_2 : TopologicalSpace \u03b9]   [OrderTopology \u03b9] [SecondCountableTopology \u03b9],   MeasureTheory.Submartingale Y \ud835\udcd5 P \u2192     LE.le 0 Y \u2192       \u2200 (\u03b5 : Real) (n : \u03b9),         (\u2200 (\u03c9 : \u03a9), Function.IsRightContinuous fun x \u21a6 Y x \u03c9) \u2192           LE.le (HMul.hMul \u03b5 (P.real (setOf fun \u03c9 \u21a6 LE.le \u03b5 (iSup fun i \u21a6 Y (\u2191i) \u03c9))))             (MeasureTheory.integral (P.restrict (setOf fun \u03c9 \u21a6 LE.le \u03b5 (iSup fun i \u21a6 Y (\u2191i) \u03c9))) fun \u03c9 \u21a6 Y n \u03c9)"
+      },
+      {
+        "label": "lem:uniformIntegrable_stoppedValue_martingale",
+        "scanned": "lemma Martingale.uniformIntegrable_stoppedValue {X : \u03b9 \u2192 \u03a9 \u2192 E} {\ud835\udcd5 : Filtration \u03b9 m\u03a9} [SigmaFiniteFiltration \u03bc \ud835\udcd5] [IsFiniteMeasure \u03bc] (hX : Martingale X \ud835\udcd5 \u03bc) (\u03c4 : \u2115 \u2192 \u03a9 \u2192 WithTop \u03b9) (h\u03c4 : \u2200 i, IsStoppingTime \ud835\udcd5 (\u03c4 i))",
+        "elaborated": "theorem MeasureTheory.Martingale.uniformIntegrable_stoppedValue : \u2200 {\u03a9 : Type u_3} {E : Type u_4} {m\u03a9 : MeasurableSpace \u03a9} {\u03bc : MeasureTheory.Measure \u03a9} {\u03b9 : Type u_6}   [inst : LinearOrder \u03b9] [inst_1 : OrderBot \u03b9] [Countable \u03b9] [inst_3 : TopologicalSpace \u03b9] [OrderTopology \u03b9]   [inst_5 : NormedAddCommGroup E] [inst_6 : NormedSpace Real E] [CompleteSpace E] {X : \u03b9 \u2192 \u03a9 \u2192 E}   {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9} [MeasureTheory.SigmaFiniteFiltration \u03bc \ud835\udcd5] [MeasureTheory.IsFiniteMeasure \u03bc],   MeasureTheory.Martingale X \ud835\udcd5 \u03bc \u2192     \u2200 (\u03c4 : Nat \u2192 \u03a9 \u2192 WithTop \u03b9),       (\u2200 (i : Nat), MeasureTheory.IsStoppingTime \ud835\udcd5 (\u03c4 i)) \u2192         \u2200 {n : \u03b9},           (\u2200 (i : Nat) (\u03c9 : \u03a9), LE.le (\u03c4 i \u03c9) \u2191n) \u2192             MeasureTheory.UniformIntegrable (fun i \u21a6 MeasureTheory.stoppedValue X (\u03c4 i)) 1 \u03bc"
+      },
+      {
+        "label": "lem:condExpUI",
+        "scanned": "lemma UniformIntegrable.condExp' {X : \u03b9 \u2192 \u03a9 \u2192 E} [NormedAddCommGroup E] [NormedSpace \u211d E] [CompleteSpace E] [IsFiniteMeasure \u03bc] (hX : UniformIntegrable X 1 \u03bc) {\ud835\udcd5 : \u03ba \u2192 MeasurableSpace \u03a9} (h\ud835\udcd5 : \u2200 i, \ud835\udcd5 i \u2264 m\u03a9) :",
+        "elaborated": "theorem MeasureTheory.UniformIntegrable.condExp' : \u2200 {\u03b9 : Type u_1} {\u03ba : Type u_2} {\u03a9 : Type u_3} {E : Type u_4} {m\u03a9 : MeasurableSpace \u03a9} {\u03bc : MeasureTheory.Measure \u03a9}   {X : \u03b9 \u2192 \u03a9 \u2192 E} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace Real E] [inst_2 : CompleteSpace E]   [MeasureTheory.IsFiniteMeasure \u03bc],   MeasureTheory.UniformIntegrable X 1 \u03bc \u2192     \u2200 {\ud835\udcd5 : \u03ba \u2192 MeasurableSpace \u03a9},       (\u2200 (i : \u03ba), LE.le (\ud835\udcd5 i) m\u03a9) \u2192         MeasureTheory.UniformIntegrable (fun p \u21a6 MeasureTheory.condExp (\ud835\udcd5 p.2) \u03bc (X p.1)) 1 \u03bc"
+      },
+      {
+        "label": "lem:Submartingale.classD_iff_uniformIntegrable",
+        "scanned": "lemma _root_.MeasureTheory.Submartingale.classD_iff_uniformIntegrable (hX1 : Submartingale X \ud835\udcd5 P) (hX2 : \u2200 \u03c9, IsRightContinuous (X \u00b7 \u03c9)) (hX3 : 0 \u2264 X) : ClassD X \ud835\udcd5 P \u2194 UniformIntegrable X 1 P := by",
+        "elaborated": "theorem MeasureTheory.Submartingale.classD_iff_uniformIntegrable : \u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} {E : Type u_3} [inst : NormedAddCommGroup E] {m\u03a9 : MeasurableSpace \u03a9}   {P : MeasureTheory.Measure \u03a9} {X : \u03b9 \u2192 \u03a9 \u2192 E} [inst_1 : LinearOrder \u03b9] {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9}   [inst_2 : OrderBot \u03b9] [inst_3 : MeasurableSpace \u03b9] [inst_4 : TopologicalSpace \u03b9] [SecondCountableTopology \u03b9]   [OrderTopology \u03b9] [inst_7 : NormedSpace Real E] [CompleteSpace E] [TopologicalSpace.PseudoMetrizableSpace \u03b9]   [BorelSpace \u03b9] [inst_11 : Lattice E] [HasSolidNorm E] [IsOrderedAddMonoid E] [IsOrderedModule Real E]   [MeasureTheory.IsFiniteMeasure P] [inst_16 : MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E],   MeasureTheory.Submartingale X \ud835\udcd5 P \u2192     (\u2200 (\u03c9 : \u03a9), Function.IsRightContinuous fun x \u21a6 X x \u03c9) \u2192       LE.le 0 X \u2192 Iff (ProbabilityTheory.ClassD X \ud835\udcd5 P) (MeasureTheory.UniformIntegrable X 1 P)"
+      },
+      {
+        "label": "lem:locally_of_ae",
+        "scanned": "lemma locally_of_ae [HasUsualConditions \ud835\udcd5 P] {p : (\u03b9 \u2192 E) \u2192 Prop} (hpX : \u2200\u1d50 \u03c9 \u2202P, p (X \u00b7 \u03c9)) (hp\u2080 : p (0 : \u03b9 \u2192 E)) : Locally (fun X \u21a6 \u2200 \u03c9, p (X \u00b7 \u03c9)) \ud835\udcd5 X P := by",
+        "elaborated": "theorem ProbabilityTheory.locally_of_ae : \u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} {E : Type u_3} {m\u03a9 : MeasurableSpace \u03a9} {P : MeasureTheory.Measure \u03a9}   [inst : LinearOrder \u03b9] [inst_1 : OrderBot \u03b9] [inst_2 : TopologicalSpace \u03b9] [inst_3 : OrderTopology \u03b9]   [inst_4 : Zero E] {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9} {X : \u03b9 \u2192 \u03a9 \u2192 E} [\ud835\udcd5.HasUsualConditions P] {p : (\u03b9 \u2192 E) \u2192 Prop},   Filter.Eventually (fun \u03c9 \u21a6 p fun x \u21a6 X x \u03c9) (MeasureTheory.ae P) \u2192     p 0 \u2192 ProbabilityTheory.Locally (fun X \u21a6 \u2200 (\u03c9 : \u03a9), p fun x \u21a6 X x \u03c9) \ud835\udcd5 X P"
+      },
+      {
+        "label": "def:internalCoveringNumber",
+        "scanned": "def internalCoveringNumber (r : \u211d\u22650\u221e) (A : Set E) : ENat :=",
+        "elaborated": "def internalCoveringNumber : {E : Type u_1} \u2192 [EDist E] \u2192 ENNReal \u2192 Set E \u2192 ENat"
+      },
+      {
+        "label": "def:IsLocalMartingale",
+        "scanned": "def IsLocalMartingale (X : \u03b9 \u2192 \u03a9 \u2192 E) (\ud835\udcd5 : Filtration \u03b9 m\u03a9) (P : Measure \u03a9 := by volume_tac) :",
+        "elaborated": "def ProbabilityTheory.IsLocalMartingale : {\u03b9 : Type u_1} \u2192   {\u03a9 : Type u_2} \u2192     {E : Type u_3} \u2192       [inst : LinearOrder \u03b9] \u2192         [OrderBot \u03b9] \u2192           [inst_2 : TopologicalSpace \u03b9] \u2192             [OrderTopology \u03b9] \u2192               [inst_4 : NormedAddCommGroup E] \u2192                 [NormedSpace Real E] \u2192                   {m\u03a9 : MeasurableSpace \u03a9} \u2192                     (\u03b9 \u2192 \u03a9 \u2192 E) \u2192                       MeasureTheory.Filtration \u03b9 m\u03a9 \u2192                         autoParam (MeasureTheory.Measure \u03a9) ProbabilityTheory.IsLocalMartingale._auto_1 \u2192 Prop"
+      },
+      {
+        "label": "lem:rightContDef",
+        "scanned": "lemma rightCont_def [PartialOrder \u03b9] [TopologicalSpace \u03b9] [OrderTopology \u03b9] (\ud835\udcd5 : Filtration \u03b9 m) (i : \u03b9) : \ud835\udcd5\u208a i = if (\ud835\udcdd[>] i).NeBot then \u2a05 j > i, \ud835\udcd5 j else \ud835\udcd5 i := by",
+        "elaborated": "theorem MeasureTheory.Filtration.rightCont_def : \u2200 {\u03a9 : Type u_1} {\u03b9 : Type u_2} {m : MeasurableSpace \u03a9} [inst : PartialOrder \u03b9] [inst_1 : TopologicalSpace \u03b9]   [OrderTopology \u03b9] (\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m) (i : \u03b9),   Eq (\u2191\ud835\udcd5.rightCont i) (ite (nhdsWithin i (Set.Ioi i)).NeBot (iInf fun j \u21a6 iInf fun h \u21a6 \u2191\ud835\udcd5 j) (\u2191\ud835\udcd5 i))"
+      },
+      {
+        "label": "lem:stoppingTime_approximationNat",
+        "scanned": "instance _root_.Nat.approximable {\ud835\udcd5 : Filtration \u2115 m\u03a9} : Approximable \ud835\udcd5 \u03bc := sorry",
+        "elaborated": "def Nat.approximable : {\u03a9 : Type u_2} \u2192   {m\u03a9 : MeasurableSpace \u03a9} \u2192     {\u03bc : MeasureTheory.Measure \u03a9} \u2192 {\ud835\udcd5 : MeasureTheory.Filtration Nat m\u03a9} \u2192 MeasureTheory.Approximable \ud835\udcd5 \u03bc"
+      },
+      {
+        "label": "lem:internalCoveringNumber_subset_le",
+        "scanned": "lemma internalCoveringNumber_subset_le [PseudoEMetricSpace E] {r : \u211d\u22650\u221e} (hr : r \u2260 \u221e) {A B : Set E} (h : A \u2286 B) : internalCoveringNumber r A \u2264 internalCoveringNumber (r / 2) B := by",
+        "elaborated": "theorem internalCoveringNumber_subset_le : \u2200 {E : Type u_1} [inst : PseudoEMetricSpace E] {r : ENNReal},   Ne r Top.top \u2192     \u2200 {A B : Set E},       HasSubset.Subset A B \u2192 LE.le (internalCoveringNumber r A) (internalCoveringNumber (HDiv.hDiv r 2) B)"
+      },
+      {
+        "label": "lem:local_induction",
+        "scanned": "lemma locally_induction (h\ud835\udcd5 : IsRightContinuous \ud835\udcd5) (hpq : \u2200 Y, p Y \u2192 Locally q \ud835\udcd5 Y P) (hq : IsStable \ud835\udcd5 q) (hpX : Locally p \ud835\udcd5 X P) : Locally q \ud835\udcd5 X P :=",
+        "elaborated": "theorem ProbabilityTheory.locally_induction : \u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} {E : Type u_3} {m\u03a9 : MeasurableSpace \u03a9} {P : MeasureTheory.Measure \u03a9}   [inst : ConditionallyCompleteLinearOrderBot \u03b9] [inst_1 : TopologicalSpace \u03b9] [inst_2 : OrderTopology \u03b9]   {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9} {X : \u03b9 \u2192 \u03a9 \u2192 E} {p q : (\u03b9 \u2192 \u03a9 \u2192 E) \u2192 Prop} [SecondCountableTopology \u03b9]   [MeasureTheory.IsFiniteMeasure P] [DenselyOrdered \u03b9] [NoMaxOrder \u03b9] [inst_7 : Zero E],   \ud835\udcd5.IsRightContinuous \u2192     (\u2200 (Y : \u03b9 \u2192 \u03a9 \u2192 E), p Y \u2192 ProbabilityTheory.Locally q \ud835\udcd5 Y P) \u2192       ProbabilityTheory.IsStable \ud835\udcd5 q \u2192 ProbabilityTheory.Locally p \ud835\udcd5 X P \u2192 ProbabilityTheory.Locally q \ud835\udcd5 X P"
+      },
+      {
+        "label": "lem:covMatrix_stdGaussian",
+        "scanned": "lemma covMatrix_stdGaussian : covMatrix (stdGaussian E) = 1 := by",
+        "elaborated": "theorem ProbabilityTheory.covMatrix_stdGaussian : \u2200 {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace Real E] [inst_2 : FiniteDimensional Real E]   [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E],   Eq (ProbabilityTheory.covMatrix (ProbabilityTheory.stdGaussian E)) 1"
+      },
+      {
+        "label": "def:hasUsualConditions",
+        "scanned": "class HasUsualConditions [OrderBot \u03b9] (\ud835\udcd5 : Filtration \u03b9 m) (\u03bc : Measure \u03a9 := by volume_tac)",
+        "elaborated": "inductive MeasureTheory.Filtration.HasUsualConditions : {\u03a9 : Type u_1} \u2192   {\u03b9 : Type u_2} \u2192     {m : MeasurableSpace \u03a9} \u2192       [inst : PartialOrder \u03b9] \u2192         [OrderBot \u03b9] \u2192 MeasureTheory.Filtration \u03b9 m \u2192 autoParam (MeasureTheory.Measure \u03a9) _auto\u271d \u2192 Prop"
+      },
+      {
+        "label": "lem:Submartingale.congr",
+        "scanned": "lemma Submartingale.congr [LE E] (hX : Submartingale X \ud835\udcd5 P) (hY : Adapted \ud835\udcd5 Y) (h_eq : \u2200 t, X t =\u1d50[P] Y t) : Submartingale Y \ud835\udcd5 P := by",
+        "elaborated": "theorem MeasureTheory.Submartingale.congr : \u2200 {\u03b9 : Type u_1} {\u03a9 : Type u_2} {E : Type u_3} [inst : Preorder \u03b9] [inst_1 : NormedAddCommGroup E]   [inst_2 : NormedSpace Real E] [inst_3 : CompleteSpace E] {m\u03a9 : MeasurableSpace \u03a9} {P : MeasureTheory.Measure \u03a9}   {X Y : \u03b9 \u2192 \u03a9 \u2192 E} {\ud835\udcd5 : MeasureTheory.Filtration \u03b9 m\u03a9} [inst_4 : LE E],   MeasureTheory.Submartingale X \ud835\udcd5 P \u2192     MeasureTheory.Adapted \ud835\udcd5 Y \u2192       (\u2200 (t : \u03b9), (MeasureTheory.ae P).EventuallyEq (X t) (Y t)) \u2192 MeasureTheory.Submartingale Y \ud835\udcd5 P"
+      },
+      {
+        "label": "def:Capacity",
+        "scanned": "structure Capacity (p : Set (Set \ud835\udce7)) where",
+        "elaborated": "inductive MeasureTheory.Capacity : {\ud835\udce7 : Type u_1} \u2192 Set (Set \ud835\udce7) \u2192 Type u_1"
+      },
+      {
+        "label": "thm:charFun_multivariateGaussian",
+        "scanned": "lemma charFun_multivariateGaussian (hS : S.PosSemidef) (x : EuclideanSpace \u211d \u03b9) : charFun (multivariateGaussian \u03bc S) x = Complex.exp (\u27eax, \u03bc\u27eb * Complex.I",
+        "elaborated": "theorem ProbabilityTheory.charFun_multivariateGaussian : \u2200 {\u03b9 : Type u_2} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03bc : EuclideanSpace Real \u03b9} {S : Matrix \u03b9 \u03b9 Real},   S.PosSemidef \u2192     \u2200 (x : EuclideanSpace Real \u03b9),       Eq (MeasureTheory.charFun (ProbabilityTheory.multivariateGaussian \u03bc S) x)         (Complex.exp           (HSub.hSub (HMul.hMul (\u2191(Inner.inner Real x \u03bc)) Complex.I)             (HDiv.hDiv (\u2191(((ContinuousBilinForm.ofMatrix S (EuclideanSpace.basisFun \u03b9 Real).toBasis) x) x)) 2)))"
+      },
+      {
+        "label": "lem:hasLaw_brownian_sub",
+        "scanned": "lemma hasLaw_brownian_sub {s t : \u211d\u22650} : HasLaw (brownian s - brownian t) (gaussianReal 0 (max (s - t) (t - s))) gaussianLimit :=",
+        "elaborated": "theorem ProbabilityTheory.hasLaw_brownian_sub : \u2200 {s t : NNReal},   ProbabilityTheory.HasLaw (HSub.hSub (ProbabilityTheory.brownian s) (ProbabilityTheory.brownian t))     (ProbabilityTheory.gaussianReal 0 (Max.max (HSub.hSub s t) (HSub.hSub t s))) ProbabilityTheory.gaussianLimit"
+      }
+    ]
+  },
+  "primary": {
+    "delta": 0.032892459206159574,
+    "ci": [
+      0.006851652444355039,
+      0.05457303526844581
+    ],
+    "per_project": {
+      "pfr": 0.03725268990567787,
+      "FLT": 0.05457303526844581,
+      "RemyDegenne/brownian-motion": 0.006851652444355039
+    },
+    "verdict": "SURVIVE"
+  },
+  "verdict": "SURVIVE",
+  "per_project_ap_star": {
+    "M0": {
+      "pfr": 0.20866078390622506,
+      "FLT": 0.26986426378392053,
+      "RemyDegenne/brownian-motion": 0.21643428241479745
+    },
+    "M1": {
+      "pfr": 0.458970575935458,
+      "FLT": 0.5551704055304598,
+      "RemyDegenne/brownian-motion": 0.3616574255338148
+    },
+    "M1_elab": {
+      "pfr": 0.49622326584113585,
+      "FLT": 0.6097434407989056,
+      "RemyDegenne/brownian-motion": 0.36850907797816984
+    },
+    "ML": {
+      "pfr": 0.4449091079420198,
+      "FLT": 0.4946053688071641,
+      "RemyDegenne/brownian-motion": 0.4062084716931601
+    },
+    "ML_elab": {
+      "pfr": 0.46122501825906037,
+      "FLT": 0.4653743499147911,
+      "RemyDegenne/brownian-motion": 0.4822533533539631
+    },
+    "M1_elab-sig_jaccard_elab": {
+      "pfr": 0.5063614119960875,
+      "FLT": 0.6118952974043596,
+      "RemyDegenne/brownian-motion": 0.3722228952009654
+    },
+    "M1_elab-sig_xref_elab": {
+      "pfr": 0.38608661912096365,
+      "FLT": 0.4392093327894688,
+      "RemyDegenne/brownian-motion": 0.31104960760139133
+    },
+    "M1_elab-same_module_elab": {
+      "pfr": 0.4879673265815694,
+      "FLT": 0.5972819305966823,
+      "RemyDegenne/brownian-motion": 0.44860705828625314
+    }
+  },
+  "reported": {
+    "M1-M0": 0.22694635896492987,
+    "M1_elab-M0": 0.2598388181710894,
+    "ML-M0": 0.216921206112467,
+    "ML_elab-M0": 0.23796446380762384,
+    "M1_elab-sig_jaccard_elab-M0": 0.2651734248321565,
+    "M1_elab-sig_xref_elab-M0": 0.1471287431356269,
+    "M1_elab-same_module_elab-M0": 0.27963232845318725
+  },
+  "covered_rows": {
+    "rows": 1472,
+    "positives": 115,
+    "delta": 0.02856668504652003,
+    "ci": [
+      0.006514378825790645,
+      0.043753825830883386
+    ],
+    "per_project": {
+      "pfr": 0.03543185048288605,
+      "FLT": 0.043753825830883386,
+      "RemyDegenne/brownian-motion": 0.006514378825790645
+    },
+    "verdict": "KILL"
+  },
+  "permutation_null": {
+    "n": 1000,
+    "percentiles_2.5_50_97.5": [
+      -0.04918575953469561,
+      -5.499854521059018e-05,
+      0.05087532794241487
+    ],
+    "p_ge_observed": 0.08
+  }
+}
