@@ -1,0 +1,284 @@
+{
+  "source_revision": "6e3e2cdc2e19c742ebecb59dcb004b6991f7b657",
+  "prereg_sha256": "0d070efa1a13984a8e89e7ad81ffc3bd1721f68ea537a8d061d953c2a5de1656",
+  "digests": {
+    "juw24_json": "2c3c87c266dc30d86980f00c529fe8fd23d1dd3823f1a55723e3882822d2460a",
+    "juw24_cert": "5a7f8015c4734b4f193a8073d3618e5b5094eea20103bc458fefb8652c3edc30",
+    "emb/bge-small-tips-juw24.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+    "emb/bge-small-proof-type-juw27.npz": "d90a9e86edec27e80fd243501e3c4815abd8bbfe0b3df6cb0a5cd5e754b841b4"
+  },
+  "projects": {
+    "pfr": {
+      "tip": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+      "uses_sha256": "0dd95574ca4647b0c769293c917a6d3486d56054d9c0676acd6aff76315d4acc",
+      "nodes": 202,
+      "nodes_with_proof": 179,
+      "candidates": 19830,
+      "candidates_with_proof": 19590,
+      "certified": 450,
+      "certified_with_proof": 444
+    },
+    "FLT": {
+      "tip": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+      "uses_sha256": "ae63e0b364a59a444b88a191622f2025f09158bf63aa1c7f4b9f1482d068a339",
+      "nodes": 148,
+      "nodes_with_proof": 120,
+      "candidates": 10713,
+      "candidates_with_proof": 10354,
+      "certified": 99,
+      "certified_with_proof": 97
+    },
+    "RemyDegenne/brownian-motion": {
+      "tip": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+      "uses_sha256": "a58ef6237addafcc9e36b892d6a2dbcc538f1c8d3064ab393fd47fc4a3e25d0b",
+      "nodes": 295,
+      "nodes_with_proof": 179,
+      "candidates": 42892,
+      "candidates_with_proof": 36354,
+      "certified": 154,
+      "certified_with_proof": 119
+    },
+    "leanprover-community/sphere-eversion": {
+      "tip": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+      "uses_sha256": "0068c95b7db09737c05757f585c3caad006a8141d827988cc0e70c222cf8d833",
+      "nodes": 63,
+      "nodes_with_proof": 38,
+      "candidates": 1861,
+      "candidates_with_proof": 1580,
+      "certified": 79,
+      "certified_with_proof": 62
+    }
+  },
+  "total_certified": 782,
+  "positive_proof_coverage": 0.9232736572890026,
+  "eligible_projects": [
+    "pfr",
+    "FLT",
+    "RemyDegenne/brownian-motion",
+    "leanprover-community/sphere-eversion"
+  ],
+  "primary": {
+    "delta": 0.003676822474290832,
+    "ci": [
+      -0.0022222222222222227,
+      0.009575867170803887
+    ],
+    "per_project": {
+      "pfr": -0.004444444444444445,
+      "FLT": 0.0,
+      "RemyDegenne/brownian-motion": 0.006493506493506496,
+      "leanprover-community/sphere-eversion": 0.012658227848101278
+    }
+  },
+  "verdict": "KILL",
+  "metrics": {
+    "pfr": {
+      "no_proof": {
+        "ap_star": 0.24670092709433114,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.7,
+        "recall@50": 0.07777777777777778,
+        "expected_hits@50": 35.0,
+        "precision@200": 0.395,
+        "recall@200": 0.17555555555555555,
+        "expected_hits@200": 79.0,
+        "reviews_per_true_edge@50": 1.4285714285714286
+      },
+      "base": {
+        "ap_star": 0.2997032110812776,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.82,
+        "recall@50": 0.09111111111111111,
+        "expected_hits@50": 41.0,
+        "precision@200": 0.47,
+        "recall@200": 0.2088888888888889,
+        "expected_hits@200": 94.0,
+        "reviews_per_true_edge@50": 1.2195121951219512
+      },
+      "aug": {
+        "ap_star": 0.292983336056761,
+        "precision@10": 0.9,
+        "recall@10": 0.02,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.78,
+        "recall@50": 0.08666666666666667,
+        "expected_hits@50": 39.0,
+        "precision@200": 0.48,
+        "recall@200": 0.21333333333333335,
+        "expected_hits@200": 96.0,
+        "reviews_per_true_edge@50": 1.2820512820512822
+      }
+    },
+    "FLT": {
+      "no_proof": {
+        "ap_star": 0.15254512968299552,
+        "precision@10": 0.1,
+        "recall@10": 0.010101010101010102,
+        "expected_hits@10": 1.0,
+        "precision@50": 0.26,
+        "recall@50": 0.13131313131313133,
+        "expected_hits@50": 13.0,
+        "precision@200": 0.225,
+        "recall@200": 0.45454545454545453,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 3.8461538461538463
+      },
+      "base": {
+        "ap_star": 0.1605395541511308,
+        "precision@10": 0.2,
+        "recall@10": 0.020202020202020204,
+        "expected_hits@10": 2.0,
+        "precision@50": 0.26,
+        "recall@50": 0.13131313131313133,
+        "expected_hits@50": 13.0,
+        "precision@200": 0.235,
+        "recall@200": 0.47474747474747475,
+        "expected_hits@200": 47.0,
+        "reviews_per_true_edge@50": 3.8461538461538463
+      },
+      "aug": {
+        "ap_star": 0.15678167184088623,
+        "precision@10": 0.2,
+        "recall@10": 0.020202020202020204,
+        "expected_hits@10": 2.0,
+        "precision@50": 0.26,
+        "recall@50": 0.13131313131313133,
+        "expected_hits@50": 13.0,
+        "precision@200": 0.23,
+        "recall@200": 0.46464646464646464,
+        "expected_hits@200": 46.0,
+        "reviews_per_true_edge@50": 3.8461538461538463
+      }
+    },
+    "RemyDegenne/brownian-motion": {
+      "no_proof": {
+        "ap_star": 0.1441486116005012,
+        "precision@10": 0.3,
+        "recall@10": 0.01948051948051948,
+        "expected_hits@10": 3.0,
+        "precision@50": 0.32,
+        "recall@50": 0.1038961038961039,
+        "expected_hits@50": 16.0,
+        "precision@200": 0.18,
+        "recall@200": 0.23376623376623376,
+        "expected_hits@200": 36.0,
+        "reviews_per_true_edge@50": 3.125
+      },
+      "base": {
+        "ap_star": 0.19933007786013837,
+        "precision@10": 0.5,
+        "recall@10": 0.032467532467532464,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.42,
+        "recall@50": 0.13636363636363635,
+        "expected_hits@50": 21.0,
+        "precision@200": 0.265,
+        "recall@200": 0.34415584415584416,
+        "expected_hits@200": 53.0,
+        "reviews_per_true_edge@50": 2.380952380952381
+      },
+      "aug": {
+        "ap_star": 0.19703493728896443,
+        "precision@10": 0.5,
+        "recall@10": 0.032467532467532464,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.44,
+        "recall@50": 0.14285714285714285,
+        "expected_hits@50": 22.0,
+        "precision@200": 0.265,
+        "recall@200": 0.34415584415584416,
+        "expected_hits@200": 53.0,
+        "reviews_per_true_edge@50": 2.272727272727273
+      }
+    },
+    "leanprover-community/sphere-eversion": {
+      "no_proof": {
+        "ap_star": 0.3852315124264603,
+        "precision@10": 0.8,
+        "recall@10": 0.10126582278481013,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.58,
+        "recall@50": 0.3670886075949367,
+        "expected_hits@50": 29.0,
+        "precision@200": 0.245,
+        "recall@200": 0.620253164556962,
+        "expected_hits@200": 49.0,
+        "reviews_per_true_edge@50": 1.7241379310344827
+      },
+      "base": {
+        "ap_star": 0.39591120851753214,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.58,
+        "recall@50": 0.3670886075949367,
+        "expected_hits@50": 29.0,
+        "precision@200": 0.23,
+        "recall@200": 0.5822784810126582,
+        "expected_hits@200": 46.0,
+        "reviews_per_true_edge@50": 1.7241379310344827
+      },
+      "aug": {
+        "ap_star": 0.39363211667780207,
+        "precision@10": 0.5,
+        "recall@10": 0.06329113924050633,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.6,
+        "recall@50": 0.379746835443038,
+        "expected_hits@50": 30.0,
+        "precision@200": 0.23,
+        "recall@200": 0.5822784810126582,
+        "expected_hits@200": 46.0,
+        "reviews_per_true_edge@50": 1.6666666666666667
+      }
+    }
+  },
+  "no_proof_comparison": {
+    "base_minus_no_proof_r50": 0.011450216450216447,
+    "aug_minus_no_proof_r50": 0.015127038924507279
+  },
+  "permutation_diagnostic": {
+    "n_permutations": 32,
+    "observed_delta": 0.003676822474290832,
+    "mean_perm_delta": 0.0037196615796299343,
+    "perm_deltas": [
+      0.004578698376166729,
+      0.0051342539317222845,
+      0.004023142820611173,
+      0.003676822474290832,
+      0.004023142820611173,
+      0.0026090014064697638,
+      0.004578698376166729,
+      0.004023142820611173,
+      0.002053445850914208,
+      0.004023142820611173,
+      0.004023142820611173,
+      0.0014978902953586525,
+      0.0034675872650556175,
+      0.0026090014064697638,
+      0.0051342539317222845,
+      0.003676822474290832,
+      0.002053445850914208,
+      0.0014978902953586525,
+      0.00568980948727784,
+      0.002053445850914208,
+      0.0014978902953586525,
+      0.0051342539317222845,
+      0.0051342539317222845,
+      0.0014978902953586525,
+      0.0034675872650556175,
+      0.004578698376166729,
+      0.0031645569620253194,
+      0.005090963888432241,
+      0.005646519443987797,
+      0.0051342539317222845,
+      0.002053445850914208,
+      0.006202074999543353
+    ],
+    "p_ge_observed": 0.59375
+  }
+}
