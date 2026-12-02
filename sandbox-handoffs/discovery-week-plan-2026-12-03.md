@@ -129,3 +129,40 @@ assignments. Save the actual witness paths and high-ranked negative pairs.
   Reserve 19:00–21:00 Eastern for verification and synthesis.
 - **Compute:** keep Lean builds and cached scoring on the host. Reassess
   available capacity if a measured host bottleneck threatens the cutoff.
+
+## Status, 2026-12-02 15:00
+
+**A. juw.12 is INCONCLUSIVE** (`388f218`). Coverage was 63.4%, below the
+70% gate. 17 of the 21 failed parents were Mathlib clone network errors.
+On built parents, name mapping was near-perfect: 1 fallback in 2,534
+names.
+- Re-registered as **juw.28**: a local Mathlib mirror, with only the 17
+  network-failed parents rebuilt.
+- It is building now. The first rebuild hit a genuine duplicate-constant
+  import conflict in FLT and stays FAILED.
+
+**B. juw.24 is a KILL for text** (`c02cb93`).
+- It found **782 blueprint omissions certified by Lean proof terms**,
+  listed in `results/mathgraph-juw.24-certified.jsonl`.
+- MT ranks them below structure: ΔR@50 = −0.051.
+- M1, which adds scanned Lean signatures, ranks them above: +0.068
+  [0.029, 0.102].
+- 67.5% of the blueprint's own edges are direct Lean uses.
+
+**C. juw.25 is a KILL** (`6e3e2cd`). Elaborated-type embeddings add +0.002.
+
+**juw.27 is a KILL** (`cf8e243`). Proof-text to elaborated-type cosine adds
++0.004.
+
+**D. The prospective record is frozen** (`b7d12a5`), and juw.26 is
+deferred to 2027-03-02.
+
+**Emerging conclusion.** Dense semantic similarity (statement, proof or
+elaborated type) predicts which edges *authors write*. Exact symbolic
+constant references predict which dependencies *Lean uses*. Grounding
+pays off through those exact references, not through embedding the types.
+
+**Remaining before Thursday night:**
+- juw.28: build, then one scoring pass. It tests elaborated against
+  scanned L on authored edges.
+- E: the synthesis note and the README.
