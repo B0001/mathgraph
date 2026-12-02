@@ -93,7 +93,7 @@ B instead, with B's Lean-proof labels.
 
 - The MT queue was frozen at 12 upstream HEADs on December 2 in
   `results/prospective-2026-12-02.jsonl` with its `.meta.json` manifest.
-- Deferred bead mathgraph-juw.26 will score later authored edges on 2027-03-03.
+- Deferred bead mathgraph-juw.26 will score later authored edges on or after 2027-03-02.
 
 ### E. juw.27: proof text grounded in elaborated Lean types (host; Thursday)
 
@@ -157,12 +157,18 @@ names.
 **D. The prospective record is frozen** (`b7d12a5`), and juw.26 is
 deferred to 2027-03-02.
 
-**Emerging conclusion.** Dense semantic similarity (statement, proof or
-elaborated type) predicts which edges *authors write*. Exact symbolic
-constant references predict which dependencies *Lean uses*. Grounding
-pays off through those exact references, not through embedding the types.
+**E. The witness audit is verified** (`juw.29`). On the Lean-certified
+benchmark, 267 of the 782 edges individually extend blueprint reachability.
+One would create a cycle. The elaborated signature model also beat scanned
+signatures by +0.039 Recall@50 on these labels (`juw.30`). Most of the gain in
+the ablation came from a declaration-name suffix comparison on elaborated
+type text. The underlying Lean witness check uses full names.
+
+**F. The synthesis and README cover the tip results.** If the historical
+retry clears its coverage gate, it will compare scanned and elaborated
+signatures for predicting the next authored edge at its parent snapshot.
+[Synthesis](discovery-grounding-synthesis-2026-12.md)
 
 **Remaining before Thursday night:**
 - juw.28: build, then one scoring pass. It tests elaborated against
   scanned L on authored edges.
-- E: the synthesis note and the README.
