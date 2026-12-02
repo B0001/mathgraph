@@ -1,0 +1,123 @@
+{
+  "frozen_at": "2026-12-02T15:25:15Z",
+  "rows14_sha256": "625315957539dced98e2f1df11237b623bd1a4a2241da8394c06b884d498633a",
+  "top": 50,
+  "projects": {
+    "pfr": {
+      "url": "https://github.com/teorth/pfr",
+      "head": "d22ce56dc815e4bc08c9577b2d77571ee218d46d",
+      "head_time": "2026-12-02T10:47:48+01:00",
+      "statements": 219,
+      "candidates": 23339
+    },
+    "carleson": {
+      "url": "https://github.com/fpvandoorn/carleson.git",
+      "head": "f7487cc9da4d1e73f009dc0280cd5b958f3e2c78",
+      "head_time": "2026-11-17T12:36:01+01:00",
+      "statements": 179,
+      "candidates": 15677
+    },
+    "FLT": {
+      "url": "https://github.com/ImperialCollegeLondon/FLT.git",
+      "head": "9b206551518fab091d7c5170fece4e0f414646cc",
+      "head_time": "2026-11-29T20:55:12Z",
+      "statements": 264,
+      "candidates": 34396
+    },
+    "con-nf": {
+      "url": "https://github.com/leanprover-community/con-nf.git",
+      "head": "73f4033c7db83bce99c327606ad1ed9e947cd7f9",
+      "head_time": "2026-11-22T14:11:31+01:00",
+      "statements": 146,
+      "candidates": 10263
+    },
+    "LeanAPAP": {
+      "url": "https://github.com/YaelDillies/LeanAPAP.git",
+      "head": "b401f6e22417e6dbe6f87d6620571ea6c513aed3",
+      "head_time": "2026-11-23T08:20:52Z",
+      "statements": 49,
+      "candidates": 1101
+    },
+    "equational_theories": {
+      "url": "https://github.com/teorth/equational_theories.git",
+      "head": "02b063b67143a897f070803482691c820770501d",
+      "head_time": "2026-11-22T17:30:25-08:00",
+      "statements": 206,
+      "candidates": 20896
+    },
+    "leanprover-community/sphere-eversion": {
+      "url": "https://github.com/leanprover-community/sphere-eversion",
+      "head": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+      "head_time": "2026-10-17T12:07:49+02:00",
+      "statements": 73,
+      "candidates": 2521
+    },
+    "RemyDegenne/brownian-motion": {
+      "url": "https://github.com/RemyDegenne/brownian-motion",
+      "head": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+      "head_time": "2026-11-05T17:07:05+01:00",
+      "statements": 663,
+      "candidates": 217850
+    },
+    "b-mehta/unit-fractions": {
+      "url": "https://github.com/b-mehta/unit-fractions",
+      "head": "10ef71a300cf29e5f19beb2bbc723a035a0678de",
+      "head_time": "2023-12-03T17:22:27Z",
+      "statements": 52,
+      "candidates": 1244
+    },
+    "emilyriehl/infinity-cosmos": {
+      "url": "https://github.com/emilyriehl/infinity-cosmos",
+      "head": "89d7dc3ed861824535e540da489a46469dcc8e56",
+      "head_time": "2026-11-02T17:00:20+01:00",
+      "statements": 49,
+      "candidates": 1117
+    },
+    "fpvandoorn/BonnAnalysis": {
+      "url": "https://github.com/fpvandoorn/BonnAnalysis",
+      "head": "af8a23e0fae8fb206a7f3e48dc6728397106e246",
+      "head_time": "2026-01-08T13:55:00+01:00",
+      "statements": 33,
+      "candidates": 487
+    },
+    "james18lpc/GibbsMeasure": {
+      "url": "https://github.com/james18lpc/GibbsMeasure",
+      "head": "8543dfaa222304a9e7f33601a587ccb46da225bc",
+      "head_time": "2026-11-20T14:28:53+01:00",
+      "statements": 35,
+      "candidates": 536
+    }
+  },
+  "weights": {
+    "M0": [
+      -2.2497522601373543,
+      -0.14042893191828298,
+      0.038861520530839626,
+      -0.2936957101621191,
+      0.1804479911314035,
+      0.12138900674916642,
+      0.010378124566793233,
+      0.8387147534101551,
+      0.24203822540295486,
+      -0.3356235948608737,
+      -0.38043493315186594,
+      -0.21675591252050355
+    ],
+    "MT": [
+      -2.35484498608947,
+      -0.11839722309514525,
+      0.14453489301513475,
+      -0.35028301181442506,
+      0.14503884184318427,
+      0.19830240625121306,
+      -0.011773554503298055,
+      0.9878128882793955,
+      0.20395853739642794,
+      -0.4006553104907719,
+      -0.5978021850042722,
+      -0.2896828823882734,
+      0.5507011046809797
+    ]
+  },
+  "records_sha256": "3545211ba97999512355f30c8b36868f9da5ee9338417e4ebd33bb46e7ad6c30"
+}
