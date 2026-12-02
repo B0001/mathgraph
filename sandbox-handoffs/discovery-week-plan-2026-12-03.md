@@ -130,7 +130,7 @@ assignments. Save the actual witness paths and high-ranked negative pairs.
 - **Compute:** keep Lean builds and cached scoring on the host. Reassess
   available capacity if a measured host bottleneck threatens the cutoff.
 
-## Status, 2026-12-02 15:00
+## Wednesday checkpoints, 2026-12-02
 
 **A. juw.12 is INCONCLUSIVE** (`388f218`). Coverage was 63.4%, below the
 70% gate. 17 of the 21 failed parents were Mathlib clone network errors.
@@ -138,8 +138,11 @@ On built parents, name mapping was near-perfect: 1 fallback in 2,534
 names.
 - Re-registered as **juw.28**: a local Mathlib mirror, with only the 17
   network-failed parents rebuilt.
-- It is building now. The first rebuild hit a genuine duplicate-constant
-  import conflict in FLT and stays FAILED.
+- The retry recovered 14 of 17 parents, taking positive endpoint coverage
+  to 89.2%. Elaborated signatures improved next-authored-edge AP* by
+  +0.033 over scanned signatures at the parent snapshots (95% interval
+  [+0.007, +0.055]), clearing the registered rule. The estimate on rows
+  covered at both ends was +0.029. [Historical retry](mathgraph-juw.28.md)
 
 **B. juw.24 is a KILL for text** (`c02cb93`).
 - It found **782 blueprint omissions certified by Lean proof terms**,
@@ -172,5 +175,26 @@ a positive change in each project. [Axiom audit](mathgraph-juw.32.md) ·
 [Ranking sensitivity](mathgraph-juw.33.md) · [Synthesis](discovery-grounding-synthesis-2026-12.md)
 
 **Remaining before Thursday night:**
-- juw.28: build, then one scoring pass. It tests elaborated against
-  scanned L on authored edges.
+- juw.34: the recovered historic dumps now make the authored-edge test of
+  dense statement/type embeddings feasible. Compare against elaborated
+  signatures on the frozen, both-covered rows. [Preregistered comparison](mathgraph-juw.34-prereg.md)
+
+## Status, 2026-12-02 16:45. The plan is complete.
+
+| Track | Result |
+|---|---|
+| A | **juw.28 SURVIVE, narrowly** (`84c5879`). Elaborated signatures beat scanned ones on authored edges by +0.033 AP\* [0.007, 0.055], with 89.2% coverage. The gain comes from `sig_xref_elab`. Permutation p = 0.08. |
+| B | **juw.24.** 782 certified omissions. KILL for text; M1 +0.068. juw.29 (reachability) and juw.30 (elaborated signatures on certified labels, SURVIVE +0.039) came from a concurrent session. |
+| C | **juw.25 and juw.27 KILL.** Dense type and proof-to-type embeddings add nothing. |
+| D | **Prospective record frozen.** juw.26 is deferred to 2027-03-02. |
+| E | **Synthesis written:** `discovery-grounding-synthesis-2026-12.md`. |
+
+**Answer to the week's question.** Grounding semantic representations
+against elaborated Lean helps through *exact symbolic references*:
+- elaborated cross-references on authored edges (juw.28);
+- elaborated signatures on Lean-certified omissions (juw.30).
+
+It also yields a machine-checked omission list (juw.24). It does not help
+through dense embeddings of types or proofs (juw.25 and juw.27). Statement
+text remains the signal for authored edges, but not for Lean-certified
+omissions.
