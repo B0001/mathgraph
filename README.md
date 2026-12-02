@@ -1407,26 +1407,32 @@ Elaborated Lean values give a second dependency benchmark. At four pinned projec
 tips, 782 pairs without a direct blueprint link had an exact declaration
 reference in an elaborated Lean value, sometimes through an auxiliary. Of
 these, 267 would individually extend blueprint reachability and one would
-create a cycle. The largest individual extension adds 511 ordered relations
-to the Brownian-motion blueprint. The statement-text queue's project-mean
-Recall@50 fell by 0.051 versus structure alone (95% interval [−0.097, −0.005]).
+create a cycle. The 511-relation extension and the cycle both depend on
+`sorryAx`. Across the four projects, 698 recorded paths use only standard
+Lean axioms and 225 of those would extend reachability. The largest such
+extension adds 99 relations in the Brownian-motion blueprint. The
+statement-text queue's project-mean Recall@50 fell by 0.051 versus structure
+alone (95% interval [−0.097, −0.005]).
 Type-to-type and statement-to-type embeddings added 0.002, and adding
 proof-to-type similarity added 0.004 over its proof-aware baseline. Both
 missed the registered +0.05 threshold. In a held-out comparison trained on
 the Lean-certified labels, elaborated signatures improved Recall@50 by
 0.039 (95% interval [+0.015, +0.065]) versus scanned signatures. Removing
-the feature that matches declaration-name suffixes erased that gain. The
-earlier per-parent comparison of elaborated and scanned signatures was
-inconclusive at 63.4% endpoint coverage. These measurements concern
-references in the existing declarations at the pinned revisions. The
-reference benchmark includes admitted declarations. The Brownian-motion
-cycle witness uses a Doob–Meyer theorem whose body is `sorry` at its tip.
+the feature that matches declaration-name suffixes erased that gain.
+With the same candidate pools and fits, the gain was 0.054 (95% interval
+[+0.037, +0.070]) when recall counted only the 698 paths using standard
+axioms. Adding proof availability and proof-to-statement cosine then
+added 0.006 (interval [0, +0.013]). The earlier per-parent comparison of
+elaborated and scanned signatures was inconclusive at 63.4% endpoint
+coverage.
 [Historical types](sandbox-handoffs/mathgraph-juw.12.md) ·
 [Certified references](sandbox-handoffs/mathgraph-juw.24.md) ·
 [Type embeddings](sandbox-handoffs/mathgraph-juw.25.md) ·
 [Proof-to-type embeddings](sandbox-handoffs/mathgraph-juw.27.md) ·
 [Reachability audit](sandbox-handoffs/mathgraph-juw.29.md) ·
-[Elaborated signatures](sandbox-handoffs/mathgraph-juw.30.md)
+[Elaborated signatures](sandbox-handoffs/mathgraph-juw.30.md) ·
+[Axiom audit](sandbox-handoffs/mathgraph-juw.32.md) ·
+[Ranking sensitivity](sandbox-handoffs/mathgraph-juw.33.md)
 
 ## The shipped benchmark
 

@@ -38,8 +38,8 @@ may avoid that reference, and a blueprint may intentionally omit it.
   `thm:local_doobMeyer`. This is a discrepancy between existing proof
   organization and the exposition. Inserting that edge into the blueprint
   unchanged would create a cycle. The result certifies the reference to the
-  admitted theorem. The transitive axiom status of the other witnesses was
-  outside this audit.
+  admitted theorem. The [follow-up axiom audit](mathgraph-juw.32.md) checks
+  all 782 recorded paths, including the 511-relation extension above.
 
 Inspect the pinned source for both witnesses:
 

@@ -1,0 +1,77 @@
+{
+  "verdict": "SURVIVE",
+  "protocol_sha256": "157fad149891283de286eb6d99594430a64921da5251b57f1345231bab7e4d2a",
+  "source_revision": "7439cd7cba7c3d2586a45332baab389850385166",
+  "digests": {
+    "protocol": "157fad149891283de286eb6d99594430a64921da5251b57f1345231bab7e4d2a",
+    "baseline": "22687aae26a9b032a246f3962edea99a1cb0ed91fe10c5e21992859b9e9b785a",
+    "axiom_audit": "227261bb7e05c9ae009fe9c2f4918c28b4f1a9f7f383de10563f14a21d8afb27"
+  },
+  "project_counts": {
+    "pfr": {
+      "standard_axioms_only": 450
+    },
+    "FLT": {
+      "standard_axioms_only": 92,
+      "uses_sorry": 7
+    },
+    "RemyDegenne/brownian-motion": {
+      "standard_axioms_only": 77,
+      "uses_sorry": 77
+    },
+    "leanprover-community/sphere-eversion": {
+      "standard_axioms_only": 79
+    }
+  },
+  "baseline_reproduced": true,
+  "recall_at_50": {
+    "pfr": {
+      "M1_scan": 0.07777777777777778,
+      "M1_elab": 0.10888888888888888,
+      "M1_elab_proof": 0.10888888888888888
+    },
+    "FLT": {
+      "M1_scan": 0.2826086956521739,
+      "M1_elab": 0.32608695652173914,
+      "M1_elab_proof": 0.32608695652173914
+    },
+    "RemyDegenne/brownian-motion": {
+      "M1_scan": 0.3246753246753247,
+      "M1_elab": 0.38961038961038963,
+      "M1_elab_proof": 0.4025974025974026
+    },
+    "leanprover-community/sphere-eversion": {
+      "M1_scan": 0.35443037974683544,
+      "M1_elab": 0.43037974683544306,
+      "M1_elab_proof": 0.4430379746835443
+    }
+  },
+  "primary": {
+    "delta": 0.053868451001087225,
+    "ci": [
+      0.037294685990338174,
+      0.07044221601183628
+    ],
+    "per_project": {
+      "pfr": 0.031111111111111103,
+      "FLT": 0.043478260869565244,
+      "RemyDegenne/brownian-motion": 0.06493506493506496,
+      "leanprover-community/sphere-eversion": 0.07594936708860761
+    }
+  },
+  "proof_contrast": {
+    "delta": 0.006411310208778553,
+    "ci": [
+      0.0,
+      0.012822620417557107
+    ],
+    "per_project": {
+      "pfr": 0.0,
+      "FLT": 0.0,
+      "RemyDegenne/brownian-motion": 0.012987012987012991,
+      "leanprover-community/sphere-eversion": 0.012658227848101222
+    }
+  },
+  "wall_seconds": 4.9542442910023965,
+  "peak_rss_bytes": 557826048
+}

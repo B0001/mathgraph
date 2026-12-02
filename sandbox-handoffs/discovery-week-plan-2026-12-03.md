@@ -164,19 +164,13 @@ signatures by +0.039 Recall@50 on these labels (`juw.30`). Most of the gain in
 the ablation came from a declaration-name suffix comparison on elaborated
 type text. The underlying Lean witness check uses full names.
 
-**F. The synthesis and README cover the tip results.** If the historical
-retry clears its coverage gate, it will compare scanned and elaborated
-signatures for predicting the next authored edge at its parent snapshot.
-[Synthesis](discovery-grounding-synthesis-2026-12.md)
+**F. The synthesis and README cover the tip results.** The axiom audit
+verified 698 paths using only standard axioms, including 225 that would
+extend blueprint reachability. With the same fits and candidates,
+elaborated signatures improved Recall@50 by +0.054 on that subset, with
+a positive change in each project. [Axiom audit](mathgraph-juw.32.md) ·
+[Ranking sensitivity](mathgraph-juw.33.md) · [Synthesis](discovery-grounding-synthesis-2026-12.md)
 
 **Remaining before Thursday night:**
 - juw.28: build, then one scoring pass. It tests elaborated against
   scanned L on authored edges.
-- juw.32: audit transitive axioms on the 782 recorded witness paths. The
-  Brownian-motion cycle refers to an admitted theorem at the pinned tip.
-  The audit checks how many other reference paths rely on admissions.
-  [Axiom audit protocol](mathgraph-juw.32-prereg.md)
-- juw.33: once the axiom audit resolves all paths, test whether the
-  elaborated-signature gain persists when recall counts only paths that
-  use standard axioms. The fitted rankings and queues are held fixed.
-  [Ranking sensitivity protocol](mathgraph-juw.33-prereg.md)

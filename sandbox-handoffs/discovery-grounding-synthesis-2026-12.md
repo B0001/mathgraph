@@ -41,6 +41,11 @@ same rule. [Certificate experiment](mathgraph-juw.24.md)
   at the pinned revision. The witness audit certifies references in the
   environment. Proof completion requires a transitive axiom check.
   [Witness and reachability audit](mathgraph-juw.29.md)
+- The transitive check found 698 recorded paths using only standard axioms
+  and 84 using `sorryAx`. The 511-relation example inherits `sorryAx`.
+  Of the 698 paths, 225 would extend reachability. The largest adds 99
+  relations through the Brownian-motion submodule of continuous
+  square-integrable martingales and its ambient space. [Axiom audit](mathgraph-juw.32.md)
 - **Statement text does not find these omissions** (juw.24 MT − M0:
   ΔR@50 = −0.051).
 - Dense embeddings of elaborated types (+0.002 Recall@50) and of proof text
@@ -53,6 +58,10 @@ same rule. [Certificate experiment](mathgraph-juw.24.md)
     [+0.015, +0.065]) and +0.122 AP\*. The exploratory model that also uses
     proof-to-statement cosine gained another +0.006 Recall@50 (interval
     [0, +0.013]). [Elaborated signature ablation](mathgraph-juw.30.md)
+  - On the same full rankings, recall limited to the 698 paths using only
+    standard axioms improved by +0.054 (interval [+0.037, +0.070]). All four
+    projects improved. Adding proof prose to the elaborated signatures
+    again gained +0.006 (interval [0, +0.013]). [Fixed-ranking sensitivity](mathgraph-juw.33.md)
 
 ## What "grounded against elaborated Lean types" buys
 
