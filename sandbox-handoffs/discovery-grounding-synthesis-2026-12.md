@@ -1,8 +1,6 @@
 # What grounding against elaborated Lean adds: synthesis, juw.5–30
 
-This note is track E of `discovery-week-plan-2026-12-03.md`. Every number
-comes from a preregistered bead whose note and JSON are linked. KILL and
-INCONCLUSIVE results are included.
+This note is the synthesis for the [Thursday plan](discovery-week-plan-2026-12-03.md).
 
 ## Two dependency relations, two kinds of signal
 
@@ -29,20 +27,29 @@ The text side is saturated. None of these improved on it:
 Proof-to-statement similarity helps on matched rows (juw.17, +0.08), but
 not in the queue.
 
-**2. Lean proof-term dependencies.** These are what the kernel-checked
-proofs actually use (juw.24). At four project tips, the blueprint omits
-**782 direct uses**, each certified by an elaborated value, while
-recording 1,137 edges, of which 67.5% are direct uses.
-- juw.29 replayed all 782 certificates. 267 of them would each add new
-  prerequisite relations to the blueprint, and one closes a cycle.
+**2. Lean references.** At four pinned tips, 782 pairs without a direct
+blueprint edge have a reference between their elaborated Lean values,
+allowing auxiliary declarations along the path. Among 1,137 authored
+edges between mapped statements, 67.5% have a Lean reference under the
+same rule. [Certificate experiment](mathgraph-juw.24.md)
+- The replay verified all 782 certificates. Adding each edge individually,
+  267 would extend blueprint reachability, 514 preserve it, and one would
+  create a cycle. The greatest extension adds 511 ordered prerequisite
+  relations. In the Brownian-motion proof, `ProbabilityTheory.continuousPart`
+  reaches `ProbabilityTheory.instCompleteSpaceSquareIntegrable` through an
+  auxiliary proof. [Witness and reachability audit](mathgraph-juw.29.md)
 - **Statement text does not find these omissions** (juw.24 MT − M0:
   ΔR@50 = −0.051).
-- Dense embeddings of elaborated types (juw.25, +0.002) and of proof text
-  against types (juw.27, +0.004) add nothing.
-- **Exact symbolic cross-reference does find them:**
+- Dense embeddings of elaborated types (+0.002 Recall@50) and of proof text
+  against types (+0.004) missed their registered gains. [Statement and type](mathgraph-juw.25.md) ·
+  [Proof and type](mathgraph-juw.27.md)
+- **Symbolic name cross-references improve recovery:**
   - scanned Lean signatures, M1 − M0 = +0.068 (juw.24);
-  - *elaborated* signatures beat scanned ones by a further +0.039 R@50 and
-    +0.122 AP\* (juw.30, SURVIVE).
+  - In a held-out comparison trained on the certified labels, elaborated
+    signatures beat scanned ones by +0.039 Recall@50 (95% interval
+    [+0.015, +0.065]) and +0.122 AP\*. The exploratory model that also uses
+    proof-to-statement cosine gained another +0.006 Recall@50 (interval
+    [0, +0.013]). [Elaborated signature ablation](mathgraph-juw.30.md)
 
 ## What "grounded against elaborated Lean types" buys
 
@@ -50,9 +57,11 @@ recording 1,137 edges, of which 67.5% are direct uses.
   "missing dependency" from a judgement into a fact that can be checked.
   `results/mathgraph-juw.24-certified.jsonl` is directly usable as a
   blueprint-maintenance queue.
-- **Better symbolic features.** Elaboration makes signatures fully
-  qualified and notation-free. That improves exact constant matching
-  (juw.30), but not dense similarity (juw.25 and juw.27).
+- **Better symbolic features.** Fully qualified, notation-expanded type
+  text exposes more declaration names to the suffix-matching feature.
+  The witness check uses full Lean names and references extracted from
+  elaborated values. [Signature ablation](mathgraph-juw.30.md) ·
+  [Witness audit](mathgraph-juw.29.md)
 - **Caveat on circularity.** juw.24's M1 and juw.30's gains are measured on
   Lean-derived labels using Lean-derived features. A statement whose type
   names a definition will usually have a proof term that uses it. The

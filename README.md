@@ -1412,15 +1412,19 @@ to the Brownian-motion blueprint. The statement-text queue's project-mean
 Recall@50 fell by 0.051 versus structure alone (95% interval [−0.097, −0.005]).
 Type-to-type and statement-to-type embeddings added 0.002, and adding
 proof-to-type similarity added 0.004 over its proof-aware baseline. Both
-missed the registered +0.05 threshold. The earlier per-parent comparison of
-elaborated and source-scanned signatures was inconclusive at 63.4% endpoint
-coverage. These measurements concern dependencies in the existing proofs
-and definitions at the pinned revisions.
+missed the registered +0.05 threshold. In a held-out comparison trained on
+the Lean-certified labels, elaborated signatures improved Recall@50 by
+0.039 (95% interval [+0.015, +0.065]) versus scanned signatures. Removing
+the feature that matches declaration-name suffixes erased that gain. The
+earlier per-parent comparison of elaborated and scanned signatures was
+inconclusive at 63.4% endpoint coverage. These measurements concern
+dependencies in the existing proofs and definitions at the pinned revisions.
 [Historical types](sandbox-handoffs/mathgraph-juw.12.md) ·
 [Certified references](sandbox-handoffs/mathgraph-juw.24.md) ·
 [Type embeddings](sandbox-handoffs/mathgraph-juw.25.md) ·
 [Proof-to-type embeddings](sandbox-handoffs/mathgraph-juw.27.md) ·
-[Reachability audit](sandbox-handoffs/mathgraph-juw.29.md)
+[Reachability audit](sandbox-handoffs/mathgraph-juw.29.md) ·
+[Elaborated signatures](sandbox-handoffs/mathgraph-juw.30.md)
 
 ## The shipped benchmark
 

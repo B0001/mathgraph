@@ -1,0 +1,581 @@
+{
+  "source_revision": "a1e21fc8cd91def126c89a94c4e6b65dc685050d",
+  "prereg_sha256": "1540b7e85cb267250e0f468c9802ea4306ca88338b23b184868fd80463f46590",
+  "digests": {
+    "juw24_json": "2c3c87c266dc30d86980f00c529fe8fd23d1dd3823f1a55723e3882822d2460a",
+    "juw24_cert": "5a7f8015c4734b4f193a8073d3618e5b5094eea20103bc458fefb8652c3edc30",
+    "emb/bge-small-tips-juw24.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+    "emb/bge-small-proof-type-juw27.npz": "d90a9e86edec27e80fd243501e3c4815abd8bbfe0b3df6cb0a5cd5e754b841b4"
+  },
+  "projects": {
+    "pfr": {
+      "tip": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+      "uses_sha256": "0dd95574ca4647b0c769293c917a6d3486d56054d9c0676acd6aff76315d4acc",
+      "nodes": 202,
+      "candidates": 19830,
+      "certified": 450,
+      "scan_xref_pos_rate": 0.04,
+      "elab_xref_pos_rate": 0.4,
+      "scan_xref_neg_rate": 0.0,
+      "elab_xref_neg_rate": 0.00010319917440660474
+    },
+    "FLT": {
+      "tip": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+      "uses_sha256": "ae63e0b364a59a444b88a191622f2025f09158bf63aa1c7f4b9f1482d068a339",
+      "nodes": 148,
+      "candidates": 10713,
+      "certified": 99,
+      "scan_xref_pos_rate": 0.20202020202020202,
+      "elab_xref_pos_rate": 0.2727272727272727,
+      "scan_xref_neg_rate": 0.00273224043715847,
+      "elab_xref_neg_rate": 0.002920670812134916
+    },
+    "RemyDegenne/brownian-motion": {
+      "tip": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+      "uses_sha256": "a58ef6237addafcc9e36b892d6a2dbcc538f1c8d3064ab393fd47fc4a3e25d0b",
+      "nodes": 295,
+      "candidates": 42892,
+      "certified": 154,
+      "scan_xref_pos_rate": 0.22077922077922077,
+      "elab_xref_pos_rate": 0.33116883116883117,
+      "scan_xref_neg_rate": 0.00044456923580888204,
+      "elab_xref_neg_rate": 0.001052927137442089
+    },
+    "leanprover-community/sphere-eversion": {
+      "tip": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+      "uses_sha256": "0068c95b7db09737c05757f585c3caad006a8141d827988cc0e70c222cf8d833",
+      "nodes": 63,
+      "candidates": 1861,
+      "certified": 79,
+      "scan_xref_pos_rate": 0.3037974683544304,
+      "elab_xref_pos_rate": 0.4177215189873418,
+      "scan_xref_neg_rate": 0.006734006734006734,
+      "elab_xref_neg_rate": 0.007856341189674524
+    }
+  },
+  "audit": {
+    "pfr": {
+      "rows_checked": 950,
+      "max_diff": 0.0
+    },
+    "FLT": {
+      "rows_checked": 599,
+      "max_diff": 0.0
+    },
+    "RemyDegenne/brownian-motion": {
+      "rows_checked": 654,
+      "max_diff": 0.0
+    },
+    "leanprover-community/sphere-eversion": {
+      "rows_checked": 579,
+      "max_diff": 0.0
+    }
+  },
+  "primary": {
+    "delta": 0.03848950627431641,
+    "ci": [
+      0.014971139971139982,
+      0.06473980309423348
+    ],
+    "per_project": {
+      "pfr": 0.031111111111111103,
+      "FLT": 0.04040404040404044,
+      "RemyDegenne/brownian-motion": 0.006493506493506496,
+      "leanprover-community/sphere-eversion": 0.07594936708860761
+    }
+  },
+  "verdict": "SURVIVE",
+  "metrics": {
+    "pfr": {
+      "ST": {
+        "ap_star": 0.17941150786209292,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.48,
+        "recall@50": 0.05333333333333334,
+        "expected_hits@50": 24.0,
+        "precision@200": 0.27,
+        "recall@200": 0.12,
+        "expected_hits@200": 54.0,
+        "reviews_per_true_edge@50": 2.0833333333333335
+      },
+      "M1_scan": {
+        "ap_star": 0.2276950167185441,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.7,
+        "recall@50": 0.07777777777777778,
+        "expected_hits@50": 35.0,
+        "precision@200": 0.37,
+        "recall@200": 0.16444444444444445,
+        "expected_hits@200": 74.0,
+        "reviews_per_true_edge@50": 1.4285714285714286
+      },
+      "M1_elab": {
+        "ap_star": 0.5132065217021153,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.98,
+        "recall@50": 0.10888888888888888,
+        "expected_hits@50": 49.0,
+        "precision@200": 0.82,
+        "recall@200": 0.36444444444444446,
+        "expected_hits@200": 164.0,
+        "reviews_per_true_edge@50": 1.0204081632653061
+      },
+      "M1_elab_proof": {
+        "ap_star": 0.552887907876141,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.98,
+        "recall@50": 0.10888888888888888,
+        "expected_hits@50": 49.0,
+        "precision@200": 0.89,
+        "recall@200": 0.39555555555555555,
+        "expected_hits@200": 178.0,
+        "reviews_per_true_edge@50": 1.0204081632653061
+      },
+      "M1_elab-sig_shared_elab": {
+        "ap_star": 0.5315965892764603,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.98,
+        "recall@50": 0.10888888888888888,
+        "expected_hits@50": 49.0,
+        "precision@200": 0.845,
+        "recall@200": 0.37555555555555553,
+        "expected_hits@200": 169.0,
+        "reviews_per_true_edge@50": 1.0204081632653061
+      },
+      "M1_elab-sig_xref_elab": {
+        "ap_star": 0.15512054651119886,
+        "precision@10": 0.6,
+        "recall@10": 0.013333333333333334,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.36,
+        "recall@50": 0.04,
+        "expected_hits@50": 18.0,
+        "precision@200": 0.28,
+        "recall@200": 0.12444444444444444,
+        "expected_hits@200": 56.0,
+        "reviews_per_true_edge@50": 2.7777777777777777
+      },
+      "M1_elab-sig_mod_elab": {
+        "ap_star": 0.4975643295508657,
+        "precision@10": 1.0,
+        "recall@10": 0.022222222222222223,
+        "expected_hits@10": 10.0,
+        "precision@50": 0.98,
+        "recall@50": 0.10888888888888888,
+        "expected_hits@50": 49.0,
+        "precision@200": 0.815,
+        "recall@200": 0.3622222222222222,
+        "expected_hits@200": 163.0,
+        "reviews_per_true_edge@50": 1.0204081632653061
+      }
+    },
+    "FLT": {
+      "ST": {
+        "ap_star": 0.16912363899408023,
+        "precision@10": 0.3,
+        "recall@10": 0.030303030303030304,
+        "expected_hits@10": 3.0,
+        "precision@50": 0.32,
+        "recall@50": 0.16161616161616163,
+        "expected_hits@50": 16.0,
+        "precision@200": 0.235,
+        "recall@200": 0.47474747474747475,
+        "expected_hits@200": 47.0,
+        "reviews_per_true_edge@50": 3.125
+      },
+      "M1_scan": {
+        "ap_star": 0.3251620392083651,
+        "precision@10": 0.6,
+        "recall@10": 0.06060606060606061,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.54,
+        "recall@50": 0.2727272727272727,
+        "expected_hits@50": 27.0,
+        "precision@200": 0.255,
+        "recall@200": 0.5151515151515151,
+        "expected_hits@200": 51.0,
+        "reviews_per_true_edge@50": 1.8518518518518519
+      },
+      "M1_elab": {
+        "ap_star": 0.3809982366648736,
+        "precision@10": 0.8,
+        "recall@10": 0.08080808080808081,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.62,
+        "recall@50": 0.31313131313131315,
+        "expected_hits@50": 31.0,
+        "precision@200": 0.265,
+        "recall@200": 0.5353535353535354,
+        "expected_hits@200": 53.0,
+        "reviews_per_true_edge@50": 1.6129032258064515
+      },
+      "M1_elab_proof": {
+        "ap_star": 0.3873138505690309,
+        "precision@10": 0.8,
+        "recall@10": 0.08080808080808081,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.62,
+        "recall@50": 0.31313131313131315,
+        "expected_hits@50": 31.0,
+        "precision@200": 0.27,
+        "recall@200": 0.5454545454545454,
+        "expected_hits@200": 54.0,
+        "reviews_per_true_edge@50": 1.6129032258064515
+      },
+      "M1_elab-sig_shared_elab": {
+        "ap_star": 0.37239285848783243,
+        "precision@10": 0.8,
+        "recall@10": 0.08080808080808081,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.6,
+        "recall@50": 0.30303030303030304,
+        "expected_hits@50": 30.0,
+        "precision@200": 0.26,
+        "recall@200": 0.5252525252525253,
+        "expected_hits@200": 52.0,
+        "reviews_per_true_edge@50": 1.6666666666666667
+      },
+      "M1_elab-sig_xref_elab": {
+        "ap_star": 0.23659744851067327,
+        "precision@10": 0.4,
+        "recall@10": 0.04040404040404041,
+        "expected_hits@10": 4.0,
+        "precision@50": 0.38,
+        "recall@50": 0.1919191919191919,
+        "expected_hits@50": 19.0,
+        "precision@200": 0.24,
+        "recall@200": 0.48484848484848486,
+        "expected_hits@200": 48.0,
+        "reviews_per_true_edge@50": 2.6315789473684212
+      },
+      "M1_elab-sig_mod_elab": {
+        "ap_star": 0.30844443948799455,
+        "precision@10": 0.5,
+        "recall@10": 0.050505050505050504,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.52,
+        "recall@50": 0.26262626262626265,
+        "expected_hits@50": 26.0,
+        "precision@200": 0.255,
+        "recall@200": 0.5151515151515151,
+        "expected_hits@200": 51.0,
+        "reviews_per_true_edge@50": 1.9230769230769231
+      }
+    },
+    "RemyDegenne/brownian-motion": {
+      "ST": {
+        "ap_star": 0.15828325641983,
+        "precision@10": 0.5,
+        "recall@10": 0.032467532467532464,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.34,
+        "recall@50": 0.11038961038961038,
+        "expected_hits@50": 17.0,
+        "precision@200": 0.185,
+        "recall@200": 0.24025974025974026,
+        "expected_hits@200": 37.0,
+        "reviews_per_true_edge@50": 2.9411764705882355
+      },
+      "M1_scan": {
+        "ap_star": 0.3387086610444918,
+        "precision@10": 0.8,
+        "recall@10": 0.05194805194805195,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.74,
+        "recall@50": 0.24025974025974026,
+        "expected_hits@50": 37.0,
+        "precision@200": 0.315,
+        "recall@200": 0.4090909090909091,
+        "expected_hits@200": 63.0,
+        "reviews_per_true_edge@50": 1.3513513513513513
+      },
+      "M1_elab": {
+        "ap_star": 0.3915771061916771,
+        "precision@10": 0.9,
+        "recall@10": 0.05844155844155844,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.76,
+        "recall@50": 0.24675324675324675,
+        "expected_hits@50": 38.0,
+        "precision@200": 0.34,
+        "recall@200": 0.44155844155844154,
+        "expected_hits@200": 68.0,
+        "reviews_per_true_edge@50": 1.3157894736842106
+      },
+      "M1_elab_proof": {
+        "ap_star": 0.41974412052899635,
+        "precision@10": 0.9,
+        "recall@10": 0.05844155844155844,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.8,
+        "recall@50": 0.2597402597402597,
+        "expected_hits@50": 40.0,
+        "precision@200": 0.375,
+        "recall@200": 0.487012987012987,
+        "expected_hits@200": 75.0,
+        "reviews_per_true_edge@50": 1.25
+      },
+      "M1_elab-sig_shared_elab": {
+        "ap_star": 0.39014001467023524,
+        "precision@10": 0.8,
+        "recall@10": 0.05194805194805195,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.74,
+        "recall@50": 0.24025974025974026,
+        "expected_hits@50": 37.0,
+        "precision@200": 0.33,
+        "recall@200": 0.42857142857142855,
+        "expected_hits@200": 66.0,
+        "reviews_per_true_edge@50": 1.3513513513513513
+      },
+      "M1_elab-sig_xref_elab": {
+        "ap_star": 0.18349135566706531,
+        "precision@10": 0.7,
+        "recall@10": 0.045454545454545456,
+        "expected_hits@10": 7.0,
+        "precision@50": 0.38,
+        "recall@50": 0.12337662337662338,
+        "expected_hits@50": 19.0,
+        "precision@200": 0.2,
+        "recall@200": 0.2597402597402597,
+        "expected_hits@200": 40.0,
+        "reviews_per_true_edge@50": 2.6315789473684212
+      },
+      "M1_elab-sig_mod_elab": {
+        "ap_star": 0.36743980793203657,
+        "precision@10": 0.8,
+        "recall@10": 0.05194805194805195,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.78,
+        "recall@50": 0.2532467532467532,
+        "expected_hits@50": 39.0,
+        "precision@200": 0.34,
+        "recall@200": 0.44155844155844154,
+        "expected_hits@200": 68.0,
+        "reviews_per_true_edge@50": 1.2820512820512822
+      }
+    },
+    "leanprover-community/sphere-eversion": {
+      "ST": {
+        "ap_star": 0.30471305929372083,
+        "precision@10": 0.6,
+        "recall@10": 0.0759493670886076,
+        "expected_hits@10": 6.0,
+        "precision@50": 0.4,
+        "recall@50": 0.25316455696202533,
+        "expected_hits@50": 20.0,
+        "precision@200": 0.225,
+        "recall@200": 0.569620253164557,
+        "expected_hits@200": 45.0,
+        "reviews_per_true_edge@50": 2.5
+      },
+      "M1_scan": {
+        "ap_star": 0.45984294169134554,
+        "precision@10": 0.8,
+        "recall@10": 0.10126582278481013,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.56,
+        "recall@50": 0.35443037974683544,
+        "expected_hits@50": 28.0,
+        "precision@200": 0.29,
+        "recall@200": 0.7341772151898734,
+        "expected_hits@200": 58.0,
+        "reviews_per_true_edge@50": 1.7857142857142858
+      },
+      "M1_elab": {
+        "ap_star": 0.5548557613150609,
+        "precision@10": 0.9,
+        "recall@10": 0.11392405063291139,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.68,
+        "recall@50": 0.43037974683544306,
+        "expected_hits@50": 34.0,
+        "precision@200": 0.295,
+        "recall@200": 0.7468354430379747,
+        "expected_hits@200": 59.0,
+        "reviews_per_true_edge@50": 1.4705882352941178
+      },
+      "M1_elab_proof": {
+        "ap_star": 0.5752323596734203,
+        "precision@10": 0.9,
+        "recall@10": 0.11392405063291139,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.7,
+        "recall@50": 0.4430379746835443,
+        "expected_hits@50": 35.0,
+        "precision@200": 0.295,
+        "recall@200": 0.7468354430379747,
+        "expected_hits@200": 59.0,
+        "reviews_per_true_edge@50": 1.4285714285714286
+      },
+      "M1_elab-sig_shared_elab": {
+        "ap_star": 0.5552508777851394,
+        "precision@10": 0.9,
+        "recall@10": 0.11392405063291139,
+        "expected_hits@10": 9.0,
+        "precision@50": 0.7,
+        "recall@50": 0.4430379746835443,
+        "expected_hits@50": 35.0,
+        "precision@200": 0.3,
+        "recall@200": 0.759493670886076,
+        "expected_hits@200": 60.0,
+        "reviews_per_true_edge@50": 1.4285714285714286
+      },
+      "M1_elab-sig_xref_elab": {
+        "ap_star": 0.27855075589525513,
+        "precision@10": 0.5,
+        "recall@10": 0.06329113924050633,
+        "expected_hits@10": 5.0,
+        "precision@50": 0.34,
+        "recall@50": 0.21518987341772153,
+        "expected_hits@50": 17.0,
+        "precision@200": 0.24,
+        "recall@200": 0.6075949367088608,
+        "expected_hits@200": 48.0,
+        "reviews_per_true_edge@50": 2.9411764705882355
+      },
+      "M1_elab-sig_mod_elab": {
+        "ap_star": 0.5572529799950585,
+        "precision@10": 0.8,
+        "recall@10": 0.10126582278481013,
+        "expected_hits@10": 8.0,
+        "precision@50": 0.7,
+        "recall@50": 0.4430379746835443,
+        "expected_hits@50": 35.0,
+        "precision@200": 0.295,
+        "recall@200": 0.7468354430379747,
+        "expected_hits@200": 59.0,
+        "reviews_per_true_edge@50": 1.4285714285714286
+      }
+    }
+  },
+  "reported": {
+    "M1_elab_minus_M1_scan_ap_star": {
+      "delta": 0.12230724180274509,
+      "ci": [
+        0.05435232130184689,
+        0.22809267810180556
+      ],
+      "per_project": {
+        "pfr": 0.28551150498357125,
+        "FLT": 0.055836197456508474,
+        "RemyDegenne/brownian-motion": 0.052868445147185306,
+        "leanprover-community/sphere-eversion": 0.09501281962371533
+      }
+    },
+    "M1_elab_proof_minus_M1_scan_r50": {
+      "delta": 0.04490081648309496,
+      "ci": [
+        0.024711399711399705,
+        0.0742334739803094
+      ],
+      "per_project": {
+        "pfr": 0.031111111111111103,
+        "FLT": 0.04040404040404044,
+        "RemyDegenne/brownian-motion": 0.01948051948051946,
+        "leanprover-community/sphere-eversion": 0.08860759493670883
+      }
+    },
+    "M1_elab_proof_minus_M1_elab_r50": {
+      "delta": 0.0064113102087785465,
+      "ci": [
+        0.0,
+        0.012822620417557093
+      ],
+      "per_project": {
+        "pfr": 0.0,
+        "FLT": 0.0,
+        "RemyDegenne/brownian-motion": 0.012987012987012964,
+        "leanprover-community/sphere-eversion": 0.012658227848101222
+      }
+    },
+    "M1_elab_proof_minus_M1_scan_ap_star": {
+      "delta": 0.14594239499621048,
+      "ci": [
+        0.07159363542258515,
+        0.2641535332393238
+      ],
+      "per_project": {
+        "pfr": 0.32519289115759686,
+        "FLT": 0.062151811360665776,
+        "RemyDegenne/brownian-motion": 0.08103545948450452,
+        "leanprover-community/sphere-eversion": 0.1153894179820748
+      }
+    },
+    "M1_elab_minus_ST_r50": {
+      "delta": 0.1301623833269403,
+      "ci": [
+        0.07954545454545453,
+        0.1670023014959724
+      ],
+      "per_project": {
+        "pfr": 0.055555555555555546,
+        "FLT": 0.15151515151515152,
+        "RemyDegenne/brownian-motion": 0.13636363636363635,
+        "leanprover-community/sphere-eversion": 0.17721518987341772
+      }
+    },
+    "M1_scan_minus_ST_r50": {
+      "delta": 0.09167287705262386,
+      "ci": [
+        0.046111111111111096,
+        0.12271905309879992
+      ],
+      "per_project": {
+        "pfr": 0.024444444444444442,
+        "FLT": 0.11111111111111108,
+        "RemyDegenne/brownian-motion": 0.12987012987012986,
+        "leanprover-community/sphere-eversion": 0.10126582278481011
+      }
+    },
+    "loo_sig_shared_elab_minus_M1_elab_r50": {
+      "delta": -0.000984072186603846,
+      "ci": [
+        -0.008297258297258303,
+        0.007870294262699293
+      ],
+      "per_project": {
+        "pfr": 0.0,
+        "FLT": -0.01010101010101011,
+        "RemyDegenne/brownian-motion": -0.006493506493506496,
+        "leanprover-community/sphere-eversion": 0.012658227848101222
+      }
+    },
+    "loo_sig_xref_elab_minus_M1_elab_r50": {
+      "delta": -0.13216687672383876,
+      "ci": [
+        -0.19169543536632147,
+        -0.0825108225108225
+      ],
+      "per_project": {
+        "pfr": -0.06888888888888889,
+        "FLT": -0.12121212121212124,
+        "RemyDegenne/brownian-motion": -0.12337662337662338,
+        "leanprover-community/sphere-eversion": -0.21518987341772153
+      }
+    },
+    "loo_sig_mod_elab_minus_M1_elab_r50": {
+      "delta": -0.007838329040860702,
+      "ci": [
+        -0.036255411255411256,
+        0.009575867170803845
+      ],
+      "per_project": {
+        "pfr": 0.0,
+        "FLT": -0.0505050505050505,
+        "RemyDegenne/brownian-motion": 0.006493506493506468,
+        "leanprover-community/sphere-eversion": 0.012658227848101222
+      }
+    }
+  }
+}
