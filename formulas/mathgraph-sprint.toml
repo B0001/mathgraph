@@ -1,0 +1,55 @@
+[formula]
+name = "mathgraph-sprint"
+version = 2
+description = "Decompose with Claude, implement in isolated git worktrees with Codex, and verify Rust, Python, property tests, and Lean proofs with Antigravity (agy)"
+
+[steps.decompose]
+agent = "architect"
+inputs = ["milestone_spec", "curriculum_target"]
+outputs = ["beads_dag"]
+prompt = """
+Read milestone_spec and curriculum_target for mathgraph.
+Create atomic child beads in `bd` with explicit `blocks` dependencies, invariant specifications for property-based testing, and Lean theorem targets where formal verification applies.
+Do not write production code in this step; exit once the bead DAG is ready.
+"""
+
+[steps.implement]
+agent = "implementer"
+depends_on = ["decompose"]
+fan_out = "ready_beads"
+worktree = true
+prompt = """
+Claim one unblocked bead from `bd ready` inside your isolated git worktree.
+Implement the required Rust, Python, and Lean 4 changes following repo conventions:
+- Write `proptest` (Rust) and/or `hypothesis` (Python) invariant tests for graph operations, algebraic laws, and concept-recovery metrics.
+- Complete any touched Lean 4 theorems with zero `sorry` placeholders.
+Run fast local checks (`cargo test --lib`, `uv run pytest -q`, and `lake build` on touched modules), record notes in `bd`, and commit to your worktree branch.
+"""
+
+[steps.verify_and_merge]
+agent = "verifier"
+depends_on = ["implement"]
+fan_out = "completed_worktrees"
+prompt = """
+Inspect the worktree git diff against the bead's acceptance criteria and algebraic invariants.
+Execute the full verification gate in order:
+1. Rust lints & unit/integration tests:
+   `cargo clippy --all-targets -- -D warnings && cargo test --all-targets`
+2. Property-based tests (extended case count):
+   `PROPTEST_CASES=2000 cargo test --release prop_`
+   `uv run pytest -m property -q` (if Python property tests exist)
+3. Python test suite:
+   `uv run pytest -q`
+4. Lean 4 formal build & completeness check:
+   `lake build`
+   Verify that no touched `.lean` files introduce `sorry` or unapproved custom `axiom` declarations (`rg -n '\bsorry\b' --glob '*.lean'` must return empty on modified files).
+
+Decision rule:
+- If ALL 4 gates pass with zero warnings and zero `sorry`s: merge the worktree branch cleanly into the base branch, remove the temporary worktree, and close the bead via `bd close`.
+- If ANY gate or acceptance criterion fails: do NOT merge; append the exact failing command and stderr/stdout trace to the bead notes (`bd comment`) and re-open the bead for `implementer`.
+"""
+
+[escalation]
+on_repeated_failure_threshold = 2
+target_agent = "architect"
+action = "replan_bead"

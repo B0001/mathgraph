@@ -1,0 +1,2 @@
+provider = "codex"
+max_active_sessions = 2

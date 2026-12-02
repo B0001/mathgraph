@@ -2,11 +2,22 @@
 # implement the local default and opt-in cloud pool for sandbox.sh dispatch.
 [workspace]
 provider = "claude"
+install_agent_hooks = ["claude", "codex", "agy"]
 
 [providers]
 [providers.claude]
 base = "builtin:claude"
 ready_delay_ms = 0
+
+[providers.codex]
+base = "builtin:codex"
+ready_delay_ms = 0
+
+[providers.agy]
+command = "agy"
+args = ["--yolo"]
+ready_delay_ms = 500
+prompt_mode = "arg"
 
 [defaults]
 [defaults.rig]

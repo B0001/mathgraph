@@ -1,0 +1,2 @@
+provider = "agy"
+max_active_sessions = 2
