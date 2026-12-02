@@ -1384,13 +1384,14 @@ across 7 blueprint projects (80 origins, 392 positives, 6.3k median candidates p
 `MT = S + text_cos` (`BAAI/bge-small-en-v1.5`) raised `Recall@50` from `0.1213` (`M0 = S`,
 167.8 reviews per true edge) to `0.1849` (`Precision@50 = 0.0141`, 72.3 reviews per true edge;
 `dR@50 = +0.0806`, 95% CI `[0.0208, 0.1651]`). `review-queue` in the CLI exposes this frozen
-`MT` ranker (`S + text_cos`, with `--structure-only` for `M0`) for human triage. Four candidate
+`MT` ranker (`S + text_cos`, with `--structure-only` for `M0`) for human triage. Five candidate
 extensions to `MT` missed their preregistered rules on the full queue: adding proof-text
 cross-similarity (`+0.0074`, `[-0.0327, +0.0536]`), replacing dense cosine with TF-IDF
 (`+0.0340` vs `M0`, `[-0.0442, +0.1142]`, while `MT` beat TF-IDF by `+0.0467 [+0.0020, +0.0940]`),
 adding document locality (`+0.0160`, `[-0.0562, +0.0856]`, which dropped cross-file `R@50` from
-`0.0489` to `0.0165`), and adding CSLS top-10 hubness local scaling (`-0.0353`, `[-0.0734, +0.0028]`,
-which penalized topic-central foundational statements). Dense `bge-small` also outperformed TF-IDF
+`0.0489` to `0.0165`), adding CSLS top-10 hubness local scaling (`-0.0353`, `[-0.0734, +0.0028]`,
+which penalized topic-central foundational statements), and scaling the dense encoder 3x from
+`bge-small` to `bge-base-en-v1.5` (`-0.0166`, `[-0.0533, +0.0143]`). Dense `bge-small` also outperformed TF-IDF
 on 7-project matched horizon `AP*` (`+0.0721`), while pairwise edge-direction classification did
 not beat document order (`77.52%` vs `77.63%`). [Horizon queue](sandbox-handoffs/mathgraph-juw.15.md) ·
 [Semantic vs lexical](sandbox-handoffs/mathgraph-juw.16.md) ·
@@ -1399,7 +1400,8 @@ not beat document order (`77.52%` vs `77.63%`). [Horizon queue](sandbox-handoffs
 [Proof queue](sandbox-handoffs/mathgraph-juw.19.md) ·
 [Lexical queue](sandbox-handoffs/mathgraph-juw.20.md) ·
 [Doc queue](sandbox-handoffs/mathgraph-juw.21.md) ·
-[CSLS queue](sandbox-handoffs/mathgraph-juw.22.md)
+[CSLS queue](sandbox-handoffs/mathgraph-juw.22.md) ·
+[Encoder scale](sandbox-handoffs/mathgraph-juw.23.md)
 
 ## The shipped benchmark
 
