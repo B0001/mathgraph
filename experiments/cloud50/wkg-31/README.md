@@ -43,6 +43,17 @@ generator version 1. From the checkout root, with an existing
 timeout --kill-after=10s 24m uv run --with networkx==3.4.2 python experiments/cloud50/wkg-31/experiment.py --output experiments/cloud50/wkg-31/verdict.json > "$MATHGRAPH_ARTIFACT_DIR/wkg-31-experiment.log" 2>&1
 ```
 
+The macOS rerun also returned **FAIL**. Its median speedup was 1.414×
+(1.174×, 1.372×, 1.617× and 2.608× in increasing vertex-count order).
+All case counts and all 32 pairs of traced allocation peaks matched the
+committed Linux record. The runner reported 5.398 seconds and recorded the
+rejected address-space limit in `address_space_limit_error`. The command
+below measured peak RSS at 75,563,008 bytes on macOS with Python 3.12.13.
+
+```sh
+timeout --kill-after=10s 24m uv run --with networkx==3.4.2 /usr/bin/time -l python experiments/cloud50/wkg-31/experiment.py --output "$MATHGRAPH_ARTIFACT_DIR/wkg-31-verdict.json"
+```
+
 | Verification command | Observed result | Log under `MATHGRAPH_ARTIFACT_DIR` |
 | --- | --- | --- |
 | `uv run --with networkx==3.4.2 python -m unittest discover -s experiments/cloud50/wkg-31` | 3 tests, OK | `wkg-31-property.log` |

@@ -278,13 +278,15 @@ def run(output):
     }
     completed = Counter()
     active = None
+    macos = platform.system() == "Darwin"
     report["error"] = "run interrupted before completion"
 
     def checkpoint():
         report["completed"] = {key: completed[key] for key in report["expected"]}
         report["skipped"] = {key: value - completed[key] for key, value in report["expected"].items()}
         report["elapsed_seconds"] = monotonic() - start
-        report["peak_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        report["peak_rss_kib"] = rss // 1024 if macos else rss
         report["active_case"] = active
         write_json(output, report)
 
@@ -302,7 +304,12 @@ def run(output):
     signal.signal(signal.SIGALRM, deadline_handler)
     signal.alarm(LIMIT_SECONDS)
     try:
-        resource.setrlimit(resource.RLIMIT_AS, (LIMIT_BYTES, LIMIT_BYTES))
+        try:
+            resource.setrlimit(resource.RLIMIT_AS, (LIMIT_BYTES, LIMIT_BYTES))
+        except ValueError as exc:
+            if not macos:
+                raise
+            report["address_space_limit_error"] = str(exc)
         checkpoint()
         for ordinal, adj in enumerate(exact_cases()):
             active = {"family": "exact", "ordinal": ordinal}
