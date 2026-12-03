@@ -1,0 +1,280 @@
+{
+  "revision": "9be79ae33d513760001a1efeb2478ceffc282c4e",
+  "command": "MATHGRAPH_DATA=\"$PWD/mathgraph-data\" MATHGRAPH_ARTIFACT_DIR=\"$PWD/.gc/artifacts/mathgraph-wkg.42/local\" uv run python experiments/cloud50/wkg-42/run.py",
+  "python": "3.12.13",
+  "networkx": "3.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "projects": {
+    "pfr": {
+      "nodes": 217,
+      "edges": 497,
+      "width": 61,
+      "changed": 68,
+      "unchanged": 429,
+      "matched": 67,
+      "unmatched_no_depth_control": 1,
+      "distinct_controls": 47,
+      "control_uses": 70,
+      "median_distance": 0.4930875576036866,
+      "max_distance": 1.4976958525345623,
+      "median_ratio": 1.0,
+      "example": {
+        "edge": [
+          "Gibbs",
+          "Conditional-Gibbs"
+        ],
+        "load": 6,
+        "depths": [
+          1,
+          2
+        ],
+        "controls": [
+          [
+            "ckl-div",
+            "Conditional-Gibbs"
+          ]
+        ],
+        "distance": 0.01152073732718894,
+        "baseline": 6,
+        "ratio": 1.0
+      },
+      "commit": "68730da4cb35f07c6928e3b5b32e177b7ab97c36",
+      "tex_sha256": "694a7705f0d609de75b88df8b21f7ff1a1aa9a0f391ada91003f23c6db1de25a"
+    },
+    "carleson": {
+      "nodes": 178,
+      "edges": 220,
+      "width": 73,
+      "changed": 62,
+      "unchanged": 158,
+      "matched": 57,
+      "unmatched_no_depth_control": 5,
+      "distinct_controls": 29,
+      "control_uses": 76,
+      "median_distance": 0.3342696629213483,
+      "max_distance": 0.8848314606741573,
+      "median_ratio": 1.0666666666666667,
+      "example": {
+        "edge": [
+          "C-convex",
+          "C1-convex"
+        ],
+        "load": 20,
+        "depths": [
+          1,
+          2
+        ],
+        "controls": [
+          [
+            "basic-grid-structure",
+            "dyadic-property"
+          ]
+        ],
+        "distance": 0.31741573033707865,
+        "baseline": 18,
+        "ratio": 1.1111111111111112
+      },
+      "commit": "020d6e5c71d731952eb0379d222eea4049103ca0",
+      "tex_sha256": "a163329e5196fbbb1addd21b2aa4edc1bef5cc07f937de049f6a0adb8974de3b"
+    },
+    "FLT": {
+      "nodes": 256,
+      "edges": 320,
+      "width": 104,
+      "changed": 86,
+      "unchanged": 234,
+      "matched": 84,
+      "unmatched_no_depth_control": 2,
+      "distinct_controls": 64,
+      "control_uses": 110,
+      "median_distance": 0.34765625,
+      "max_distance": 2.15625,
+      "median_ratio": 1.0,
+      "example": {
+        "edge": [
+          "ContinuousMulEquiv.piUnits",
+          "ContinuousMulEquiv.restrictedProductUnits"
+        ],
+        "load": 2,
+        "depths": [
+          0,
+          1
+        ],
+        "controls": [
+          [
+            "FermatLastTheorem.of_odd_primes",
+            "FermatLastTheorem.of_p_ge_5"
+          ],
+          [
+            "fermatLastTheoremThree",
+            "FermatLastTheorem.of_p_ge_5"
+          ]
+        ],
+        "distance": 0.0,
+        "baseline": 2.0,
+        "ratio": 1.0
+      },
+      "commit": "4025558e4756e7ab9e1552f957706a7caf86cb42",
+      "tex_sha256": "7bcac52b86ba13c636c171d3b01357353f73a53c21ec0a0fc71d6d0308cd5d25"
+    },
+    "con-nf": {
+      "nodes": 145,
+      "edges": 293,
+      "width": 37,
+      "changed": 47,
+      "unchanged": 246,
+      "matched": 38,
+      "unmatched_no_depth_control": 9,
+      "distinct_controls": 31,
+      "control_uses": 39,
+      "median_distance": 0.8,
+      "max_distance": 2.4655172413793105,
+      "median_ratio": 1.0,
+      "example": {
+        "edge": [
+          "def:Code.Represents",
+          "prop:Code.ext"
+        ],
+        "load": 15,
+        "depths": [
+          12,
+          13
+        ],
+        "controls": [
+          [
+            "def:StrApprox.Coherent",
+            "prop:StrApprox.addOrbit"
+          ]
+        ],
+        "distance": 0.3137931034482759,
+        "baseline": 26,
+        "ratio": 0.5769230769230769
+      },
+      "commit": "55b939a3acf947793e252ff330800bfe968cc172",
+      "tex_sha256": "3c476150685d8b04591e1aaac4596609509e23fd409eaa19a99a5a8c4eb3ab2d"
+    },
+    "LeanAPAP": {
+      "nodes": 49,
+      "edges": 74,
+      "width": 17,
+      "changed": 16,
+      "unchanged": 58,
+      "matched": 15,
+      "unmatched_no_depth_control": 1,
+      "distinct_controls": 10,
+      "control_uses": 15,
+      "median_distance": 0.37755102040816324,
+      "max_distance": 1.3061224489795917,
+      "median_ratio": 1.0,
+      "example": {
+        "edge": [
+          "bohr-majorise",
+          "pos-def-measures"
+        ],
+        "load": 4,
+        "depths": [
+          3,
+          4
+        ],
+        "controls": [
+          [
+            "rudin",
+            "diss_energy"
+          ]
+        ],
+        "distance": 1.0510204081632653,
+        "baseline": 11,
+        "ratio": 0.36363636363636365
+      },
+      "commit": "afafc42a5326d770d0f853f060b2f63947c13f0f",
+      "tex_sha256": "6a30b7c8e65cc60fece41640bf169ded18a65ea054c5b7bbc243fb136ac1a900"
+    },
+    "equational_theories": {
+      "nodes": 150,
+      "edges": 195,
+      "width": 84,
+      "changed": 29,
+      "unchanged": 166,
+      "matched": 29,
+      "unmatched_no_depth_control": 0,
+      "distinct_controls": 25,
+      "control_uses": 44,
+      "median_distance": 0.43,
+      "max_distance": 1.2666666666666666,
+      "median_ratio": 1.0,
+      "example": {
+        "edge": [
+          "axiom-reduce",
+          "chain"
+        ],
+        "load": 2,
+        "depths": [
+          3,
+          4
+        ],
+        "controls": [
+          [
+            "law-def",
+            "push"
+          ]
+        ],
+        "distance": 0.14666666666666667,
+        "baseline": 4,
+        "ratio": 0.5
+      },
+      "commit": "7e276a2d05e84e3eef02432abfd0718e78f7abfa",
+      "tex_sha256": "8fb9cc34576415e94819e474130af3c62103d21d24e51138b532f28160a328a5"
+    }
+  },
+  "progress": {
+    "pfr": {
+      "deletions_scored": 497,
+      "expected": 497
+    },
+    "carleson": {
+      "deletions_scored": 220,
+      "expected": 220
+    },
+    "FLT": {
+      "deletions_scored": 320,
+      "expected": 320
+    },
+    "con-nf": {
+      "deletions_scored": 293,
+      "expected": 293
+    },
+    "LeanAPAP": {
+      "deletions_scored": 74,
+      "expected": 74
+    },
+    "equational_theories": {
+      "deletions_scored": 195,
+      "expected": 195
+    }
+  },
+  "verdict": "KILL",
+  "settings": {
+    "seconds": 1500,
+    "memory_bytes": 4294967296,
+    "edge_sampling": "census",
+    "match": "exact endpoint depths, nearest degree and betweenness midranks",
+    "load": "target plus strict descendants",
+    "minimum_pairs": 20,
+    "minimum_projects": 4,
+    "minimum_ratio": 1.25
+  },
+  "address_space_limit": "current limit exceeds maximum limit; monitoring peak RSS",
+  "prereg_sha256": "d337a4a6fc42f17cfb3bf6e7ae7dcd89d1584c71bae28a2a8180b8594e314942",
+  "input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "oracle": {
+    "forward_dags": 64,
+    "deletion_widths": 192,
+    "status": "passed"
+  },
+  "matched": 290,
+  "estimable_projects": 6,
+  "passing_projects": 0,
+  "elapsed_seconds": 3.6859723750094417,
+  "peak_rss_bytes": 54788096,
+  "unscored_edges": 0
+}
