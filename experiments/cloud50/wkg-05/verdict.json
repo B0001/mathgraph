@@ -1,0 +1,205 @@
+{
+  "bead": "mathgraph-wkg.5",
+  "checkout_sha": "7ca55b5f40927739f7a57a238f1f5a91c20af4b1",
+  "script_sha256": "80515f2a076ab1d887bab97d8e4b68ea4f0e70652488119269c10d01db315a12",
+  "generator_version": 1,
+  "python": "3.14.10",
+  "third_party_packages": {},
+  "settings": {
+    "n_min": 8,
+    "n_max": 17,
+    "seed_min": 0,
+    "seed_max": 127,
+    "features": [
+      "n",
+      "width",
+      "input_edge_density",
+      "occupancy_entropy"
+    ],
+    "ridge_penalty": 1.0,
+    "required_error_ratio": 0.9,
+    "required_folds": 2,
+    "wall_seconds": 1500,
+    "memory_bytes": 4294967296,
+    "protocol": "preregistration.md"
+  },
+  "expected_counts": {
+    "layered": 128,
+    "interval": 128,
+    "tree": 128
+  },
+  "folds": {
+    "layered": {
+      "training_count": 256,
+      "held_out_count": 128,
+      "baseline_median": 1.0138570115649221,
+      "augmented_median": 1.0077975707468143,
+      "relative_reduction": 0.005976622688395558,
+      "qualifies": false,
+      "baseline_fit": {
+        "means": [
+          12.4375,
+          7.1953125,
+          0.23639398413065693
+        ],
+        "scales": [
+          2.8497532787944992,
+          2.231026227399344,
+          0.11520824097195709
+        ],
+        "coefficients": [
+          13.859012758842274,
+          3.0903804221856697,
+          2.8166616327780103,
+          -0.14564886184528153
+        ]
+      },
+      "augmented_fit": {
+        "means": [
+          12.4375,
+          7.1953125,
+          0.23639398413065693,
+          0.9261273184393741
+        ],
+        "scales": [
+          2.8497532787944992,
+          2.231026227399344,
+          0.11520824097195709,
+          0.0748529697184662
+        ],
+        "coefficients": [
+          13.859012758842274,
+          3.0991828474378846,
+          2.8111603083714085,
+          -0.18735550891629132,
+          0.12137090317429167
+        ]
+      }
+    },
+    "interval": {
+      "training_count": 256,
+      "held_out_count": 128,
+      "baseline_median": 0.5918862639874582,
+      "augmented_median": 0.93158261744846,
+      "relative_reduction": -0.5739216706475212,
+      "qualifies": false,
+      "baseline_fit": {
+        "means": [
+          12.4375,
+          6.203125,
+          0.2540921037704126
+        ],
+        "scales": [
+          2.8497532787944992,
+          1.9419681342326398,
+          0.1349656199291175
+        ],
+        "coefficients": [
+          12.920124272380598,
+          3.184279173809244,
+          2.5892194490267375,
+          -0.19558962316283993
+        ]
+      },
+      "augmented_fit": {
+        "means": [
+          12.4375,
+          6.203125,
+          0.2540921037704126,
+          0.9349206870479778
+        ],
+        "scales": [
+          2.8497532787944992,
+          1.9419681342326398,
+          0.1349656199291175,
+          0.048139278734626166
+        ],
+        "coefficients": [
+          12.920124272380598,
+          3.093197199320029,
+          2.661227772894928,
+          -0.5287663738310395,
+          0.7476945403917531
+        ]
+      }
+    },
+    "tree": {
+      "training_count": 256,
+      "held_out_count": 128,
+      "baseline_median": 1.771251287190494,
+      "augmented_median": 1.5648282948969037,
+      "relative_reduction": 0.11654077193135723,
+      "qualifies": true,
+      "baseline_fit": {
+        "means": [
+          12.4375,
+          7.140625,
+          0.32039676902958153
+        ],
+        "scales": [
+          2.8497532787944992,
+          2.32256046409453,
+          0.13649449205441352
+        ],
+        "coefficients": [
+          14.184063231227487,
+          3.6103550282005976,
+          2.084114907238909,
+          -1.0571610110008967
+        ]
+      },
+      "augmented_fit": {
+        "means": [
+          12.4375,
+          7.140625,
+          0.32039676902958153,
+          0.9636578268047837
+        ],
+        "scales": [
+          2.8497532787944992,
+          2.32256046409453,
+          0.13649449205441352,
+          0.06900500990782826
+        ],
+        "coefficients": [
+          14.184063231227487,
+          3.5702060349214793,
+          2.157345331680913,
+          -1.029929690508326,
+          0.14888494651795572
+        ]
+      }
+    }
+  },
+  "worst_augmented_residual": {
+    "family": "interval",
+    "seed": 3,
+    "n": 11,
+    "edges": [],
+    "count": 39916800,
+    "features": [
+      11,
+      11,
+      0.0,
+      0.0
+    ],
+    "log_count": 17.502307845873887,
+    "baseline_prediction": 18.07776194377541,
+    "augmented_prediction": 4.407731697226034,
+    "baseline_residual": 0.5754540979015239,
+    "augmented_residual": -13.094576148647853
+  },
+  "qualifying_folds": 1,
+  "verdict": "FAIL",
+  "relabeling_checks_passed": 3,
+  "completed_counts": {
+    "layered": 128,
+    "interval": 128,
+    "tree": 128
+  },
+  "skipped_counts": {
+    "layered": 0,
+    "interval": 0,
+    "tree": 0
+  }
+}
