@@ -148,7 +148,6 @@ def main():
     signal.alarm(SECONDS)
     _, hard_limit = resource.getrlimit(resource.RLIMIT_AS)
     soft_limit = BYTES if hard_limit == resource.RLIM_INFINITY else min(BYTES, hard_limit)
-    resource.setrlimit(resource.RLIMIT_AS, (soft_limit, hard_limit))
     result = {
         "bead": "mathgraph-wkg.12",
         "checkout_sha": subprocess.check_output(
@@ -171,6 +170,12 @@ def main():
         "error": None,
     }
     representatives = {}
+    try:
+        resource.setrlimit(resource.RLIMIT_AS, (soft_limit, hard_limit))
+    except ValueError as exc:
+        if platform.system() != "Darwin":
+            raise
+        result["address_space_limit_error"] = str(exc)
     try:
         for c in CYCLES:
             for seed, edges in enumerate(instances(c)):
