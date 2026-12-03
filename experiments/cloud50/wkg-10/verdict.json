@@ -1,0 +1,914 @@
+{
+  "source_revision": "7ca55b5f40927739f7a57a238f1f5a91c20af4b1",
+  "reproduction": "(ulimit -v 4194304 && timeout 1500s python -B experiments/cloud50/wkg-10/run.py)",
+  "versions": {
+    "python": "3.14.10",
+    "implementation": "CPython",
+    "third_party_packages": []
+  },
+  "settings": {
+    "generator": "v1",
+    "vertices": 256,
+    "requests_per_stream": 512,
+    "seed_range_by_family": {
+      "sparse": [
+        0,
+        23
+      ],
+      "reverse": [
+        0,
+        7
+      ],
+      "forced_cycle": [
+        0,
+        7
+      ]
+    },
+    "initial_id_distance_max": 16,
+    "latent_block_size": 16,
+    "exact_vertex_range": [
+      1,
+      4
+    ],
+    "mapped_label": "n - 1 - v",
+    "minimum_touched_reduction": 0.25,
+    "wall_seconds": 1500,
+    "internal_alarm_seconds": 1470,
+    "memory_limit_kib": 4194304,
+    "workspace_slots": {
+      "bidirectional": 1536,
+      "forward": 1536
+    }
+  },
+  "counts": {
+    "exact_verified": 25025,
+    "exact_planned": 25025,
+    "streams_completed": 40,
+    "streams_planned": 40,
+    "stream_requests_verified": 20480,
+    "mapped_requests_verified": 20480,
+    "requests_planned_per_labeling": 20480,
+    "exact_unverified": 0,
+    "stream_requests_unverified": 0,
+    "mapped_requests_unverified": 0
+  },
+  "verdict": "REJECTED",
+  "streams": [
+    {
+      "family": "sparse",
+      "seed": 0,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1207,
+          "relabeled": 242
+        },
+        "forward": {
+          "touched": 1600,
+          "relabeled": 721
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 761
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 1,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1203,
+          "relabeled": 245
+        },
+        "forward": {
+          "touched": 1567,
+          "relabeled": 687
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 710
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 2,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1222,
+          "relabeled": 239
+        },
+        "forward": {
+          "touched": 1575,
+          "relabeled": 700
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 722
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 3,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1198,
+          "relabeled": 227
+        },
+        "forward": {
+          "touched": 1586,
+          "relabeled": 750
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 780
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 4,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1228,
+          "relabeled": 251
+        },
+        "forward": {
+          "touched": 1613,
+          "relabeled": 734
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 751
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 5,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1221,
+          "relabeled": 237
+        },
+        "forward": {
+          "touched": 1504,
+          "relabeled": 613
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 622
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 6,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1180,
+          "relabeled": 197
+        },
+        "forward": {
+          "touched": 1511,
+          "relabeled": 605
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 638
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 7,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1208,
+          "relabeled": 261
+        },
+        "forward": {
+          "touched": 1622,
+          "relabeled": 777
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 812
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 8,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1214,
+          "relabeled": 226
+        },
+        "forward": {
+          "touched": 1514,
+          "relabeled": 621
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 638
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 9,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1229,
+          "relabeled": 257
+        },
+        "forward": {
+          "touched": 1688,
+          "relabeled": 840
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 879
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 10,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1227,
+          "relabeled": 274
+        },
+        "forward": {
+          "touched": 1661,
+          "relabeled": 788
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 795
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 11,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1156,
+          "relabeled": 225
+        },
+        "forward": {
+          "touched": 1578,
+          "relabeled": 711
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 728
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 12,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1180,
+          "relabeled": 230
+        },
+        "forward": {
+          "touched": 1544,
+          "relabeled": 678
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 694
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 13,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1178,
+          "relabeled": 217
+        },
+        "forward": {
+          "touched": 1452,
+          "relabeled": 576
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 602
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 14,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1206,
+          "relabeled": 266
+        },
+        "forward": {
+          "touched": 1596,
+          "relabeled": 756
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 775
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 15,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1172,
+          "relabeled": 229
+        },
+        "forward": {
+          "touched": 1478,
+          "relabeled": 607
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 626
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 16,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1242,
+          "relabeled": 256
+        },
+        "forward": {
+          "touched": 1547,
+          "relabeled": 677
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 706
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 17,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1228,
+          "relabeled": 254
+        },
+        "forward": {
+          "touched": 1621,
+          "relabeled": 759
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 785
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 18,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1202,
+          "relabeled": 219
+        },
+        "forward": {
+          "touched": 1516,
+          "relabeled": 614
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 629
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 19,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1242,
+          "relabeled": 277
+        },
+        "forward": {
+          "touched": 1669,
+          "relabeled": 819
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 838
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 20,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1218,
+          "relabeled": 249
+        },
+        "forward": {
+          "touched": 1630,
+          "relabeled": 765
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 793
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 21,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1188,
+          "relabeled": 240
+        },
+        "forward": {
+          "touched": 1547,
+          "relabeled": 687
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 712
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 22,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1138,
+          "relabeled": 177
+        },
+        "forward": {
+          "touched": 1447,
+          "relabeled": 546
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 567
+        }
+      }
+    },
+    {
+      "family": "sparse",
+      "seed": 23,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1229,
+          "relabeled": 277
+        },
+        "forward": {
+          "touched": 1566,
+          "relabeled": 697
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 714
+        }
+      }
+    },
+    {
+      "family": "reverse",
+      "seed": 0,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "forward": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 32895
+        }
+      }
+    },
+    {
+      "family": "reverse",
+      "seed": 1,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "forward": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 32895
+        }
+      }
+    },
+    {
+      "family": "reverse",
+      "seed": 2,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "forward": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 32895
+        }
+      }
+    },
+    {
+      "family": "reverse",
+      "seed": 3,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "forward": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 32895
+        }
+      }
+    },
+    {
+      "family": "reverse",
+      "seed": 4,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "forward": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 32895
+        }
+      }
+    },
+    {
+      "family": "reverse",
+      "seed": 5,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "forward": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 32895
+        }
+      }
+    },
+    {
+      "family": "reverse",
+      "seed": 6,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "forward": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 32895
+        }
+      }
+    },
+    {
+      "family": "reverse",
+      "seed": 7,
+      "accepted": 512,
+      "rejected": 0,
+      "metrics": {
+        "bidirectional": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "forward": {
+          "touched": 33409,
+          "relabeled": 32895
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 32895
+        }
+      }
+    },
+    {
+      "family": "forced_cycle",
+      "seed": 0,
+      "accepted": 256,
+      "rejected": 256,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1221,
+          "relabeled": 124
+        },
+        "forward": {
+          "touched": 1447,
+          "relabeled": 372
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 389
+        }
+      }
+    },
+    {
+      "family": "forced_cycle",
+      "seed": 1,
+      "accepted": 256,
+      "rejected": 256,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1221,
+          "relabeled": 116
+        },
+        "forward": {
+          "touched": 1417,
+          "relabeled": 336
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 340
+        }
+      }
+    },
+    {
+      "family": "forced_cycle",
+      "seed": 2,
+      "accepted": 256,
+      "rejected": 256,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1215,
+          "relabeled": 134
+        },
+        "forward": {
+          "touched": 1442,
+          "relabeled": 391
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 399
+        }
+      }
+    },
+    {
+      "family": "forced_cycle",
+      "seed": 3,
+      "accepted": 256,
+      "rejected": 256,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1216,
+          "relabeled": 111
+        },
+        "forward": {
+          "touched": 1506,
+          "relabeled": 431
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 443
+        }
+      }
+    },
+    {
+      "family": "forced_cycle",
+      "seed": 4,
+      "accepted": 256,
+      "rejected": 256,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1187,
+          "relabeled": 110
+        },
+        "forward": {
+          "touched": 1401,
+          "relabeled": 342
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 345
+        }
+      }
+    },
+    {
+      "family": "forced_cycle",
+      "seed": 5,
+      "accepted": 256,
+      "rejected": 256,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1219,
+          "relabeled": 107
+        },
+        "forward": {
+          "touched": 1400,
+          "relabeled": 310
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 316
+        }
+      }
+    },
+    {
+      "family": "forced_cycle",
+      "seed": 6,
+      "accepted": 256,
+      "rejected": 256,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1199,
+          "relabeled": 96
+        },
+        "forward": {
+          "touched": 1442,
+          "relabeled": 369
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 384
+        }
+      }
+    },
+    {
+      "family": "forced_cycle",
+      "seed": 7,
+      "accepted": 256,
+      "rejected": 256,
+      "metrics": {
+        "bidirectional": {
+          "touched": 1219,
+          "relabeled": 135
+        },
+        "forward": {
+          "touched": 1523,
+          "relabeled": 456
+        },
+        "fresh": {
+          "touched": 131072,
+          "relabeled": 467
+        }
+      }
+    }
+  ],
+  "witness": null,
+  "error": null,
+  "reason": "efficiency gate failed",
+  "primary": {
+    "sparse_median_stream_touched": {
+      "bidirectional": 1207.5,
+      "forward": 1571.0,
+      "fresh": 131072.0
+    },
+    "fractional_reduction": 0.23138128580521966,
+    "equal_workspace": true
+  },
+  "family_totals": {
+    "sparse": {
+      "bidirectional": {
+        "touched": 28916,
+        "relabeled": 5772
+      },
+      "forward": {
+        "touched": 37632,
+        "relabeled": 16728
+      },
+      "fresh": {
+        "touched": 3145728,
+        "relabeled": 17277
+      }
+    },
+    "reverse": {
+      "bidirectional": {
+        "touched": 267272,
+        "relabeled": 263160
+      },
+      "forward": {
+        "touched": 267272,
+        "relabeled": 263160
+      },
+      "fresh": {
+        "touched": 1048576,
+        "relabeled": 263160
+      }
+    },
+    "forced_cycle": {
+      "bidirectional": {
+        "touched": 9697,
+        "relabeled": 933
+      },
+      "forward": {
+        "touched": 11578,
+        "relabeled": 3007
+      },
+      "fresh": {
+        "touched": 1048576,
+        "relabeled": 3083
+      }
+    }
+  }
+}
