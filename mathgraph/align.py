@@ -73,9 +73,10 @@ class Alignment:
 class Aligner:
     """Scores informal text against the mathlib name-token index."""
 
-    # exponent on known_fraction in coverage; 0 is the pre-mathgraph-ec7
-    # scorer, kept settable so mathgraph.oovcov can re-measure both
-    oov_exp = 1.0
+    # exponent on known_fraction in coverage (mathgraph-ec7). 0 is the scorer
+    # before the change; mathgraph.oovcov sets it per run to measure 0, 1 and
+    # the exploratory 0.5 and 2 under the pre-registered adopt rule.
+    oov_exp = 0.0
 
     def __init__(self, art: dict, max_df_frac: float = 0.03,
                  tau_cov: float = 0.2474, delta_margin: float = 0.2671,
