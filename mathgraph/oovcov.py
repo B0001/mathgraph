@@ -121,15 +121,20 @@ def decide(runs):
     res = {"baseline_reproduces_shipped": (p0["thresholds"]["tau_cov"], p0["thresholds"]["delta_margin"])
            == (shipped["tau_cov"], shipped["delta_margin"]),
            "baseline_refit": p0["thresholds"], "shipped": shipped}
-    # Predictions: ranking-only outputs are identical for every exponent.
+    # Predictions: ranking-only outputs are identical for every exponent. For
+    # bench_pfr the prereg names `present.recall@*`; the rest of that block
+    # (`answered`) is a coverage-threshold count, reported separately.
     keys = ("bench", "verify_bench", "verify_bench_patterns")
+    ranking = lambda pres: {k: v for k, v in (pres or {}).items() if k != "answered"}
     res["ranking_identical"] = {
         f"p={r['p']}": {k: strip_records(r[k]) == strip_records(p0[k]) for k in keys}
-        | {"bench_pfr_present": strip_records(r["bench_pfr_readme_cmd"].get("present"))
-           == strip_records(p0["bench_pfr_readme_cmd"].get("present")),
+        | {"bench_pfr_present_recall": strip_records(ranking(r["bench_pfr_readme_cmd"].get("present")))
+           == strip_records(ranking(p0["bench_pfr_readme_cmd"].get("present"))),
            "lexical_pool": strip_records(r["bench_pfr_readme_cmd"].get("lexical_pool"))
            == strip_records(p0["bench_pfr_readme_cmd"].get("lexical_pool"))}
         for r in runs if r["p"] != 0.0}
+    res["bench_pfr_present_answered"] = {
+        f"p={r['p']}": (r["bench_pfr_readme_cmd"].get("present") or {}).get("answered") for r in runs}
     # Adopt rule, p = 1 only.
     r1 = p0["bench_lexical_r1"]                        # today's recall@1 (canonical 32/177)
     lo_recall = wilson(r1["k"], r1["n"])[0]

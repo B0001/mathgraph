@@ -1,0 +1,2273 @@
+{
+ "prereg_sha256": "375181498cd30e8be099de6dc320600e91fc27d1f837a7a789660956820305c5",
+ "source_revision": "87e223cc5079d24530acaa0e4608c698f21c4db1",
+ "corpus_states": {
+  "validated": {
+   "ground_truth_decls": 464208,
+   "n_decls": 250171
+  },
+  "unvalidated": {
+   "ground_truth_decls": 0,
+   "n_decls": 253195
+  }
+ },
+ "decision": {
+  "baseline_reproduces_shipped": true,
+  "baseline_refit": {
+   "tau_cov": 0.2526,
+   "delta_margin": 0.2658
+  },
+  "shipped": {
+   "tau_cov": 0.2526,
+   "delta_margin": 0.2658
+  },
+  "ranking_identical": {
+   "p=1.0": {
+    "bench": true,
+    "verify_bench": true,
+    "verify_bench_patterns": true,
+    "bench_pfr_present_recall": true,
+    "lexical_pool": true
+   },
+   "p=0.5": {
+    "bench": true,
+    "verify_bench": true,
+    "verify_bench_patterns": true,
+    "bench_pfr_present_recall": true,
+    "lexical_pool": true
+   },
+   "p=2.0": {
+    "bench": true,
+    "verify_bench": true,
+    "verify_bench_patterns": true,
+    "bench_pfr_present_recall": true,
+    "lexical_pool": true
+   }
+  },
+  "bench_pfr_present_answered": {
+   "p=0.0": 0.034,
+   "p=1.0": 0.034,
+   "p=0.5": 0.034,
+   "p=2.0": 0.028
+  },
+  "adopt_rule": {
+   "conditions": {
+    "set_n_all_unmatched": true,
+    "present_recall1_not_below_lower_wilson": true,
+    "absent_false_rate_not_above_upper_wilson": true,
+    "fit_arm_correct_not_below_lower_wilson": true
+   },
+   "bounds": {
+    "present_recall1_lower": 0.13107256620077098,
+    "absent_false_rate_upper": 0.022098277972591136,
+    "fit_arm_correct_lower_count": 6.1669665030075596
+   },
+   "today": {
+    "present_recall1": "32/177",
+    "absent_false": "0/170",
+    "fit_arm_correct": "11/439"
+   },
+   "set_n_status_p1": {
+    "purple elephants dance quietly under bridges": "unmatched",
+    "the recipe calls for two cups of flour and a pinch of salt": "unmatched",
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": "unmatched",
+    "the football team scored three goals in the second half": "unmatched",
+    "please remember to water the tomatoes before the weekend": "unmatched",
+    "jazz musicians improvise melodies over familiar chord progressions": "unmatched",
+    "the stock market fell sharply after the quarterly earnings report": "unmatched",
+    "a dragon guards the golden treasure in the mountain cave": "unmatched",
+    "she painted the kitchen walls a pale shade of yellow": "unmatched",
+    "the train to the coast leaves at seven every morning": "unmatched"
+   },
+   "verdict": "ADOPT"
+  }
+ },
+ "runs": [
+  {
+   "p": 0.0,
+   "refit": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658,
+    "answered": 16,
+    "correct": 11,
+    "n_pos": 439,
+    "n_neg": 876,
+    "false_matches_on_absent": 0
+   },
+   "thresholds": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658
+   },
+   "shipped_thresholds": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658
+   },
+   "fit_arm_validated": {
+    "answered": 16,
+    "correct": 11,
+    "false": 0,
+    "n_pos": 439,
+    "n_neg": 438
+   },
+   "fit_arm_unvalidated_neg": {
+    "answered": 0,
+    "correct": 0,
+    "false": 0,
+    "n_pos": 0,
+    "n_neg": 438
+   },
+   "nonsense_idx_mathlib": {
+    "purple elephants dance quietly under bridges": {
+     "status": "ambiguous",
+     "coverage": 0.5659,
+     "margin": 0.2434,
+     "top": "SimpleGraph.IsBridge",
+     "known": 0.4
+    },
+    "the recipe calls for two cups of flour and a pinch of salt": {
+     "status": "ambiguous",
+     "coverage": 0.2595,
+     "margin": 0.1474,
+     "top": "Mathlib.TacticAnalysis.tacticAnalysis",
+     "known": 0.167
+    },
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": {
+     "status": "unmatched",
+     "coverage": 0.2111,
+     "margin": 0.2494,
+     "top": "every",
+     "known": 0.429
+    },
+    "the football team scored three goals in the second half": {
+     "status": "unmatched",
+     "coverage": 0.1474,
+     "margin": 0.092,
+     "top": "UpperHalfPlane.\u03c3",
+     "known": 0.5
+    },
+    "please remember to water the tomatoes before the weekend": {
+     "status": "unmatched",
+     "coverage": 0.1087,
+     "margin": 0.1223,
+     "top": "of",
+     "known": 0.333
+    },
+    "jazz musicians improvise melodies over familiar chord progressions": {
+     "status": "unmatched",
+     "coverage": 0.1419,
+     "margin": 0.1104,
+     "top": "ThreeGPFree",
+     "known": 0.429
+    },
+    "the stock market fell sharply after the quarterly earnings report": {
+     "status": "unmatched",
+     "coverage": 0.1885,
+     "margin": 0.12,
+     "top": "Mathlib.Tactic.addAfterImports",
+     "known": 0.5
+    },
+    "a dragon guards the golden treasure in the mountain cave": {
+     "status": "ambiguous",
+     "coverage": 0.4089,
+     "margin": 0.1149,
+     "top": "Real.goldenConj",
+     "known": 0.333
+    },
+    "she painted the kitchen walls a pale shade of yellow": {
+     "status": "unmatched",
+     "coverage": 0.0,
+     "margin": 0.0,
+     "top": null,
+     "known": 0.0
+    },
+    "the train to the coast leaves at seven every morning": {
+     "status": "unmatched",
+     "coverage": 0.1882,
+     "margin": 0.329,
+     "top": "every",
+     "known": 0.5
+    },
+    "the family tree has deep roots and many branches": {
+     "status": "unmatched",
+     "coverage": 0.1307,
+     "margin": 0.2272,
+     "top": "Mathlib.Tactic.Linarith.Branch",
+     "known": 0.857
+    },
+    "a ring of bright flowers surrounds the village field": {
+     "status": "unmatched",
+     "coverage": 0.1607,
+     "margin": 0.1722,
+     "top": "Flow",
+     "known": 0.333
+    },
+    "the river forms a natural boundary between the two kingdoms": {
+     "status": "unmatched",
+     "coverage": 0.1591,
+     "margin": 0.1048,
+     "top": "ModelWithCorners.boundary",
+     "known": 0.5
+    },
+    "the group met at the open space near the lattice fence": {
+     "status": "unmatched",
+     "coverage": 0.1318,
+     "margin": 0.1185,
+     "top": "TopologicalSpace.Opens.isOpen",
+     "known": 0.714
+    }
+   },
+   "nonsense_idx_full": {
+    "purple elephants dance quietly under bridges": {
+     "status": "ambiguous",
+     "coverage": 0.5739,
+     "margin": 0.2444,
+     "top": "SimpleGraph.IsBridge",
+     "known": 0.4
+    },
+    "the recipe calls for two cups of flour and a pinch of salt": {
+     "status": "ambiguous",
+     "coverage": 0.2642,
+     "margin": 0.1209,
+     "top": "Mathlib.TacticAnalysis.tacticAnalysis",
+     "known": 0.167
+    },
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": {
+     "status": "unmatched",
+     "coverage": 0.2111,
+     "margin": 0.2496,
+     "top": "every",
+     "known": 0.429
+    },
+    "the football team scored three goals in the second half": {
+     "status": "unmatched",
+     "coverage": 0.1478,
+     "margin": 0.0918,
+     "top": "UpperHalfPlane.\u03c1",
+     "known": 0.5
+    },
+    "please remember to water the tomatoes before the weekend": {
+     "status": "unmatched",
+     "coverage": 0.1088,
+     "margin": 0.1212,
+     "top": "of",
+     "known": 0.333
+    },
+    "jazz musicians improvise melodies over familiar chord progressions": {
+     "status": "unmatched",
+     "coverage": 0.1327,
+     "margin": 0.1103,
+     "top": "ThreeGPFree",
+     "known": 0.429
+    },
+    "the stock market fell sharply after the quarterly earnings report": {
+     "status": "unmatched",
+     "coverage": 0.1884,
+     "margin": 0.1196,
+     "top": "Mathlib.Tactic.addAfterImports",
+     "known": 0.5
+    },
+    "a dragon guards the golden treasure in the mountain cave": {
+     "status": "ambiguous",
+     "coverage": 0.4089,
+     "margin": 0.115,
+     "top": "Real.goldenConj",
+     "known": 0.333
+    },
+    "she painted the kitchen walls a pale shade of yellow": {
+     "status": "unmatched",
+     "coverage": 0.0,
+     "margin": 0.0,
+     "top": null,
+     "known": 0.0
+    },
+    "the train to the coast leaves at seven every morning": {
+     "status": "unmatched",
+     "coverage": 0.1883,
+     "margin": 0.3289,
+     "top": "every",
+     "known": 0.5
+    },
+    "the family tree has deep roots and many branches": {
+     "status": "unmatched",
+     "coverage": 0.1302,
+     "margin": 0.2285,
+     "top": "Mathlib.Tactic.Linarith.Branch",
+     "known": 0.857
+    },
+    "a ring of bright flowers surrounds the village field": {
+     "status": "unmatched",
+     "coverage": 0.1606,
+     "margin": 0.1719,
+     "top": "Flow",
+     "known": 0.333
+    },
+    "the river forms a natural boundary between the two kingdoms": {
+     "status": "unmatched",
+     "coverage": 0.1591,
+     "margin": 0.1046,
+     "top": "ModelWithCorners.boundary",
+     "known": 0.5
+    },
+    "the group met at the open space near the lattice fence": {
+     "status": "unmatched",
+     "coverage": 0.1319,
+     "margin": 0.1185,
+     "top": "TopologicalSpace.Opens.isOpen",
+     "known": 0.714
+    }
+   },
+   "pfr_statements": {
+    "annotated": 212,
+    "relabelled": 2,
+    "unresolved": 2,
+    "min_words": 5,
+    "short": 33,
+    "kept": 177
+   },
+   "pfr_absent_at_refit_thresholds": {
+    "n": 170,
+    "correct_abstention": 1.0,
+    "false_match_rate": 0.0,
+    "status": {
+     "matched": 0,
+     "ambiguous": 5,
+     "unmatched": 165
+    },
+    "false_matches": [],
+    "false_match_count": 0,
+    "wilson95": [
+     0.0,
+     0.022098277972591136
+    ]
+   },
+   "pfr_absent_at_shipped_thresholds": {
+    "n": 170,
+    "correct_abstention": 1.0,
+    "false_match_rate": 0.0,
+    "status": {
+     "matched": 0,
+     "ambiguous": 5,
+     "unmatched": 165
+    },
+    "false_matches": [],
+    "false_match_count": 0,
+    "wilson95": [
+     0.0,
+     0.022098277972591136
+    ]
+   },
+   "bench_pfr_readme_cmd": {
+    "present": {
+     "n": 177,
+     "recall@1": 0.186,
+     "recall@5": 0.316,
+     "answered": 0.034,
+     "misses": [
+      [
+       "sym-group-def",
+       "symmGroup",
+       [
+        "symmetry",
+        "prod.symmetry'"
+       ]
+      ],
+      [
+       "sym-group",
+       "symmGroup",
+       [
+        "symmetry",
+        "symmGroup"
+       ]
+      ],
+      [
+       "zero-large",
+       "sub_mem_symmGroup",
+       [
+        "implying",
+        "Metric.Metric.exists_dist_lt_of_hausdorffDist_lt'"
+       ]
+      ],
+      [
+       "sym-zero",
+       "isUniform_sub_const_of_rdist_eq_zero",
+       [
+        "translationNumber_translate",
+        "symmetry"
+       ]
+      ],
+      [
+       "lem:100pc-self",
+       "exists_isUniform_of_rdist_self_eq_zero",
+       [
+        "SymmetricAlgebra.algebraMap_leftInverse",
+        "Equiv.leftInverse_symm"
+       ]
+      ],
+      [
+       "lem:100pc",
+       "exists_isUniform_of_rdist_eq_zero",
+       [
+        "leftInverse_inv",
+        "rightInverse_inv"
+       ]
+      ]
+     ]
+    },
+    "lexical_pool": {
+     "n": 177,
+     "depth": 10000,
+     "reached": 147,
+     "reach_rate": 0.831,
+     "median_rank": 42
+    },
+    "absent": {
+     "n": 170,
+     "correct_abstention": 1.0,
+     "false_match_rate": 0.0,
+     "status": {
+      "matched": 0,
+      "ambiguous": 6,
+      "unmatched": 164
+     },
+     "false_matches": []
+    },
+    "combined_calibration": {
+     "precision": 1.0,
+     "answered": 3,
+     "correct": 3,
+     "tau_cov": 0.1708,
+     "delta_margin": 0.1854,
+     "n_present": 177,
+     "n_absent": 170,
+     "n_combined": 347
+    }
+   },
+   "bench": {
+    "lexical": {
+     "n": 177,
+     "recall@1": 0.181,
+     "recall@5": 0.316,
+     "all_indexed_gold": {
+      "n": 210,
+      "recall@1": 0.171,
+      "recall@5": 0.295
+     }
+    },
+    "+structural": {
+     "n": 177,
+     "recall@1": 0.192,
+     "recall@5": 0.379,
+     "all_indexed_gold": {
+      "n": 210,
+      "recall@1": 0.186,
+      "recall@5": 0.367
+     }
+    }
+   },
+   "bench_lexical_r1": {
+    "k": 32,
+    "n": 177,
+    "wilson95": [
+     0.13107256620077098,
+     0.24407120602862756
+    ]
+   },
+   "verify_bench": {
+    "n": 177,
+    "patterns": false,
+    "permissive": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.356,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.096,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.381,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    },
+    "precise": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.085,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.011,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    }
+   },
+   "verify_bench_patterns": {
+    "n": 177,
+    "patterns": true,
+    "permissive": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.424,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.085
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.119,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.023
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.381,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    },
+    "precise": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.164,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.085
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.034,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.023
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    }
+   },
+   "graph_pfr": {
+    "nodes": 406,
+    "claims": 218,
+    "proofs": 188,
+    "internal_edges": 744,
+    "dangling_refs": 1,
+    "duplicate_ids": [],
+    "alignment_status": {
+     "unmatched": 186,
+     "not_attempted": 23,
+     "ambiguous": 9
+    },
+    "authored_lean_annotations": 212
+   }
+  },
+  {
+   "p": 1.0,
+   "refit": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658,
+    "answered": 16,
+    "correct": 11,
+    "n_pos": 439,
+    "n_neg": 876,
+    "false_matches_on_absent": 0
+   },
+   "thresholds": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658
+   },
+   "shipped_thresholds": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658
+   },
+   "fit_arm_validated": {
+    "answered": 16,
+    "correct": 11,
+    "false": 0,
+    "n_pos": 439,
+    "n_neg": 438
+   },
+   "fit_arm_unvalidated_neg": {
+    "answered": 0,
+    "correct": 0,
+    "false": 0,
+    "n_pos": 0,
+    "n_neg": 438
+   },
+   "nonsense_idx_mathlib": {
+    "purple elephants dance quietly under bridges": {
+     "status": "unmatched",
+     "coverage": 0.2263,
+     "margin": 0.2434,
+     "top": "SimpleGraph.IsBridge",
+     "known": 0.4
+    },
+    "the recipe calls for two cups of flour and a pinch of salt": {
+     "status": "unmatched",
+     "coverage": 0.0433,
+     "margin": 0.1474,
+     "top": "Mathlib.TacticAnalysis.tacticAnalysis",
+     "known": 0.167
+    },
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": {
+     "status": "unmatched",
+     "coverage": 0.0905,
+     "margin": 0.2494,
+     "top": "every",
+     "known": 0.429
+    },
+    "the football team scored three goals in the second half": {
+     "status": "unmatched",
+     "coverage": 0.0737,
+     "margin": 0.092,
+     "top": "UpperHalfPlane.\u03c3",
+     "known": 0.5
+    },
+    "please remember to water the tomatoes before the weekend": {
+     "status": "unmatched",
+     "coverage": 0.0362,
+     "margin": 0.1223,
+     "top": "of",
+     "known": 0.333
+    },
+    "jazz musicians improvise melodies over familiar chord progressions": {
+     "status": "unmatched",
+     "coverage": 0.0608,
+     "margin": 0.1104,
+     "top": "ThreeGPFree",
+     "known": 0.429
+    },
+    "the stock market fell sharply after the quarterly earnings report": {
+     "status": "unmatched",
+     "coverage": 0.0943,
+     "margin": 0.12,
+     "top": "Mathlib.Tactic.addAfterImports",
+     "known": 0.5
+    },
+    "a dragon guards the golden treasure in the mountain cave": {
+     "status": "unmatched",
+     "coverage": 0.1363,
+     "margin": 0.1149,
+     "top": "Real.goldenConj",
+     "known": 0.333
+    },
+    "she painted the kitchen walls a pale shade of yellow": {
+     "status": "unmatched",
+     "coverage": 0.0,
+     "margin": 0.0,
+     "top": null,
+     "known": 0.0
+    },
+    "the train to the coast leaves at seven every morning": {
+     "status": "unmatched",
+     "coverage": 0.0941,
+     "margin": 0.329,
+     "top": "every",
+     "known": 0.5
+    },
+    "the family tree has deep roots and many branches": {
+     "status": "unmatched",
+     "coverage": 0.1121,
+     "margin": 0.2272,
+     "top": "Mathlib.Tactic.Linarith.Branch",
+     "known": 0.857
+    },
+    "a ring of bright flowers surrounds the village field": {
+     "status": "unmatched",
+     "coverage": 0.0536,
+     "margin": 0.1722,
+     "top": "Flow",
+     "known": 0.333
+    },
+    "the river forms a natural boundary between the two kingdoms": {
+     "status": "unmatched",
+     "coverage": 0.0796,
+     "margin": 0.1048,
+     "top": "ModelWithCorners.boundary",
+     "known": 0.5
+    },
+    "the group met at the open space near the lattice fence": {
+     "status": "unmatched",
+     "coverage": 0.0942,
+     "margin": 0.1185,
+     "top": "TopologicalSpace.Opens.isOpen",
+     "known": 0.714
+    }
+   },
+   "nonsense_idx_full": {
+    "purple elephants dance quietly under bridges": {
+     "status": "unmatched",
+     "coverage": 0.2295,
+     "margin": 0.2444,
+     "top": "SimpleGraph.IsBridge",
+     "known": 0.4
+    },
+    "the recipe calls for two cups of flour and a pinch of salt": {
+     "status": "unmatched",
+     "coverage": 0.044,
+     "margin": 0.1209,
+     "top": "Mathlib.TacticAnalysis.tacticAnalysis",
+     "known": 0.167
+    },
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": {
+     "status": "unmatched",
+     "coverage": 0.0905,
+     "margin": 0.2496,
+     "top": "every",
+     "known": 0.429
+    },
+    "the football team scored three goals in the second half": {
+     "status": "unmatched",
+     "coverage": 0.0739,
+     "margin": 0.0918,
+     "top": "UpperHalfPlane.\u03c1",
+     "known": 0.5
+    },
+    "please remember to water the tomatoes before the weekend": {
+     "status": "unmatched",
+     "coverage": 0.0363,
+     "margin": 0.1212,
+     "top": "of",
+     "known": 0.333
+    },
+    "jazz musicians improvise melodies over familiar chord progressions": {
+     "status": "unmatched",
+     "coverage": 0.0569,
+     "margin": 0.1103,
+     "top": "ThreeGPFree",
+     "known": 0.429
+    },
+    "the stock market fell sharply after the quarterly earnings report": {
+     "status": "unmatched",
+     "coverage": 0.0942,
+     "margin": 0.1196,
+     "top": "Mathlib.Tactic.addAfterImports",
+     "known": 0.5
+    },
+    "a dragon guards the golden treasure in the mountain cave": {
+     "status": "unmatched",
+     "coverage": 0.1363,
+     "margin": 0.115,
+     "top": "Real.goldenConj",
+     "known": 0.333
+    },
+    "she painted the kitchen walls a pale shade of yellow": {
+     "status": "unmatched",
+     "coverage": 0.0,
+     "margin": 0.0,
+     "top": null,
+     "known": 0.0
+    },
+    "the train to the coast leaves at seven every morning": {
+     "status": "unmatched",
+     "coverage": 0.0941,
+     "margin": 0.3289,
+     "top": "every",
+     "known": 0.5
+    },
+    "the family tree has deep roots and many branches": {
+     "status": "unmatched",
+     "coverage": 0.1116,
+     "margin": 0.2285,
+     "top": "Mathlib.Tactic.Linarith.Branch",
+     "known": 0.857
+    },
+    "a ring of bright flowers surrounds the village field": {
+     "status": "unmatched",
+     "coverage": 0.0535,
+     "margin": 0.1719,
+     "top": "Flow",
+     "known": 0.333
+    },
+    "the river forms a natural boundary between the two kingdoms": {
+     "status": "unmatched",
+     "coverage": 0.0796,
+     "margin": 0.1046,
+     "top": "ModelWithCorners.boundary",
+     "known": 0.5
+    },
+    "the group met at the open space near the lattice fence": {
+     "status": "unmatched",
+     "coverage": 0.0942,
+     "margin": 0.1185,
+     "top": "TopologicalSpace.Opens.isOpen",
+     "known": 0.714
+    }
+   },
+   "pfr_statements": {
+    "annotated": 212,
+    "relabelled": 2,
+    "unresolved": 2,
+    "min_words": 5,
+    "short": 33,
+    "kept": 177
+   },
+   "pfr_absent_at_refit_thresholds": {
+    "n": 170,
+    "correct_abstention": 1.0,
+    "false_match_rate": 0.0,
+    "status": {
+     "matched": 0,
+     "ambiguous": 4,
+     "unmatched": 166
+    },
+    "false_matches": [],
+    "false_match_count": 0,
+    "wilson95": [
+     0.0,
+     0.022098277972591136
+    ]
+   },
+   "pfr_absent_at_shipped_thresholds": {
+    "n": 170,
+    "correct_abstention": 1.0,
+    "false_match_rate": 0.0,
+    "status": {
+     "matched": 0,
+     "ambiguous": 4,
+     "unmatched": 166
+    },
+    "false_matches": [],
+    "false_match_count": 0,
+    "wilson95": [
+     0.0,
+     0.022098277972591136
+    ]
+   },
+   "bench_pfr_readme_cmd": {
+    "present": {
+     "n": 177,
+     "recall@1": 0.186,
+     "recall@5": 0.316,
+     "answered": 0.034,
+     "misses": [
+      [
+       "sym-group-def",
+       "symmGroup",
+       [
+        "symmetry",
+        "prod.symmetry'"
+       ]
+      ],
+      [
+       "sym-group",
+       "symmGroup",
+       [
+        "symmetry",
+        "symmGroup"
+       ]
+      ],
+      [
+       "zero-large",
+       "sub_mem_symmGroup",
+       [
+        "implying",
+        "Metric.Metric.exists_dist_lt_of_hausdorffDist_lt'"
+       ]
+      ],
+      [
+       "sym-zero",
+       "isUniform_sub_const_of_rdist_eq_zero",
+       [
+        "translationNumber_translate",
+        "symmetry"
+       ]
+      ],
+      [
+       "lem:100pc-self",
+       "exists_isUniform_of_rdist_self_eq_zero",
+       [
+        "SymmetricAlgebra.algebraMap_leftInverse",
+        "Equiv.leftInverse_symm"
+       ]
+      ],
+      [
+       "lem:100pc",
+       "exists_isUniform_of_rdist_eq_zero",
+       [
+        "leftInverse_inv",
+        "rightInverse_inv"
+       ]
+      ]
+     ]
+    },
+    "lexical_pool": {
+     "n": 177,
+     "depth": 10000,
+     "reached": 147,
+     "reach_rate": 0.831,
+     "median_rank": 42
+    },
+    "absent": {
+     "n": 170,
+     "correct_abstention": 1.0,
+     "false_match_rate": 0.0,
+     "status": {
+      "matched": 0,
+      "ambiguous": 4,
+      "unmatched": 166
+     },
+     "false_matches": []
+    },
+    "combined_calibration": {
+     "precision": 1.0,
+     "answered": 3,
+     "correct": 3,
+     "tau_cov": 0.1708,
+     "delta_margin": 0.1854,
+     "n_present": 177,
+     "n_absent": 170,
+     "n_combined": 347
+    }
+   },
+   "bench": {
+    "lexical": {
+     "n": 177,
+     "recall@1": 0.181,
+     "recall@5": 0.316,
+     "all_indexed_gold": {
+      "n": 210,
+      "recall@1": 0.171,
+      "recall@5": 0.295
+     }
+    },
+    "+structural": {
+     "n": 177,
+     "recall@1": 0.192,
+     "recall@5": 0.379,
+     "all_indexed_gold": {
+      "n": 210,
+      "recall@1": 0.186,
+      "recall@5": 0.367
+     }
+    }
+   },
+   "bench_lexical_r1": {
+    "k": 32,
+    "n": 177,
+    "wilson95": [
+     0.13107256620077098,
+     0.24407120602862756
+    ]
+   },
+   "verify_bench": {
+    "n": 177,
+    "patterns": false,
+    "permissive": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.356,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.096,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.381,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    },
+    "precise": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.085,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.011,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    }
+   },
+   "verify_bench_patterns": {
+    "n": 177,
+    "patterns": true,
+    "permissive": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.424,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.085
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.119,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.023
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.381,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    },
+    "precise": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.164,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.085
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.034,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.023
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    }
+   },
+   "graph_pfr": {
+    "nodes": 406,
+    "claims": 218,
+    "proofs": 188,
+    "internal_edges": 744,
+    "dangling_refs": 1,
+    "duplicate_ids": [],
+    "alignment_status": {
+     "unmatched": 187,
+     "not_attempted": 23,
+     "ambiguous": 8
+    },
+    "authored_lean_annotations": 212
+   }
+  },
+  {
+   "p": 0.5,
+   "refit": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658,
+    "answered": 16,
+    "correct": 11,
+    "n_pos": 439,
+    "n_neg": 876,
+    "false_matches_on_absent": 0
+   },
+   "thresholds": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658
+   },
+   "shipped_thresholds": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658
+   },
+   "fit_arm_validated": {
+    "answered": 16,
+    "correct": 11,
+    "false": 0,
+    "n_pos": 439,
+    "n_neg": 438
+   },
+   "fit_arm_unvalidated_neg": {
+    "answered": 0,
+    "correct": 0,
+    "false": 0,
+    "n_pos": 0,
+    "n_neg": 438
+   },
+   "nonsense_idx_mathlib": {
+    "purple elephants dance quietly under bridges": {
+     "status": "ambiguous",
+     "coverage": 0.3579,
+     "margin": 0.2434,
+     "top": "SimpleGraph.IsBridge",
+     "known": 0.4
+    },
+    "the recipe calls for two cups of flour and a pinch of salt": {
+     "status": "unmatched",
+     "coverage": 0.1059,
+     "margin": 0.1474,
+     "top": "Mathlib.TacticAnalysis.tacticAnalysis",
+     "known": 0.167
+    },
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": {
+     "status": "unmatched",
+     "coverage": 0.1382,
+     "margin": 0.2494,
+     "top": "every",
+     "known": 0.429
+    },
+    "the football team scored three goals in the second half": {
+     "status": "unmatched",
+     "coverage": 0.1042,
+     "margin": 0.092,
+     "top": "UpperHalfPlane.\u03c3",
+     "known": 0.5
+    },
+    "please remember to water the tomatoes before the weekend": {
+     "status": "unmatched",
+     "coverage": 0.0628,
+     "margin": 0.1223,
+     "top": "of",
+     "known": 0.333
+    },
+    "jazz musicians improvise melodies over familiar chord progressions": {
+     "status": "unmatched",
+     "coverage": 0.0929,
+     "margin": 0.1104,
+     "top": "ThreeGPFree",
+     "known": 0.429
+    },
+    "the stock market fell sharply after the quarterly earnings report": {
+     "status": "unmatched",
+     "coverage": 0.1333,
+     "margin": 0.12,
+     "top": "Mathlib.Tactic.addAfterImports",
+     "known": 0.5
+    },
+    "a dragon guards the golden treasure in the mountain cave": {
+     "status": "unmatched",
+     "coverage": 0.2361,
+     "margin": 0.1149,
+     "top": "Real.goldenConj",
+     "known": 0.333
+    },
+    "she painted the kitchen walls a pale shade of yellow": {
+     "status": "unmatched",
+     "coverage": 0.0,
+     "margin": 0.0,
+     "top": null,
+     "known": 0.0
+    },
+    "the train to the coast leaves at seven every morning": {
+     "status": "unmatched",
+     "coverage": 0.1331,
+     "margin": 0.329,
+     "top": "every",
+     "known": 0.5
+    },
+    "the family tree has deep roots and many branches": {
+     "status": "unmatched",
+     "coverage": 0.121,
+     "margin": 0.2272,
+     "top": "Mathlib.Tactic.Linarith.Branch",
+     "known": 0.857
+    },
+    "a ring of bright flowers surrounds the village field": {
+     "status": "unmatched",
+     "coverage": 0.0928,
+     "margin": 0.1722,
+     "top": "Flow",
+     "known": 0.333
+    },
+    "the river forms a natural boundary between the two kingdoms": {
+     "status": "unmatched",
+     "coverage": 0.1125,
+     "margin": 0.1048,
+     "top": "ModelWithCorners.boundary",
+     "known": 0.5
+    },
+    "the group met at the open space near the lattice fence": {
+     "status": "unmatched",
+     "coverage": 0.1114,
+     "margin": 0.1185,
+     "top": "TopologicalSpace.Opens.isOpen",
+     "known": 0.714
+    }
+   },
+   "nonsense_idx_full": {
+    "purple elephants dance quietly under bridges": {
+     "status": "ambiguous",
+     "coverage": 0.3629,
+     "margin": 0.2444,
+     "top": "SimpleGraph.IsBridge",
+     "known": 0.4
+    },
+    "the recipe calls for two cups of flour and a pinch of salt": {
+     "status": "unmatched",
+     "coverage": 0.1079,
+     "margin": 0.1209,
+     "top": "Mathlib.TacticAnalysis.tacticAnalysis",
+     "known": 0.167
+    },
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": {
+     "status": "unmatched",
+     "coverage": 0.1382,
+     "margin": 0.2496,
+     "top": "every",
+     "known": 0.429
+    },
+    "the football team scored three goals in the second half": {
+     "status": "unmatched",
+     "coverage": 0.1045,
+     "margin": 0.0918,
+     "top": "UpperHalfPlane.\u03c1",
+     "known": 0.5
+    },
+    "please remember to water the tomatoes before the weekend": {
+     "status": "unmatched",
+     "coverage": 0.0628,
+     "margin": 0.1212,
+     "top": "of",
+     "known": 0.333
+    },
+    "jazz musicians improvise melodies over familiar chord progressions": {
+     "status": "unmatched",
+     "coverage": 0.0869,
+     "margin": 0.1103,
+     "top": "ThreeGPFree",
+     "known": 0.429
+    },
+    "the stock market fell sharply after the quarterly earnings report": {
+     "status": "unmatched",
+     "coverage": 0.1332,
+     "margin": 0.1196,
+     "top": "Mathlib.Tactic.addAfterImports",
+     "known": 0.5
+    },
+    "a dragon guards the golden treasure in the mountain cave": {
+     "status": "unmatched",
+     "coverage": 0.2361,
+     "margin": 0.115,
+     "top": "Real.goldenConj",
+     "known": 0.333
+    },
+    "she painted the kitchen walls a pale shade of yellow": {
+     "status": "unmatched",
+     "coverage": 0.0,
+     "margin": 0.0,
+     "top": null,
+     "known": 0.0
+    },
+    "the train to the coast leaves at seven every morning": {
+     "status": "unmatched",
+     "coverage": 0.1331,
+     "margin": 0.3289,
+     "top": "every",
+     "known": 0.5
+    },
+    "the family tree has deep roots and many branches": {
+     "status": "unmatched",
+     "coverage": 0.1206,
+     "margin": 0.2285,
+     "top": "Mathlib.Tactic.Linarith.Branch",
+     "known": 0.857
+    },
+    "a ring of bright flowers surrounds the village field": {
+     "status": "unmatched",
+     "coverage": 0.0927,
+     "margin": 0.1719,
+     "top": "Flow",
+     "known": 0.333
+    },
+    "the river forms a natural boundary between the two kingdoms": {
+     "status": "unmatched",
+     "coverage": 0.1125,
+     "margin": 0.1046,
+     "top": "ModelWithCorners.boundary",
+     "known": 0.5
+    },
+    "the group met at the open space near the lattice fence": {
+     "status": "unmatched",
+     "coverage": 0.1114,
+     "margin": 0.1185,
+     "top": "TopologicalSpace.Opens.isOpen",
+     "known": 0.714
+    }
+   },
+   "pfr_statements": {
+    "annotated": 212,
+    "relabelled": 2,
+    "unresolved": 2,
+    "min_words": 5,
+    "short": 33,
+    "kept": 177
+   },
+   "pfr_absent_at_refit_thresholds": {
+    "n": 170,
+    "correct_abstention": 1.0,
+    "false_match_rate": 0.0,
+    "status": {
+     "matched": 0,
+     "ambiguous": 5,
+     "unmatched": 165
+    },
+    "false_matches": [],
+    "false_match_count": 0,
+    "wilson95": [
+     0.0,
+     0.022098277972591136
+    ]
+   },
+   "pfr_absent_at_shipped_thresholds": {
+    "n": 170,
+    "correct_abstention": 1.0,
+    "false_match_rate": 0.0,
+    "status": {
+     "matched": 0,
+     "ambiguous": 5,
+     "unmatched": 165
+    },
+    "false_matches": [],
+    "false_match_count": 0,
+    "wilson95": [
+     0.0,
+     0.022098277972591136
+    ]
+   },
+   "bench_pfr_readme_cmd": {
+    "present": {
+     "n": 177,
+     "recall@1": 0.186,
+     "recall@5": 0.316,
+     "answered": 0.034,
+     "misses": [
+      [
+       "sym-group-def",
+       "symmGroup",
+       [
+        "symmetry",
+        "prod.symmetry'"
+       ]
+      ],
+      [
+       "sym-group",
+       "symmGroup",
+       [
+        "symmetry",
+        "symmGroup"
+       ]
+      ],
+      [
+       "zero-large",
+       "sub_mem_symmGroup",
+       [
+        "implying",
+        "Metric.Metric.exists_dist_lt_of_hausdorffDist_lt'"
+       ]
+      ],
+      [
+       "sym-zero",
+       "isUniform_sub_const_of_rdist_eq_zero",
+       [
+        "translationNumber_translate",
+        "symmetry"
+       ]
+      ],
+      [
+       "lem:100pc-self",
+       "exists_isUniform_of_rdist_self_eq_zero",
+       [
+        "SymmetricAlgebra.algebraMap_leftInverse",
+        "Equiv.leftInverse_symm"
+       ]
+      ],
+      [
+       "lem:100pc",
+       "exists_isUniform_of_rdist_eq_zero",
+       [
+        "leftInverse_inv",
+        "rightInverse_inv"
+       ]
+      ]
+     ]
+    },
+    "lexical_pool": {
+     "n": 177,
+     "depth": 10000,
+     "reached": 147,
+     "reach_rate": 0.831,
+     "median_rank": 42
+    },
+    "absent": {
+     "n": 170,
+     "correct_abstention": 1.0,
+     "false_match_rate": 0.0,
+     "status": {
+      "matched": 0,
+      "ambiguous": 5,
+      "unmatched": 165
+     },
+     "false_matches": []
+    },
+    "combined_calibration": {
+     "precision": 1.0,
+     "answered": 3,
+     "correct": 3,
+     "tau_cov": 0.1708,
+     "delta_margin": 0.1854,
+     "n_present": 177,
+     "n_absent": 170,
+     "n_combined": 347
+    }
+   },
+   "bench": {
+    "lexical": {
+     "n": 177,
+     "recall@1": 0.181,
+     "recall@5": 0.316,
+     "all_indexed_gold": {
+      "n": 210,
+      "recall@1": 0.171,
+      "recall@5": 0.295
+     }
+    },
+    "+structural": {
+     "n": 177,
+     "recall@1": 0.192,
+     "recall@5": 0.379,
+     "all_indexed_gold": {
+      "n": 210,
+      "recall@1": 0.186,
+      "recall@5": 0.367
+     }
+    }
+   },
+   "bench_lexical_r1": {
+    "k": 32,
+    "n": 177,
+    "wilson95": [
+     0.13107256620077098,
+     0.24407120602862756
+    ]
+   },
+   "verify_bench": {
+    "n": 177,
+    "patterns": false,
+    "permissive": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.356,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.096,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.381,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    },
+    "precise": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.085,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.011,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    }
+   },
+   "verify_bench_patterns": {
+    "n": 177,
+    "patterns": true,
+    "permissive": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.424,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.085
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.119,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.023
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.381,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    },
+    "precise": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.164,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.085
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.034,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.023
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    }
+   },
+   "graph_pfr": {
+    "nodes": 406,
+    "claims": 218,
+    "proofs": 188,
+    "internal_edges": 744,
+    "dangling_refs": 1,
+    "duplicate_ids": [],
+    "alignment_status": {
+     "unmatched": 186,
+     "not_attempted": 23,
+     "ambiguous": 9
+    },
+    "authored_lean_annotations": 212
+   }
+  },
+  {
+   "p": 2.0,
+   "refit": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658,
+    "answered": 16,
+    "correct": 11,
+    "n_pos": 439,
+    "n_neg": 876,
+    "false_matches_on_absent": 0
+   },
+   "thresholds": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658
+   },
+   "shipped_thresholds": {
+    "tau_cov": 0.2526,
+    "delta_margin": 0.2658
+   },
+   "fit_arm_validated": {
+    "answered": 16,
+    "correct": 11,
+    "false": 0,
+    "n_pos": 439,
+    "n_neg": 438
+   },
+   "fit_arm_unvalidated_neg": {
+    "answered": 0,
+    "correct": 0,
+    "false": 0,
+    "n_pos": 0,
+    "n_neg": 438
+   },
+   "nonsense_idx_mathlib": {
+    "purple elephants dance quietly under bridges": {
+     "status": "unmatched",
+     "coverage": 0.0905,
+     "margin": 0.2434,
+     "top": "SimpleGraph.IsBridge",
+     "known": 0.4
+    },
+    "the recipe calls for two cups of flour and a pinch of salt": {
+     "status": "unmatched",
+     "coverage": 0.0072,
+     "margin": 0.1474,
+     "top": "Mathlib.TacticAnalysis.tacticAnalysis",
+     "known": 0.167
+    },
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": {
+     "status": "unmatched",
+     "coverage": 0.0388,
+     "margin": 0.2494,
+     "top": "every",
+     "known": 0.429
+    },
+    "the football team scored three goals in the second half": {
+     "status": "unmatched",
+     "coverage": 0.0368,
+     "margin": 0.092,
+     "top": "UpperHalfPlane.\u03c3",
+     "known": 0.5
+    },
+    "please remember to water the tomatoes before the weekend": {
+     "status": "unmatched",
+     "coverage": 0.0121,
+     "margin": 0.1223,
+     "top": "of",
+     "known": 0.333
+    },
+    "jazz musicians improvise melodies over familiar chord progressions": {
+     "status": "unmatched",
+     "coverage": 0.0261,
+     "margin": 0.1104,
+     "top": "ThreeGPFree",
+     "known": 0.429
+    },
+    "the stock market fell sharply after the quarterly earnings report": {
+     "status": "unmatched",
+     "coverage": 0.0471,
+     "margin": 0.12,
+     "top": "Mathlib.Tactic.addAfterImports",
+     "known": 0.5
+    },
+    "a dragon guards the golden treasure in the mountain cave": {
+     "status": "unmatched",
+     "coverage": 0.0454,
+     "margin": 0.1149,
+     "top": "Real.goldenConj",
+     "known": 0.333
+    },
+    "she painted the kitchen walls a pale shade of yellow": {
+     "status": "unmatched",
+     "coverage": 0.0,
+     "margin": 0.0,
+     "top": null,
+     "known": 0.0
+    },
+    "the train to the coast leaves at seven every morning": {
+     "status": "unmatched",
+     "coverage": 0.0471,
+     "margin": 0.329,
+     "top": "every",
+     "known": 0.5
+    },
+    "the family tree has deep roots and many branches": {
+     "status": "unmatched",
+     "coverage": 0.0961,
+     "margin": 0.2272,
+     "top": "Mathlib.Tactic.Linarith.Branch",
+     "known": 0.857
+    },
+    "a ring of bright flowers surrounds the village field": {
+     "status": "unmatched",
+     "coverage": 0.0179,
+     "margin": 0.1722,
+     "top": "Flow",
+     "known": 0.333
+    },
+    "the river forms a natural boundary between the two kingdoms": {
+     "status": "unmatched",
+     "coverage": 0.0398,
+     "margin": 0.1048,
+     "top": "ModelWithCorners.boundary",
+     "known": 0.5
+    },
+    "the group met at the open space near the lattice fence": {
+     "status": "unmatched",
+     "coverage": 0.0673,
+     "margin": 0.1185,
+     "top": "TopologicalSpace.Opens.isOpen",
+     "known": 0.714
+    }
+   },
+   "nonsense_idx_full": {
+    "purple elephants dance quietly under bridges": {
+     "status": "unmatched",
+     "coverage": 0.0918,
+     "margin": 0.2444,
+     "top": "SimpleGraph.IsBridge",
+     "known": 0.4
+    },
+    "the recipe calls for two cups of flour and a pinch of salt": {
+     "status": "unmatched",
+     "coverage": 0.0073,
+     "margin": 0.1209,
+     "top": "Mathlib.TacticAnalysis.tacticAnalysis",
+     "known": 0.167
+    },
+    "my grandmother's cat sleeps on the warm windowsill every afternoon": {
+     "status": "unmatched",
+     "coverage": 0.0388,
+     "margin": 0.2496,
+     "top": "every",
+     "known": 0.429
+    },
+    "the football team scored three goals in the second half": {
+     "status": "unmatched",
+     "coverage": 0.037,
+     "margin": 0.0918,
+     "top": "UpperHalfPlane.\u03c1",
+     "known": 0.5
+    },
+    "please remember to water the tomatoes before the weekend": {
+     "status": "unmatched",
+     "coverage": 0.0121,
+     "margin": 0.1212,
+     "top": "of",
+     "known": 0.333
+    },
+    "jazz musicians improvise melodies over familiar chord progressions": {
+     "status": "unmatched",
+     "coverage": 0.0244,
+     "margin": 0.1103,
+     "top": "ThreeGPFree",
+     "known": 0.429
+    },
+    "the stock market fell sharply after the quarterly earnings report": {
+     "status": "unmatched",
+     "coverage": 0.0471,
+     "margin": 0.1196,
+     "top": "Mathlib.Tactic.addAfterImports",
+     "known": 0.5
+    },
+    "a dragon guards the golden treasure in the mountain cave": {
+     "status": "unmatched",
+     "coverage": 0.0454,
+     "margin": 0.115,
+     "top": "Real.goldenConj",
+     "known": 0.333
+    },
+    "she painted the kitchen walls a pale shade of yellow": {
+     "status": "unmatched",
+     "coverage": 0.0,
+     "margin": 0.0,
+     "top": null,
+     "known": 0.0
+    },
+    "the train to the coast leaves at seven every morning": {
+     "status": "unmatched",
+     "coverage": 0.0471,
+     "margin": 0.3289,
+     "top": "every",
+     "known": 0.5
+    },
+    "the family tree has deep roots and many branches": {
+     "status": "unmatched",
+     "coverage": 0.0957,
+     "margin": 0.2285,
+     "top": "Mathlib.Tactic.Linarith.Branch",
+     "known": 0.857
+    },
+    "a ring of bright flowers surrounds the village field": {
+     "status": "unmatched",
+     "coverage": 0.0178,
+     "margin": 0.1719,
+     "top": "Flow",
+     "known": 0.333
+    },
+    "the river forms a natural boundary between the two kingdoms": {
+     "status": "unmatched",
+     "coverage": 0.0398,
+     "margin": 0.1046,
+     "top": "ModelWithCorners.boundary",
+     "known": 0.5
+    },
+    "the group met at the open space near the lattice fence": {
+     "status": "unmatched",
+     "coverage": 0.0673,
+     "margin": 0.1185,
+     "top": "TopologicalSpace.Opens.isOpen",
+     "known": 0.714
+    }
+   },
+   "pfr_statements": {
+    "annotated": 212,
+    "relabelled": 2,
+    "unresolved": 2,
+    "min_words": 5,
+    "short": 33,
+    "kept": 177
+   },
+   "pfr_absent_at_refit_thresholds": {
+    "n": 170,
+    "correct_abstention": 1.0,
+    "false_match_rate": 0.0,
+    "status": {
+     "matched": 0,
+     "ambiguous": 4,
+     "unmatched": 166
+    },
+    "false_matches": [],
+    "false_match_count": 0,
+    "wilson95": [
+     0.0,
+     0.022098277972591136
+    ]
+   },
+   "pfr_absent_at_shipped_thresholds": {
+    "n": 170,
+    "correct_abstention": 1.0,
+    "false_match_rate": 0.0,
+    "status": {
+     "matched": 0,
+     "ambiguous": 4,
+     "unmatched": 166
+    },
+    "false_matches": [],
+    "false_match_count": 0,
+    "wilson95": [
+     0.0,
+     0.022098277972591136
+    ]
+   },
+   "bench_pfr_readme_cmd": {
+    "present": {
+     "n": 177,
+     "recall@1": 0.186,
+     "recall@5": 0.316,
+     "answered": 0.028,
+     "misses": [
+      [
+       "sym-group-def",
+       "symmGroup",
+       [
+        "symmetry",
+        "prod.symmetry'"
+       ]
+      ],
+      [
+       "sym-group",
+       "symmGroup",
+       [
+        "symmetry",
+        "symmGroup"
+       ]
+      ],
+      [
+       "zero-large",
+       "sub_mem_symmGroup",
+       [
+        "implying",
+        "Metric.Metric.exists_dist_lt_of_hausdorffDist_lt'"
+       ]
+      ],
+      [
+       "sym-zero",
+       "isUniform_sub_const_of_rdist_eq_zero",
+       [
+        "translationNumber_translate",
+        "symmetry"
+       ]
+      ],
+      [
+       "lem:100pc-self",
+       "exists_isUniform_of_rdist_self_eq_zero",
+       [
+        "SymmetricAlgebra.algebraMap_leftInverse",
+        "Equiv.leftInverse_symm"
+       ]
+      ],
+      [
+       "lem:100pc",
+       "exists_isUniform_of_rdist_eq_zero",
+       [
+        "leftInverse_inv",
+        "rightInverse_inv"
+       ]
+      ]
+     ]
+    },
+    "lexical_pool": {
+     "n": 177,
+     "depth": 10000,
+     "reached": 147,
+     "reach_rate": 0.831,
+     "median_rank": 42
+    },
+    "absent": {
+     "n": 170,
+     "correct_abstention": 1.0,
+     "false_match_rate": 0.0,
+     "status": {
+      "matched": 0,
+      "ambiguous": 4,
+      "unmatched": 166
+     },
+     "false_matches": []
+    },
+    "combined_calibration": {
+     "precision": 1.0,
+     "answered": 3,
+     "correct": 3,
+     "tau_cov": 0.1708,
+     "delta_margin": 0.1854,
+     "n_present": 177,
+     "n_absent": 170,
+     "n_combined": 347
+    }
+   },
+   "bench": {
+    "lexical": {
+     "n": 177,
+     "recall@1": 0.181,
+     "recall@5": 0.316,
+     "all_indexed_gold": {
+      "n": 210,
+      "recall@1": 0.171,
+      "recall@5": 0.295
+     }
+    },
+    "+structural": {
+     "n": 177,
+     "recall@1": 0.192,
+     "recall@5": 0.379,
+     "all_indexed_gold": {
+      "n": 210,
+      "recall@1": 0.186,
+      "recall@5": 0.367
+     }
+    }
+   },
+   "bench_lexical_r1": {
+    "k": 32,
+    "n": 177,
+    "wilson95": [
+     0.13107256620077098,
+     0.24407120602862756
+    ]
+   },
+   "verify_bench": {
+    "n": 177,
+    "patterns": false,
+    "permissive": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.356,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.096,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.381,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    },
+    "precise": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.085,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.011,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    }
+   },
+   "verify_bench_patterns": {
+    "n": 177,
+    "patterns": true,
+    "permissive": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.424,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.085
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.119,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.023
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.381,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    },
+    "precise": {
+     "correct": {
+      "n": 177,
+      "accept_rate": 0.164,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.085
+     },
+     "sibling": {
+      "n": 177,
+      "accept_rate": 0.034,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.023
+     },
+     "wrong_namespace": {
+      "n": 21,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     },
+     "hallucinated": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 1.0,
+      "pattern_fire_rate": 0.0
+     },
+     "random": {
+      "n": 177,
+      "accept_rate": 0.0,
+      "caught_nonexistent": 0.0,
+      "pattern_fire_rate": 0.0
+     }
+    }
+   },
+   "graph_pfr": {
+    "nodes": 406,
+    "claims": 218,
+    "proofs": 188,
+    "internal_edges": 744,
+    "dangling_refs": 1,
+    "duplicate_ids": [],
+    "alignment_status": {
+     "unmatched": 187,
+     "not_attempted": 23,
+     "ambiguous": 8
+    },
+    "authored_lean_annotations": 212
+   }
+  }
+ ],
+ "decision_as_first_written": {
+  "ranking_identical": {
+   "p=1.0": {
+    "bench": true,
+    "verify_bench": true,
+    "verify_bench_patterns": true,
+    "bench_pfr_present": true,
+    "lexical_pool": true
+   },
+   "p=0.5": {
+    "bench": true,
+    "verify_bench": true,
+    "verify_bench_patterns": true,
+    "bench_pfr_present": true,
+    "lexical_pool": true
+   },
+   "p=2.0": {
+    "bench": true,
+    "verify_bench": true,
+    "verify_bench_patterns": true,
+    "bench_pfr_present": false,
+    "lexical_pool": true
+   }
+  },
+  "note": "whole bench_pfr `present` block compared; differed only in `answered` at p=2 (0.034 vs 0.028)"
+ }
+}

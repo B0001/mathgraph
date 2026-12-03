@@ -88,7 +88,9 @@ pre-registered set (`sandbox-handoffs/mathgraph-ec7-prereg.md`; three were
 `ambiguous` before). Refitting on the 439 blueprint pairs returned the same
 `GRAPH_THRESHOLDS`, and PFR recall is unchanged because the discount is one
 scalar per query and does not reorder candidates. Reproduce with
-`python -m mathgraph.oovcov <unvalidated-artifacts> results/oovcov.json`.
+`uv run python -m mathgraph.oovcov <unvalidated-artifacts> results/oovcov.json`;
+[the result note](sandbox-handoffs/mathgraph-ec7.md) says how to build
+`<unvalidated-artifacts>`.
 It does not help with off-topic prose built from words mathlib also uses
 ("the family tree has deep roots and many branches" is 6 of 7 known); those
 were already `unmatched` in the set, but only because their coverage is low.
