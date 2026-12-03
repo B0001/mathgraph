@@ -6,7 +6,7 @@ import random
 
 import networkx as nx
 
-from study import entropy, exact_one_loss, layers, measure, reach, rewire
+from study import baseline, entropy, exact_one_loss, layers, measure, reach, rewire
 
 
 def run_checks():
@@ -42,6 +42,10 @@ def run_checks():
             assert nx.transitive_closure_dag(residual).number_of_edges() == expected
 
     graph = nx.DiGraph([(0, 1), (0, 2), (1, 3), (2, 4), (3, 5), (4, 5)])
+    reordered = nx.DiGraph()
+    reordered.add_nodes_from(reversed(list(graph)))
+    reordered.add_edges_from(graph.edges)
+    assert baseline(reordered) == baseline(graph)
     control, accepted = rewire(graph, random.Random(0))
     assert accepted > 0 and nx.is_directed_acyclic_graph(control) and nx.is_weakly_connected(control)
     assert dict(control.in_degree) == dict(graph.in_degree)

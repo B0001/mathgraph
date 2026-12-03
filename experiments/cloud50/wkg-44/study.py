@@ -76,7 +76,7 @@ def entropy(graph):
 
 
 def baseline(graph):
-    degrees = np.array([(graph.in_degree(v), graph.out_degree(v)) for v in graph])
+    degrees = np.array([(graph.in_degree(v), graph.out_degree(v)) for v in sorted(graph)])
     return [1, len(graph), graph.number_of_edges(), *degrees.std(axis=0).tolist(),
             *(degrees == 0).mean(axis=0).tolist()]
 
