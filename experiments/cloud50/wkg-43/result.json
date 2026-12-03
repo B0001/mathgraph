@@ -1,0 +1,503 @@
+{
+  "address_space_limit": "peak RSS monitored: current limit exceeds maximum limit",
+  "certified_role_pairs": 0,
+  "checkout": "2a570d68dcf9753aca325047a657fb972c4d6547",
+  "command": "MATHGRAPH_DATA=\"$PWD/mathgraph-data\" MATHGRAPH_ARTIFACT_DIR=\"$PWD/.gc/artifacts/mathgraph-wkg.43/local\" uv run python experiments/cloud50/wkg-43/run.py",
+  "eligible_roots": {
+    "FLT": 80,
+    "LeanAPAP": 21,
+    "carleson": 52,
+    "con-nf": 75,
+    "equational_theories": 36,
+    "pfr": 133
+  },
+  "first_role_miss": {
+    "branches": [
+      0,
+      2
+    ],
+    "candidates": 223,
+    "degree": {
+      "distance": 0.0,
+      "hit": false,
+      "positive_distance": 0.0,
+      "ties": 33,
+      "winner": 164
+    },
+    "positive": 217,
+    "query_attachment": [
+      24,
+      180
+    ],
+    "query_project": "carleson",
+    "query_root": 178,
+    "role": {
+      "distance": 0.905465108108,
+      "hit": false,
+      "positive_distance": 1.0,
+      "ties": 1,
+      "winner": 152
+    },
+    "seed": 5,
+    "target": "pfr",
+    "target_attachment": [
+      65,
+      218
+    ]
+  },
+  "incident": {
+    "FLT": {
+      "best_role": {
+        "distance": 0.0,
+        "opaque_pair": [
+          2,
+          45,
+          5,
+          7
+        ],
+        "tie_sha256": "0267f832afdd7ecba450dd8b6233393f4e876de6b949609faa47e76181055914"
+      },
+      "pairs": 25360
+    },
+    "LeanAPAP": {
+      "best_role": {
+        "distance": 0.0,
+        "opaque_pair": [
+          0,
+          16,
+          4,
+          27
+        ],
+        "tie_sha256": "188bd0c1cd622281892fbb264d8361d93968e77c8ec75103261e2209997a5dc9"
+      },
+      "pairs": 7896
+    },
+    "carleson": {
+      "best_role": {
+        "distance": 0.0,
+        "opaque_pair": [
+          1,
+          143,
+          2,
+          195
+        ],
+        "tie_sha256": "0451edea66037b677a0b7e810a27a901246ee33e80a1b94e23b492e7a0db177b"
+      },
+      "pairs": 17940
+    },
+    "con-nf": {
+      "best_role": {
+        "distance": 0.0,
+        "opaque_pair": [
+          0,
+          109,
+          3,
+          4
+        ],
+        "tie_sha256": "1895df64cf1ef11c6d07930c70cebc0d70bee95e112f467fc79f06475044844a"
+      },
+      "pairs": 24150
+    },
+    "equational_theories": {
+      "best_role": {
+        "distance": 0.0,
+        "opaque_pair": [
+          2,
+          45,
+          5,
+          7
+        ],
+        "tie_sha256": "0267f832afdd7ecba450dd8b6233393f4e876de6b949609faa47e76181055914"
+      },
+      "pairs": 12996
+    },
+    "pfr": {
+      "best_role": {
+        "distance": 0.0,
+        "opaque_pair": [
+          0,
+          75,
+          2,
+          31
+        ],
+        "tie_sha256": "048b6d1734c1dc82208af12561470a1ccedddf0d1041239b1501329b5bbec331"
+      },
+      "pairs": 35112
+    }
+  },
+  "input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "inputs": {
+    "FLT": {
+      "commit": "4025558e4756e7ab9e1552f957706a7caf86cb42",
+      "edges": 320,
+      "nodes": 256,
+      "tex_sha256": "7bcac52b86ba13c636c171d3b01357353f73a53c21ec0a0fc71d6d0308cd5d25"
+    },
+    "LeanAPAP": {
+      "commit": "afafc42a5326d770d0f853f060b2f63947c13f0f",
+      "edges": 74,
+      "nodes": 49,
+      "tex_sha256": "6a30b7c8e65cc60fece41640bf169ded18a65ea054c5b7bbc243fb136ac1a900"
+    },
+    "carleson": {
+      "commit": "020d6e5c71d731952eb0379d222eea4049103ca0",
+      "edges": 220,
+      "nodes": 178,
+      "tex_sha256": "a163329e5196fbbb1addd21b2aa4edc1bef5cc07f937de049f6a0adb8974de3b"
+    },
+    "con-nf": {
+      "commit": "55b939a3acf947793e252ff330800bfe968cc172",
+      "edges": 293,
+      "nodes": 145,
+      "tex_sha256": "3c476150685d8b04591e1aaac4596609509e23fd409eaa19a99a5a8c4eb3ab2d"
+    },
+    "equational_theories": {
+      "commit": "7e276a2d05e84e3eef02432abfd0718e78f7abfa",
+      "edges": 195,
+      "nodes": 150,
+      "tex_sha256": "8fb9cc34576415e94819e474130af3c62103d21d24e51138b532f28160a328a5"
+    },
+    "pfr": {
+      "commit": "68730da4cb35f07c6928e3b5b32e177b7ab97c36",
+      "edges": 497,
+      "nodes": 217,
+      "tex_sha256": "694a7705f0d609de75b88df8b21f7ff1a1aa9a0f391ada91003f23c6db1de25a"
+    }
+  },
+  "nominations_sha256": "f5f0bd370d70cc17402d29382fc6c3d2f40610608cea9e565f015e8e4926128b",
+  "nominees": {
+    "degree": [
+      {
+        "distance": 0.0,
+        "opaque_pair": [
+          0,
+          46,
+          4,
+          27
+        ],
+        "shared_diamond": false,
+        "sides": [
+          {
+            "edges": [
+              [
+                "relabeled-entropy",
+                "neg-ent"
+              ],
+              [
+                "relabeled-entropy",
+                "ruzsa-triangle-improved"
+              ],
+              [
+                "neg-ent",
+                "sum-dilate-I"
+              ],
+              [
+                "ruzsa-triangle-improved",
+                "sum-dilate-I"
+              ]
+            ],
+            "parent_pairs_examined": 1,
+            "project": "pfr",
+            "root": "sum-dilate-I"
+          },
+          {
+            "edges": [],
+            "parent_pairs_examined": 1,
+            "project": "LeanAPAP",
+            "root": "ap_in_ff"
+          }
+        ],
+        "tie_sha256": "000635add7df3bb8e736e68d0d778fc9587388fad6d414e8cae1fbce45ca8cd8"
+      },
+      {
+        "distance": 0.0,
+        "opaque_pair": [
+          0,
+          102,
+          3,
+          81
+        ],
+        "shared_diamond": false,
+        "sides": [
+          {
+            "edges": [],
+            "parent_pairs_examined": 3,
+            "project": "pfr",
+            "root": "lem:100pc"
+          },
+          {
+            "edges": [],
+            "parent_pairs_examined": 3,
+            "project": "con-nf",
+            "root": "def:TypedNearLitter"
+          }
+        ],
+        "tie_sha256": "0017a3aec00ed325b0b88a5544894737a9dfa4a216f64131315e075ca407a686"
+      }
+    ],
+    "role": [
+      {
+        "distance": 0.0,
+        "opaque_pair": [
+          2,
+          45,
+          5,
+          7
+        ],
+        "shared_diamond": false,
+        "sides": [
+          {
+            "edges": [],
+            "parent_pairs_examined": 1,
+            "project": "FLT",
+            "root": "Hurwitz.norm_eq_mul_conj"
+          },
+          {
+            "edges": [
+              [
+                "magma-def",
+                "eq28770"
+              ],
+              [
+                "magma-def",
+                "eq2"
+              ],
+              [
+                "eq28770",
+                "kis-thm2"
+              ],
+              [
+                "eq2",
+                "kis-thm2"
+              ]
+            ],
+            "parent_pairs_examined": 1,
+            "project": "equational_theories",
+            "root": "kis-thm2"
+          }
+        ],
+        "tie_sha256": "0267f832afdd7ecba450dd8b6233393f4e876de6b949609faa47e76181055914"
+      },
+      {
+        "distance": 0.0,
+        "opaque_pair": [
+          1,
+          143,
+          2,
+          195
+        ],
+        "shared_diamond": false,
+        "sides": [
+          {
+            "edges": [],
+            "parent_pairs_examined": 1,
+            "project": "carleson",
+            "root": "first-tree-pointwise"
+          },
+          {
+            "edges": [],
+            "parent_pairs_examined": 1,
+            "project": "FLT",
+            "root": "Frey_curve_no_trivial_quotient"
+          }
+        ],
+        "tie_sha256": "0451edea66037b677a0b7e810a27a901246ee33e80a1b94e23b492e7a0db177b"
+      }
+    ]
+  },
+  "oracles": {
+    "four_vertex_forward_dags": 64,
+    "independent_witness_control": true,
+    "normalized_distance": true,
+    "planted_trial_and_thresholds": true,
+    "relabeling": true,
+    "rooted_diamond_checks": 256
+  },
+  "peak_rss_bytes": 52936704,
+  "planted": {
+    "FLT": {
+      "delta": 0.9375,
+      "hits": {
+        "degree": 0,
+        "role": 15
+      },
+      "paired_degree_role": {
+        "00": 1,
+        "01": 15,
+        "10": 0,
+        "11": 0
+      },
+      "precision_at_1": {
+        "degree": 0.0,
+        "role": 0.9375
+      },
+      "top_tied_trials": {
+        "degree": 16,
+        "role": 2
+      },
+      "trials": 16
+    },
+    "LeanAPAP": {
+      "delta": 0.625,
+      "hits": {
+        "degree": 1,
+        "role": 11
+      },
+      "paired_degree_role": {
+        "00": 5,
+        "01": 10,
+        "10": 0,
+        "11": 1
+      },
+      "precision_at_1": {
+        "degree": 0.0625,
+        "role": 0.6875
+      },
+      "top_tied_trials": {
+        "degree": 16,
+        "role": 2
+      },
+      "trials": 16
+    },
+    "carleson": {
+      "delta": 0.75,
+      "hits": {
+        "degree": 0,
+        "role": 12
+      },
+      "paired_degree_role": {
+        "00": 4,
+        "01": 12,
+        "10": 0,
+        "11": 0
+      },
+      "precision_at_1": {
+        "degree": 0.0,
+        "role": 0.75
+      },
+      "top_tied_trials": {
+        "degree": 16,
+        "role": 1
+      },
+      "trials": 16
+    },
+    "con-nf": {
+      "delta": 1.0,
+      "hits": {
+        "degree": 0,
+        "role": 16
+      },
+      "paired_degree_role": {
+        "00": 0,
+        "01": 16,
+        "10": 0,
+        "11": 0
+      },
+      "precision_at_1": {
+        "degree": 0.0,
+        "role": 1.0
+      },
+      "top_tied_trials": {
+        "degree": 16,
+        "role": 0
+      },
+      "trials": 16
+    },
+    "equational_theories": {
+      "delta": 0.5625,
+      "hits": {
+        "degree": 4,
+        "role": 13
+      },
+      "paired_degree_role": {
+        "00": 1,
+        "01": 11,
+        "10": 2,
+        "11": 2
+      },
+      "precision_at_1": {
+        "degree": 0.25,
+        "role": 0.8125
+      },
+      "top_tied_trials": {
+        "degree": 16,
+        "role": 1
+      },
+      "trials": 16
+    },
+    "pfr": {
+      "delta": 0.875,
+      "hits": {
+        "degree": 0,
+        "role": 14
+      },
+      "paired_degree_role": {
+        "00": 2,
+        "01": 14,
+        "10": 0,
+        "11": 0
+      },
+      "precision_at_1": {
+        "degree": 0.0,
+        "role": 0.875
+      },
+      "top_tied_trials": {
+        "degree": 16,
+        "role": 0
+      },
+      "trials": 16
+    }
+  },
+  "progress": {
+    "real_pairs_scored": 61727,
+    "trials": {
+      "FLT": 16,
+      "LeanAPAP": 16,
+      "carleson": 16,
+      "con-nf": 16,
+      "equational_theories": 16,
+      "pfr": 16
+    }
+  },
+  "projects_clearing_margin": 6,
+  "protocol_sha256": "20ae398ff0a4c1defd083861c33b14786a745757686bd8495d5f119376d52671",
+  "real_pairs_planned": 61727,
+  "roster_sha256": "04494be1e234b2ba22d0a481d55e36e386cc9a76788c256b8e93610c68f937af",
+  "seconds": 0.3521,
+  "settings": {
+    "degree_bin_cap": 3,
+    "margin": 0.1,
+    "memory_limit_bytes": 4294967296,
+    "planned_trials": 96,
+    "projects_required": 4,
+    "real_top_k": 2,
+    "real_witness": "induced directed diamond on both sides",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "top_k_planted": 1,
+    "wall_seconds_limit": 1500
+  },
+  "trials_skipped": 0,
+  "verdict": "KILL",
+  "versions": {
+    "networkx": "3.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.13"
+  }
+}
