@@ -13,9 +13,9 @@ pushing, the commits were re-authored to the GitHub noreply address
 `6807493+B0001@users.noreply.github.com`. That address is set only in
 the two clones' local git config; the global identity is unchanged.
 
-The FLT PR has no task issue. Its body offers to open one. Commenting
-`awaiting-review` on it would add FLT's review label, under that project's
-CONTRIBUTING process. That comment has not been posted.
+The FLT PR has no task issue. Its body offers to open one. Following FLT's
+CONTRIBUTING process, `awaiting-review` was commented on 2026-12-02, and
+FLT's bot applied the `awaiting-review` label.
 
 | | pfr | FLT |
 |---|---|---|
