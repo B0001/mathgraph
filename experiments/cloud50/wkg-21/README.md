@@ -41,7 +41,7 @@ percentile witness. The archive preserves all terminal edge lists.
 
 ## Reproduction and verification
 
-Run from the repository root on Linux, with the bead's frozen export staged
+Run from the repository root on Linux or macOS, with the bead's frozen export staged
 under `MATHGRAPH_DATA` and a writable `MATHGRAPH_ARTIFACT_DIR`.
 
 ```bash
@@ -61,6 +61,16 @@ retention diagnostic.
 The verifier exited 0 with
 `Verified 768 terminal graphs, percentile witnesses and verdict PASS`.
 See `wkg-21-verify.log` and `wkg-21-search.log` in the artifact directory.
+
+On macOS the runner recorded the rejected address-space limit in
+`address_space_limit_error`. All six project records matched the Linux run
+exactly, and the verifier accepted all 768 terminal graphs. The runner
+reported 101.080 seconds on macOS. The following command measured peak RSS
+at 53,329,920 bytes. The committed JSON retains the original Linux run.
+
+```sh
+OPENBLAS_NUM_THREADS=1 uv run --locked /usr/bin/time -l python experiments/cloud50/wkg-21/run.py
+```
 
 The exact oracle passed both tests. It enumerates all 543 labeled four-vertex
 DAGs and tests each candidate edge-pair exchange both with and without an exact

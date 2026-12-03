@@ -247,7 +247,12 @@ def main():
     error = None
     try:
         soft, hard = resource.getrlimit(resource.RLIMIT_AS)
-        resource.setrlimit(resource.RLIMIT_AS, (cap if soft < 0 else min(soft, cap), hard))
+        try:
+            resource.setrlimit(resource.RLIMIT_AS, (cap if soft < 0 else min(soft, cap), hard))
+        except ValueError as exc:
+            if platform.system() != "Darwin":
+                raise
+            report["address_space_limit_error"] = str(exc)
         signal.signal(signal.SIGALRM, deadline)
         signal.setitimer(signal.ITIMER_REAL, max(0.001, SETTINGS["seconds"] - (time.monotonic() - started)))
         import networkx as nx
