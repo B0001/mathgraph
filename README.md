@@ -77,11 +77,21 @@ uv run mathgraph elaborate --mathlib ...     # optional: real Lean types
 aligner at the graph thresholds) with raw `coverage` and `margin`, then the
 ranked list. With the default structural reranker each candidate's
 `rel_score` is relative to the top hit, so rank 1 is ~1.0 by construction: it
-is not a confidence. The status is the abstention signal, and it is weak:
-words the index has never seen drop out of the query, so
-`query "purple elephants dance quietly under bridges"` comes back
-`ambiguous` (coverage 0.566) on `SimpleGraph.IsBridge` rather than
-`unmatched`.
+is not a confidence. The status is the abstention signal, and it is weak.
+Words the index has never seen drop out of the query, and until
+mathgraph-ec7 `query "purple elephants dance quietly under bridges"` came
+back `ambiguous` (coverage 0.566) on `SimpleGraph.IsBridge`. Coverage is
+now multiplied by the fraction of query words the index can read directly
+(token, stem or PMI translation), so that query is `unmatched` (coverage
+0.2263, 2 of 5 words known), as are all ten off-topic sentences in the
+pre-registered set (`sandbox-handoffs/mathgraph-ec7-prereg.md`; three were
+`ambiguous` before). Refitting on the 439 blueprint pairs returned the same
+`GRAPH_THRESHOLDS`, and PFR recall is unchanged because the discount is one
+scalar per query and does not reorder candidates. Reproduce with
+`python -m mathgraph.oovcov <unvalidated-artifacts> results/oovcov.json`.
+It does not help with off-topic prose built from words mathlib also uses
+("the family tree has deep roots and many branches" is 6 of 7 known); those
+were already `unmatched` in the set, but only because their coverage is low.
 
 `graph --no-align` skips the alignment step and needs no corpus at all: it
 extracts the paper's authored dependency graph offline in under a second, so
@@ -286,11 +296,13 @@ alone):
 |---|---|
 | correct abstention | **100%** |
 | false matches | **0** |
-| status breakdown | 164 unmatched, 6 ambiguous, 0 matched |
+| status breakdown | 166 unmatched, 4 ambiguous, 0 matched |
 
 (174 statements and 168 unmatched before mathgraph-dr1.4 moved the 4
 relabelled or unresolvable statements out of the arm; none had been
 answered.)
+(164 unmatched / 6 ambiguous before mathgraph-ec7's known-word coverage
+discount, which moved two statements from `ambiguous` to `unmatched`.)
 
 This replaces a previously published 170/4 split that no longer reproduces:
 the exact command below (same code, same unchanged `idx_mathlib` artifact,
@@ -909,8 +921,11 @@ Run over the whole 406-block PFR blueprint against mathlib alone
 ```
 nodes 406 · claims 218 · proofs 188
 internal edges 744 · dangling refs 1
-alignment: 183 unmatched · 12 ambiguous · 0 matched · 23 not attempted
+alignment: 187 unmatched · 8 ambiguous · 0 matched · 23 not attempted
 ```
+
+(Just before mathgraph-ec7 the same command gave 186 · 9; the 183 · 12
+that stood here had already drifted with the corpus.)
 
 The internal graph is exact in one specific sense: it contains no invented
 edges. Every edge is a `\ref`/`\eqref`/`\uses` the authors wrote (or a proof

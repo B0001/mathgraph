@@ -73,6 +73,10 @@ class Alignment:
 class Aligner:
     """Scores informal text against the mathlib name-token index."""
 
+    # exponent on known_fraction in coverage; 0 is the pre-mathgraph-ec7
+    # scorer, kept settable so mathgraph.oovcov can re-measure both
+    oov_exp = 1.0
+
     def __init__(self, art: dict, max_df_frac: float = 0.03,
                  tau_cov: float = 0.2474, delta_margin: float = 0.2671,
                  expand_k: int = 8, expand_alpha: float = 0.85,
@@ -176,6 +180,14 @@ class Aligner:
         if title:
             absorb(title, self.title_boost)
         return w
+
+    def known_fraction(self, text: str, title: str = "") -> float:
+        """Share of the query's words the index can read directly."""
+        words = doc_words(text) + doc_words(title)
+        if not words:
+            return 1.0
+        return sum(w in self.idf or w in self.by_stem or w in self.trans
+                   for w in words) / len(words)
 
     def direct_tokens(self, text: str) -> set:
         """Tokens the query names outright, with no PMI hop."""
@@ -281,6 +293,14 @@ class Aligner:
             cands.append(Candidate(r["name"], r["kind"], r["module"], float(s),
                                    r.get("provenance", "source")))
         coverage = float(rawtop[0] / mass) if mass else 0.0
+        # `mass` only counts words that survived into the query, so a query
+        # that is mostly words the index has never seen was scored as if it
+        # were the few that survived: "purple elephants dance quietly under
+        # bridges" had coverage 0.566 on SimpleGraph.IsBridge. Discount by
+        # the fraction of query words with a direct hook (token, stem or PMI
+        # translation; not a prefix hop). Pre-registered and measured in
+        # sandbox-handoffs/mathgraph-ec7-prereg.md, results/oovcov.json.
+        coverage *= self.known_fraction(text, title) ** self.oov_exp
 
         if coverage < self.tau_cov:
             status = UNMATCHED

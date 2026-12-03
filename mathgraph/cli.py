@@ -67,6 +67,9 @@ LEX = dict(len_pivot=0.75, mod_weight=0.1, typ_weight=0.15,
 # operating point is genuinely narrow and the arms are what detect it. This
 # answers 16 with 11 correct on the validated corpus and 14 with 9 on the
 # unvalidated one, with no false match on either, nor on the PFR absent arm.
+# mathgraph-ec7's known-word coverage discount was refitted the same way and
+# returned this same pair: 16 answered, 11 correct on the validated corpus, no
+# false match on either corpus state's negatives (results/oovcov.json).
 GRAPH_THRESHOLDS = dict(tau_cov=0.2526, delta_margin=0.2658)
 # Verifier thresholds calibrated on non-PFR blueprint projects.
 # Re-checked after the length-normalisation fix by asking, for each profile,

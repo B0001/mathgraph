@@ -268,6 +268,13 @@ class Abstention(unittest.TestCase):
         self.assertEqual(false, [], f"{len(false)}/{n} false matches; "
                                     f"GRAPH_THRESHOLDS need refitting")
 
+    def test_off_topic_prose_is_unmatched(self):
+        """mathgraph-ec7: words the index never saw used to drop out of
+        coverage, and this query came back `ambiguous` at 0.566."""
+        from mathgraph.align import UNMATCHED
+        a = self.al.align("purple elephants dance quietly under bridges")
+        self.assertEqual(a.status, UNMATCHED, a.coverage)
+
     def test_thresholds_are_actually_engaged(self):
         """Guard against the failure mode where abstention looks perfect
         because the thresholds are so high that nothing is ever answered --
