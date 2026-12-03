@@ -221,7 +221,13 @@ def main():
     oracle = None
     witness = None
     phase = "oracle"
-    resource.setrlimit(resource.RLIMIT_AS, (SETTINGS["address_space_bytes"],) * 2)
+    limit_error = None
+    try:
+        resource.setrlimit(resource.RLIMIT_AS, (SETTINGS["address_space_bytes"],) * 2)
+    except ValueError as exc:
+        if platform.system() != "Darwin":
+            raise
+        limit_error = str(exc)
 
     def timeout(_signal, _frame):
         raise TimeoutError("1,500-second search deadline")
@@ -277,6 +283,8 @@ def main():
         "versions": {"python": platform.python_version(), "third_party_packages": {}},
         "families": families, "errors": errors, "witness": witness,
     }
+    if limit_error is not None:
+        payload["address_space_limit_error"] = limit_error
     args.details.write_text(json.dumps(
         {family: [record for record, _ in rows[family]] for family in FAMILIES},
         indent=2, sort_keys=True) + "\n")
