@@ -1,0 +1,169 @@
+{
+  "bead": "mathgraph-wkg.11",
+  "checkout_sha": "7ca55b5f40927739f7a57a238f1f5a91c20af4b1",
+  "families": {
+    "gm_switch": {
+      "degree_baseline_recovered": 0,
+      "duplicate_isomorphic_graph_entries": 74,
+      "eligible_pairs": 54,
+      "failed_certification": 0,
+      "four_moments_recovered": 0,
+      "heat_equal_all_scales": 54,
+      "heat_recovered": 0,
+      "instances": 128,
+      "isomorphic_switches": 74,
+      "recovered_by_scale": {
+        "1": 0,
+        "1/2": 0,
+        "1/4": 0
+      },
+      "skipped_disconnected": 0,
+      "spectral_buckets": 128,
+      "spectral_degree_buckets": 128,
+      "unresolved": 0,
+      "witnesses": {
+        "equal_all_scales": {
+          "characteristic_coefficients": [
+            1,
+            -48,
+            1028,
+            -12948,
+            106398,
+            -597872,
+            2339680,
+            -6362816,
+            11756780,
+            -14019736,
+            9681232,
+            -2922144,
+            0
+          ],
+          "edges": 24,
+          "four_moments_recover": false,
+          "graphs_graph6": [
+            "K?NAt@icawSE",
+            "K?otQaYWdWIE"
+          ],
+          "heat": "equal_all_scales",
+          "order": 12,
+          "separating_scales": [],
+          "sorted_degrees": [
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    "graph_atlas": {
+      "degree_baseline_recovered": 0,
+      "duplicate_isomorphic_graph_entries": 0,
+      "eligible_pairs": 37,
+      "entries": 1253,
+      "four_moments_recovered": 37,
+      "heat_equal_all_scales": 0,
+      "heat_recovered": 37,
+      "recovered_by_scale": {
+        "1": 37,
+        "1/2": 37,
+        "1/4": 37
+      },
+      "skipped_disconnected": 256,
+      "skipped_null": 1,
+      "spectral_buckets": 934,
+      "spectral_degree_buckets": 959,
+      "unresolved": 0,
+      "witnesses": {
+        "recovered": {
+          "characteristic_coefficients": [
+            1,
+            -14,
+            75,
+            -194,
+            250,
+            -146,
+            28,
+            0
+          ],
+          "edges": 7,
+          "four_moments_recover": true,
+          "graphs_graph6": [
+            "FMo`?",
+            "FpQO_"
+          ],
+          "heat": "recovered",
+          "order": 7,
+          "separating_scales": [
+            "1/4",
+            "1/2",
+            "1"
+          ],
+          "sorted_degrees": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "pooled": {
+    "degree_baseline_recovered": 0,
+    "eligible_pairs": 91,
+    "four_moments_recovered": 37,
+    "heat_equal_all_scales": 54,
+    "heat_recovered": 37,
+    "heat_recovery_rate": "37/91",
+    "unresolved": 0
+  },
+  "scope": "empirical verdict on exhaustively compared pairs in the fixed test domain",
+  "settings": {
+    "atlas_orders_inclusive": [
+      1,
+      7
+    ],
+    "heat_scales": [
+      "1/4",
+      "1/2",
+      "1"
+    ],
+    "minimum_pairs": 15,
+    "minimum_recovery_rate": "1/5",
+    "moment_orders": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "outside_edge_probability": "1/2",
+    "outside_vertices": 8,
+    "switch_seeds_inclusive": [
+      0,
+      127
+    ],
+    "switch_vertices": 4,
+    "taylor_last_order": 96,
+    "virtual_memory_limit_kib": 4194304,
+    "wall_limit_seconds": 1500
+  },
+  "skipped_switches": [],
+  "verdict": "PASS",
+  "versions": {
+    "networkx": "3.7",
+    "numpy": "2.5.1",
+    "python": "3.12.16"
+  }
+}
