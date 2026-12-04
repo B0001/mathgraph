@@ -1,0 +1,577 @@
+{
+  "verdict": "KILL",
+  "bead": "mathgraph-wkg.44",
+  "command": "MATHGRAPH_DATA=\"$PWD/mathgraph-data\" MATHGRAPH_ARTIFACT_DIR=\"$PWD/.gc/artifacts/mathgraph-wkg.44/local\" uv run python experiments/cloud50/wkg-44/run.py",
+  "reversal_witness": {
+    "project": "pfr",
+    "root": "sumset-lower-gen",
+    "nodes": [
+      "alternative-mutual",
+      "chain-rule",
+      "cond-reduce",
+      "data-process-unc-one",
+      "mutual-nonneg",
+      "shear-ent"
+    ],
+    "authored": {
+      "edges": [
+        [
+          "alternative-mutual",
+          "cond-reduce"
+        ],
+        [
+          "alternative-mutual",
+          "data-process-unc-one"
+        ],
+        [
+          "alternative-mutual",
+          "mutual-nonneg"
+        ],
+        [
+          "chain-rule",
+          "alternative-mutual"
+        ],
+        [
+          "chain-rule",
+          "shear-ent"
+        ],
+        [
+          "mutual-nonneg",
+          "cond-reduce"
+        ]
+      ],
+      "layers": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "H": 0.7420981285103057,
+      "expected_one_edge_loss": "5/27"
+    },
+    "control": {
+      "edges": [
+        [
+          "alternative-mutual",
+          "cond-reduce"
+        ],
+        [
+          "alternative-mutual",
+          "data-process-unc-one"
+        ],
+        [
+          "alternative-mutual",
+          "mutual-nonneg"
+        ],
+        [
+          "chain-rule",
+          "alternative-mutual"
+        ],
+        [
+          "chain-rule",
+          "cond-reduce"
+        ],
+        [
+          "mutual-nonneg",
+          "shear-ent"
+        ]
+      ],
+      "layers": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "H": 0.6934264036172707,
+      "expected_one_edge_loss": "7/30"
+    }
+  },
+  "projects": {
+    "pfr": {
+      "units": 20,
+      "short": 0,
+      "duplicate": 0,
+      "roots_visited": 20,
+      "mask_evaluations": 2400,
+      "complete": true,
+      "nodes": 217,
+      "arcs": 497,
+      "commit": "68730da4cb35f07c6928e3b5b32e177b7ab97c36",
+      "tex_sha256": "694a7705f0d609de75b88df8b21f7ff1a1aa9a0f391ada91003f23c6db1de25a",
+      "authored": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.2789708957562661,
+            0.08353182625381492
+          ],
+          "r": 0.2569846787931006
+        },
+        "mean_H": 0.5778399236786618,
+        "mean_F": 0.17663173412415267,
+        "mean_F_by_rate": [
+          0.10383629273685387,
+          0.1410684772190383,
+          0.2849904324165658
+        ]
+      },
+      "control": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.24162818861974983,
+            0.06166659332594776
+          ],
+          "r": 0.01267399736105348
+        },
+        "mean_H": 0.600162347410041,
+        "mean_F": 0.18277482904347364,
+        "mean_F_by_rate": [
+          0.11340412446111839,
+          0.1486946254359856,
+          0.28622573723331696
+        ]
+      },
+      "authored_minus_control": {
+        "mean_H": -0.02232242373137927,
+        "mean_F": -0.006143094919320968
+      },
+      "changed_controls": 19,
+      "accepted_swaps": 744,
+      "proposals": 5760,
+      "unvisited_roots": 197
+    },
+    "carleson": {
+      "units": 20,
+      "short": 0,
+      "duplicate": 1,
+      "roots_visited": 21,
+      "mask_evaluations": 2400,
+      "complete": true,
+      "nodes": 178,
+      "arcs": 220,
+      "commit": "020d6e5c71d731952eb0379d222eea4049103ca0",
+      "tex_sha256": "a163329e5196fbbb1addd21b2aa4edc1bef5cc07f937de049f6a0adb8974de3b",
+      "authored": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.13363868489045783,
+            0.09255768229965934
+          ],
+          "r": 0.3030002322322756
+        },
+        "mean_H": 0.5146086393172908,
+        "mean_F": 0.21660129361979102,
+        "mean_F_by_rate": [
+          0.15736829915147993,
+          0.1629182991514799,
+          0.329517282556413
+        ]
+      },
+      "control": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.16882250087473602,
+            0.09138747876001584
+          ],
+          "r": 0.4531448114341947
+        },
+        "mean_H": 0.5198274584294966,
+        "mean_F": 0.21338359545765712,
+        "mean_F_by_rate": [
+          0.15466771185209402,
+          0.160767711852094,
+          0.3247153626687833
+        ]
+      },
+      "authored_minus_control": {
+        "mean_H": -0.005218819112205786,
+        "mean_F": 0.0032176981621339085
+      },
+      "changed_controls": 18,
+      "accepted_swaps": 701,
+      "proposals": 4620,
+      "unvisited_roots": 157
+    },
+    "FLT": {
+      "units": 20,
+      "short": 2,
+      "duplicate": 2,
+      "roots_visited": 24,
+      "mask_evaluations": 2400,
+      "complete": true,
+      "nodes": 256,
+      "arcs": 320,
+      "commit": "4025558e4756e7ab9e1552f957706a7caf86cb42",
+      "tex_sha256": "7bcac52b86ba13c636c171d3b01357353f73a53c21ec0a0fc71d6d0308cd5d25",
+      "authored": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.18450205397198413,
+            0.12524181701872422
+          ],
+          "r": 0.2474358645054889
+        },
+        "mean_H": 0.5398943798762575,
+        "mean_F": 0.18660280566704884,
+        "mean_F_by_rate": [
+          0.12657498254862837,
+          0.14843970116334695,
+          0.28479373328917135
+        ]
+      },
+      "control": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.246145114832286,
+            0.13184730921634633
+          ],
+          "r": 0.6918596842098969
+        },
+        "mean_H": 0.5401533534434836,
+        "mean_F": 0.17876096288175422,
+        "mean_F_by_rate": [
+          0.11925236360439717,
+          0.1414155710140983,
+          0.2756149540267671
+        ]
+      },
+      "authored_minus_control": {
+        "mean_H": -0.0002589735672260396,
+        "mean_F": 0.007841842785294623
+      },
+      "changed_controls": 19,
+      "accepted_swaps": 1022,
+      "proposals": 5220,
+      "unvisited_roots": 232
+    },
+    "con-nf": {
+      "units": 20,
+      "short": 1,
+      "duplicate": 1,
+      "roots_visited": 22,
+      "mask_evaluations": 2400,
+      "complete": true,
+      "nodes": 145,
+      "arcs": 293,
+      "commit": "55b939a3acf947793e252ff330800bfe968cc172",
+      "tex_sha256": "3c476150685d8b04591e1aaac4596609509e23fd409eaa19a99a5a8c4eb3ab2d",
+      "authored": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.265926489605139,
+            0.15240344653821358
+          ],
+          "r": 0.5467344997670159
+        },
+        "mean_H": 0.6390526378272218,
+        "mean_F": 0.15737812199123952,
+        "mean_F_by_rate": [
+          0.07843244805304737,
+          0.13908353414847524,
+          0.2546183837721959
+        ]
+      },
+      "control": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.21833234174892166,
+            0.11343416822456233
+          ],
+          "r": 0.1323284757305081
+        },
+        "mean_H": 0.6589498885833549,
+        "mean_F": 0.1558063941074969,
+        "mean_F_by_rate": [
+          0.07619802656136838,
+          0.1395040838363864,
+          0.2517170719247359
+        ]
+      },
+      "authored_minus_control": {
+        "mean_H": -0.019897250756133134,
+        "mean_F": 0.0015717278837426296
+      },
+      "changed_controls": 15,
+      "accepted_swaps": 766,
+      "proposals": 6500,
+      "unvisited_roots": 123
+    },
+    "LeanAPAP": {
+      "units": 20,
+      "short": 0,
+      "duplicate": 6,
+      "roots_visited": 26,
+      "mask_evaluations": 2400,
+      "complete": true,
+      "nodes": 49,
+      "arcs": 74,
+      "commit": "afafc42a5326d770d0f853f060b2f63947c13f0f",
+      "tex_sha256": "6a30b7c8e65cc60fece41640bf169ded18a65ea054c5b7bbc243fb136ac1a900",
+      "authored": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.17313996122424707,
+            0.1319630332367337
+          ],
+          "r": 0.5335701835019815
+        },
+        "mean_H": 0.619200831546101,
+        "mean_F": 0.1671870170487197,
+        "mean_F_by_rate": [
+          0.09323646630357268,
+          0.13543620740887588,
+          0.2728883774337106
+        ]
+      },
+      "control": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.2216932268805875,
+            0.12182461530641359
+          ],
+          "r": 0.37739903629813304
+        },
+        "mean_H": 0.6312771544312461,
+        "mean_F": 0.16407199490287824,
+        "mean_F_by_rate": [
+          0.09261350712371777,
+          0.1332925819484565,
+          0.26630989563646046
+        ]
+      },
+      "authored_minus_control": {
+        "mean_H": -0.012076322885145152,
+        "mean_F": 0.003115022145841445
+      },
+      "changed_controls": 20,
+      "accepted_swaps": 1018,
+      "proposals": 6280,
+      "unvisited_roots": 23
+    },
+    "equational_theories": {
+      "units": 20,
+      "short": 1,
+      "duplicate": 4,
+      "roots_visited": 25,
+      "mask_evaluations": 2400,
+      "complete": true,
+      "nodes": 150,
+      "arcs": 195,
+      "commit": "7e276a2d05e84e3eef02432abfd0718e78f7abfa",
+      "tex_sha256": "8fb9cc34576415e94819e474130af3c62103d21d24e51138b532f28160a328a5",
+      "authored": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.26015760798730664,
+            0.04944660467477828
+          ],
+          "r": 0.5625696487736948
+        },
+        "mean_H": 0.3663424681945651,
+        "mean_F": 0.13631074787032266,
+        "mean_F_by_rate": [
+          0.08423486538131851,
+          0.10112229850173712,
+          0.2235750797279124
+        ]
+      },
+      "control": {
+        "partial": {
+          "rank": 6,
+          "residual_norms": [
+            0.2476332486861519,
+            0.0801408642787792
+          ],
+          "r": 0.5864348164376474
+        },
+        "mean_H": 0.4146923711434676,
+        "mean_F": 0.14246411758146574,
+        "mean_F_by_rate": [
+          0.08899754691565237,
+          0.1086227656426944,
+          0.22977204018605044
+        ]
+      },
+      "authored_minus_control": {
+        "mean_H": -0.04834990294890246,
+        "mean_F": -0.006153369711143081
+      },
+      "changed_controls": 14,
+      "accepted_swaps": 547,
+      "proposals": 5520,
+      "unvisited_roots": 125
+    }
+  },
+  "settings": {
+    "neighborhood_size": 12,
+    "max_units_per_project": 20,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "rates_percent": [
+      5,
+      10,
+      20
+    ],
+    "proposals_per_arc": 20,
+    "baseline_columns": [
+      "intercept",
+      "nodes",
+      "arcs",
+      "sd_in",
+      "sd_out",
+      "source_fraction",
+      "sink_fraction"
+    ],
+    "required_positive_projects": 4,
+    "required_mae_improvement": 0.1,
+    "wall_seconds": 1500,
+    "memory_bytes": 4294967296
+  },
+  "versions": {
+    "python": "3.12.13",
+    "networkx": "3.7",
+    "numpy": "2.5.1",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "address_space_limit": "peak RSS monitored: current limit exceeds maximum limit",
+  "checkout": "0c8e0496818d710cc465213fdf92f53b66d99966",
+  "protocol_sha256": "270a83f135ccf0dae28893829687e604f332f3913d4fe53def8340d174f1cb00",
+  "oracles": {
+    "forward_four_vertex_DAGs": 64,
+    "analytic_graphs": 2,
+    "transported_masks": 60,
+    "degree_preserving_null": true
+  },
+  "input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "units_sha256": "1698e16a256fd341d530d1f6293e91cc88caccdffeb284cb7606e8ef82dbca94",
+  "eligible_projects": [
+    "pfr",
+    "carleson",
+    "FLT",
+    "con-nf",
+    "LeanAPAP",
+    "equational_theories"
+  ],
+  "positive_projects": [
+    "pfr",
+    "carleson",
+    "FLT",
+    "con-nf",
+    "LeanAPAP",
+    "equational_theories"
+  ],
+  "folds": {
+    "pfr": {
+      "train_units": 100,
+      "test_units": 20,
+      "baseline": {
+        "absolute_error_sum": 0.42129509289633804,
+        "mae": 0.021064754644816903
+      },
+      "augmented": {
+        "absolute_error_sum": 0.40557586751085406,
+        "mae": 0.020278793375542704
+      }
+    },
+    "carleson": {
+      "train_units": 100,
+      "test_units": 20,
+      "baseline": {
+        "absolute_error_sum": 0.5320995884819734,
+        "mae": 0.026604979424098667
+      },
+      "augmented": {
+        "absolute_error_sum": 0.4486187450936664,
+        "mae": 0.02243093725468332
+      }
+    },
+    "FLT": {
+      "train_units": 100,
+      "test_units": 20,
+      "baseline": {
+        "absolute_error_sum": 0.5854485789199299,
+        "mae": 0.029272428945996493
+      },
+      "augmented": {
+        "absolute_error_sum": 0.6271871522383359,
+        "mae": 0.03135935761191679
+      }
+    },
+    "con-nf": {
+      "train_units": 100,
+      "test_units": 20,
+      "baseline": {
+        "absolute_error_sum": 0.5139123720199708,
+        "mae": 0.02569561860099854
+      },
+      "augmented": {
+        "absolute_error_sum": 0.4729867109918765,
+        "mae": 0.023649335549593826
+      }
+    },
+    "LeanAPAP": {
+      "train_units": 100,
+      "test_units": 20,
+      "baseline": {
+        "absolute_error_sum": 0.40457366746259876,
+        "mae": 0.020228683373129937
+      },
+      "augmented": {
+        "absolute_error_sum": 0.42632373519621514,
+        "mae": 0.021316186759810757
+      }
+    },
+    "equational_theories": {
+      "train_units": 100,
+      "test_units": 20,
+      "baseline": {
+        "absolute_error_sum": 0.5281127726767466,
+        "mae": 0.026405638633837332
+      },
+      "augmented": {
+        "absolute_error_sum": 0.49634575450347973,
+        "mae": 0.024817287725173987
+      }
+    }
+  },
+  "predictions_sha256": "3dc9fcbe16894358229d4780ff4f4e8800c10e95c6aba6015c5df6d8fee9832e",
+  "macro_mae": {
+    "baseline": 0.024878683937146314,
+    "augmented": 0.023975316379453562
+  },
+  "relative_improvement": 0.036310906154643274,
+  "sign_gate": true,
+  "mae_gate": false,
+  "seconds": 0.6644,
+  "peak_rss_bytes": 53182464
+}
