@@ -1,0 +1,1394 @@
+{
+  "applied_address_space_bytes": 4294967296,
+  "completed_projects": 6,
+  "errors": [],
+  "expected_input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "expected_projects": 6,
+  "input_relative_path": "cloud50-wkg/blueprints.json",
+  "input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "packages": {
+    "mathgraph": "0.1.0",
+    "networkx": "3.7",
+    "numpy": "2.5.1",
+    "python": "3.12.16"
+  },
+  "projects": {
+    "FLT": {
+      "accepted_proposals": 193790,
+      "attempts": 32,
+      "duplicates": 0,
+      "edges": 320,
+      "excess_over_p95": -48,
+      "nodes": 256,
+      "null_p95": 1291,
+      "null_scores": [
+        {
+          "pairs": 1244,
+          "seed": 0
+        },
+        {
+          "pairs": 1225,
+          "seed": 1
+        },
+        {
+          "pairs": 1228,
+          "seed": 2
+        },
+        {
+          "pairs": 1255,
+          "seed": 3
+        },
+        {
+          "pairs": 1223,
+          "seed": 4
+        },
+        {
+          "pairs": 1289,
+          "seed": 5
+        },
+        {
+          "pairs": 1210,
+          "seed": 6
+        },
+        {
+          "pairs": 1231,
+          "seed": 7
+        },
+        {
+          "pairs": 1251,
+          "seed": 8
+        },
+        {
+          "pairs": 1236,
+          "seed": 9
+        },
+        {
+          "pairs": 1234,
+          "seed": 10
+        },
+        {
+          "pairs": 1243,
+          "seed": 11
+        },
+        {
+          "pairs": 1232,
+          "seed": 12
+        },
+        {
+          "pairs": 1220,
+          "seed": 13
+        },
+        {
+          "pairs": 1263,
+          "seed": 14
+        },
+        {
+          "pairs": 1203,
+          "seed": 15
+        },
+        {
+          "pairs": 1228,
+          "seed": 16
+        },
+        {
+          "pairs": 1213,
+          "seed": 17
+        },
+        {
+          "pairs": 1255,
+          "seed": 18
+        },
+        {
+          "pairs": 1264,
+          "seed": 19
+        },
+        {
+          "pairs": 1280,
+          "seed": 20
+        },
+        {
+          "pairs": 1225,
+          "seed": 21
+        },
+        {
+          "pairs": 1241,
+          "seed": 22
+        },
+        {
+          "pairs": 1258,
+          "seed": 23
+        },
+        {
+          "pairs": 1336,
+          "seed": 24
+        },
+        {
+          "pairs": 1266,
+          "seed": 25
+        },
+        {
+          "pairs": 1254,
+          "seed": 26
+        },
+        {
+          "pairs": 1243,
+          "seed": 27
+        },
+        {
+          "pairs": 1291,
+          "seed": 28
+        },
+        {
+          "pairs": 1204,
+          "seed": 29
+        },
+        {
+          "pairs": 1222,
+          "seed": 30
+        },
+        {
+          "pairs": 1261,
+          "seed": 31
+        }
+      ],
+      "null_witness": {
+        "pair": [
+          {
+            "edges": [
+              [
+                "FermatLastTheorem.of_odd_primes",
+                "ContinuousMulEquiv.restrictedProductUnits"
+              ],
+              [
+                "Hurwitz",
+                "ContinuousMulEquiv.restrictedProductUnits"
+              ]
+            ],
+            "node_depths": {
+              "ContinuousMulEquiv.restrictedProductUnits": 1,
+              "FermatLastTheorem.of_odd_primes": 0,
+              "Hurwitz": 0
+            },
+            "root": "ContinuousMulEquiv.restrictedProductUnits"
+          },
+          {
+            "edges": [
+              [
+                "IsFractionRing.stabilizerHom",
+                "Elliptic_curve_n_torsion_2d"
+              ],
+              [
+                "RestrictedProduct.relabelIso",
+                "Elliptic_curve_n_torsion_2d"
+              ]
+            ],
+            "node_depths": {
+              "Elliptic_curve_n_torsion_2d": 1,
+              "IsFractionRing.stabilizerHom": 0,
+              "RestrictedProduct.relabelIso": 0
+            },
+            "root": "Elliptic_curve_n_torsion_2d"
+          }
+        ],
+        "seed": 0
+      },
+      "observed": {
+        "eligible_pairs": 2893,
+        "pairs": 1243,
+        "witness": [
+          {
+            "edges": [
+              [
+                "ContinuousMulEquiv.piUnits",
+                "ContinuousMulEquiv.restrictedProductUnits"
+              ],
+              [
+                "Submonoid.units_isOpen",
+                "ContinuousMulEquiv.restrictedProductUnits"
+              ]
+            ],
+            "node_depths": {
+              "ContinuousMulEquiv.piUnits": 0,
+              "ContinuousMulEquiv.restrictedProductUnits": 1,
+              "Submonoid.units_isOpen": 0
+            },
+            "root": "ContinuousMulEquiv.restrictedProductUnits"
+          },
+          {
+            "edges": [
+              [
+                "WeierstrassCurve.n_torsion_card",
+                "Elliptic_curve_n_torsion_2d"
+              ],
+              [
+                "group_theory_lemma",
+                "Elliptic_curve_n_torsion_2d"
+              ]
+            ],
+            "node_depths": {
+              "Elliptic_curve_n_torsion_2d": 1,
+              "WeierstrassCurve.n_torsion_card": 0,
+              "group_theory_lemma": 0
+            },
+            "root": "Elliptic_curve_n_torsion_2d"
+          }
+        ]
+      },
+      "project": "FLT",
+      "proposals": 204800,
+      "qualifies": false,
+      "returned_observed": 0,
+      "source": {
+        "commit": "4025558e4756e7ab9e1552f957706a7caf86cb42",
+        "tex_sha256": "7bcac52b86ba13c636c171d3b01357353f73a53c21ec0a0fc71d6d0308cd5d25"
+      }
+    },
+    "LeanAPAP": {
+      "accepted_proposals": 34133,
+      "attempts": 32,
+      "duplicates": 0,
+      "edges": 74,
+      "excess_over_p95": 0,
+      "nodes": 49,
+      "null_p95": 32,
+      "null_scores": [
+        {
+          "pairs": 31,
+          "seed": 0
+        },
+        {
+          "pairs": 28,
+          "seed": 1
+        },
+        {
+          "pairs": 29,
+          "seed": 2
+        },
+        {
+          "pairs": 31,
+          "seed": 3
+        },
+        {
+          "pairs": 32,
+          "seed": 4
+        },
+        {
+          "pairs": 31,
+          "seed": 5
+        },
+        {
+          "pairs": 32,
+          "seed": 6
+        },
+        {
+          "pairs": 29,
+          "seed": 7
+        },
+        {
+          "pairs": 28,
+          "seed": 8
+        },
+        {
+          "pairs": 32,
+          "seed": 9
+        },
+        {
+          "pairs": 33,
+          "seed": 10
+        },
+        {
+          "pairs": 32,
+          "seed": 11
+        },
+        {
+          "pairs": 32,
+          "seed": 12
+        },
+        {
+          "pairs": 31,
+          "seed": 13
+        },
+        {
+          "pairs": 32,
+          "seed": 14
+        },
+        {
+          "pairs": 31,
+          "seed": 15
+        },
+        {
+          "pairs": 32,
+          "seed": 16
+        },
+        {
+          "pairs": 28,
+          "seed": 17
+        },
+        {
+          "pairs": 31,
+          "seed": 18
+        },
+        {
+          "pairs": 28,
+          "seed": 19
+        },
+        {
+          "pairs": 29,
+          "seed": 20
+        },
+        {
+          "pairs": 32,
+          "seed": 21
+        },
+        {
+          "pairs": 31,
+          "seed": 22
+        },
+        {
+          "pairs": 29,
+          "seed": 23
+        },
+        {
+          "pairs": 28,
+          "seed": 24
+        },
+        {
+          "pairs": 32,
+          "seed": 25
+        },
+        {
+          "pairs": 32,
+          "seed": 26
+        },
+        {
+          "pairs": 28,
+          "seed": 27
+        },
+        {
+          "pairs": 29,
+          "seed": 28
+        },
+        {
+          "pairs": 28,
+          "seed": 29
+        },
+        {
+          "pairs": 31,
+          "seed": 30
+        },
+        {
+          "pairs": 31,
+          "seed": 31
+        }
+      ],
+      "null_witness": {
+        "pair": [
+          {
+            "edges": [
+              [
+                "bohr-set",
+                "bohr-reg-def"
+              ]
+            ],
+            "node_depths": {
+              "bohr-reg-def": 1,
+              "bohr-set": 0
+            },
+            "root": "bohr-reg-def"
+          },
+          {
+            "edges": [
+              [
+                "ast_expand",
+                "bohr-size"
+              ]
+            ],
+            "node_depths": {
+              "ast_expand": 0,
+              "bohr-size": 1
+            },
+            "root": "bohr-size"
+          }
+        ],
+        "seed": 0
+      },
+      "observed": {
+        "eligible_pairs": 81,
+        "pairs": 32,
+        "witness": [
+          {
+            "edges": [
+              [
+                "bohr-set",
+                "bohr-reg-def"
+              ]
+            ],
+            "node_depths": {
+              "bohr-reg-def": 1,
+              "bohr-set": 0
+            },
+            "root": "bohr-reg-def"
+          },
+          {
+            "edges": [
+              [
+                "bohr-set",
+                "bohr-size"
+              ]
+            ],
+            "node_depths": {
+              "bohr-set": 0,
+              "bohr-size": 1
+            },
+            "root": "bohr-size"
+          }
+        ]
+      },
+      "project": "LeanAPAP",
+      "proposals": 47360,
+      "qualifies": false,
+      "returned_observed": 0,
+      "source": {
+        "commit": "afafc42a5326d770d0f853f060b2f63947c13f0f",
+        "tex_sha256": "6a30b7c8e65cc60fece41640bf169ded18a65ea054c5b7bbc243fb136ac1a900"
+      }
+    },
+    "carleson": {
+      "accepted_proposals": 133097,
+      "attempts": 32,
+      "duplicates": 0,
+      "edges": 220,
+      "excess_over_p95": -23,
+      "nodes": 178,
+      "null_p95": 485,
+      "null_scores": [
+        {
+          "pairs": 457,
+          "seed": 0
+        },
+        {
+          "pairs": 462,
+          "seed": 1
+        },
+        {
+          "pairs": 458,
+          "seed": 2
+        },
+        {
+          "pairs": 470,
+          "seed": 3
+        },
+        {
+          "pairs": 471,
+          "seed": 4
+        },
+        {
+          "pairs": 452,
+          "seed": 5
+        },
+        {
+          "pairs": 485,
+          "seed": 6
+        },
+        {
+          "pairs": 459,
+          "seed": 7
+        },
+        {
+          "pairs": 475,
+          "seed": 8
+        },
+        {
+          "pairs": 452,
+          "seed": 9
+        },
+        {
+          "pairs": 448,
+          "seed": 10
+        },
+        {
+          "pairs": 476,
+          "seed": 11
+        },
+        {
+          "pairs": 456,
+          "seed": 12
+        },
+        {
+          "pairs": 450,
+          "seed": 13
+        },
+        {
+          "pairs": 471,
+          "seed": 14
+        },
+        {
+          "pairs": 451,
+          "seed": 15
+        },
+        {
+          "pairs": 467,
+          "seed": 16
+        },
+        {
+          "pairs": 479,
+          "seed": 17
+        },
+        {
+          "pairs": 470,
+          "seed": 18
+        },
+        {
+          "pairs": 444,
+          "seed": 19
+        },
+        {
+          "pairs": 477,
+          "seed": 20
+        },
+        {
+          "pairs": 457,
+          "seed": 21
+        },
+        {
+          "pairs": 475,
+          "seed": 22
+        },
+        {
+          "pairs": 492,
+          "seed": 23
+        },
+        {
+          "pairs": 466,
+          "seed": 24
+        },
+        {
+          "pairs": 445,
+          "seed": 25
+        },
+        {
+          "pairs": 458,
+          "seed": 26
+        },
+        {
+          "pairs": 469,
+          "seed": 27
+        },
+        {
+          "pairs": 459,
+          "seed": 28
+        },
+        {
+          "pairs": 449,
+          "seed": 29
+        },
+        {
+          "pairs": 461,
+          "seed": 30
+        },
+        {
+          "pairs": 464,
+          "seed": 31
+        }
+      ],
+      "null_witness": {
+        "pair": [
+          {
+            "edges": [
+              [
+                "lower-secant-bound",
+                "C-convex"
+              ]
+            ],
+            "node_depths": {
+              "C-convex": 1,
+              "lower-secant-bound": 0
+            },
+            "root": "C-convex"
+          },
+          {
+            "edges": [
+              [
+                "dense-cover",
+                "C-dens1"
+              ]
+            ],
+            "node_depths": {
+              "C-dens1": 1,
+              "dense-cover": 0
+            },
+            "root": "C-dens1"
+          }
+        ],
+        "seed": 0
+      },
+      "observed": {
+        "eligible_pairs": 1017,
+        "pairs": 462,
+        "witness": [
+          {
+            "edges": [
+              [
+                "P-convex",
+                "C-convex"
+              ]
+            ],
+            "node_depths": {
+              "C-convex": 1,
+              "P-convex": 0
+            },
+            "root": "C-convex"
+          },
+          {
+            "edges": [
+              [
+                "dens-compare",
+                "C-dens1"
+              ]
+            ],
+            "node_depths": {
+              "C-dens1": 1,
+              "dens-compare": 0
+            },
+            "root": "C-dens1"
+          }
+        ]
+      },
+      "project": "carleson",
+      "proposals": 140800,
+      "qualifies": false,
+      "returned_observed": 0,
+      "source": {
+        "commit": "020d6e5c71d731952eb0379d222eea4049103ca0",
+        "tex_sha256": "a163329e5196fbbb1addd21b2aa4edc1bef5cc07f937de049f6a0adb8974de3b"
+      }
+    },
+    "con-nf": {
+      "accepted_proposals": 140758,
+      "attempts": 32,
+      "duplicates": 0,
+      "edges": 293,
+      "excess_over_p95": -8,
+      "nodes": 145,
+      "null_p95": 93,
+      "null_scores": [
+        {
+          "pairs": 86,
+          "seed": 0
+        },
+        {
+          "pairs": 77,
+          "seed": 1
+        },
+        {
+          "pairs": 79,
+          "seed": 2
+        },
+        {
+          "pairs": 86,
+          "seed": 3
+        },
+        {
+          "pairs": 93,
+          "seed": 4
+        },
+        {
+          "pairs": 86,
+          "seed": 5
+        },
+        {
+          "pairs": 86,
+          "seed": 6
+        },
+        {
+          "pairs": 90,
+          "seed": 7
+        },
+        {
+          "pairs": 74,
+          "seed": 8
+        },
+        {
+          "pairs": 90,
+          "seed": 9
+        },
+        {
+          "pairs": 70,
+          "seed": 10
+        },
+        {
+          "pairs": 88,
+          "seed": 11
+        },
+        {
+          "pairs": 86,
+          "seed": 12
+        },
+        {
+          "pairs": 76,
+          "seed": 13
+        },
+        {
+          "pairs": 80,
+          "seed": 14
+        },
+        {
+          "pairs": 76,
+          "seed": 15
+        },
+        {
+          "pairs": 78,
+          "seed": 16
+        },
+        {
+          "pairs": 79,
+          "seed": 17
+        },
+        {
+          "pairs": 92,
+          "seed": 18
+        },
+        {
+          "pairs": 85,
+          "seed": 19
+        },
+        {
+          "pairs": 89,
+          "seed": 20
+        },
+        {
+          "pairs": 77,
+          "seed": 21
+        },
+        {
+          "pairs": 81,
+          "seed": 22
+        },
+        {
+          "pairs": 84,
+          "seed": 23
+        },
+        {
+          "pairs": 77,
+          "seed": 24
+        },
+        {
+          "pairs": 89,
+          "seed": 25
+        },
+        {
+          "pairs": 80,
+          "seed": 26
+        },
+        {
+          "pairs": 82,
+          "seed": 27
+        },
+        {
+          "pairs": 84,
+          "seed": 28
+        },
+        {
+          "pairs": 74,
+          "seed": 29
+        },
+        {
+          "pairs": 97,
+          "seed": 30
+        },
+        {
+          "pairs": 85,
+          "seed": 31
+        }
+      ],
+      "null_witness": {
+        "pair": [
+          {
+            "edges": [
+              [
+                "def:Params",
+                "prop:funOfDeny"
+              ],
+              [
+                "prop:funOfDeny",
+                "def:Atom"
+              ]
+            ],
+            "node_depths": {
+              "def:Atom": 2,
+              "def:Params": 0,
+              "prop:funOfDeny": 1
+            },
+            "root": "def:Atom"
+          },
+          {
+            "edges": [
+              [
+                "def:Params",
+                "prop:completing_restricted_orbits"
+              ],
+              [
+                "prop:completing_restricted_orbits",
+                "def:Enumeration"
+              ]
+            ],
+            "node_depths": {
+              "def:Enumeration": 2,
+              "def:Params": 0,
+              "prop:completing_restricted_orbits": 1
+            },
+            "root": "def:Enumeration"
+          }
+        ],
+        "seed": 0
+      },
+      "observed": {
+        "eligible_pairs": 450,
+        "pairs": 85,
+        "witness": [
+          {
+            "edges": [
+              [
+                "def:Litter",
+                "def:Atom"
+              ],
+              [
+                "def:Params",
+                "def:Litter"
+              ]
+            ],
+            "node_depths": {
+              "def:Atom": 2,
+              "def:Litter": 1,
+              "def:Params": 0
+            },
+            "root": "def:Atom"
+          },
+          {
+            "edges": [
+              [
+                "def:Params",
+                "def:Small"
+              ],
+              [
+                "def:Small",
+                "def:Enumeration"
+              ]
+            ],
+            "node_depths": {
+              "def:Enumeration": 2,
+              "def:Params": 0,
+              "def:Small": 1
+            },
+            "root": "def:Enumeration"
+          }
+        ]
+      },
+      "project": "con-nf",
+      "proposals": 187520,
+      "qualifies": false,
+      "returned_observed": 0,
+      "source": {
+        "commit": "55b939a3acf947793e252ff330800bfe968cc172",
+        "tex_sha256": "3c476150685d8b04591e1aaac4596609509e23fd409eaa19a99a5a8c4eb3ab2d"
+      }
+    },
+    "equational_theories": {
+      "accepted_proposals": 75040,
+      "attempts": 32,
+      "duplicates": 0,
+      "edges": 195,
+      "excess_over_p95": -5,
+      "nodes": 150,
+      "null_p95": 2181,
+      "null_scores": [
+        {
+          "pairs": 2162,
+          "seed": 0
+        },
+        {
+          "pairs": 2176,
+          "seed": 1
+        },
+        {
+          "pairs": 2171,
+          "seed": 2
+        },
+        {
+          "pairs": 2170,
+          "seed": 3
+        },
+        {
+          "pairs": 2162,
+          "seed": 4
+        },
+        {
+          "pairs": 2169,
+          "seed": 5
+        },
+        {
+          "pairs": 2157,
+          "seed": 6
+        },
+        {
+          "pairs": 2156,
+          "seed": 7
+        },
+        {
+          "pairs": 2181,
+          "seed": 8
+        },
+        {
+          "pairs": 2156,
+          "seed": 9
+        },
+        {
+          "pairs": 2179,
+          "seed": 10
+        },
+        {
+          "pairs": 2180,
+          "seed": 11
+        },
+        {
+          "pairs": 2165,
+          "seed": 12
+        },
+        {
+          "pairs": 2166,
+          "seed": 13
+        },
+        {
+          "pairs": 2173,
+          "seed": 14
+        },
+        {
+          "pairs": 2183,
+          "seed": 15
+        },
+        {
+          "pairs": 2173,
+          "seed": 16
+        },
+        {
+          "pairs": 2172,
+          "seed": 17
+        },
+        {
+          "pairs": 2166,
+          "seed": 18
+        },
+        {
+          "pairs": 2180,
+          "seed": 19
+        },
+        {
+          "pairs": 2178,
+          "seed": 20
+        },
+        {
+          "pairs": 2175,
+          "seed": 21
+        },
+        {
+          "pairs": 2170,
+          "seed": 22
+        },
+        {
+          "pairs": 2171,
+          "seed": 23
+        },
+        {
+          "pairs": 2156,
+          "seed": 24
+        },
+        {
+          "pairs": 2155,
+          "seed": 25
+        },
+        {
+          "pairs": 2166,
+          "seed": 26
+        },
+        {
+          "pairs": 2158,
+          "seed": 27
+        },
+        {
+          "pairs": 2179,
+          "seed": 28
+        },
+        {
+          "pairs": 2164,
+          "seed": 29
+        },
+        {
+          "pairs": 2160,
+          "seed": 30
+        },
+        {
+          "pairs": 2168,
+          "seed": 31
+        }
+      ],
+      "null_witness": {
+        "pair": [
+          {
+            "edges": [
+              [
+                "eq2",
+                "14_implies_29"
+              ],
+              [
+                "eq65",
+                "14_implies_29"
+              ],
+              [
+                "magma-def",
+                "eq2"
+              ],
+              [
+                "magma-def",
+                "eq65"
+              ]
+            ],
+            "node_depths": {
+              "14_implies_29": 2,
+              "eq2": 1,
+              "eq65": 1,
+              "magma-def": 0
+            },
+            "root": "14_implies_29"
+          },
+          {
+            "edges": [
+              [
+                "eq1571",
+                "1689_equiv_2"
+              ],
+              [
+                "eq2",
+                "1689_equiv_2"
+              ],
+              [
+                "magma-def",
+                "eq1571"
+              ],
+              [
+                "magma-def",
+                "eq2"
+              ]
+            ],
+            "node_depths": {
+              "1689_equiv_2": 2,
+              "eq1571": 1,
+              "eq2": 1,
+              "magma-def": 0
+            },
+            "root": "1689_equiv_2"
+          }
+        ],
+        "seed": 0
+      },
+      "observed": {
+        "eligible_pairs": 2657,
+        "pairs": 2176,
+        "witness": [
+          {
+            "edges": [
+              [
+                "eq14",
+                "14_implies_23"
+              ],
+              [
+                "eq23",
+                "14_implies_23"
+              ],
+              [
+                "magma-def",
+                "eq14"
+              ],
+              [
+                "magma-def",
+                "eq23"
+              ]
+            ],
+            "node_depths": {
+              "14_implies_23": 2,
+              "eq14": 1,
+              "eq23": 1,
+              "magma-def": 0
+            },
+            "root": "14_implies_23"
+          },
+          {
+            "edges": [
+              [
+                "eq14",
+                "14_implies_29"
+              ],
+              [
+                "eq29",
+                "14_implies_29"
+              ],
+              [
+                "magma-def",
+                "eq14"
+              ],
+              [
+                "magma-def",
+                "eq29"
+              ]
+            ],
+            "node_depths": {
+              "14_implies_29": 2,
+              "eq14": 1,
+              "eq29": 1,
+              "magma-def": 0
+            },
+            "root": "14_implies_29"
+          }
+        ]
+      },
+      "project": "equational_theories",
+      "proposals": 124800,
+      "qualifies": false,
+      "returned_observed": 0,
+      "source": {
+        "commit": "7e276a2d05e84e3eef02432abfd0718e78f7abfa",
+        "tex_sha256": "8fb9cc34576415e94819e474130af3c62103d21d24e51138b532f28160a328a5"
+      }
+    },
+    "pfr": {
+      "accepted_proposals": 269407,
+      "attempts": 32,
+      "duplicates": 0,
+      "edges": 497,
+      "excess_over_p95": -14,
+      "nodes": 217,
+      "null_p95": 328,
+      "null_scores": [
+        {
+          "pairs": 325,
+          "seed": 0
+        },
+        {
+          "pairs": 323,
+          "seed": 1
+        },
+        {
+          "pairs": 319,
+          "seed": 2
+        },
+        {
+          "pairs": 325,
+          "seed": 3
+        },
+        {
+          "pairs": 319,
+          "seed": 4
+        },
+        {
+          "pairs": 328,
+          "seed": 5
+        },
+        {
+          "pairs": 328,
+          "seed": 6
+        },
+        {
+          "pairs": 326,
+          "seed": 7
+        },
+        {
+          "pairs": 312,
+          "seed": 8
+        },
+        {
+          "pairs": 313,
+          "seed": 9
+        },
+        {
+          "pairs": 319,
+          "seed": 10
+        },
+        {
+          "pairs": 319,
+          "seed": 11
+        },
+        {
+          "pairs": 325,
+          "seed": 12
+        },
+        {
+          "pairs": 315,
+          "seed": 13
+        },
+        {
+          "pairs": 327,
+          "seed": 14
+        },
+        {
+          "pairs": 325,
+          "seed": 15
+        },
+        {
+          "pairs": 315,
+          "seed": 16
+        },
+        {
+          "pairs": 317,
+          "seed": 17
+        },
+        {
+          "pairs": 326,
+          "seed": 18
+        },
+        {
+          "pairs": 332,
+          "seed": 19
+        },
+        {
+          "pairs": 316,
+          "seed": 20
+        },
+        {
+          "pairs": 307,
+          "seed": 21
+        },
+        {
+          "pairs": 322,
+          "seed": 22
+        },
+        {
+          "pairs": 317,
+          "seed": 23
+        },
+        {
+          "pairs": 309,
+          "seed": 24
+        },
+        {
+          "pairs": 320,
+          "seed": 25
+        },
+        {
+          "pairs": 315,
+          "seed": 26
+        },
+        {
+          "pairs": 326,
+          "seed": 27
+        },
+        {
+          "pairs": 317,
+          "seed": 28
+        },
+        {
+          "pairs": 318,
+          "seed": 29
+        },
+        {
+          "pairs": 313,
+          "seed": 30
+        },
+        {
+          "pairs": 313,
+          "seed": 31
+        }
+      ],
+      "null_witness": {
+        "pair": [
+          {
+            "edges": [
+              [
+                "more-random",
+                "Zero-sum"
+              ]
+            ],
+            "node_depths": {
+              "Zero-sum": 1,
+              "more-random": 0
+            },
+            "root": "Zero-sum"
+          },
+          {
+            "edges": [
+              [
+                "ruz-cov",
+                "bound-conc"
+              ]
+            ],
+            "node_depths": {
+              "bound-conc": 1,
+              "ruz-cov": 0
+            },
+            "root": "bound-conc"
+          }
+        ],
+        "seed": 0
+      },
+      "observed": {
+        "eligible_pairs": 1444,
+        "pairs": 314,
+        "witness": [
+          {
+            "edges": [
+              [
+                "more-random",
+                "Zero-sum"
+              ]
+            ],
+            "node_depths": {
+              "Zero-sum": 1,
+              "more-random": 0
+            },
+            "root": "Zero-sum"
+          },
+          {
+            "edges": [
+              [
+                "entropy-def",
+                "bound-conc"
+              ]
+            ],
+            "node_depths": {
+              "bound-conc": 1,
+              "entropy-def": 0
+            },
+            "root": "bound-conc"
+          }
+        ]
+      },
+      "project": "pfr",
+      "proposals": 318080,
+      "qualifies": false,
+      "returned_observed": 0,
+      "source": {
+        "commit": "68730da4cb35f07c6928e3b5b32e177b7ab97c36",
+        "tex_sha256": "694a7705f0d609de75b88df8b21f7ff1a1aa9a0f391ada91003f23c6db1de25a"
+      }
+    }
+  },
+  "qualifying_projects": 0,
+  "script_sha256": "72c0263d7f7ee1821f2c5bd3a885ea0f5f234b693a77b0e826896e4c7ecf83ba",
+  "settings": {
+    "address_space_bytes": 4294967296,
+    "depth_color": "exact longest-path depth",
+    "minimum_indegree": 1,
+    "minimum_qualifying_projects": 4,
+    "percentile": 0.95,
+    "proposals_per_edge": 20,
+    "radius": 2,
+    "seconds": 1500,
+    "seed_range_inclusive": [
+      0,
+      127
+    ],
+    "unique_draws": 32
+  },
+  "skipped_projects": 0,
+  "source_revision": "7ca55b5f40927739f7a57a238f1f5a91c20af4b1",
+  "unique_draws": 192,
+  "verdict": "UNSUPPORTED"
+}
