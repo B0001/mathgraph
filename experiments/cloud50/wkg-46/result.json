@@ -1,0 +1,952 @@
+{
+  "checkout_sha": "3f9d12765028a05674708d019a135b320ebc3da9",
+  "denominators": {
+    "expected_projects": 6,
+    "prepared_projects": 6,
+    "qualifying_projects": 1,
+    "scored_nodes": 995,
+    "scored_projects": 6,
+    "skipped_role_absent_projects": 0,
+    "uncompleted_projects": 0,
+    "unscored_prepared_nodes": 0
+  },
+  "elapsed_seconds": 2.994,
+  "enforced_address_space_bytes": 4294967296,
+  "errors": [],
+  "evidence_sha256": "fce37adc9fb8c62cf7618ce85ae16f212997de92888f73c372f93418752009a6",
+  "exact_checks": {
+    "focal_orientation_checks": 912,
+    "four_vertex_forward_edge_subsets": 64,
+    "minimal_mask_collision": {
+      "first_edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "first_role": "source",
+      "focal": 0,
+      "second_edges": [
+        [
+          1,
+          0
+        ]
+      ],
+      "second_role": "sink",
+      "vertices": [
+        0,
+        1
+      ]
+    },
+    "status": "pass"
+  },
+  "expected_input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+  "prereg_sha256": "1b4649edfba43b0efd3b6dd0021f35c1350bd76f30497a07b7da432055b91a51",
+  "projects": {
+    "FLT": {
+      "absent_roles": {
+        "test": [],
+        "train": []
+      },
+      "deltas": {
+        "degree": {
+          "exact": "17138021425/74726079744",
+          "value": 0.22934458068337335
+        },
+        "raw_wl": {
+          "exact": "21644037413597/766935872651520",
+          "value": 0.02822144352013067
+        }
+      },
+      "edges": 320,
+      "identical_histograms": 85,
+      "labels": {
+        "background": 44,
+        "bottleneck": 93,
+        "sink": 52,
+        "source": 67
+      },
+      "metrics": {
+        "degree": {
+          "confusion": {
+            "background": {
+              "background": 44,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 0
+            },
+            "bottleneck": {
+              "background": 93,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 0
+            },
+            "sink": {
+              "background": 23,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 29
+            },
+            "source": {
+              "background": 19,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 48
+            }
+          },
+          "f1": {
+            "background": 0.39461883408071746,
+            "bottleneck": 0.0,
+            "sink": 0.0,
+            "source": 0.6666666666666666
+          },
+          "macro_f1": 0.26532137518684606,
+          "macro_f1_exact": "355/1338"
+        },
+        "normalized_wl": {
+          "confusion": {
+            "background": {
+              "background": 35,
+              "bottleneck": 3,
+              "sink": 2,
+              "source": 4
+            },
+            "bottleneck": {
+              "background": 25,
+              "bottleneck": 63,
+              "sink": 1,
+              "source": 4
+            },
+            "sink": {
+              "background": 22,
+              "bottleneck": 8,
+              "sink": 6,
+              "source": 16
+            },
+            "source": {
+              "background": 13,
+              "bottleneck": 5,
+              "sink": 12,
+              "source": 37
+            }
+          },
+          "f1": {
+            "background": 0.5035971223021583,
+            "bottleneck": 0.7325581395348837,
+            "sink": 0.1643835616438356,
+            "source": 0.578125
+          },
+          "macro_f1": 0.4946659558702194,
+          "macro_f1_exact": "55253285/111698176"
+        },
+        "raw_wl": {
+          "confusion": {
+            "background": {
+              "background": 25,
+              "bottleneck": 9,
+              "sink": 3,
+              "source": 7
+            },
+            "bottleneck": {
+              "background": 19,
+              "bottleneck": 68,
+              "sink": 4,
+              "source": 2
+            },
+            "sink": {
+              "background": 13,
+              "bottleneck": 16,
+              "sink": 9,
+              "source": 14
+            },
+            "source": {
+              "background": 16,
+              "bottleneck": 8,
+              "sink": 12,
+              "source": 31
+            }
+          },
+          "f1": {
+            "background": 0.42735042735042733,
+            "bottleneck": 0.7010309278350515,
+            "sink": 0.225,
+            "source": 0.512396694214876
+          },
+          "macro_f1": 0.4664445123500887,
+          "macro_f1_exact": "102485621/219716640"
+        }
+      },
+      "nodes": 256,
+      "reduced_edges": 279,
+      "revision": "4025558e4756e7ab9e1552f957706a7caf86cb42",
+      "status": "below_margin",
+      "tex_sha256": "7bcac52b86ba13c636c171d3b01357353f73a53c21ec0a0fc71d6d0308cd5d25",
+      "train_labels": {
+        "background": 347,
+        "bottleneck": 189,
+        "sink": 88,
+        "source": 115
+      },
+      "train_nodes": 739
+    },
+    "LeanAPAP": {
+      "absent_roles": {
+        "test": [],
+        "train": []
+      },
+      "deltas": {
+        "degree": {
+          "exact": "2425/14553",
+          "value": 0.16663230948945235
+        },
+        "raw_wl": {
+          "exact": "108697/1285200",
+          "value": 0.0845759414877062
+        }
+      },
+      "edges": 74,
+      "identical_histograms": 5,
+      "labels": {
+        "background": 14,
+        "bottleneck": 19,
+        "sink": 3,
+        "source": 13
+      },
+      "metrics": {
+        "degree": {
+          "confusion": {
+            "background": {
+              "background": 12,
+              "bottleneck": 2,
+              "sink": 0,
+              "source": 0
+            },
+            "bottleneck": {
+              "background": 16,
+              "bottleneck": 3,
+              "sink": 0,
+              "source": 0
+            },
+            "sink": {
+              "background": 2,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 1
+            },
+            "source": {
+              "background": 5,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 8
+            }
+          },
+          "f1": {
+            "background": 0.4897959183673469,
+            "bottleneck": 0.25,
+            "sink": 0.0,
+            "source": 0.7272727272727273
+          },
+          "macro_f1": 0.3667671614100185,
+          "macro_f1_exact": "3163/8624"
+        },
+        "normalized_wl": {
+          "confusion": {
+            "background": {
+              "background": 8,
+              "bottleneck": 5,
+              "sink": 0,
+              "source": 1
+            },
+            "bottleneck": {
+              "background": 4,
+              "bottleneck": 10,
+              "sink": 2,
+              "source": 3
+            },
+            "sink": {
+              "background": 1,
+              "bottleneck": 1,
+              "sink": 1,
+              "source": 0
+            },
+            "source": {
+              "background": 1,
+              "bottleneck": 0,
+              "sink": 2,
+              "source": 10
+            }
+          },
+          "f1": {
+            "background": 0.5714285714285714,
+            "bottleneck": 0.5714285714285714,
+            "sink": 0.25,
+            "source": 0.7407407407407407
+          },
+          "macro_f1": 0.5333994708994709,
+          "macro_f1_exact": "1613/3024"
+        },
+        "raw_wl": {
+          "confusion": {
+            "background": {
+              "background": 10,
+              "bottleneck": 2,
+              "sink": 0,
+              "source": 2
+            },
+            "bottleneck": {
+              "background": 5,
+              "bottleneck": 11,
+              "sink": 1,
+              "source": 2
+            },
+            "sink": {
+              "background": 1,
+              "bottleneck": 1,
+              "sink": 0,
+              "source": 1
+            },
+            "source": {
+              "background": 4,
+              "bottleneck": 1,
+              "sink": 1,
+              "source": 7
+            }
+          },
+          "f1": {
+            "background": 0.5882352941176471,
+            "bottleneck": 0.6470588235294118,
+            "sink": 0.0,
+            "source": 0.56
+          },
+          "macro_f1": 0.44882352941176473,
+          "macro_f1_exact": "763/1700"
+        }
+      },
+      "nodes": 49,
+      "reduced_edges": 61,
+      "revision": "afafc42a5326d770d0f853f060b2f63947c13f0f",
+      "status": "qualifies",
+      "tex_sha256": "6a30b7c8e65cc60fece41640bf169ded18a65ea054c5b7bbc243fb136ac1a900",
+      "train_labels": {
+        "background": 377,
+        "bottleneck": 263,
+        "sink": 137,
+        "source": 169
+      },
+      "train_nodes": 946
+    },
+    "carleson": {
+      "absent_roles": {
+        "test": [],
+        "train": []
+      },
+      "deltas": {
+        "degree": {
+          "exact": "7743781/24445512",
+          "value": 0.31677720638455026
+        },
+        "raw_wl": {
+          "exact": "112096/7539777",
+          "value": 0.014867283210100246
+        }
+      },
+      "edges": 220,
+      "identical_histograms": 109,
+      "labels": {
+        "background": 43,
+        "bottleneck": 74,
+        "sink": 1,
+        "source": 60
+      },
+      "metrics": {
+        "degree": {
+          "confusion": {
+            "background": {
+              "background": 43,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 0
+            },
+            "bottleneck": {
+              "background": 73,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 1
+            },
+            "sink": {
+              "background": 0,
+              "bottleneck": 0,
+              "sink": 1,
+              "source": 0
+            },
+            "source": {
+              "background": 10,
+              "bottleneck": 0,
+              "sink": 50,
+              "source": 0
+            }
+          },
+          "f1": {
+            "background": 0.5088757396449705,
+            "bottleneck": 0.0,
+            "sink": 0.038461538461538464,
+            "source": 0.0
+          },
+          "macro_f1": 0.13683431952662722,
+          "macro_f1_exact": "185/1352"
+        },
+        "normalized_wl": {
+          "confusion": {
+            "background": {
+              "background": 34,
+              "bottleneck": 4,
+              "sink": 1,
+              "source": 4
+            },
+            "bottleneck": {
+              "background": 25,
+              "bottleneck": 42,
+              "sink": 3,
+              "source": 4
+            },
+            "sink": {
+              "background": 0,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 1
+            },
+            "source": {
+              "background": 24,
+              "bottleneck": 3,
+              "sink": 4,
+              "source": 29
+            }
+          },
+          "f1": {
+            "background": 0.5396825396825397,
+            "bottleneck": 0.6829268292682927,
+            "sink": 0.0,
+            "source": 0.5918367346938775
+          },
+          "macro_f1": 0.4536115259111775,
+          "macro_f1_exact": "32807/72324"
+        },
+        "raw_wl": {
+          "confusion": {
+            "background": {
+              "background": 21,
+              "bottleneck": 9,
+              "sink": 2,
+              "source": 11
+            },
+            "bottleneck": {
+              "background": 15,
+              "bottleneck": 51,
+              "sink": 4,
+              "source": 4
+            },
+            "sink": {
+              "background": 0,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 1
+            },
+            "source": {
+              "background": 19,
+              "bottleneck": 5,
+              "sink": 4,
+              "source": 32
+            }
+          },
+          "f1": {
+            "background": 0.42857142857142855,
+            "bottleneck": 0.7338129496402878,
+            "sink": 0.0,
+            "source": 0.5925925925925926
+          },
+          "macro_f1": 0.43874424270107726,
+          "macro_f1_exact": "46105/105084"
+        }
+      },
+      "nodes": 178,
+      "reduced_edges": 212,
+      "revision": "020d6e5c71d731952eb0379d222eea4049103ca0",
+      "status": "below_margin",
+      "tex_sha256": "a163329e5196fbbb1addd21b2aa4edc1bef5cc07f937de049f6a0adb8974de3b",
+      "train_labels": {
+        "background": 348,
+        "bottleneck": 208,
+        "sink": 139,
+        "source": 122
+      },
+      "train_nodes": 817
+    },
+    "con-nf": {
+      "absent_roles": {
+        "test": [],
+        "train": []
+      },
+      "deltas": {
+        "degree": {
+          "exact": "389609/6855550",
+          "value": 0.056831180576321375
+        },
+        "raw_wl": {
+          "exact": "-87972333/2522842400",
+          "value": -0.034870324440401036
+        }
+      },
+      "edges": 293,
+      "identical_histograms": 3,
+      "labels": {
+        "background": 123,
+        "bottleneck": 12,
+        "sink": 5,
+        "source": 5
+      },
+      "metrics": {
+        "degree": {
+          "confusion": {
+            "background": {
+              "background": 63,
+              "bottleneck": 60,
+              "sink": 0,
+              "source": 0
+            },
+            "bottleneck": {
+              "background": 8,
+              "bottleneck": 4,
+              "sink": 0,
+              "source": 0
+            },
+            "sink": {
+              "background": 1,
+              "bottleneck": 1,
+              "sink": 0,
+              "source": 3
+            },
+            "source": {
+              "background": 0,
+              "bottleneck": 1,
+              "sink": 0,
+              "source": 4
+            }
+          },
+          "f1": {
+            "background": 0.6461538461538462,
+            "bottleneck": 0.10256410256410256,
+            "sink": 0.0,
+            "source": 0.6666666666666666
+          },
+          "macro_f1": 0.35384615384615387,
+          "macro_f1_exact": "23/65"
+        },
+        "normalized_wl": {
+          "confusion": {
+            "background": {
+              "background": 75,
+              "bottleneck": 29,
+              "sink": 7,
+              "source": 12
+            },
+            "bottleneck": {
+              "background": 1,
+              "bottleneck": 11,
+              "sink": 0,
+              "source": 0
+            },
+            "sink": {
+              "background": 0,
+              "bottleneck": 0,
+              "sink": 1,
+              "source": 4
+            },
+            "source": {
+              "background": 0,
+              "bottleneck": 1,
+              "sink": 0,
+              "source": 4
+            }
+          },
+          "f1": {
+            "background": 0.7537688442211056,
+            "bottleneck": 0.41509433962264153,
+            "sink": 0.15384615384615385,
+            "source": 0.32
+          },
+          "macro_f1": 0.4106773344224752,
+          "macro_f1_exact": "2815419/6855550"
+        },
+        "raw_wl": {
+          "confusion": {
+            "background": {
+              "background": 81,
+              "bottleneck": 25,
+              "sink": 5,
+              "source": 12
+            },
+            "bottleneck": {
+              "background": 2,
+              "bottleneck": 8,
+              "sink": 1,
+              "source": 1
+            },
+            "sink": {
+              "background": 2,
+              "bottleneck": 0,
+              "sink": 2,
+              "source": 1
+            },
+            "source": {
+              "background": 0,
+              "bottleneck": 1,
+              "sink": 0,
+              "source": 4
+            }
+          },
+          "f1": {
+            "background": 0.7788461538461539,
+            "bottleneck": 0.34782608695652173,
+            "sink": 0.3076923076923077,
+            "source": 0.34782608695652173
+          },
+          "macro_f1": 0.44554765886287623,
+          "macro_f1_exact": "4263/9568"
+        }
+      },
+      "nodes": 145,
+      "reduced_edges": 222,
+      "revision": "55b939a3acf947793e252ff330800bfe968cc172",
+      "status": "below_margin",
+      "tex_sha256": "3c476150685d8b04591e1aaac4596609509e23fd409eaa19a99a5a8c4eb3ab2d",
+      "train_labels": {
+        "background": 268,
+        "bottleneck": 270,
+        "sink": 135,
+        "source": 177
+      },
+      "train_nodes": 850
+    },
+    "equational_theories": {
+      "absent_roles": {
+        "test": [],
+        "train": []
+      },
+      "deltas": {
+        "degree": {
+          "exact": "95275387651/766779169520",
+          "value": 0.12425401137415082
+        },
+        "raw_wl": {
+          "exact": "990242451/22798396400",
+          "value": 0.04343474135751057
+        }
+      },
+      "edges": 195,
+      "identical_histograms": 40,
+      "labels": {
+        "background": 48,
+        "bottleneck": 26,
+        "sink": 61,
+        "source": 15
+      },
+      "metrics": {
+        "degree": {
+          "confusion": {
+            "background": {
+              "background": 46,
+              "bottleneck": 2,
+              "sink": 0,
+              "source": 0
+            },
+            "bottleneck": {
+              "background": 25,
+              "bottleneck": 1,
+              "sink": 0,
+              "source": 0
+            },
+            "sink": {
+              "background": 23,
+              "bottleneck": 2,
+              "sink": 0,
+              "source": 36
+            },
+            "source": {
+              "background": 5,
+              "bottleneck": 0,
+              "sink": 0,
+              "source": 10
+            }
+          },
+          "f1": {
+            "background": 0.6258503401360545,
+            "bottleneck": 0.06451612903225806,
+            "sink": 0.0,
+            "source": 0.32786885245901637
+          },
+          "macro_f1": 0.2545588304068322,
+          "macro_f1_exact": "141523/555954"
+        },
+        "normalized_wl": {
+          "confusion": {
+            "background": {
+              "background": 20,
+              "bottleneck": 22,
+              "sink": 5,
+              "source": 1
+            },
+            "bottleneck": {
+              "background": 5,
+              "bottleneck": 18,
+              "sink": 1,
+              "source": 2
+            },
+            "sink": {
+              "background": 35,
+              "bottleneck": 5,
+              "sink": 8,
+              "source": 13
+            },
+            "source": {
+              "background": 1,
+              "bottleneck": 2,
+              "sink": 3,
+              "source": 9
+            }
+          },
+          "f1": {
+            "background": 0.3669724770642202,
+            "bottleneck": 0.4931506849315068,
+            "sink": 0.20512820512820512,
+            "source": 0.45
+          },
+          "macro_f1": 0.37881284178098307,
+          "macro_f1_exact": "9404347/24825840"
+        },
+        "raw_wl": {
+          "confusion": {
+            "background": {
+              "background": 16,
+              "bottleneck": 27,
+              "sink": 3,
+              "source": 2
+            },
+            "bottleneck": {
+              "background": 4,
+              "bottleneck": 18,
+              "sink": 2,
+              "source": 2
+            },
+            "sink": {
+              "background": 30,
+              "bottleneck": 13,
+              "sink": 7,
+              "source": 11
+            },
+            "source": {
+              "background": 2,
+              "bottleneck": 3,
+              "sink": 2,
+              "source": 8
+            }
+          },
+          "f1": {
+            "background": 0.32,
+            "bottleneck": 0.41379310344827586,
+            "sink": 0.18666666666666668,
+            "source": 0.42105263157894735
+          },
+          "macro_f1": 0.3353781004234725,
+          "macro_f1_exact": "27719/82650"
+        }
+      },
+      "nodes": 150,
+      "reduced_edges": 185,
+      "revision": "7e276a2d05e84e3eef02432abfd0718e78f7abfa",
+      "status": "below_margin",
+      "tex_sha256": "8fb9cc34576415e94819e474130af3c62103d21d24e51138b532f28160a328a5",
+      "train_labels": {
+        "background": 343,
+        "bottleneck": 256,
+        "sink": 79,
+        "source": 167
+      },
+      "train_nodes": 845
+    },
+    "pfr": {
+      "absent_roles": {
+        "test": [],
+        "train": []
+      },
+      "deltas": {
+        "degree": {
+          "exact": "310758236057/2024431634600",
+          "value": 0.15350394191918543
+        },
+        "raw_wl": {
+          "exact": "1949268772639/186941008888200",
+          "value": 0.010427186545274074
+        }
+      },
+      "edges": 497,
+      "identical_histograms": 6,
+      "labels": {
+        "background": 119,
+        "bottleneck": 58,
+        "sink": 18,
+        "source": 22
+      },
+      "metrics": {
+        "degree": {
+          "confusion": {
+            "background": {
+              "background": 101,
+              "bottleneck": 18,
+              "sink": 0,
+              "source": 0
+            },
+            "bottleneck": {
+              "background": 44,
+              "bottleneck": 14,
+              "sink": 0,
+              "source": 0
+            },
+            "sink": {
+              "background": 11,
+              "bottleneck": 1,
+              "sink": 0,
+              "source": 6
+            },
+            "source": {
+              "background": 17,
+              "bottleneck": 4,
+              "sink": 0,
+              "source": 1
+            }
+          },
+          "f1": {
+            "background": 0.6917808219178082,
+            "bottleneck": 0.29473684210526313,
+            "sink": 0.0,
+            "source": 0.06896551724137931
+          },
+          "macro_f1": 0.2638707953161127,
+          "macro_f1_exact": "424547/1608920"
+        },
+        "normalized_wl": {
+          "confusion": {
+            "background": {
+              "background": 94,
+              "bottleneck": 22,
+              "sink": 2,
+              "source": 1
+            },
+            "bottleneck": {
+              "background": 26,
+              "bottleneck": 26,
+              "sink": 3,
+              "source": 3
+            },
+            "sink": {
+              "background": 13,
+              "bottleneck": 3,
+              "sink": 1,
+              "source": 1
+            },
+            "source": {
+              "background": 10,
+              "bottleneck": 4,
+              "sink": 1,
+              "source": 7
+            }
+          },
+          "f1": {
+            "background": 0.7175572519083969,
+            "bottleneck": 0.46017699115044247,
+            "sink": 0.08,
+            "source": 0.4117647058823529
+          },
+          "macro_f1": 0.4173747372352981,
+          "macro_f1_exact": "10503277/25165100"
+        },
+        "raw_wl": {
+          "confusion": {
+            "background": {
+              "background": 92,
+              "bottleneck": 23,
+              "sink": 2,
+              "source": 2
+            },
+            "bottleneck": {
+              "background": 31,
+              "bottleneck": 19,
+              "sink": 2,
+              "source": 6
+            },
+            "sink": {
+              "background": 6,
+              "bottleneck": 3,
+              "sink": 5,
+              "source": 4
+            },
+            "source": {
+              "background": 13,
+              "bottleneck": 4,
+              "sink": 1,
+              "source": 4
+            }
+          },
+          "f1": {
+            "background": 0.7049808429118773,
+            "bottleneck": 0.35514018691588783,
+            "sink": 0.35714285714285715,
+            "source": 0.21052631578947367
+          },
+          "macro_f1": 0.40694755069002403,
+          "macro_f1_exact": "12092173/29714328"
+        }
+      },
+      "nodes": 217,
+      "reduced_edges": 403,
+      "revision": "68730da4cb35f07c6928e3b5b32e177b7ab97c36",
+      "status": "below_margin",
+      "tex_sha256": "694a7705f0d609de75b88df8b21f7ff1a1aa9a0f391ada91003f23c6db1de25a",
+      "train_labels": {
+        "background": 272,
+        "bottleneck": 224,
+        "sink": 122,
+        "source": 160
+      },
+      "train_nodes": 778
+    }
+  },
+  "scope": "empirical, leave one complete project out",
+  "settings": {
+    "address_space_bytes": 4294967296,
+    "arms": [
+      "degree",
+      "raw_wl",
+      "normalized_wl"
+    ],
+    "budget_seconds": 1500,
+    "generated_random_instances": 0,
+    "margin": "1/20",
+    "required_projects": 4,
+    "tie_order": [
+      "background",
+      "bottleneck",
+      "sink",
+      "source"
+    ],
+    "training": "1-NN with all equally close observations voting",
+    "wl_rounds": 2
+  },
+  "verdict": "KILL",
+  "versions": {
+    "mathgraph": "0.1.0",
+    "networkx": "3.7",
+    "numpy": "2.5.1",
+    "python": "3.12.13"
+  }
+}
