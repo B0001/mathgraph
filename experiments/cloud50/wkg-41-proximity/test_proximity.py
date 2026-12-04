@@ -87,6 +87,11 @@ class MatchedSet(unittest.TestCase):
             row, ref = m["row"], run.w41.score_seed(G, seed)[0]
             self.assertEqual([row[k] for k in ("masked", "evaluable", "unmatched")],
                              [ref[k] for k in ("masked", "evaluable", "unmatched")])
+            fw = floyd_warshall(m["res"])   # the comparator and each pair's stratum, recomputed independently
+            d = np.array([fw(u, v) for u, v in m["pairs"]])
+            np.testing.assert_array_equal(m["S"][run.PROXIMITY], 1.0 / d)
+            self.assertEqual(row["ap"][run.PROXIMITY], run.w41.tie_aware_ap(1.0 / d, m["labels"]))
+            np.testing.assert_array_equal(m["stratum"], [nx.has_path(m["res"], u, v) for u, v in m["pairs"]])
             for x in run.PARENT_METHODS:
                 self.assertEqual(row["ap"][x], ref["matched_ap"][x], (gseed, seed, x))
             self.assertEqual(sum(x["positives"] for x in row["strata"].values()), row["evaluable"])
@@ -120,6 +125,13 @@ class CommittedResult(unittest.TestCase):
             self.assertEqual(delta, x["delta_ap_vs_proximity"], p)
             self.assertEqual(x["supports"], x["status"] == "EVALUABLE" and delta >= run.MARGIN, p)
             supporting += x["supports"]
+            ap = {m: np.array([s["ap"][m] for s in x["per_seed"]]) for m in (run.PRIMARY, run.PROXIMITY, run.BASELINE)}
+            self.assertEqual(x["seeds_with_negative_lift"], int((ap[run.PRIMARY] < ap[run.PROXIMITY]).sum()), p)
+            daa = float(np.mean(ap[run.PRIMARY] - ap[run.BASELINE]))
+            self.assertEqual(x["recovery_share"],
+                             float(np.mean(ap[run.PROXIMITY] - ap[run.BASELINE])) / daa if daa else None, p)
+            self.assertEqual(sum(sum(h["positive"].values()) for h in x["distance_histogram"].values()),
+                             sum(s["evaluable"] for s in x["per_seed"]), p)
         ok = r["error"] is None and not r["denominators"]["skipped"]
         self.assertEqual(r["verdict"], "INCONCLUSIVE" if not ok
                          else "SUPPORTED" if supporting >= run.PROJECTS_REQUIRED else "NOT SUPPORTED")

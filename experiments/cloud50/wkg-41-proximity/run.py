@@ -12,7 +12,7 @@ import os
 
 THREAD_VARS = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
 for _var in THREAD_VARS:
-    os.environ.setdefault(_var, "1")  # as wkg-41, before numpy loads, so its scores reproduce
+    os.environ[_var] = "1"  # preregistration: set before numpy loads, so wkg-41's scores reproduce
 
 import hashlib
 import json
@@ -150,7 +150,7 @@ def reproduction_mismatches(rows, parent):
 
 def main():
     def git(*a):
-        return subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True).stdout
+        return subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True, check=True).stdout
 
     if (HERE / "result.json").exists() and git("status", "--porcelain", "--", "result.json").strip():
         print("refusing to start: result.json is uncommitted. Archive it under "
