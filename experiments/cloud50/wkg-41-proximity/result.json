@@ -1,0 +1,4312 @@
+{
+ "bead": "mathgraph-4jn",
+ "verdict": "SUPPORTED",
+ "error": null,
+ "command": "PYTHONHASHSEED=0 MATHGRAPH_DATA=$PWD/mathgraph-data uv run --locked python experiments/cloud50/wkg-41-proximity/run.py",
+ "checkout": "59c54ecc6e6f9d7f73007b01dbf981874724dd97",
+ "git_status": [
+  "?? experiments/cloud50/wkg-41-proximity/README.md"
+ ],
+ "input": "cloud50-wkg/blueprints.json",
+ "input_sha256_expected": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+ "pinned_sha256": {
+  "experiments/cloud50/wkg-41-proximity/preregistration.md": "4d3d8a2f1691c7ea58e4cd7d552ab94ebf00803ad1604b2ffc3a6a357b36dd7d",
+  "experiments/cloud50/wkg-41/run.py": "e89fef7165329322fba82f442eea5332d4fbb685dada554b8f9296c60850263c",
+  "experiments/cloud50/wkg-41/result.json": "37f9fa79d3b7f7a10aeba04ce9c1ce5dcbc7ed7ca81f3e034826737cb255747a",
+  "mathgraph/discovery/ablation_bench.py": "3552739012515822ed1b82df95a73b498c481de3b9296f235e582100abf00d8b"
+ },
+ "versions": {
+  "python": "3.12.13",
+  "numpy": "2.5.1",
+  "networkx": "3.7",
+  "mathgraph": "0.1.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit"
+ },
+ "settings": {
+  "primary": "directed_diffusion_residual",
+  "comparator": "undirected_proximity",
+  "methods": [
+   "directed_diffusion_residual",
+   "undirected_proximity",
+   "adamic_adar",
+   "random"
+  ],
+  "margin": 0.05,
+  "projects_required": 4,
+  "reproduction_tolerance": 1e-12,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "min_evaluable_positives": 20,
+  "controls_per_positive": 5,
+  "alpha": 0.5,
+  "lambda_chain": 0.25,
+  "eta": 0.5,
+  "tau_ridge": 10.0,
+  "tie_rounding_decimals": 12,
+  "distance_bins": [
+   "2",
+   "3",
+   "4",
+   ">=5",
+   "disconnected"
+  ],
+  "wall_seconds": 1500,
+  "memory_bytes": 4294967296,
+  "blas_threads": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "gates": {
+  "pins": true,
+  "parent_directory_clean": true,
+  "graphs": true,
+  "reproduction_checked": 120,
+  "reproduction_mismatches": [],
+  "evaluable_expected": [
+   "pfr",
+   "carleson",
+   "FLT",
+   "con-nf",
+   "equational_theories"
+  ],
+  "evaluable": [
+   "pfr",
+   "carleson",
+   "FLT",
+   "con-nf",
+   "equational_theories"
+  ],
+  "identity": true
+ },
+ "projects": {
+  "pfr": {
+   "status": "EVALUABLE",
+   "min_evaluable_positives": 50,
+   "delta_ap_vs_proximity": 0.1403152916886275,
+   "supports": true,
+   "seeds_with_negative_lift": 0,
+   "delta_ap_vs_adamic_adar": 0.1886878456500628,
+   "recovery_share": 0.2563628504781712,
+   "mean_matched_ap": {
+    "directed_diffusion_residual": 0.42087390358273125,
+    "undirected_proximity": 0.2805586118941038,
+    "adamic_adar": 0.2321860579326685,
+    "random": 0.18138981014576228
+   },
+   "strata": {
+    "0": {
+     "seeds": 20,
+     "positives": 812,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.4422794864359303,
+      "undirected_proximity": 0.30151810609410684,
+      "adamic_adar": 0.2195127972239208,
+      "random": 0.1841341390907797
+     },
+     "mean_lift_vs_adamic_adar": 0.22276668921200943,
+     "mean_lift_vs_proximity": 0.14076138034182348
+    },
+    "1": {
+     "seeds": 20,
+     "positives": 188,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.4279789467107083,
+      "undirected_proximity": 0.3282018283776742,
+      "adamic_adar": 0.3681681266475811,
+      "random": 0.22277149520936396
+     },
+     "mean_lift_vs_adamic_adar": 0.059810820063127254,
+     "mean_lift_vs_proximity": 0.0997771183330341
+    }
+   },
+   "distance_histogram": {
+    "0": {
+     "positive": {
+      "2": 127,
+      "3": 365,
+      "4": 179,
+      ">=5": 99,
+      "disconnected": 42
+     },
+     "control": {
+      "2": 319,
+      "3": 783,
+      "4": 808,
+      ">=5": 1910,
+      "disconnected": 240
+     }
+    },
+    "1": {
+     "positive": {
+      "2": 117,
+      "3": 49,
+      "4": 14,
+      ">=5": 8,
+      "disconnected": 0
+     },
+     "control": {
+      "2": 315,
+      "3": 304,
+      "4": 209,
+      ">=5": 112,
+      "disconnected": 0
+     }
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4069963313944001,
+      "adamic_adar": 0.28209215364493806,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.2920077126525776
+     },
+     "strata": {
+      "0": {
+       "positives": 43,
+       "ap": {
+        "directed_diffusion_residual": 0.423376998202191,
+        "undirected_proximity": 0.336412431247471,
+        "adamic_adar": 0.3081748536023539,
+        "random": 0.18330775610373923
+       }
+      },
+      "1": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.4212881364667078,
+        "undirected_proximity": 0.28727051194566533,
+        "adamic_adar": 0.41705520856419526,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.43654884985403136,
+      "adamic_adar": 0.22465174349562417,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.2884947459654516
+     },
+     "strata": {
+      "0": {
+       "positives": 41,
+       "ap": {
+        "directed_diffusion_residual": 0.4405129184390038,
+        "undirected_proximity": 0.28705204441722376,
+        "adamic_adar": 0.18047627339800773,
+        "random": 0.1839611508303234
+       }
+      },
+      "1": {
+       "positives": 9,
+       "ap": {
+        "directed_diffusion_residual": 0.5328056551174831,
+        "undirected_proximity": 0.4005591871152058,
+        "adamic_adar": 0.4515312754101417,
+        "random": 0.22288412568780291
+       }
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5330422230778926,
+      "adamic_adar": 0.21889767113367767,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.27224987764688996
+     },
+     "strata": {
+      "0": {
+       "positives": 40,
+       "ap": {
+        "directed_diffusion_residual": 0.5893834605438537,
+        "undirected_proximity": 0.2911711998242159,
+        "adamic_adar": 0.20647957481591117,
+        "random": 0.18430940193451922
+       }
+      },
+      "1": {
+       "positives": 10,
+       "ap": {
+        "directed_diffusion_residual": 0.3367413127413127,
+        "undirected_proximity": 0.3011346346483469,
+        "adamic_adar": 0.30688212979171653,
+        "random": 0.21864223747106976
+       }
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.31487418123949007,
+      "adamic_adar": 0.2288990035911013,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.2457182120219499
+     },
+     "strata": {
+      "0": {
+       "positives": 37,
+       "ap": {
+        "directed_diffusion_residual": 0.3325082426167698,
+        "undirected_proximity": 0.27155608432044875,
+        "adamic_adar": 0.19814190993105915,
+        "random": 0.1854530301966419
+       }
+      },
+      "1": {
+       "positives": 13,
+       "ap": {
+        "directed_diffusion_residual": 0.345459049209985,
+        "undirected_proximity": 0.2611884629182799,
+        "adamic_adar": 0.4095708493264041,
+        "random": 0.2093108338863357
+       }
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3888757496027946,
+      "adamic_adar": 0.20546455032103597,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.2650129986584643
+     },
+     "strata": {
+      "0": {
+       "positives": 42,
+       "ap": {
+        "directed_diffusion_residual": 0.4332444778441491,
+        "undirected_proximity": 0.3031699898628353,
+        "adamic_adar": 0.20770978631085657,
+        "random": 0.18362758156422923
+       }
+      },
+      "1": {
+       "positives": 8,
+       "ap": {
+        "directed_diffusion_residual": 0.31414488289488285,
+        "undirected_proximity": 0.24613572197386946,
+        "adamic_adar": 0.3223649987647994,
+        "random": 0.22799285771390282
+       }
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.525789157505907,
+      "adamic_adar": 0.22158891818997828,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.2797937035662387
+     },
+     "strata": {
+      "0": {
+       "positives": 39,
+       "ap": {
+        "directed_diffusion_residual": 0.484758367164652,
+        "undirected_proximity": 0.3051839292150766,
+        "adamic_adar": 0.1853030119785187,
+        "random": 0.18467336198317427
+       }
+      },
+      "1": {
+       "positives": 11,
+       "ap": {
+        "directed_diffusion_residual": 0.7074647574647573,
+        "undirected_proximity": 0.32707257625602737,
+        "adamic_adar": 0.41966385936044104,
+        "random": 0.21505675684925513
+       }
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4754293644584537,
+      "adamic_adar": 0.22594952444168787,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.3162402264557522
+     },
+     "strata": {
+      "0": {
+       "positives": 41,
+       "ap": {
+        "directed_diffusion_residual": 0.501398181572963,
+        "undirected_proximity": 0.33815866821374047,
+        "adamic_adar": 0.2147182148614013,
+        "random": 0.1839611508303234
+       }
+      },
+      "1": {
+       "positives": 9,
+       "ap": {
+        "directed_diffusion_residual": 0.426029526029526,
+        "undirected_proximity": 0.35587657356783875,
+        "adamic_adar": 0.31184251997426743,
+        "random": 0.22288412568780291
+       }
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.449101189986396,
+      "adamic_adar": 0.2529381273914859,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.33780927666523264
+     },
+     "strata": {
+      "0": {
+       "positives": 41,
+       "ap": {
+        "directed_diffusion_residual": 0.4832008507626958,
+        "undirected_proximity": 0.34470947360538307,
+        "adamic_adar": 0.21917690104181137,
+        "random": 0.1839611508303234
+       }
+      },
+      "1": {
+       "positives": 9,
+       "ap": {
+        "directed_diffusion_residual": 0.3679729699844642,
+        "undirected_proximity": 0.4109851200090751,
+        "adamic_adar": 0.45595063391804186,
+        "random": 0.22288412568780291
+       }
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4919901010277733,
+      "adamic_adar": 0.27262071389444903,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.2993784581202149
+     },
+     "strata": {
+      "0": {
+       "positives": 38,
+       "ap": {
+        "directed_diffusion_residual": 0.5293279690327235,
+        "undirected_proximity": 0.41458790123388356,
+        "adamic_adar": 0.30272403066657166,
+        "random": 0.18505415812502876
+       }
+      },
+      "1": {
+       "positives": 12,
+       "ap": {
+        "directed_diffusion_residual": 0.4920970695970696,
+        "undirected_proximity": 0.2365870722889886,
+        "adamic_adar": 0.3519248017003864,
+        "random": 0.21198133983062453
+       }
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4850761126579913,
+      "adamic_adar": 0.2666456646344853,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.3276866810507562
+     },
+     "strata": {
+      "0": {
+       "positives": 43,
+       "ap": {
+        "directed_diffusion_residual": 0.4888861815472504,
+        "undirected_proximity": 0.31861977120554374,
+        "adamic_adar": 0.2372543384959335,
+        "random": 0.18330775610373923
+       }
+      },
+      "1": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.45473098330241185,
+        "undirected_proximity": 0.49744915409611407,
+        "adamic_adar": 0.5387834919399065,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.35030035197682274,
+      "adamic_adar": 0.20889724046478797,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.22821799110525517
+     },
+     "strata": {
+      "0": {
+       "positives": 44,
+       "ap": {
+        "directed_diffusion_residual": 0.3804896652797801,
+        "undirected_proximity": 0.23914970236927163,
+        "adamic_adar": 0.20861073368514818,
+        "random": 0.18300081594351933
+       }
+      },
+      "1": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.24960317460317458,
+        "undirected_proximity": 0.2699596455690736,
+        "adamic_adar": 0.25049640605271706,
+        "random": 0.24225140944749135
+       }
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3447795498887421,
+      "adamic_adar": 0.20318676334327537,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.2561626298030588
+     },
+     "strata": {
+      "0": {
+       "positives": 37,
+       "ap": {
+        "directed_diffusion_residual": 0.3758908764574893,
+        "undirected_proximity": 0.2711541127638964,
+        "adamic_adar": 0.19673724169616558,
+        "random": 0.1854530301966419
+       }
+      },
+      "1": {
+       "positives": 13,
+       "ap": {
+        "directed_diffusion_residual": 0.3137708966872038,
+        "undirected_proximity": 0.29231848027419555,
+        "adamic_adar": 0.2378633605584296,
+        "random": 0.2093108338863357
+       }
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.33617733517469384,
+      "adamic_adar": 0.2112155548466116,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.28019999970453613
+     },
+     "strata": {
+      "0": {
+       "positives": 43,
+       "ap": {
+        "directed_diffusion_residual": 0.3245473974107704,
+        "undirected_proximity": 0.28553011356782393,
+        "adamic_adar": 0.18857828790134065,
+        "random": 0.18330775610373923
+       }
+      },
+      "1": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.5415834165834166,
+        "undirected_proximity": 0.3956290611237492,
+        "adamic_adar": 0.4559825302140217,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.46169480300662025,
+      "adamic_adar": 0.27593600157753967,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.3031796803980235
+     },
+     "strata": {
+      "0": {
+       "positives": 41,
+       "ap": {
+        "directed_diffusion_residual": 0.5212920823693602,
+        "undirected_proximity": 0.3307398569850056,
+        "adamic_adar": 0.24964341131517226,
+        "random": 0.1839611508303234
+       }
+      },
+      "1": {
+       "positives": 9,
+       "ap": {
+        "directed_diffusion_residual": 0.4602149664284167,
+        "undirected_proximity": 0.3373314661942266,
+        "adamic_adar": 0.46164402900900736,
+        "random": 0.22288412568780291
+       }
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.38539170585118804,
+      "adamic_adar": 0.21597102467414572,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.27111993165606785
+     },
+     "strata": {
+      "0": {
+       "positives": 42,
+       "ap": {
+        "directed_diffusion_residual": 0.36679653733716605,
+        "undirected_proximity": 0.2690008603819409,
+        "adamic_adar": 0.2052843959136698,
+        "random": 0.18362758156422923
+       }
+      },
+      "1": {
+       "positives": 8,
+       "ap": {
+        "directed_diffusion_residual": 0.5624776981774264,
+        "undirected_proximity": 0.3525192718241718,
+        "adamic_adar": 0.33163609989541454,
+        "random": 0.22799285771390282
+       }
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.38131931682724374,
+      "adamic_adar": 0.23220442384454557,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.26721728971810454
+     },
+     "strata": {
+      "0": {
+       "positives": 41,
+       "ap": {
+        "directed_diffusion_residual": 0.40425180092836693,
+        "undirected_proximity": 0.29749488376708727,
+        "adamic_adar": 0.21327567661488037,
+        "random": 0.1839611508303234
+       }
+      },
+      "1": {
+       "positives": 9,
+       "ap": {
+        "directed_diffusion_residual": 0.38912069412069417,
+        "undirected_proximity": 0.29407699543085375,
+        "adamic_adar": 0.3208641020521288,
+        "random": 0.22288412568780291
+       }
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.45196179628893574,
+      "adamic_adar": 0.2177698924736927,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.282008695417919
+     },
+     "strata": {
+      "0": {
+       "positives": 41,
+       "ap": {
+        "directed_diffusion_residual": 0.4101792265703635,
+        "undirected_proximity": 0.26418432559961774,
+        "adamic_adar": 0.18651189765048823,
+        "random": 0.1839611508303234
+       }
+      },
+      "1": {
+       "positives": 9,
+       "ap": {
+        "directed_diffusion_residual": 0.7792768959435626,
+        "undirected_proximity": 0.44415258128444285,
+        "adamic_adar": 0.48490047495334526,
+        "random": 0.22288412568780291
+       }
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.39286763508423383,
+      "adamic_adar": 0.22239538156611247,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.267114662296914
+     },
+     "strata": {
+      "0": {
+       "positives": 41,
+       "ap": {
+        "directed_diffusion_residual": 0.4462284636925409,
+        "undirected_proximity": 0.29099834574156414,
+        "adamic_adar": 0.201274041013336,
+        "random": 0.1839611508303234
+       }
+      },
+      "1": {
+       "positives": 9,
+       "ap": {
+        "directed_diffusion_residual": 0.2832579454993264,
+        "undirected_proximity": 0.2800947878074667,
+        "adamic_adar": 0.3525616910110643,
+        "random": 0.22288412568780291
+       }
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.43310496014874045,
+      "adamic_adar": 0.23659985502286837,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.29502447708621676
+     },
+     "strata": {
+      "0": {
+       "positives": 36,
+       "ap": {
+        "directed_diffusion_residual": 0.48190249330132207,
+        "undirected_proximity": 0.29805121152281183,
+        "adamic_adar": 0.25541150730200457,
+        "random": 0.18587134535380542
+       }
+      },
+      "1": {
+       "positives": 14,
+       "ap": {
+        "directed_diffusion_residual": 0.36241093913193173,
+        "undirected_proximity": 0.3560122514322864,
+        "adamic_adar": 0.24923521389103165,
+        "random": 0.20696760074884465
+       }
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "masked": 50,
+     "evaluable": 50,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3721573566022751,
+      "adamic_adar": 0.21979695010132683,
+      "random": 0.18138981014576228,
+      "undirected_proximity": 0.2365349878924517
+     },
+     "strata": {
+      "0": {
+       "positives": 41,
+       "ap": {
+        "directed_diffusion_residual": 0.4274135376451944,
+        "undirected_proximity": 0.2734372160372949,
+        "adamic_adar": 0.22476985628378582,
+        "random": 0.1839611508303234
+       }
+      },
+      "1": {
+       "positives": 9,
+       "ap": {
+        "directed_diffusion_residual": 0.219127964230413,
+        "undirected_proximity": 0.21768301179360683,
+        "adamic_adar": 0.23260885656416105,
+        "random": 0.22288412568780291
+       }
+      }
+     }
+    }
+   ]
+  },
+  "carleson": {
+   "status": "EVALUABLE",
+   "min_evaluable_positives": 22,
+   "delta_ap_vs_proximity": -0.007188099632989779,
+   "supports": false,
+   "seeds_with_negative_lift": 14,
+   "delta_ap_vs_adamic_adar": 0.07759730225467747,
+   "recovery_share": 1.092633370286484,
+   "mean_matched_ap": {
+    "directed_diffusion_residual": 0.33347671946369706,
+    "undirected_proximity": 0.3406648190966869,
+    "adamic_adar": 0.25587941720901963,
+    "random": 0.19506234531569966
+   },
+   "strata": {
+    "0": {
+     "seeds": 20,
+     "positives": 426,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.3282301715558457,
+      "undirected_proximity": 0.3443152683140672,
+      "adamic_adar": 0.2355503512243796,
+      "random": 0.19582797838804286
+     },
+     "mean_lift_vs_adamic_adar": 0.0926798203314662,
+     "mean_lift_vs_proximity": -0.016085096758221402
+    },
+    "1": {
+     "seeds": 9,
+     "positives": 14,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.8574074074074074,
+      "undirected_proximity": 0.8312968739684425,
+      "adamic_adar": 0.885577908488919,
+      "random": 0.3676272199687582
+     },
+     "mean_lift_vs_adamic_adar": -0.02817050108151163,
+     "mean_lift_vs_proximity": 0.026110533438964814
+    }
+   },
+   "distance_histogram": {
+    "0": {
+     "positive": {
+      "2": 20,
+      "3": 49,
+      "4": 24,
+      ">=5": 116,
+      "disconnected": 217
+     },
+     "control": {
+      "2": 13,
+      "3": 39,
+      "4": 50,
+      ">=5": 837,
+      "disconnected": 1191
+     }
+    },
+    "1": {
+     "positive": {
+      "2": 12,
+      "3": 0,
+      "4": 0,
+      ">=5": 2,
+      "disconnected": 0
+     },
+     "control": {
+      "2": 6,
+      "3": 13,
+      "4": 17,
+      ">=5": 34,
+      "disconnected": 0
+     }
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3418884493420969,
+      "adamic_adar": 0.2957149794328204,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.3499161435288176
+     },
+     "strata": {
+      "0": {
+       "positives": 21,
+       "ap": {
+        "directed_diffusion_residual": 0.31826000536273835,
+        "undirected_proximity": 0.3219620442571907,
+        "adamic_adar": 0.25054787841085346,
+        "random": 0.19611640384560766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 1.0,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.427547099800303,
+      "adamic_adar": 0.2609002787994822,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.4480491494894839
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.427547099800303,
+        "undirected_proximity": 0.4480491494894839,
+        "adamic_adar": 0.2609002787994822,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4775224608541004,
+      "adamic_adar": 0.3053657677552154,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.4201220273390101
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.43566843727485605,
+        "undirected_proximity": 0.39397844029976953,
+        "adamic_adar": 0.2078434507081528,
+        "random": 0.19726098240443551
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 1.0,
+        "adamic_adar": 1.0,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.2987945368544118,
+      "adamic_adar": 0.24735162322735638,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.3924299291403431
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.2987945368544118,
+        "undirected_proximity": 0.3924299291403431,
+        "adamic_adar": 0.24735162322735638,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3268786269784872,
+      "adamic_adar": 0.27506273745218507,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.3664496279682233
+     },
+     "strata": {
+      "0": {
+       "positives": 21,
+       "ap": {
+        "directed_diffusion_residual": 0.30511487626960254,
+        "undirected_proximity": 0.34908776600693436,
+        "adamic_adar": 0.24196709917594622,
+        "random": 0.19611640384560766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 1.0,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.29169071167885835,
+      "adamic_adar": 0.2957149794328204,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.32885795007921365
+     },
+     "strata": {
+      "0": {
+       "positives": 21,
+       "ap": {
+        "directed_diffusion_residual": 0.2816336193707604,
+        "undirected_proximity": 0.3268161247770897,
+        "adamic_adar": 0.25054787841085346,
+        "random": 0.19611640384560766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 1.0,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.23280723065231657,
+      "adamic_adar": 0.24735162322735638,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.26379240832591705
+     },
+     "strata": {
+      "0": {
+       "positives": 21,
+       "ap": {
+        "directed_diffusion_residual": 0.17667950018202175,
+        "undirected_proximity": 0.21891442646785286,
+        "adamic_adar": 0.19611640384560766,
+        "random": 0.19611640384560766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 1.0,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.39767350926198747,
+      "adamic_adar": 0.2959606663536079,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.4172887527997233
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.4555486774627391,
+        "undirected_proximity": 0.4778435109077173,
+        "adamic_adar": 0.3064315831946557,
+        "random": 0.19726098240443551
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.3611111111111111,
+        "undirected_proximity": 0.47045454545454546,
+        "adamic_adar": 0.4103210678210678,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.47604620028524797,
+      "adamic_adar": 0.28741543031463374,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.3814506420597899
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.41841605345788374,
+        "undirected_proximity": 0.4265811615551156,
+        "adamic_adar": 0.19726098240443551,
+        "random": 0.19726098240443551
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.8055555555555555,
+        "adamic_adar": 1.0,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.35668600178434545,
+      "adamic_adar": 0.24735162322735638,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.3844090423778876
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.35668600178434545,
+        "undirected_proximity": 0.3844090423778876,
+        "adamic_adar": 0.24735162322735638,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.288326901815048,
+      "adamic_adar": 0.23154016727968932,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.26267643011682273
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.288326901815048,
+        "undirected_proximity": 0.26267643011682273,
+        "adamic_adar": 0.23154016727968932,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.2926394168607981,
+      "adamic_adar": 0.24735162322735638,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.29850555536850454
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.2926394168607981,
+        "undirected_proximity": 0.29850555536850454,
+        "adamic_adar": 0.24735162322735638,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.2149452726443548,
+      "adamic_adar": 0.18460448973336838,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.2809930990529335
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.2149452726443548,
+        "undirected_proximity": 0.2809930990529335,
+        "adamic_adar": 0.18460448973336838,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3369653413824073,
+      "adamic_adar": 0.24735162322735638,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.38735716556120603
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.3369653413824073,
+        "undirected_proximity": 0.38735716556120603,
+        "adamic_adar": 0.24735162322735638,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.33353784294612726,
+      "adamic_adar": 0.23552778622630371,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.3522106021209029
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.33353784294612726,
+        "undirected_proximity": 0.3522106021209029,
+        "adamic_adar": 0.23552778622630371,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.40093348842199245,
+      "adamic_adar": 0.2725341057946913,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.32363370298367217
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.482845539822717,
+        "undirected_proximity": 0.402576304217395,
+        "adamic_adar": 0.2578384054902879,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.35555555555555557,
+        "undirected_proximity": 0.45566176470588243,
+        "adamic_adar": 0.5598801085792036,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.20729088369381116,
+      "adamic_adar": 0.18460448973336838,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.22840962934585296
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.20729088369381116,
+        "undirected_proximity": 0.22840962934585296,
+        "adamic_adar": 0.18460448973336838,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.39736610896250385,
+      "adamic_adar": 0.27983967273887617,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.3629194167411157
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.39736610896250385,
+        "undirected_proximity": 0.3629194167411157,
+        "adamic_adar": 0.27983967273887617,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.23691770829921968,
+      "adamic_adar": 0.19506234531569966,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.2786875482827557
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.23691770829921968,
+        "undirected_proximity": 0.2786875482827557,
+        "adamic_adar": 0.19506234531569966,
+        "random": 0.19506234531569966
+       }
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "masked": 22,
+     "evaluable": 22,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3330765967555246,
+      "adamic_adar": 0.2809823316808492,
+      "random": 0.19506234531569966,
+      "undirected_proximity": 0.28513755925156214
+     },
+     "strata": {
+      "0": {
+       "positives": 21,
+       "ap": {
+        "directed_diffusion_residual": 0.2994196068702659,
+        "undirected_proximity": 0.29189802019446953,
+        "adamic_adar": 0.2409676201105851,
+        "random": 0.19611640384560766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.75,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    }
+   ]
+  },
+  "FLT": {
+   "status": "EVALUABLE",
+   "min_evaluable_positives": 32,
+   "delta_ap_vs_proximity": 0.1262937636881109,
+   "supports": true,
+   "seeds_with_negative_lift": 1,
+   "delta_ap_vs_adamic_adar": 0.21530240588683744,
+   "recovery_share": 0.4134122042533483,
+   "mean_matched_ap": {
+    "directed_diffusion_residual": 0.5394263068895995,
+    "undirected_proximity": 0.41313254320148846,
+    "adamic_adar": 0.3241239010027619,
+    "random": 0.18777187147923552
+   },
+   "strata": {
+    "0": {
+     "seeds": 20,
+     "positives": 581,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.5397012718066441,
+      "undirected_proximity": 0.5455968174321172,
+      "adamic_adar": 0.35367773869926367,
+      "random": 0.1895500761236079
+     },
+     "mean_lift_vs_adamic_adar": 0.18602353310738035,
+     "mean_lift_vs_proximity": -0.0058955456254733305
+    },
+    "1": {
+     "seeds": 20,
+     "positives": 59,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.6005044799705125,
+      "undirected_proximity": 0.4513614367385871,
+      "adamic_adar": 0.5440944193224214,
+      "random": 0.31684785354938655
+     },
+     "mean_lift_vs_adamic_adar": 0.05641006064809116,
+     "mean_lift_vs_proximity": 0.14914304323192545
+    }
+   },
+   "distance_histogram": {
+    "0": {
+     "positive": {
+      "2": 95,
+      "3": 110,
+      "4": 32,
+      ">=5": 41,
+      "disconnected": 303
+     },
+     "control": {
+      "2": 13,
+      "3": 25,
+      "4": 25,
+      ">=5": 138,
+      "disconnected": 2704
+     }
+    },
+    "1": {
+     "positive": {
+      "2": 49,
+      "3": 10,
+      "4": 0,
+      ">=5": 0,
+      "disconnected": 0
+     },
+     "control": {
+      "2": 127,
+      "3": 65,
+      "4": 48,
+      ">=5": 55,
+      "disconnected": 0
+     }
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6727191883575051,
+      "adamic_adar": 0.3676072018772033,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.44015070071493534
+     },
+     "strata": {
+      "0": {
+       "positives": 30,
+       "ap": {
+        "directed_diffusion_residual": 0.6894271929601811,
+        "undirected_proximity": 0.6040933775521817,
+        "adamic_adar": 0.38986916015005624,
+        "random": 0.188887093675796
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.6428571428571428,
+        "undirected_proximity": 0.4000385802469136,
+        "adamic_adar": 0.79,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6109369904134524,
+      "adamic_adar": 0.450009490169442,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.5629424534442893
+     },
+     "strata": {
+      "0": {
+       "positives": 30,
+       "ap": {
+        "directed_diffusion_residual": 0.5941839708921816,
+        "undirected_proximity": 0.6330695721567599,
+        "adamic_adar": 0.4595586724097925,
+        "random": 0.188887093675796
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.5833333333333333,
+        "undirected_proximity": 0.6805555555555555,
+        "adamic_adar": 0.625,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.503292190370281,
+      "adamic_adar": 0.28195095026139505,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.3585709312437697
+     },
+     "strata": {
+      "0": {
+       "positives": 30,
+       "ap": {
+        "directed_diffusion_residual": 0.4860074270509196,
+        "undirected_proximity": 0.43429373683852623,
+        "adamic_adar": 0.3293657157609434,
+        "random": 0.188887093675796
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.8333333333333333,
+        "undirected_proximity": 0.4753401360544217,
+        "adamic_adar": 0.6428571428571428,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5124154301068586,
+      "adamic_adar": 0.24599868204350184,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.37384580997799766
+     },
+     "strata": {
+      "0": {
+       "positives": 30,
+       "ap": {
+        "directed_diffusion_residual": 0.5145312744010231,
+        "undirected_proximity": 0.47392129438870967,
+        "adamic_adar": 0.28658793798316573,
+        "random": 0.188887093675796
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.35,
+        "undirected_proximity": 0.4753401360544217,
+        "adamic_adar": 0.2734126984126984,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5477784669121949,
+      "adamic_adar": 0.3474342297329782,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.42613060941218683
+     },
+     "strata": {
+      "0": {
+       "positives": 28,
+       "ap": {
+        "directed_diffusion_residual": 0.5709244941515886,
+        "undirected_proximity": 0.6170492585409304,
+        "adamic_adar": 0.3450730109731002,
+        "random": 0.19014048344421916
+       }
+      },
+      "1": {
+       "positives": 4,
+       "ap": {
+        "directed_diffusion_residual": 0.35763888888888884,
+        "undirected_proximity": 0.5285978835978836,
+        "adamic_adar": 0.6425595238095239,
+        "random": 0.2672448615128082
+       }
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.41886829642797035,
+      "adamic_adar": 0.3244074414946135,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.46493258586742536
+     },
+     "strata": {
+      "0": {
+       "positives": 31,
+       "ap": {
+        "directed_diffusion_residual": 0.422798466269865,
+        "undirected_proximity": 0.5450575643936716,
+        "adamic_adar": 0.38871281932812324,
+        "random": 0.1883137301887766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.5208333333333333,
+        "adamic_adar": 0.5,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5762304673019133,
+      "adamic_adar": 0.30334626817990074,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.3799819686129616
+     },
+     "strata": {
+      "0": {
+       "positives": 29,
+       "ap": {
+        "directed_diffusion_residual": 0.5560158166768959,
+        "undirected_proximity": 0.5098443782997472,
+        "adamic_adar": 0.3679882078015724,
+        "random": 0.1894949025765335
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.6428571428571429,
+        "undirected_proximity": 0.37832161225018374,
+        "adamic_adar": 0.3409526067614303,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.39389715122292324,
+      "adamic_adar": 0.21498367492634288,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.3718572796693441
+     },
+     "strata": {
+      "0": {
+       "positives": 31,
+       "ap": {
+        "directed_diffusion_residual": 0.40255850949848093,
+        "undirected_proximity": 0.4730498435685801,
+        "adamic_adar": 0.22997750446716544,
+        "random": 0.1883137301887766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.16666666666666666,
+        "undirected_proximity": 0.40833333333333327,
+        "adamic_adar": 0.5,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3682198592221,
+      "adamic_adar": 0.25856131288253414,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.28367093943220734
+     },
+     "strata": {
+      "0": {
+       "positives": 27,
+       "ap": {
+        "directed_diffusion_residual": 0.31863107515115735,
+        "undirected_proximity": 0.39473437165870034,
+        "adamic_adar": 0.3072242471969857,
+        "random": 0.19082761513752655
+       }
+      },
+      "1": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.7833333333333333,
+        "undirected_proximity": 0.3022140483887499,
+        "adamic_adar": 0.3970574742714369,
+        "random": 0.2527295152563331
+       }
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5602060116775615,
+      "adamic_adar": 0.33516411942985613,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.4554646104568121
+     },
+     "strata": {
+      "0": {
+       "positives": 30,
+       "ap": {
+        "directed_diffusion_residual": 0.614522403053666,
+        "undirected_proximity": 0.6364461515204155,
+        "adamic_adar": 0.3675602887083989,
+        "random": 0.188887093675796
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.35,
+        "undirected_proximity": 0.4340561224489796,
+        "adamic_adar": 0.75,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5750268669509276,
+      "adamic_adar": 0.2549667131542379,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.43011303628693487
+     },
+     "strata": {
+      "0": {
+       "positives": 31,
+       "ap": {
+        "directed_diffusion_residual": 0.6057232095568716,
+        "undirected_proximity": 0.5307099909620099,
+        "adamic_adar": 0.3304159574035629,
+        "random": 0.1883137301887766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.3333333333333333,
+        "undirected_proximity": 0.25,
+        "adamic_adar": 0.20555555555555555,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5664682433264591,
+      "adamic_adar": 0.3319198268379142,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.503612726052015
+     },
+     "strata": {
+      "0": {
+       "positives": 31,
+       "ap": {
+        "directed_diffusion_residual": 0.5584843489404118,
+        "undirected_proximity": 0.5426063352118331,
+        "adamic_adar": 0.30758302958474854,
+        "random": 0.1883137301887766
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.75,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6089318940954235,
+      "adamic_adar": 0.3836714530640649,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.3871316952613188
+     },
+     "strata": {
+      "0": {
+       "positives": 27,
+       "ap": {
+        "directed_diffusion_residual": 0.6022452186505896,
+        "undirected_proximity": 0.5451636762649195,
+        "adamic_adar": 0.38708242360857387,
+        "random": 0.19082761513752655
+       }
+      },
+      "1": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.6714285714285715,
+        "undirected_proximity": 0.3824475666244433,
+        "adamic_adar": 0.5920008468091755,
+        "random": 0.2527295152563331
+       }
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5824966433528236,
+      "adamic_adar": 0.3881840412600095,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.46923101955669966
+     },
+     "strata": {
+      "0": {
+       "positives": 29,
+       "ap": {
+        "directed_diffusion_residual": 0.5649118834024335,
+        "undirected_proximity": 0.6200212614654292,
+        "adamic_adar": 0.40075906709871134,
+        "random": 0.1894949025765335
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.7000000000000001,
+        "undirected_proximity": 0.48574735449735446,
+        "adamic_adar": 0.42777777777777776,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.48808849553501676,
+      "adamic_adar": 0.34460235914153337,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.42327163165104265
+     },
+     "strata": {
+      "0": {
+       "positives": 30,
+       "ap": {
+        "directed_diffusion_residual": 0.5101269637571026,
+        "undirected_proximity": 0.5840234759984969,
+        "adamic_adar": 0.3675602887083989,
+        "random": 0.188887093675796
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.3611111111111111,
+        "undirected_proximity": 0.4340561224489796,
+        "adamic_adar": 0.40476190476190477,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4467554093852952,
+      "adamic_adar": 0.2542137402546537,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.33713101644747084
+     },
+     "strata": {
+      "0": {
+       "positives": 30,
+       "ap": {
+        "directed_diffusion_residual": 0.4634325092054338,
+        "undirected_proximity": 0.46847263001418316,
+        "adamic_adar": 0.30124524170656586,
+        "random": 0.188887093675796
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.6111111111111112,
+        "undirected_proximity": 0.4000385802469136,
+        "adamic_adar": 0.3214285714285714,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5735342748296574,
+      "adamic_adar": 0.3393987509062731,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.38788192805554267
+     },
+     "strata": {
+      "0": {
+       "positives": 29,
+       "ap": {
+        "directed_diffusion_residual": 0.5581238908605498,
+        "undirected_proximity": 0.5138970328417438,
+        "adamic_adar": 0.29893432520820146,
+        "random": 0.1894949025765335
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.8095238095238094,
+        "undirected_proximity": 0.48574735449735446,
+        "adamic_adar": 0.7222222222222222,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6202305922022764,
+      "adamic_adar": 0.4056008623508911,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.5067648037360923
+     },
+     "strata": {
+      "0": {
+       "positives": 30,
+       "ap": {
+        "directed_diffusion_residual": 0.6202511180926925,
+        "undirected_proximity": 0.6444515975618639,
+        "adamic_adar": 0.4297178159835847,
+        "random": 0.188887093675796
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.6666666666666666,
+        "undirected_proximity": 0.5266666666666666,
+        "adamic_adar": 0.8333333333333333,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6178065397612488,
+      "adamic_adar": 0.3445586626057703,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.34322740748005226
+     },
+     "strata": {
+      "0": {
+       "positives": 24,
+       "ap": {
+        "directed_diffusion_residual": 0.6055336300738378,
+        "undirected_proximity": 0.5423093083141723,
+        "adamic_adar": 0.40867914637304487,
+        "random": 0.19318471543090565
+       }
+      },
+      "1": {
+       "positives": 8,
+       "ap": {
+        "directed_diffusion_residual": 0.7030459486166007,
+        "undirected_proximity": 0.3297124917751635,
+        "adamic_adar": 0.49740720412447026,
+        "random": 0.22799285771390282
+       }
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "masked": 32,
+     "evaluable": 32,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5446231263400985,
+      "adamic_adar": 0.3058982394821226,
+      "random": 0.1877718714792355,
+      "undirected_proximity": 0.3567377106706707
+     },
+     "strata": {
+      "0": {
+       "positives": 24,
+       "ap": {
+        "directed_diffusion_residual": 0.5355920334869987,
+        "undirected_proximity": 0.598721491089473,
+        "adamic_adar": 0.36965991353057764,
+        "random": 0.19318471543090565
+       }
+      },
+      "1": {
+       "positives": 8,
+       "ap": {
+        "directed_diffusion_residual": 0.4438492063492063,
+        "undirected_proximity": 0.37918185675109095,
+        "adamic_adar": 0.415561524323185,
+        "random": 0.22799285771390282
+       }
+      }
+     }
+    }
+   ]
+  },
+  "con-nf": {
+   "status": "EVALUABLE",
+   "min_evaluable_positives": 29,
+   "delta_ap_vs_proximity": 0.13453290421327835,
+   "supports": true,
+   "seeds_with_negative_lift": 0,
+   "delta_ap_vs_adamic_adar": 0.20537959819502444,
+   "recovery_share": 0.3449548767471608,
+   "mean_matched_ap": {
+    "directed_diffusion_residual": 0.5858431094234804,
+    "undirected_proximity": 0.45131020521020215,
+    "adamic_adar": 0.38046351122845606,
+    "random": 0.18949490257653348
+   },
+   "strata": {
+    "0": {
+     "seeds": 20,
+     "positives": 456,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.5753313082254691,
+      "undirected_proximity": 0.4956176047826818,
+      "adamic_adar": 0.3468626548824543,
+      "random": 0.19445435998434307
+     },
+     "mean_lift_vs_adamic_adar": 0.22846865334301478,
+     "mean_lift_vs_proximity": 0.07971370344278719
+    },
+    "1": {
+     "seeds": 20,
+     "positives": 124,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.711726003212774,
+      "undirected_proximity": 0.5019944961827274,
+      "adamic_adar": 0.5707068596778113,
+      "random": 0.24616603129255088
+     },
+     "mean_lift_vs_adamic_adar": 0.14101914353496264,
+     "mean_lift_vs_proximity": 0.20973150703004664
+    }
+   },
+   "distance_histogram": {
+    "0": {
+     "positive": {
+      "2": 120,
+      "3": 184,
+      "4": 64,
+      ">=5": 58,
+      "disconnected": 30
+     },
+     "control": {
+      "2": 87,
+      "3": 252,
+      "4": 446,
+      ">=5": 1258,
+      "disconnected": 237
+     }
+    },
+    "1": {
+     "positive": {
+      "2": 92,
+      "3": 23,
+      "4": 4,
+      ">=5": 5,
+      "disconnected": 0
+     },
+     "control": {
+      "2": 124,
+      "3": 150,
+      "4": 164,
+      ">=5": 182,
+      "disconnected": 0
+     }
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.7307085821850638,
+      "adamic_adar": 0.4455412847123687,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.5734169888576216
+     },
+     "strata": {
+      "0": {
+       "positives": 25,
+       "ap": {
+        "directed_diffusion_residual": 0.7224138328579194,
+        "undirected_proximity": 0.598937418004544,
+        "adamic_adar": 0.4371692402309335,
+        "random": 0.19234441045102837
+       }
+      },
+      "1": {
+       "positives": 4,
+       "ap": {
+        "directed_diffusion_residual": 0.8541666666666666,
+        "undirected_proximity": 0.6176785714285714,
+        "adamic_adar": 0.5986643432085281,
+        "random": 0.2672448615128082
+       }
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.7168655466172721,
+      "adamic_adar": 0.47213268148950005,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.5016649802904014
+     },
+     "strata": {
+      "0": {
+       "positives": 23,
+       "ap": {
+        "directed_diffusion_residual": 0.6981056755327885,
+        "undirected_proximity": 0.6343292768231021,
+        "adamic_adar": 0.4980879072461054,
+        "random": 0.19408812751007362
+       }
+      },
+      "1": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.8388888888888889,
+        "undirected_proximity": 0.3881420967901876,
+        "adamic_adar": 0.5254497422838689,
+        "random": 0.24225140944749135
+       }
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5523238805138682,
+      "adamic_adar": 0.28323737050002445,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.3485403239484178
+     },
+     "strata": {
+      "0": {
+       "positives": 22,
+       "ap": {
+        "directed_diffusion_residual": 0.5647404883512415,
+        "undirected_proximity": 0.4300924452284838,
+        "adamic_adar": 0.29696944764175676,
+        "random": 0.19506234531569966
+       }
+      },
+      "1": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.6636842105263158,
+        "undirected_proximity": 0.3564404483736408,
+        "adamic_adar": 0.34041367922271704,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6035318330129591,
+      "adamic_adar": 0.29470668304697156,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.35096742844022005
+     },
+     "strata": {
+      "0": {
+       "positives": 23,
+       "ap": {
+        "directed_diffusion_residual": 0.6839560854521802,
+        "undirected_proximity": 0.4310901278299551,
+        "adamic_adar": 0.3312119552688107,
+        "random": 0.19408812751007362
+       }
+      },
+      "1": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.47623188405797096,
+        "undirected_proximity": 0.30736726682871446,
+        "adamic_adar": 0.29275270768267464,
+        "random": 0.24225140944749135
+       }
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.45254398748078795,
+      "adamic_adar": 0.25533479499781486,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.4139217452183999
+     },
+     "strata": {
+      "0": {
+       "positives": 25,
+       "ap": {
+        "directed_diffusion_residual": 0.4728390624842273,
+        "undirected_proximity": 0.44880197640065683,
+        "adamic_adar": 0.23581860888710082,
+        "random": 0.19234441045102837
+       }
+      },
+      "1": {
+       "positives": 4,
+       "ap": {
+        "directed_diffusion_residual": 0.3476190476190476,
+        "undirected_proximity": 0.45136237012287433,
+        "adamic_adar": 0.5283567142283163,
+        "random": 0.2672448615128082
+       }
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5033926708734314,
+      "adamic_adar": 0.34962382174922696,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.4741824666559532
+     },
+     "strata": {
+      "0": {
+       "positives": 24,
+       "ap": {
+        "directed_diffusion_residual": 0.421118435621942,
+        "undirected_proximity": 0.45277632820550956,
+        "adamic_adar": 0.30585989355847487,
+        "random": 0.19318471543090565
+       }
+      },
+      "1": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.9666666666666666,
+        "undirected_proximity": 0.7170280612244897,
+        "adamic_adar": 0.6676190476190476,
+        "random": 0.2527295152563331
+       }
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.7124156516630905,
+      "adamic_adar": 0.5042637387912866,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.4980285466953191
+     },
+     "strata": {
+      "0": {
+       "positives": 26,
+       "ap": {
+        "directed_diffusion_residual": 0.6840846858798895,
+        "undirected_proximity": 0.5623988394629735,
+        "adamic_adar": 0.4975865726528912,
+        "random": 0.19156060954886017
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.5283801020408163,
+        "adamic_adar": 0.8333333333333334,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5115832708694265,
+      "adamic_adar": 0.407530893650344,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.5028917472980755
+     },
+     "strata": {
+      "0": {
+       "positives": 23,
+       "ap": {
+        "directed_diffusion_residual": 0.4918785464173564,
+        "undirected_proximity": 0.5552789860151489,
+        "adamic_adar": 0.39967264701658756,
+        "random": 0.19408812751007362
+       }
+      },
+      "1": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.6575091575091574,
+        "undirected_proximity": 0.5558065495040285,
+        "adamic_adar": 0.6182735708977621,
+        "random": 0.24225140944749135
+       }
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.42765792312074963,
+      "adamic_adar": 0.2563154086026882,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.32869549078251475
+     },
+     "strata": {
+      "0": {
+       "positives": 25,
+       "ap": {
+        "directed_diffusion_residual": 0.43398704098108937,
+        "undirected_proximity": 0.33861929014977526,
+        "adamic_adar": 0.2443001404774053,
+        "random": 0.19234441045102837
+       }
+      },
+      "1": {
+       "positives": 4,
+       "ap": {
+        "directed_diffusion_residual": 0.5825757575757575,
+        "undirected_proximity": 0.4488293303918304,
+        "adamic_adar": 0.4471604393634613,
+        "random": 0.2672448615128082
+       }
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5300411761690974,
+      "adamic_adar": 0.39230139402888314,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.4189127693857571
+     },
+     "strata": {
+      "0": {
+       "positives": 21,
+       "ap": {
+        "directed_diffusion_residual": 0.4966168598512205,
+        "undirected_proximity": 0.46979585655384265,
+        "adamic_adar": 0.2414101104344993,
+        "random": 0.19611640384560766
+       }
+      },
+      "1": {
+       "positives": 8,
+       "ap": {
+        "directed_diffusion_residual": 0.7473996591643651,
+        "undirected_proximity": 0.5056166935024853,
+        "adamic_adar": 0.7479821090373259,
+        "random": 0.22799285771390282
+       }
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6430722370787961,
+      "adamic_adar": 0.37280191689949527,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.46761230147435584
+     },
+     "strata": {
+      "0": {
+       "positives": 23,
+       "ap": {
+        "directed_diffusion_residual": 0.6056082646924085,
+        "undirected_proximity": 0.4455561556684431,
+        "adamic_adar": 0.3022235713169237,
+        "random": 0.19408812751007362
+       }
+      },
+      "1": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.8773809523809524,
+        "undirected_proximity": 0.685731922398589,
+        "adamic_adar": 0.625925925925926,
+        "random": 0.24225140944749135
+       }
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5313894745448656,
+      "adamic_adar": 0.41242245603077693,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.47955801157182704
+     },
+     "strata": {
+      "0": {
+       "positives": 24,
+       "ap": {
+        "directed_diffusion_residual": 0.5043802020414505,
+        "undirected_proximity": 0.5179774747994733,
+        "adamic_adar": 0.3782262818724676,
+        "random": 0.19318471543090565
+       }
+      },
+      "1": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.7976190476190476,
+        "undirected_proximity": 0.4727082650755383,
+        "adamic_adar": 0.6818540703913516,
+        "random": 0.2527295152563331
+       }
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.7216616715513372,
+      "adamic_adar": 0.5029849544094481,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.5908513817000581
+     },
+     "strata": {
+      "0": {
+       "positives": 21,
+       "ap": {
+        "directed_diffusion_residual": 0.7107348613670575,
+        "undirected_proximity": 0.6207664366971867,
+        "adamic_adar": 0.44688777696475507,
+        "random": 0.19611640384560766
+       }
+      },
+      "1": {
+       "positives": 8,
+       "ap": {
+        "directed_diffusion_residual": 0.773989898989899,
+        "undirected_proximity": 0.6419414762845931,
+        "adamic_adar": 0.7292136220265927,
+        "random": 0.22799285771390282
+       }
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6104685675991119,
+      "adamic_adar": 0.3575451165866161,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.4398263671433494
+     },
+     "strata": {
+      "0": {
+       "positives": 24,
+       "ap": {
+        "directed_diffusion_residual": 0.5935331368310498,
+        "undirected_proximity": 0.5197297922541703,
+        "adamic_adar": 0.35805285574622664,
+        "random": 0.19318471543090565
+       }
+      },
+      "1": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.6023809523809522,
+        "undirected_proximity": 0.41531438395391385,
+        "adamic_adar": 0.44499649655871387,
+        "random": 0.2527295152563331
+       }
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.531644951053417,
+      "adamic_adar": 0.3841618874254447,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.43963280441579466
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.5752164367652982,
+        "undirected_proximity": 0.512333564564129,
+        "adamic_adar": 0.3432984800824139,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 10,
+       "ap": {
+        "directed_diffusion_residual": 0.5777917805878331,
+        "undirected_proximity": 0.46733494727561364,
+        "adamic_adar": 0.4830202530131511,
+        "random": 0.21864223747106976
+       }
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6910961617075716,
+      "adamic_adar": 0.5075356197711626,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.4426454561536283
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.5570482321014006,
+        "undirected_proximity": 0.3424945905029259,
+        "adamic_adar": 0.26232898541476435,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 10,
+       "ap": {
+        "directed_diffusion_residual": 0.9413888888888889,
+        "undirected_proximity": 0.6845182248307249,
+        "adamic_adar": 0.9193350168350168,
+        "random": 0.21864223747106976
+       }
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6428593933296285,
+      "adamic_adar": 0.38335063090377447,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.45817474676970577
+     },
+     "strata": {
+      "0": {
+       "positives": 23,
+       "ap": {
+        "directed_diffusion_residual": 0.6801656074245733,
+        "undirected_proximity": 0.552151115133873,
+        "adamic_adar": 0.2955627143806985,
+        "random": 0.19408812751007362
+       }
+      },
+      "1": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.6816137566137567,
+        "undirected_proximity": 0.4585948844589122,
+        "adamic_adar": 0.6960873197442954,
+        "random": 0.24225140944749135
+       }
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.47122194809607953,
+      "adamic_adar": 0.2730995486803275,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.3664831595242799
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.4692255233751782,
+        "undirected_proximity": 0.4112888652428229,
+        "adamic_adar": 0.28980640045864553,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 10,
+       "ap": {
+        "directed_diffusion_residual": 0.5162523683213338,
+        "undirected_proximity": 0.3730509653561156,
+        "adamic_adar": 0.302671283824381,
+        "random": 0.21864223747106976
+       }
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.533806097453648,
+      "adamic_adar": 0.34625695831958603,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.4324275424782255
+     },
+     "strata": {
+      "0": {
+       "positives": 26,
+       "ap": {
+        "directed_diffusion_residual": 0.5523093509353232,
+        "undirected_proximity": 0.4652350960600987,
+        "adamic_adar": 0.3755812972625906,
+        "random": 0.19156060954886017
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.6464646464646464,
+        "undirected_proximity": 0.4702934565434566,
+        "adamic_adar": 0.393213441912537,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "masked": 29,
+     "evaluable": 29,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5985771635494076,
+      "adamic_adar": 0.4081230639733811,
+      "random": 0.1894949025765335,
+      "undirected_proximity": 0.4977698454001378
+     },
+     "strata": {
+      "0": {
+       "positives": 21,
+       "ap": {
+        "directed_diffusion_residual": 0.5886638355457872,
+        "undirected_proximity": 0.6026984600565234,
+        "adamic_adar": 0.3971982107350351,
+        "random": 0.19611640384560766
+       }
+      },
+      "1": {
+       "positives": 8,
+       "ap": {
+        "directed_diffusion_residual": 0.6848958333333333,
+        "undirected_proximity": 0.4937499072694513,
+        "adamic_adar": 0.5378140764472267,
+        "random": 0.22799285771390282
+       }
+      }
+     }
+    }
+   ]
+  },
+  "LeanAPAP": {
+   "status": "INCONCLUSIVE",
+   "min_evaluable_positives": 7,
+   "delta_ap_vs_proximity": 0.11440423273516945,
+   "supports": false,
+   "seeds_with_negative_lift": 2,
+   "delta_ap_vs_adamic_adar": 0.10024494427736912,
+   "recovery_share": -0.14124690835901688,
+   "mean_matched_ap": {
+    "directed_diffusion_residual": 0.5159579418426454,
+    "undirected_proximity": 0.40155370910747584,
+    "adamic_adar": 0.41571299756527613,
+    "random": 0.23428339037903118
+   },
+   "strata": {
+    "0": {
+     "seeds": 20,
+     "positives": 118,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.5125699553294245,
+      "undirected_proximity": 0.4232455908431336,
+      "adamic_adar": 0.38507363968963315,
+      "random": 0.24490884079167313
+     },
+     "mean_lift_vs_adamic_adar": 0.12749631563979125,
+     "mean_lift_vs_proximity": 0.08932436448629087
+    },
+    "1": {
+     "seeds": 12,
+     "positives": 22,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.7529461279461279,
+      "undirected_proximity": 0.5285624149095919,
+      "adamic_adar": 0.728378169449598,
+      "random": 0.3510497967538638
+     },
+     "mean_lift_vs_adamic_adar": 0.024567958496529915,
+     "mean_lift_vs_proximity": 0.2243837130365359
+    }
+   },
+   "distance_histogram": {
+    "0": {
+     "positive": {
+      "2": 35,
+      "3": 32,
+      "4": 9,
+      ">=5": 23,
+      "disconnected": 19
+     },
+     "control": {
+      "2": 47,
+      "3": 58,
+      "4": 91,
+      ">=5": 295,
+      "disconnected": 99
+     }
+    },
+    "1": {
+     "positive": {
+      "2": 20,
+      "3": 2,
+      "4": 0,
+      ">=5": 0,
+      "disconnected": 0
+     },
+     "control": {
+      "2": 45,
+      "3": 31,
+      "4": 11,
+      ">=5": 23,
+      "disconnected": 0
+     }
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6009358618751025,
+      "adamic_adar": 0.5783117089822782,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.48027612996630714
+     },
+     "strata": {
+      "0": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.6009358618751025,
+        "undirected_proximity": 0.48027612996630714,
+        "adamic_adar": 0.5783117089822782,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.546157059314954,
+      "adamic_adar": 0.4869534746752847,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.5468003047594884
+     },
+     "strata": {
+      "0": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.546157059314954,
+        "undirected_proximity": 0.5468003047594884,
+        "adamic_adar": 0.4869534746752847,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4867194108573419,
+      "adamic_adar": 0.5571414080033915,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.35644210462230835
+     },
+     "strata": {
+      "0": {
+       "positives": 4,
+       "ap": {
+        "directed_diffusion_residual": 0.3351190476190476,
+        "undirected_proximity": 0.27562282707371993,
+        "adamic_adar": 0.18700237798895564,
+        "random": 0.2672448615128082
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.5802721088435373,
+        "adamic_adar": 1.0,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5193368426106522,
+      "adamic_adar": 0.49571197807664535,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.3891327762552567
+     },
+     "strata": {
+      "0": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.4041301002059516,
+        "undirected_proximity": 0.3673113616931788,
+        "adamic_adar": 0.307697799885098,
+        "random": 0.2527295152563331
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.5925,
+        "adamic_adar": 1.0,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.7377551020408164,
+      "adamic_adar": 0.6383819739901799,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.5523380108788315
+     },
+     "strata": {
+      "0": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.7387878787878789,
+        "undirected_proximity": 0.5995518223794085,
+        "adamic_adar": 0.5421502272060633,
+        "random": 0.2527295152563331
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.6805555555555555,
+        "adamic_adar": 1.0,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.48615754954427726,
+      "adamic_adar": 0.34634568170285546,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.3378596748983799
+     },
+     "strata": {
+      "0": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.5773617180986107,
+        "undirected_proximity": 0.4114041291316637,
+        "adamic_adar": 0.3178494645250495,
+        "random": 0.24225140944749135
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.45666666666666667,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.7148664822700456,
+      "adamic_adar": 0.5025799569588895,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.45831674935700245
+     },
+     "strata": {
+      "0": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.7684105074778449,
+        "undirected_proximity": 0.5401491361994999,
+        "adamic_adar": 0.5439109414212949,
+        "random": 0.24225140944749135
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.5208333333333333,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3578231292517007,
+      "adamic_adar": 0.3608486594637412,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.36712081517656076
+     },
+     "strata": {
+      "0": {
+       "positives": 4,
+       "ap": {
+        "directed_diffusion_residual": 0.3463235294117647,
+        "undirected_proximity": 0.4351263513692003,
+        "adamic_adar": 0.5130789364505385,
+        "random": 0.2672448615128082
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.4444444444444444,
+        "undirected_proximity": 0.4196274432638069,
+        "adamic_adar": 0.36507936507936506,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.33457707411926396,
+      "adamic_adar": 0.4349690703217148,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.2622322740730918
+     },
+     "strata": {
+      "0": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.3534485761152428,
+        "undirected_proximity": 0.26600858492631024,
+        "adamic_adar": 0.232632818570149,
+        "random": 0.2527295152563331
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.5833333333333333,
+        "undirected_proximity": 0.4000385802469136,
+        "adamic_adar": 1.0,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5053815939641558,
+      "adamic_adar": 0.37537833088605455,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.40872860275066214
+     },
+     "strata": {
+      "0": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.4730116265045932,
+        "undirected_proximity": 0.40449084865862467,
+        "adamic_adar": 0.4009886914687752,
+        "random": 0.24225140944749135
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.611111111111111,
+        "adamic_adar": 0.40833333333333327,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.720922167548013,
+      "adamic_adar": 0.36454983854474027,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.4351613280013128
+     },
+     "strata": {
+      "0": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.720922167548013,
+        "undirected_proximity": 0.4351613280013128,
+        "adamic_adar": 0.36454983854474027,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5394546380789248,
+      "adamic_adar": 0.42311907736562737,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.4525664260255156
+     },
+     "strata": {
+      "0": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.5394546380789248,
+        "undirected_proximity": 0.4525664260255156,
+        "adamic_adar": 0.42311907736562737,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.336840675991235,
+      "adamic_adar": 0.2245118592245423,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.2785491062207663
+     },
+     "strata": {
+      "0": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.336840675991235,
+        "undirected_proximity": 0.2785491062207663,
+        "adamic_adar": 0.2245118592245423,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5742075756904761,
+      "adamic_adar": 0.3717101026822563,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.4693304738263256
+     },
+     "strata": {
+      "0": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.5742075756904761,
+        "undirected_proximity": 0.4693304738263256,
+        "adamic_adar": 0.3717101026822563,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4673502936937258,
+      "adamic_adar": 0.3544274383997014,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.3791599235141266
+     },
+     "strata": {
+      "0": {
+       "positives": 4,
+       "ap": {
+        "directed_diffusion_residual": 0.584599292615597,
+        "undirected_proximity": 0.5305583499261989,
+        "adamic_adar": 0.2672448615128082,
+        "random": 0.2672448615128082
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.5909090909090909,
+        "undirected_proximity": 0.48574735449735446,
+        "adamic_adar": 0.5166666666666667,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4520091555559679,
+      "adamic_adar": 0.33285361821079196,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.26410507234508673
+     },
+     "strata": {
+      "0": {
+       "positives": 5,
+       "ap": {
+        "directed_diffusion_residual": 0.37354876278976734,
+        "undirected_proximity": 0.26744449478123905,
+        "adamic_adar": 0.290844617553826,
+        "random": 0.2527295152563331
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.5833333333333333,
+        "undirected_proximity": 0.37317460317460316,
+        "adamic_adar": 0.6171253349824779,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5233714124302163,
+      "adamic_adar": 0.5001900768329772,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.5120939950936584
+     },
+     "strata": {
+      "0": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.5233714124302163,
+        "undirected_proximity": 0.5120939950936584,
+        "adamic_adar": 0.5001900768329772,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.33766245140788687,
+      "adamic_adar": 0.19224403259506853,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.2231792298623707
+     },
+     "strata": {
+      "0": {
+       "positives": 7,
+       "ap": {
+        "directed_diffusion_residual": 0.33766245140788687,
+        "undirected_proximity": 0.2231792298623707,
+        "adamic_adar": 0.19224403259506853,
+        "random": 0.2342833903790312
+       }
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5318278447742734,
+      "adamic_adar": 0.38738662207317087,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.3901710669929398
+     },
+     "strata": {
+      "0": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.5845598845598846,
+        "undirected_proximity": 0.39799029350718,
+        "adamic_adar": 0.41951793638961393,
+        "random": 0.24225140944749135
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.41666666666666663,
+        "undirected_proximity": 0.611111111111111,
+        "adamic_adar": 0.41666666666666663,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "masked": 7,
+     "evaluable": 7,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5458025158338765,
+      "adamic_adar": 0.38664504231561164,
+      "random": 0.2342833903790312,
+      "undirected_proximity": 0.4675101175295252
+     },
+     "strata": {
+      "0": {
+       "positives": 6,
+       "ap": {
+        "directed_diffusion_residual": 0.5325463400654971,
+        "undirected_proximity": 0.5712966234607022,
+        "adamic_adar": 0.5369639499177169,
+        "random": 0.24225140944749135
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.41666666666666663,
+        "undirected_proximity": 0.611111111111111,
+        "adamic_adar": 0.41666666666666663,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    }
+   ]
+  },
+  "equational_theories": {
+   "status": "EVALUABLE",
+   "min_evaluable_positives": 20,
+   "delta_ap_vs_proximity": 0.17303559146448536,
+   "supports": true,
+   "seeds_with_negative_lift": 0,
+   "delta_ap_vs_adamic_adar": 0.2301291162614331,
+   "recovery_share": 0.24809344303954953,
+   "mean_matched_ap": {
+    "directed_diffusion_residual": 0.47278805431322357,
+    "undirected_proximity": 0.2997524628487384,
+    "adamic_adar": 0.2426589380517906,
+    "random": 0.19726098240443551
+   },
+   "strata": {
+    "0": {
+     "seeds": 20,
+     "positives": 382,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.4860180017523789,
+      "undirected_proximity": 0.31346079256514997,
+      "adamic_adar": 0.23411356054578084,
+      "random": 0.19843921236284506
+     },
+     "mean_lift_vs_adamic_adar": 0.2519044412065981,
+     "mean_lift_vs_proximity": 0.172557209187229
+    },
+    "1": {
+     "seeds": 11,
+     "positives": 18,
+     "mean_ap": {
+      "directed_diffusion_residual": 0.391011766011766,
+      "undirected_proximity": 0.38539198336484604,
+      "adamic_adar": 0.534136086618319,
+      "random": 0.3641776544762046
+     },
+     "mean_lift_vs_adamic_adar": -0.14312432060655317,
+     "mean_lift_vs_proximity": 0.005619782646919949
+    }
+   },
+   "distance_histogram": {
+    "0": {
+     "positive": {
+      "2": 26,
+      "3": 158,
+      "4": 34,
+      ">=5": 44,
+      "disconnected": 120
+     },
+     "control": {
+      "2": 93,
+      "3": 250,
+      "4": 153,
+      ">=5": 269,
+      "disconnected": 1145
+     }
+    },
+    "1": {
+     "positive": {
+      "2": 12,
+      "3": 1,
+      "4": 4,
+      ">=5": 1,
+      "disconnected": 0
+     },
+     "control": {
+      "2": 40,
+      "3": 35,
+      "4": 12,
+      ">=5": 3,
+      "disconnected": 0
+     }
+    }
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4317307573612957,
+      "adamic_adar": 0.24407333602328193,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.3263809510279768
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.4317307573612957,
+        "undirected_proximity": 0.3263809510279768,
+        "adamic_adar": 0.24407333602328193,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 1,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6398430004145663,
+      "adamic_adar": 0.2975430893319375,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.42756541443939283
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.6398430004145663,
+        "undirected_proximity": 0.42756541443939283,
+        "adamic_adar": 0.2975430893319375,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 2,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.2701250865578283,
+      "adamic_adar": 0.21074713099535597,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.21152971904616247
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.2701250865578283,
+        "undirected_proximity": 0.21152971904616247,
+        "adamic_adar": 0.21074713099535597,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 3,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.38835914315235887,
+      "adamic_adar": 0.16666666666666669,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.2552637257497568
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.41306428655005056,
+        "undirected_proximity": 0.3014769686683858,
+        "adamic_adar": 0.17966652501316038,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.16666666666666666,
+        "undirected_proximity": 0.16666666666666666,
+        "adamic_adar": 0.20555555555555555,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 4,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6097974723459015,
+      "adamic_adar": 0.31376583358512355,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.31923266742341694
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.6097974723459015,
+        "undirected_proximity": 0.31923266742341694,
+        "adamic_adar": 0.31376583358512355,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 5,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.3667736545237967,
+      "adamic_adar": 0.24268299182283243,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.27996698839279516
+     },
+     "strata": {
+      "0": {
+       "positives": 18,
+       "ap": {
+        "directed_diffusion_residual": 0.40911289184443955,
+        "undirected_proximity": 0.3067145088599349,
+        "adamic_adar": 0.24181562185185246,
+        "random": 0.1998751509129787
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.25,
+        "undirected_proximity": 0.4340561224489796,
+        "adamic_adar": 0.419047619047619,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 6,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5399740155751516,
+      "adamic_adar": 0.2802620649663074,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.3538843345311814
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.5399740155751516,
+        "undirected_proximity": 0.3538843345311814,
+        "adamic_adar": 0.2802620649663074,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 7,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.36915864709280555,
+      "adamic_adar": 0.235603271045131,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.29316984803036206
+     },
+     "strata": {
+      "0": {
+       "positives": 18,
+       "ap": {
+        "directed_diffusion_residual": 0.39228357810528747,
+        "undirected_proximity": 0.32999399138999785,
+        "adamic_adar": 0.2234350187924612,
+        "random": 0.1998751509129787
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.20833333333333331,
+        "undirected_proximity": 0.38888888888888884,
+        "adamic_adar": 0.44665303831970493,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    },
+    {
+     "seed": 8,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.6582040411636243,
+      "adamic_adar": 0.29067580054278075,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.4011549677204426
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.6582040411636243,
+        "undirected_proximity": 0.4011549677204426,
+        "adamic_adar": 0.29067580054278075,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 9,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.37783341797185,
+      "adamic_adar": 0.22108897013348022,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.2815098788378489
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.34820876820061747,
+        "undirected_proximity": 0.28248295010194613,
+        "adamic_adar": 0.20806065596976256,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 1.0,
+        "undirected_proximity": 0.611111111111111,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 10,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5737712720974113,
+      "adamic_adar": 0.3248399993128145,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.42121825522134726
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.5737712720974113,
+        "undirected_proximity": 0.42121825522134726,
+        "adamic_adar": 0.3248399993128145,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 11,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4391983034335,
+      "adamic_adar": 0.21620878661810544,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.2742286381524243
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.45652050947630995,
+        "undirected_proximity": 0.2724896012225886,
+        "adamic_adar": 0.16666666666666674,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.5,
+        "undirected_proximity": 0.611111111111111,
+        "adamic_adar": 1.0,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 12,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.41485582597504156,
+      "adamic_adar": 0.22434062309200953,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.28269945031837224
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.41485582597504156,
+        "undirected_proximity": 0.28269945031837224,
+        "adamic_adar": 0.22434062309200953,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 13,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5863610918968302,
+      "adamic_adar": 0.14836911257669347,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.2418289950288453
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.6175586137840569,
+        "undirected_proximity": 0.27039916532829,
+        "adamic_adar": 0.1535718433396472,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.16666666666666666,
+        "undirected_proximity": 0.16666666666666666,
+        "adamic_adar": 0.20555555555555555,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 14,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.47023131577216815,
+      "adamic_adar": 0.2774948509881009,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.3003423027785865
+     },
+     "strata": {
+      "0": {
+       "positives": 17,
+       "ap": {
+        "directed_diffusion_residual": 0.46263391425429323,
+        "undirected_proximity": 0.36078380307514507,
+        "adamic_adar": 0.2553472239271787,
+        "random": 0.20137856789857478
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.46031746031746024,
+        "undirected_proximity": 0.3795568227290916,
+        "adamic_adar": 0.619059849340598,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 15,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.2939288797679581,
+      "adamic_adar": 0.2563083282052124,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.24646205466257592
+     },
+     "strata": {
+      "0": {
+       "positives": 17,
+       "ap": {
+        "directed_diffusion_residual": 0.375848893201857,
+        "undirected_proximity": 0.2537061189644622,
+        "adamic_adar": 0.17053479219772322,
+        "random": 0.20137856789857478
+       }
+      },
+      "1": {
+       "positives": 3,
+       "ap": {
+        "directed_diffusion_residual": 0.29914529914529914,
+        "undirected_proximity": 0.4196274432638069,
+        "adamic_adar": 0.6666666666666666,
+        "random": 0.28897588618609377
+       }
+      }
+     }
+    },
+    {
+     "seed": 16,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.46597598687042147,
+      "adamic_adar": 0.22434062309200953,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.2756971807125069
+     },
+     "strata": {
+      "0": {
+       "positives": 20,
+       "ap": {
+        "directed_diffusion_residual": 0.46597598687042147,
+        "undirected_proximity": 0.2756971807125069,
+        "adamic_adar": 0.22434062309200953,
+        "random": 0.19726098240443551
+       }
+      }
+     }
+    },
+    {
+     "seed": 17,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5613400200984987,
+      "adamic_adar": 0.30925576368651353,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.34886464434950504
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.6198991219915928,
+        "undirected_proximity": 0.38571503274945224,
+        "adamic_adar": 0.29040170363898943,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.3333333333333333,
+        "undirected_proximity": 0.5208333333333333,
+        "adamic_adar": 0.75,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 18,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.4889912170769638,
+      "adamic_adar": 0.16086911774811552,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.22479051759803176
+     },
+     "strata": {
+      "0": {
+       "positives": 19,
+       "ap": {
+        "directed_diffusion_residual": 0.5047584409717483,
+        "undirected_proximity": 0.24479573143766267,
+        "adamic_adar": 0.16666666666666674,
+        "random": 0.198508802846816
+       }
+      },
+      "1": {
+       "positives": 1,
+       "ap": {
+        "directed_diffusion_residual": 0.3333333333333333,
+        "undirected_proximity": 0.18333333333333335,
+        "adamic_adar": 0.23749999999999996,
+        "random": 0.40833333333333327
+       }
+      }
+     }
+    },
+    {
+     "seed": 19,
+     "masked": 20,
+     "evaluable": 20,
+     "unmatched": 0,
+     "ap": {
+      "directed_diffusion_residual": 0.5093079371165022,
+      "adamic_adar": 0.20804240060334056,
+      "random": 0.19726098240443551,
+      "undirected_proximity": 0.2292587229532363
+     },
+     "strata": {
+      "0": {
+       "positives": 18,
+       "ap": {
+        "directed_diffusion_residual": 0.5161935583060838,
+        "undirected_proximity": 0.24129503906433458,
+        "adamic_adar": 0.2155159919098874,
+        "random": 0.1998751509129787
+       }
+      },
+      "1": {
+       "positives": 2,
+       "ap": {
+        "directed_diffusion_residual": 0.5833333333333333,
+        "undirected_proximity": 0.3574603174603175,
+        "adamic_adar": 0.32545866831581116,
+        "random": 0.32600080895535444
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "worst_instance": {
+  "project": "carleson",
+  "seed": 3,
+  "lift_vs_proximity": -0.09363539228593126,
+  "ap": {
+   "directed_diffusion_residual": 0.2987945368544118,
+   "adamic_adar": 0.24735162322735638,
+   "random": 0.19506234531569966,
+   "undirected_proximity": 0.3924299291403431
+  },
+  "masked_edges": [
+   [
+    "C1-convex",
+    "C2-convex"
+   ],
+   [
+    "Cotlar-sets",
+    "Cotlar-estimate"
+   ],
+   [
+    "Hilbert-strong-2-2",
+    "real-Carleson"
+   ],
+   [
+    "Young-convolution",
+    "integrable-bump-convolution"
+   ],
+   [
+    "ball-covering",
+    "Calderon-Zygmund-decomposition"
+   ],
+   [
+    "ball-metric-entropy",
+    "tile-structure"
+   ],
+   [
+    "boundary-overlap",
+    "boundary-operator-bound"
+   ],
+   [
+    "dyadic-partitions",
+    "tree-projection-estimate"
+   ],
+   [
+    "frequency-ball-growth",
+    "real-Carleson"
+   ],
+   [
+    "frequency-cube-cover",
+    "tile-structure"
+   ],
+   [
+    "linearised-metric-Carleson",
+    "metric-space-Carleson"
+   ],
+   [
+    "linearized-truncation",
+    "S-truncation"
+   ],
+   [
+    "local-antichain-density",
+    "global-antichain-density"
+   ],
+   [
+    "local-dens1-tree-bound",
+    "densities-tree-bound"
+   ],
+   [
+    "lower-secant-bound",
+    "Hilbert-kernel-regularity"
+   ],
+   [
+    "metric-space-Carleson",
+    "two-sided-metric-space-Carleson"
+   ],
+   [
+    "monotone-cube-metrics",
+    "L0-antichain"
+   ],
+   [
+    "monotone-cube-metrics",
+    "L2-antichain"
+   ],
+   [
+    "monotone-cube-metrics",
+    "wiggle-order-2"
+   ],
+   [
+    "relation-geometry",
+    "forest-geometry"
+   ],
+   [
+    "tile-structure",
+    "finitary-Carleson"
+   ],
+   [
+    "tree-projection-estimate",
+    "correlation-near-tree-parts"
+   ]
+  ]
+ },
+ "address_space_limit_error": "ValueError: current limit exceeds maximum limit",
+ "input_sha256": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4",
+ "sha256": {
+  "experiments/cloud50/wkg-41-proximity/preregistration.md": "4d3d8a2f1691c7ea58e4cd7d552ab94ebf00803ad1604b2ffc3a6a357b36dd7d",
+  "experiments/cloud50/wkg-41/run.py": "e89fef7165329322fba82f442eea5332d4fbb685dada554b8f9296c60850263c",
+  "experiments/cloud50/wkg-41/result.json": "37f9fa79d3b7f7a10aeba04ce9c1ce5dcbc7ed7ca81f3e034826737cb255747a",
+  "mathgraph/discovery/ablation_bench.py": "3552739012515822ed1b82df95a73b498c481de3b9296f235e582100abf00d8b",
+  "experiments/cloud50/wkg-41/run.py (executed bytes)": "e89fef7165329322fba82f442eea5332d4fbb685dada554b8f9296c60850263c",
+  "input": "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4"
+ },
+ "sources": {
+  "pfr": {
+   "commit": "68730da4cb35f07c6928e3b5b32e177b7ab97c36",
+   "tex_sha256": "694a7705f0d609de75b88df8b21f7ff1a1aa9a0f391ada91003f23c6db1de25a"
+  },
+  "carleson": {
+   "commit": "020d6e5c71d731952eb0379d222eea4049103ca0",
+   "tex_sha256": "a163329e5196fbbb1addd21b2aa4edc1bef5cc07f937de049f6a0adb8974de3b"
+  },
+  "FLT": {
+   "commit": "4025558e4756e7ab9e1552f957706a7caf86cb42",
+   "tex_sha256": "7bcac52b86ba13c636c171d3b01357353f73a53c21ec0a0fc71d6d0308cd5d25"
+  },
+  "con-nf": {
+   "commit": "55b939a3acf947793e252ff330800bfe968cc172",
+   "tex_sha256": "3c476150685d8b04591e1aaac4596609509e23fd409eaa19a99a5a8c4eb3ab2d"
+  },
+  "LeanAPAP": {
+   "commit": "afafc42a5326d770d0f853f060b2f63947c13f0f",
+   "tex_sha256": "6a30b7c8e65cc60fece41640bf169ded18a65ea054c5b7bbc243fb136ac1a900"
+  },
+  "equational_theories": {
+   "commit": "7e276a2d05e84e3eef02432abfd0718e78f7abfa",
+   "tex_sha256": "8fb9cc34576415e94819e474130af3c62103d21d24e51138b532f28160a328a5"
+  }
+ },
+ "resources": {
+  "elapsed_seconds": 34.055882333021145,
+  "peak_rss_bytes": 159563776,
+  "tracemalloc_peak_bytes": 48804907
+ },
+ "denominators": {
+  "projects_expected": 6,
+  "seeds_per_project": 20,
+  "completed_seeds": {
+   "pfr": 20,
+   "carleson": 20,
+   "FLT": 20,
+   "con-nf": 20,
+   "LeanAPAP": 20,
+   "equational_theories": 20
+  },
+  "skipped": []
+ },
+ "supporting_projects": 4
+}
