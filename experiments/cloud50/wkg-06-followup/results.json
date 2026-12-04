@@ -1,0 +1,339 @@
+{
+  "bead": "mathgraph-q8f",
+  "source_revision": "d6464c3331ed5596e75e16cf7c068bd581986583",
+  "script_sha256": "9e835bfcb099dcd91eca5b2712da8ca75a4eb50fb7bb70ae47fd70258cb86a4e",
+  "versions": {
+    "python": "3.11.16",
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+    "python_sat": "1.9.dev25"
+  },
+  "settings": {
+    "orders": 3,
+    "solver": "pysat Glucose4, default options",
+    "seed": 0,
+    "attempts_per_input": 1,
+    "wall_seconds": 600,
+    "address_space_bytes": 4294967296
+  },
+  "inputs": [
+    {
+      "name": "control_mask_379",
+      "n": 4,
+      "mask": 379,
+      "relations": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expected": "SAT",
+      "variables": 84,
+      "clauses": 1071,
+      "cnf_sha256": "062b2f4cb53b2ae728f76336436c797cdaaab00f244209d21e1341d9e784351e",
+      "dimension_gt_two": true,
+      "lower_bound_evidence": {
+        "noninterval": 16,
+        "endpoint_inversion": 8
+      },
+      "solver_seconds": 0.001,
+      "answer": "SAT",
+      "realizer": [
+        [
+          3,
+          2,
+          1,
+          6,
+          0,
+          4,
+          5,
+          7
+        ],
+        [
+          0,
+          7,
+          1,
+          5,
+          2,
+          4,
+          6,
+          3
+        ],
+        [
+          0,
+          7,
+          1,
+          6,
+          5,
+          2,
+          4,
+          3
+        ]
+      ],
+      "certificate_verified": true
+    },
+    {
+      "name": "control_standard_3",
+      "n": 3,
+      "mask": 238,
+      "relations": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expected": "SAT",
+      "variables": 45,
+      "clauses": 396,
+      "cnf_sha256": "52c0e9a53c73dd56a34cdd7ebcd6e9e3d853fcd51f8a3c206fd30cabad38c0e6",
+      "dimension_gt_two": true,
+      "lower_bound_evidence": {
+        "noninterval": 6,
+        "endpoint_inversion": 0
+      },
+      "solver_seconds": 0.0,
+      "answer": "SAT",
+      "realizer": [
+        [
+          2,
+          0,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          5,
+          4
+        ],
+        [
+          1,
+          0,
+          5,
+          2,
+          4,
+          3
+        ]
+      ],
+      "certificate_verified": true
+    },
+    {
+      "name": "control_standard_4",
+      "n": 4,
+      "mask": 31710,
+      "relations": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "expected": "UNSAT",
+      "variables": 84,
+      "clauses": 1076,
+      "cnf_sha256": "b79a5d56336284ca4c4faa44bf3da50d8dd5f2d04f1d07426b99e347a795b8b9",
+      "dimension_gt_two": true,
+      "lower_bound_evidence": {
+        "noninterval": 24,
+        "endpoint_inversion": 0
+      },
+      "solver_seconds": 0.001,
+      "answer": "UNSAT",
+      "proof_lines": 656,
+      "proof_sha256": "d2df523506b35da5a7aa32285ea8140bfb7fe7ef39a8de791b9239811b7b6b8c",
+      "certificate_verified": true,
+      "check_seconds": 0.001
+    },
+    {
+      "name": "witness_2463789",
+      "n": 5,
+      "mask": 2463789,
+      "relations": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "expected": null,
+      "variables": 135,
+      "clauses": 2260,
+      "cnf_sha256": "f5e2070f5c6728a48cccb50cc4a912a9021165b6a2cf4f886c1f1c5801ffa58f",
+      "dimension_gt_two": true,
+      "lower_bound_evidence": {
+        "noninterval": 120,
+        "endpoint_inversion": 0
+      },
+      "solver_seconds": 0.001,
+      "answer": "SAT",
+      "realizer": [
+        [
+          4,
+          3,
+          2,
+          6,
+          1,
+          0,
+          5,
+          7,
+          8,
+          9
+        ],
+        [
+          9,
+          0,
+          2,
+          7,
+          1,
+          3,
+          8,
+          5,
+          4,
+          6
+        ],
+        [
+          9,
+          3,
+          0,
+          8,
+          1,
+          5,
+          2,
+          7,
+          4,
+          6
+        ]
+      ],
+      "certificate_verified": true
+    }
+  ],
+  "verdict": "PASS",
+  "reason": "dimension exactly three",
+  "wall_seconds": 0.032,
+  "peak_rss_kib": 26080
+}
