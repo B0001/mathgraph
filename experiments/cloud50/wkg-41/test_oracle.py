@@ -64,7 +64,7 @@ class FourVertexOracle(unittest.TestCase):
                     "Bfork": sum(T[z, a] * T[z, b] for z in range(4)) if a != b else 0.0,
                     "Bcoll": sum(T[a, z] * T[b, z] for z in range(4)) if a != b else 0.0,
                     "Bbifan": sum(T[a, z] * T[w, z] * T[w, b] for z in range(4) for w in range(4)
-                                  if w != a and z != b),
+                                  if w != a and z != b) if a != b else 0.0,
                 }
                 for name, value in expect.items():
                     self.assertAlmostEqual(op[name][a, b], value, places=12, msg=(sorted(G.edges()), name, a, b))
@@ -75,47 +75,32 @@ class FourVertexOracle(unittest.TestCase):
         self.assertEqual(count, 543)
 
     def check_residual(self, G, op):
-        """residual_z against a loop-by-loop transcription of the prereg's stratum formulas."""
+        """residual_z against an independent ridge solve (augmented least squares) of prereg step 4,
+        including its zero-mean stratum residual and unit RMS."""
         cands, reach = run.candidate_pairs(G)
         iu = np.array([u for u, _ in cands], dtype=int)
         iv = np.array([v for _, v in cands], dtype=int)
-        z = run.residual_z(op["W"], op["Masym"], iu, iv, np.array(reach, dtype=int))
-        W, Ma = op["W"], op["Masym"]
+        y = op["W"][iu, iv] - run.ETA * op["Masym"][iv, iu]
+        X = np.log1p(np.array([[G.out_degree(u), G.in_degree(u), G.in_degree(v), G.out_degree(v)]
+                               for u, v in cands], dtype=float).reshape(-1, 4))
+        z = run.residual_z(y, X, np.array(reach, dtype=int))
         for s in (0, 1):
-            A = [c for c, x in zip(cands, reach) if x == s]
-            if not A:
+            m = np.array(reach, dtype=int) == s
+            if not m.any():
                 continue
-            mu = sum(W[c] for c in A)
-            row = {u: sum(W[x, y] for x, y in A if x == u) for u, _ in A}
-            col = {v: sum(W[x, y] for x, y in A if y == v) for _, v in A}
-            mrev = sum(Ma[y, x] for x, y in A) / len(A)
-            self.assertAlmostEqual(sum(Ma[v, u] - mrev for u, v in A), 0.0, places=12)
-            R = {(u, v): W[u, v] - (row[u] * col[v] / mu if mu > 0 else 0.0) - run.ETA * (Ma[v, u] - mrev)
-                 for u, v in A}
-            sigma = math.sqrt(sum(x * x for x in R.values()) / len(A))
-            got = {c: z[cands.index(c)] for c in A}
-            for c in A:
-                self.assertAlmostEqual(got[c], R[c] / sigma if sigma > 1e-12 else 0.0, places=9)
-            rms = math.sqrt(sum(x * x for x in got.values()) / len(A))
-            self.assertAlmostEqual(rms, 1.0 if sigma > 1e-12 else 0.0, places=12)
+            yc, Xc = y[m] - y[m].mean(), X[m] - X[m].mean(axis=0)
+            A = np.vstack([Xc, math.sqrt(run.TAU_RIDGE) * np.eye(4)])
+            beta = np.linalg.lstsq(A, np.concatenate([yc, np.zeros(4)]), rcond=None)[0]
+            R = yc - Xc @ beta
+            self.assertAlmostEqual(R.sum(), 0.0, places=12)
+            sigma = math.sqrt(np.mean(R ** 2))
+            np.testing.assert_allclose(z[m], R / sigma if sigma > 1e-12 else 0.0, rtol=0, atol=1e-9)
+            self.assertAlmostEqual(math.sqrt(np.mean(z[m] ** 2)), 1.0 if sigma > 1e-12 else 0.0, places=12)
 
-    def test_erratum_gravity_residual_is_not_zero_mean(self):
-        G = nx.DiGraph([(0, 1), (1, 2), (2, 3)])
-        cands, reach = run.candidate_pairs(G)
-        A1 = [c for c, x in zip(cands, reach) if x]
-        self.assertEqual(A1, [(0, 2), (0, 3), (1, 3)])
-        W = run.operators(range(4), G.edges())["W"]
-        mu = sum(W[c] for c in A1)
-        row = {u: sum(W[x, y] for x, y in A1 if x == u) for u, _ in A1}
-        col = {v: sum(W[x, y] for x, y in A1 if y == v) for _, v in A1}
-        gravity = sum(W[u, v] - row[u] * col[v] / mu for u, v in A1)
-        self.assertAlmostEqual(gravity, W[0, 2] * W[1, 3] / mu, places=12)
-        self.assertGreater(gravity, 1e-3)
-
-    def test_literal_bifan_counts_a_backtracking_walk(self):
-        op = run.operators(range(2), [(0, 1)], literal_bifan=True)
-        self.assertAlmostEqual(op["Bbifan"][0, 1], 2.0)
+    def test_bifan_has_no_backtracking_walks(self):
         self.assertEqual(run.operators(range(2), [(0, 1)])["Bbifan"][0, 1], 0.0)
+        # a transitive triangle has no four pairwise-distinct vertices, only diagonal walks
+        self.assertLess(np.abs(run.operators(range(3), [(0, 1), (0, 2), (1, 2)])["Bbifan"]).max(), 1e-12)
 
     def test_chain_and_diamond_separate(self):
         chain = run.operators(range(4), [(0, 1), (1, 2), (2, 3)])["Kmult"]

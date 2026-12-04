@@ -1,4 +1,31 @@
-# Erratum to the mathgraph-wkg.41 preregistration (pre-outcome)
+# Erratum to the mathgraph-wkg.41 preregistration
+
+## Correction, 2026-12-04 (written after outcomes): E1 and E2 are withdrawn
+
+E1 and E2 below were written against an earlier draft of `preregistration.md`.
+This session read that draft at its start, when the file was 12,387 bytes
+with mtime 2026-12-02 19:43:51 (local). At 20:07:29, another host session
+working the same bead replaced the draft with the text that is now pinned:
+12,822 bytes, SHA-256 `b7738eef...`. The pinned text already prints the
+non-backtracking bi-fan, with the diagonal removed so that `a, b, w, z` are
+pairwise distinct. Its step 4 is a ridge regression on log-degree
+covariates, which is zero-mean by construction. This session hashed the
+replaced file without re-reading it. E1 and E2 therefore do not apply to the
+pinned text, and they are withdrawn. `run.py` now implements the pinned text.
+The interpretations in E3 still apply.
+
+Two statements in the original text are false:
+
+- **"No blueprint score existed."** The other session's complete scoring run
+  wrote `.gc/artifacts/mathgraph-wkg.41/host-run/` between 20:09:35 and
+  20:13:02. It finished before commit `eca2294`, although this session did
+  not see it.
+- **The cloud history.** Only one cloud attempt hit the sandbox quota.
+  A second provisioned a sandbox but left no worker output. The third hit
+  the Codex usage limit.
+
+## Original text, 2026-12-02 (E1 and E2 superseded as above)
+
 
 Written on the host on 2026-12-02 at checkout `d83cc404107381a965c4169f9e066d1facfdf8bf`.
 [`preregistration.md`](preregistration.md) is unchanged. Its SHA-256 is

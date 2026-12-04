@@ -40,18 +40,17 @@ INPUT = "cloud50-wkg/blueprints.json"
 INPUT_SHA = "56c0388838ff83d3624ca31669d99452eebb195172133c1e7dbb35184d49cdb4"
 PINNED = {
     "preregistration.md": "b7738eef840343b8ed7002fed8243536da8a66e5ba2009e2501b6685a5d5e658",
-    "preregistration-erratum.md": "5a85948a5d67975e84cff0985b0e4d09d4c53079f87de424836f9669b99abae0",
+    "preregistration-erratum.md": "a06c3b7deaa9f35f9b091c19184e8805f838331dfbf3778769b00c620faa328b",
 }
 COMMAND = ("PYTHONHASHSEED=0 MATHGRAPH_DATA=$PWD/mathgraph-data "
            "uv run --locked python experiments/cloud50/wkg-41/run.py")
-ALPHA, LAMBDA_CHAIN, ETA, M = 0.5, 0.25, 0.5, 5
+ALPHA, LAMBDA_CHAIN, ETA, M, TAU_RIDGE = 0.5, 0.25, 0.5, 5, 10.0
 SEEDS = range(20)
 MARGIN, MIN_POSITIVES, PROJECTS_REQUIRED = 0.05, 20, 4
 WALL_SECONDS, MEMORY_BYTES, RELABEL_TOL = 1500, 4 * 1024 ** 3, 1e-9
-PRIMARY, BASELINE, LITERAL = "directed_diffusion_residual", "adamic_adar", \
-    "directed_diffusion_residual_literal_bifan"
+PRIMARY, BASELINE = "directed_diffusion_residual", "adamic_adar"
 METHODS = (PRIMARY, BASELINE, "common_neighbours", "preferential_attachment",
-           "raw_diffusion", "random", LITERAL)
+           "raw_diffusion", "random")
 
 
 def split(G, seed):
@@ -84,7 +83,7 @@ def candidate_pairs(res):
     return cands, [int(v in desc[u]) for u, v in cands]
 
 
-def operators(nodes, edges, literal_bifan=False):
+def operators(nodes, edges):
     """Diffusion matrices on the residual DAG, rows and columns in `nodes` order."""
     n = len(nodes)
     ix = {x: i for i, x in enumerate(nodes)}
@@ -106,9 +105,8 @@ def operators(nodes, edges, literal_bifan=False):
     TtT, TTt = T.T @ T, T @ T.T
     dfork, dcoll = np.diag(TtT).copy(), np.diag(TTt).copy()
     Bfork, Bcoll = TtT - np.diag(dfork), TTt - np.diag(dcoll)
-    # Erratum E1: non-backtracking bi-fans subtract D_coll T and T D_fork. The prereg prints them swapped.
-    left, right = (dfork, dcoll) if literal_bifan else (dcoll, dfork)
-    Bbifan = TTt @ T - left[:, None] * T - T * right[None, :] + T ** 3
+    Bt = TTt @ T - dcoll[:, None] * T - T * dfork[None, :] + T ** 3   # minus D_out,sq T and T D_in,sq
+    Bbifan = Bt - np.diag(np.diag(Bt))                                # a, b, w, z pairwise distinct
     Masym = Bfork @ H + H @ Bcoll + V @ Bbifan @ V
     TV, VT, T2, V2 = T @ V, V @ T, T ** 2, V ** 2
     Kmult = 0.5 * (V @ (TV ** 2 - T2 @ V2) + (VT ** 2 - V2 @ T2) @ V)
@@ -118,19 +116,16 @@ def operators(nodes, edges, literal_bifan=False):
                 Masym=Masym, Kmult=Kmult, Kchain=Kchain, W=W)
 
 
-def residual_z(W, Masym, iu, iv, r):
-    """Z_diff: gravity residual minus centred reverse asymmetry, RMS-standardized per stratum."""
-    w, rev = W[iu, iv], Masym[iv, iu]
-    z = np.zeros(len(w))
+def residual_z(y, X, r):
+    """Z_diff (prereg step 4): per stratum, the ridge residual of the centred signed coupling y
+    on the centred log-degree covariates X, standardized to unit RMS."""
+    z = np.zeros(len(y))
     for s in (0, 1):
         m = r == s
         if not m.any():
             continue
-        ws, us, vs = w[m], iu[m], iv[m]
-        mu = ws.sum()
-        fit = (np.bincount(us, ws, len(W))[us] * np.bincount(vs, ws, len(W))[vs] / mu
-               if mu > 0 else 0.0)
-        R = ws - fit - ETA * (rev[m] - rev[m].mean())
+        yc, Xc = y[m] - y[m].mean(), X[m] - X[m].mean(axis=0)
+        R = yc - Xc @ np.linalg.solve(Xc.T @ Xc + TAU_RIDGE * np.eye(4), Xc.T @ yc)
         sigma = np.sqrt(np.mean(R ** 2))
         z[m] = R / sigma if sigma > 1e-12 else 0.0
     return z
@@ -143,18 +138,20 @@ def scores(res, cands, reach, methods=METHODS):
     iu = np.array([ix[u] for u, _ in cands], dtype=int)
     iv = np.array([ix[v] for _, v in cands], dtype=int)
     r = np.asarray(reach, dtype=int)
-    ops = {}
+    signed = []
 
-    def op(literal):
-        if literal not in ops:
-            ops[literal] = operators(nodes, res.edges(), literal)
-        return ops[literal]
+    def raw():                                 # W = W_+ - eta M_asym^T on each pair
+        if not signed:
+            op = operators(nodes, res.edges())
+            signed.append(op["W"][iu, iv] - ETA * op["Masym"][iv, iu])
+        return signed[0]
 
+    deg = np.array([[res.out_degree(x), res.in_degree(x)] for x in nodes], dtype=float).reshape(-1, 2)
+    X = np.log1p(np.column_stack([deg[iu, 0], deg[iu, 1], deg[iv, 1], deg[iv, 0]]))
     cn, aa, pa = ab.neighbour_scores(res)
     make = {
-        PRIMARY: lambda: residual_z(op(False)["W"], op(False)["Masym"], iu, iv, r),
-        LITERAL: lambda: residual_z(op(True)["W"], op(True)["Masym"], iu, iv, r),
-        "raw_diffusion": lambda: op(False)["W"][iu, iv] - ETA * op(False)["Masym"][iv, iu],
+        PRIMARY: lambda: residual_z(raw(), X, r),
+        "raw_diffusion": raw,
         BASELINE: lambda: np.array([aa(c) for c in cands], dtype=float),
         "common_neighbours": lambda: np.array([cn(c) for c in cands], dtype=float),
         "preferential_attachment": lambda: np.array([pa(c) for c in cands], dtype=float),
@@ -372,7 +369,8 @@ def main():
         versions=dict(python=platform.python_version(), numpy=np.__version__,
                       networkx=nx.__version__, mathgraph=version("mathgraph"),
                       platform=platform.platform()),
-        settings=dict(alpha=ALPHA, lambda_chain=LAMBDA_CHAIN, eta=ETA, controls_per_positive=M,
+        settings=dict(alpha=ALPHA, lambda_chain=LAMBDA_CHAIN, eta=ETA, tau_ridge=TAU_RIDGE,
+                      controls_per_positive=M,
                       seeds=list(SEEDS), margin=MARGIN, min_evaluable_positives=MIN_POSITIVES,
                       projects_required=PROJECTS_REQUIRED, wall_seconds=WALL_SECONDS,
                       memory_bytes=MEMORY_BYTES, relabel_tolerance=RELABEL_TOL,
