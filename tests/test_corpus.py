@@ -275,12 +275,22 @@ class Abstention(unittest.TestCase):
         a = self.al.align("purple elephants dance quietly under bridges")
         self.assertEqual(a.status, UNMATCHED, a.coverage)
 
+    @needs("idx_blueprint")
     def test_thresholds_are_actually_engaged(self):
         """Guard against the failure mode where abstention looks perfect
         because the thresholds are so high that nothing is ever answered --
-        which is what the pre-refit 0.35/0.08 pair did (1 answered of 439)."""
-        self.assertGreater(self.al.tau_cov, 0.0)
-        self.assertGreater(self.al.delta_margin, 0.0)
+        which is what the pre-refit 0.35/0.08 pair did (1 answered of 439).
+        On PFR they answer nothing at all (mathgraph-dr1.1), so the check is
+        on the arm they were fitted on: the 439 pairs against idx_blueprint,
+        16 MATCHED on the validated corpus."""
+        pairs = bp_pairs()
+        if not pairs:
+            missing("blueprint_pairs.jsonl not present")
+        al = aligner("idx_blueprint", **GRAPH_THRESHOLDS)
+        matched = sum(al.align(p["text"], title=p.get("title", ""), topk=5).status
+                      == MATCHED for p in pairs)
+        self.assertGreaterEqual(matched, 1, f"GRAPH_THRESHOLDS answer nothing "
+                                            f"on the {len(pairs)}-pair fit arm")
 
     def test_zero_false_matches_on_the_arm_it_was_fitted_on(self):
         """The arm above is PFR; this is the 439 blueprint pairs, which is
@@ -446,6 +456,7 @@ class LexicalPoolAndCombinedCalibration(unittest.TestCase):
             missing("PFR blueprint sources not present")
         out = run(aligner("idx_full"), aligner("idx_mathlib"), blocks)
         cls.pool, cls.combined = out["lexical_pool"], out["combined_calibration"]
+        cls.shipped, cls.blocks = out["shipped_thresholds"], blocks
 
     def test_lexical_pool_reach_and_rank(self):
         self.assertEqual(self.pool["n"], 177)
@@ -461,6 +472,24 @@ class LexicalPoolAndCombinedCalibration(unittest.TestCase):
         self.assertAlmostEqual(self.combined["precision"], 1.0, delta=self.DELTA)
         self.assertEqual(self.combined["answered"], 3)
         self.assertEqual(self.combined["correct"], 3)
+
+    def test_shipped_thresholds_match_nothing_on_pfr(self):
+        """mathgraph-dr1.1: at GRAPH_THRESHOLDS neither arm has a MATCHED
+        answer, so the absent arm's 100% correct abstention is exactly what
+        always-abstain scores. Pinned so a change to it forces the README's
+        negative conclusion to be restated, not silently outdated."""
+        s = self.shipped
+        self.assertEqual((s["present"]["matched"], s["absent"]["false_matches"]), (0, 0))
+        self.assertTrue(s["same_as_always_abstain"])
+
+    def test_shipped_counts_from_records_match_align(self):
+        """`at_thresholds` recomputes statuses from (coverage, margin); check
+        that against `align` actually run at GRAPH_THRESHOLDS."""
+        from mathgraph.bench_pfr import arm_present
+        got = arm_present(aligner("idx_full", **GRAPH_THRESHOLDS), self.blocks)
+        self.assertEqual((got["matched"], got["ambiguous"]),
+                         (self.shipped["present"]["status"]["matched"],
+                          self.shipped["present"]["status"]["ambiguous"]))
 
 
 @needs("idx_full")

@@ -97,7 +97,7 @@ def arm_present(al: Aligner, blocks) -> dict:
     """
     known = {r["name"] for r in al.rows}
     hits1 = hits5 = n = 0
-    ans = 0
+    ans = amb = 0
     wrong = []
     records = []                    # (coverage, margin, rank1_correct) per statement,
     for b in blocks:                # threshold-independent -- collected so a combined-arm
@@ -109,8 +109,8 @@ def arm_present(al: Aligner, blocks) -> dict:
         names = [c.name for c in a.candidates]
         correct = bool(names and names[0] in gold)
         records.append((a.coverage, a.margin, correct))
-        if a.status != UNMATCHED:
-            ans += 1
+        ans += a.status == MATCHED        # AMBIGUOUS is an abstention, not an answer
+        amb += a.status == AMBIGUOUS
         if correct:
             hits1 += 1
         elif len(wrong) < 6:
@@ -118,7 +118,8 @@ def arm_present(al: Aligner, blocks) -> dict:
         if set(names) & set(gold):
             hits5 += 1
     return {"n": n, "recall@1": round(hits1 / n, 3), "recall@5": round(hits5 / n, 3),
-            "answered": round(ans / n, 3), "misses": wrong, "records": records}
+            "answered": round(ans / n, 3), "matched": ans, "ambiguous": amb,
+            "misses": wrong, "records": records}
 
 
 def lexical_pool_stats(al: Aligner, blocks, depth: int = 10000) -> dict:
@@ -217,6 +218,39 @@ def combined_precision_sweep(present: dict, absent: dict) -> dict:
             "n_combined": n_combined}
 
 
+def at_thresholds(present: dict, absent: dict, tau_cov: float,
+                  delta_margin: float) -> dict:
+    """Both arms' statuses at one operating point, recomputed from the
+    records: `align` returns MATCHED iff coverage >= tau_cov and margin >=
+    delta_margin, AMBIGUOUS iff only the first holds, and its candidates do
+    not depend on the thresholds. Beside it, the always-abstain baseline,
+    which answers nothing: on the absent arm it scores 100% correct
+    abstention too, so that number alone says nothing about calibration
+    unless the present arm also has MATCHED answers (mathgraph-dr1.1)."""
+    def status(cov, mar):
+        return (UNMATCHED if cov < tau_cov else
+                AMBIGUOUS if mar < delta_margin else MATCHED)
+
+    def arm(recs):
+        out = {MATCHED: 0, AMBIGUOUS: 0, UNMATCHED: 0}
+        for r in recs:
+            out[status(r[0], r[1])] += 1
+        return out
+
+    ps, ab = arm(present["records"]), arm(absent["records"])
+    correct = sum(c for cov, mar, c in present["records"]
+                  if status(cov, mar) == MATCHED)
+    n = absent["n"]
+    return {"tau_cov": tau_cov, "delta_margin": delta_margin,
+            "present": {"n": present["n"], "status": ps,
+                        "matched": ps[MATCHED], "matched_correct": correct},
+            "absent": {"n": n, "status": ab, "false_matches": ab[MATCHED],
+                       "correct_abstention": round((n - ab[MATCHED]) / n, 3)},
+            "always_abstain": {"present_matched": 0, "present_matched_correct": 0,
+                               "absent_false_matches": 0, "correct_abstention": 1.0},
+            "same_as_always_abstain": ps[MATCHED] == 0 and ab[MATCHED] == 0}
+
+
 def main(deploy="idx_full", mathlib_only="idx_mathlib", pattern=None, **kw):
     data = os.environ.get("MATHGRAPH_DATA", "./mathgraph-data")
     art_dir = os.path.join(data, "artifacts")
@@ -238,6 +272,9 @@ def run(al, al2, blocks) -> dict:
            "lexical_pool": lexical_pool_stats(al, blocks),
            "absent": arm_absent(al2, blocks)}
     out["combined_calibration"] = combined_precision_sweep(out["present"], out["absent"])
+    from .cli import GRAPH_THRESHOLDS   # what `graph` ships; the arms above use al's own
+    out["shipped_thresholds"] = at_thresholds(out["present"], out["absent"],
+                                              **GRAPH_THRESHOLDS)
     del out["present"]["records"], out["absent"]["records"]
     return out
 

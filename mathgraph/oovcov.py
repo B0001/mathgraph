@@ -123,7 +123,8 @@ def decide(runs):
            "baseline_refit": p0["thresholds"], "shipped": shipped}
     # Predictions: ranking-only outputs are identical for every exponent. For
     # bench_pfr the prereg names `present.recall@*`; the rest of that block
-    # (`answered`) is a coverage-threshold count, reported separately.
+    # (`answered`) is a threshold-dependent count, reported separately. Since
+    # mathgraph-dr1.1 it counts MATCHED only; results/oovcov.json predates that.
     keys = ("bench", "verify_bench", "verify_bench_patterns")
     ranking = lambda pres: {k: v for k, v in (pres or {}).items() if k != "answered"}
     res["ranking_identical"] = {
