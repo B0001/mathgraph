@@ -57,7 +57,8 @@ run_harness() {
     reason="Claude's session cooldown is active"
   else
     # Workers hand back for review: no closing, pushing, syncing or dispatching.
-    if claude --permission-mode acceptEdits \
+    # Subscription auth: a stale host ANTHROPIC_API_KEY would override it ("Invalid API key").
+    if env -u ANTHROPIC_API_KEY claude --permission-mode acceptEdits \
         --disallowedTools "Bash(git push:*)" "Bash(bd dolt:*)" "Bash(bd close:*)" "Bash(./sandbox.sh:*)" "Bash(sbx:*)" \
         -p -- "$prompt" 2>&1 | tee "$log"; then
       rc=0
