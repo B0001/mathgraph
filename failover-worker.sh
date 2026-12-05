@@ -112,6 +112,9 @@ HELP
 
   claim_assignment
   [[ -n "$bead" ]] || return 0
+  # pmset sleep=1 idles the laptop mid-run: the pane goes stale (the backstop nudges)
+  # and tool timeouts count the sleep. Hold idle sleep off while this worker lives.
+  if command -v caffeinate >/dev/null; then caffeinate -i -w "$parent" & fi
   run="$worker_root/.gc/artifacts/$bead"
   trap local_cleanup EXIT
   trap 'exit 130' INT
@@ -121,9 +124,13 @@ HELP
   mkdir -p "$run"
   run_dir=$(mktemp -d "$run/local-XXXXXX")
   run=$run_dir
+  # gc's execution backstop drains a pool slot whose tmux pane has no output for
+  # 90 s (#{window_activity}; gc 1.5.1 cmd/gc/execution_backstop.go). claude -p
+  # prints nothing until it exits, so tick the pane with each lease heartbeat.
   (
     while sleep 30; do
       heartbeat || { kill -TERM "$parent" 2>/dev/null || true; exit 1; }
+      printf '[%s] %s heartbeat\n' "$(date -u +%FT%TZ)" "$bead"
     done
   ) &
   monitor=$!
