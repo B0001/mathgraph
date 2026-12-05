@@ -19,6 +19,13 @@ args = ["--yolo"]
 ready_delay_ms = 500
 prompt_mode = "arg"
 
+[session]
+# local-polecat runs claude -p / codex exec in a separate worktree, so gc sees no
+# claim progress and drained runs after ~3.5 min (mathgraph-7ma). Cover a bead's
+# 25-min search budget plus quality gates.
+claim_holder_stall_timeout = "90m"
+progress_stall_timeout = "90m"
+
 [defaults]
 [defaults.rig]
 [defaults.rig.imports]

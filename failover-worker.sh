@@ -75,8 +75,6 @@ run_harness() {
     fi
   fi
   printf '%s\n' "$reason. Continuing in $PWD with $model."
-  # Codex prints little while it works; hold off gc's idle/stall watchdog for the bead's run.
-  gc runtime heartbeat --duration "${CODEX_HEARTBEAT:-75m}" >/dev/null 2>&1 || true
   {
     printf '%s. Continue the same task in this worktree. Inspect git status, the existing diff, and any partial evidence before making changes.\n\n' "$reason"
     printf '%s\n' "$prompt"
