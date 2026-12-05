@@ -1,0 +1,365 @@
+{
+  "checkout_sha": "c243f6ce428bf9d4cc3af9065c40e6a3b1b67689",
+  "controls": {
+    "cycle": {
+      "betti": [
+        1,
+        1,
+        0
+      ],
+      "collapsible": false,
+      "depth": 0,
+      "histogram": [
+        3
+      ],
+      "oracle_states": 0
+    },
+    "dunce": {
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "collapsible": false,
+      "depth": 0,
+      "histogram": [
+        0,
+        0,
+        36,
+        3
+      ],
+      "oracle_states": 1
+    },
+    "tetrahedron_boundary": {
+      "betti": [
+        1,
+        0,
+        1
+      ],
+      "collapsible": false,
+      "depth": 0,
+      "histogram": [
+        0,
+        0,
+        6
+      ],
+      "oracle_states": 0
+    },
+    "triangle": {
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "collapsible": true,
+      "depth": 1,
+      "histogram": [
+        0,
+        3
+      ],
+      "oracle_states": 4
+    }
+  },
+  "counts": {
+    "controls": {
+      "acyclic": 2,
+      "acyclic_positive_initial_free_edge": 0,
+      "attempted": 4,
+      "completed": 4,
+      "errors": 0,
+      "max_oracle_states": 4,
+      "negative": 1,
+      "out_of_target": 2,
+      "planned": 4,
+      "positive": 1,
+      "unprocessed": 0
+    },
+    "exhaustive": {
+      "acyclic": 555,
+      "acyclic_positive_initial_free_edge": 0,
+      "attempted": 1024,
+      "completed": 1024,
+      "errors": 0,
+      "max_oracle_states": 11,
+      "negative": 555,
+      "out_of_target": 469,
+      "planned": 1024,
+      "positive": 0,
+      "unprocessed": 0
+    },
+    "structured_test": {
+      "acyclic": 64,
+      "acyclic_positive_initial_free_edge": 31,
+      "attempted": 64,
+      "completed": 64,
+      "errors": 0,
+      "max_oracle_states": 40,
+      "negative": 32,
+      "out_of_target": 0,
+      "planned": 64,
+      "positive": 32,
+      "unprocessed": 0
+    },
+    "structured_train": {
+      "acyclic": 64,
+      "acyclic_positive_initial_free_edge": 31,
+      "attempted": 64,
+      "completed": 64,
+      "errors": 0,
+      "max_oracle_states": 40,
+      "negative": 32,
+      "out_of_target": 0,
+      "planned": 64,
+      "positive": 32,
+      "unprocessed": 0
+    },
+    "uniform_test": {
+      "acyclic": 11,
+      "acyclic_positive_initial_free_edge": 0,
+      "attempted": 64,
+      "completed": 64,
+      "errors": 0,
+      "max_oracle_states": 168,
+      "negative": 11,
+      "out_of_target": 53,
+      "planned": 64,
+      "positive": 0,
+      "unprocessed": 0
+    },
+    "uniform_train": {
+      "acyclic": 12,
+      "acyclic_positive_initial_free_edge": 0,
+      "attempted": 64,
+      "completed": 64,
+      "errors": 0,
+      "max_oracle_states": 196,
+      "negative": 12,
+      "out_of_target": 52,
+      "planned": 64,
+      "positive": 0,
+      "unprocessed": 0
+    }
+  },
+  "error": null,
+  "failed_prediction": {
+    "minimality": {
+      "connected_across_degree_two_edges": true,
+      "single_triangle_deletions_checked": 27
+    },
+    "negative": {
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "depth": 1,
+      "triangles": [
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    "positive": {
+      "betti": [
+        1,
+        0,
+        0
+      ],
+      "depth": 0,
+      "triangles": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          6
+        ],
+        [
+          0,
+          1,
+          11
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          0,
+          3,
+          11
+        ],
+        [
+          0,
+          5,
+          6
+        ],
+        [
+          0,
+          8,
+          9
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          1,
+          2,
+          10
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          1,
+          10,
+          11
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          2,
+          7,
+          8
+        ],
+        [
+          2,
+          9,
+          10
+        ],
+        [
+          3,
+          4,
+          12
+        ],
+        [
+          3,
+          11,
+          12
+        ],
+        [
+          4,
+          5,
+          12
+        ],
+        [
+          5,
+          6,
+          12
+        ],
+        [
+          6,
+          7,
+          12
+        ],
+        [
+          7,
+          8,
+          12
+        ],
+        [
+          8,
+          9,
+          12
+        ],
+        [
+          9,
+          10,
+          12
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ]
+    },
+    "prediction": "acyclic dunce hat scores above a single triangle by raw depth"
+  },
+  "generator": "wkg-28-v1 (CPython random.Random)",
+  "memory": {
+    "address_space_error": "current limit exceeds maximum limit",
+    "address_space_limit": null,
+    "peak_rss_bytes": 26394624,
+    "rss_limit": 4294967296
+  },
+  "metrics": {
+    "pooled": {
+      "censored_depth_ap": 1.0,
+      "depth_ap": 0.35609797297297296,
+      "histogram_ap": 1.0,
+      "lift": -0.643902027027027,
+      "prevalence": 0.4266666666666667
+    },
+    "structured": {
+      "censored_depth_ap": 1.0,
+      "depth_ap": 0.42192721386800336,
+      "histogram_ap": 1.0,
+      "lift": -0.5780727861319966,
+      "prevalence": 0.5
+    },
+    "uniform": {
+      "censored_depth_ap": null,
+      "depth_ap": null,
+      "histogram_ap": null,
+      "lift": null,
+      "prevalence": 0.0
+    }
+  },
+  "packages": {},
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "reproduce": "MATHGRAPH_ARTIFACT_DIR=\"$(mktemp -d)\" python3.12 experiments/cloud50/wkg-28/run.py",
+  "search_wall_seconds": 0.16746320796664804,
+  "settings": {
+    "exact_search_state_limit": 20000,
+    "field": "GF(2)",
+    "first_test_seed": 64,
+    "memory_bytes": 4294967296,
+    "minimum_ap_lift": 0.1,
+    "minimum_held_out_positives": 20,
+    "nearest_neighbors": 7,
+    "seeds_inclusive": [
+      0,
+      127
+    ],
+    "wall_seconds": 1500
+  },
+  "sha256": {
+    "preregistration.md": "ab83fa89ac3ba95824537ce4e1b63e655ea47a34da1800127f15a421e29dce2f",
+    "run.py": "5f1180e1ccabbc32338d0b0c8a1b1fb77276a9c65bbf02dc76d0873e32ff4595"
+  },
+  "verdict": "FAIL"
+}
