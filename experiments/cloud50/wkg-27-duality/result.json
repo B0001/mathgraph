@@ -1,0 +1,122 @@
+{
+  "A": {
+    "fixed_cycle": {
+      "tight": 6921,
+      "unfillable": 996
+    },
+    "fixed_cycle_total": 7917,
+    "labeled_pairs": {
+      "tight": 225475,
+      "unfillable": 55722
+    },
+    "labeled_total": 281197,
+    "strata": [
+      {
+        "length": 3,
+        "multiplicity": 1,
+        "n": 3,
+        "tight": 1
+      },
+      {
+        "length": 3,
+        "multiplicity": 4,
+        "n": 4,
+        "tight": 8
+      },
+      {
+        "length": 4,
+        "multiplicity": 3,
+        "n": 4,
+        "tight": 3,
+        "unfillable": 1
+      },
+      {
+        "length": 3,
+        "multiplicity": 10,
+        "n": 5,
+        "tight": 128
+      },
+      {
+        "length": 4,
+        "multiplicity": 15,
+        "n": 5,
+        "tight": 49,
+        "unfillable": 15
+      },
+      {
+        "length": 5,
+        "multiplicity": 12,
+        "n": 5,
+        "tight": 21,
+        "unfillable": 11
+      },
+      {
+        "length": 3,
+        "multiplicity": 20,
+        "n": 6,
+        "tight": 4096
+      },
+      {
+        "length": 4,
+        "multiplicity": 45,
+        "n": 6,
+        "tight": 1602,
+        "unfillable": 446
+      },
+      {
+        "length": 5,
+        "multiplicity": 72,
+        "n": 6,
+        "tight": 698,
+        "unfillable": 326
+      },
+      {
+        "length": 6,
+        "multiplicity": 60,
+        "n": 6,
+        "tight": 315,
+        "unfillable": 197
+      }
+    ],
+    "unprocessed": 0,
+    "unprocessed_labeled": 0
+  },
+  "B": {
+    "counts": {
+      "lower_bound": 105,
+      "tight": 148,
+      "unfillable": 3
+    },
+    "total": 256,
+    "unprocessed": 0
+  },
+  "cases_sha256": "90140d7a2573955786131d7f7f70f4aae2b24590c4323c51e62f606039da9103",
+  "code_sha256": {
+    "run.py": "60e7f65884ec14cc249fe323ee1a89c5ed9b4efffc2b656bca1295996f8bd295",
+    "verify.py": "ac34c1d6f6a9f222a1c7850cb14087db141178455719eed600038e8bc5946245",
+    "wkg-27/run.py": "a09948859e892c209d6a9f830af30b48bae4f7a736714268904daaaeb5646331"
+  },
+  "elapsed_s": 26.11869683297118,
+  "historical": {
+    "tight": 1083,
+    "unfillable": 549
+  },
+  "historical_cases_sha256": "e7e451a26f48995fbd991d0c1a00636bfe1a945c3b43c06b697b77fc48d2c724",
+  "large_graph_cap": 2048,
+  "memory_bytes": 4294967296,
+  "memory_enforcement": "peak RSS checks; RLIMIT_AS unavailable: current limit exceeds maximum limit",
+  "numpy": "2.5.1",
+  "peak_rss_bytes": 86884352,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "processes": 1,
+  "protocol_sha256": "240331f9a77434a411a494f76fcc87d373d1d5faf5aa6eda1d83423fde31afe4",
+  "python": "3.12.13",
+  "reproduction": "MATHGRAPH_ARTIFACT_DIR=\"$(mktemp -d)\" uv run --offline --with scipy==1.18.1 python experiments/cloud50/wkg-27-duality/run.py",
+  "revision": "fa788d13c87043aa68384d8e3c6c85f5fe1aedd6",
+  "scipy": "1.18.1",
+  "seconds_limit": 3600,
+  "solver_limit_s": 60,
+  "solver_threads": 1,
+  "timeouts": 0,
+  "verdict": "EXHAUSTIVE PASS"
+}
