@@ -1,0 +1,356 @@
+{
+  "bead": "mathgraph-wkg.8",
+  "checkout_sha": "301c3846f041f58b34b3453cf49cf30705d681e8",
+  "combined": {
+    "baseline_accepted": 8817,
+    "baseline_false_positives": 0,
+    "baseline_pairs_missed_by_candidate": 0,
+    "candidate_accepted": 16355,
+    "candidate_false_positives": 0,
+    "comparable": 342179,
+    "graphs": 33996,
+    "incomparable": 184951,
+    "pairs": 527130,
+    "planned": {
+      "graphs": 33996,
+      "pairs": 527130,
+      "relabel_graphs": 128,
+      "relabel_pairs": 24960
+    },
+    "relabel_graphs": 128,
+    "relabel_pairs": 24960,
+    "safe": 159205,
+    "safe_candidate_only": 7538,
+    "safe_rejected": 142850,
+    "skipped": {
+      "graphs": 0,
+      "pairs": 0,
+      "relabel_graphs": 0,
+      "relabel_pairs": 0
+    },
+    "unsafe": 25746
+  },
+  "error": null,
+  "exhaustive": {
+    "baseline_accepted": 8688,
+    "baseline_false_positives": 0,
+    "baseline_pairs_missed_by_candidate": 0,
+    "candidate_accepted": 16164,
+    "candidate_false_positives": 0,
+    "comparable": 325405,
+    "graphs": 33868,
+    "incomparable": 176765,
+    "pairs": 502170,
+    "planned": {
+      "graphs": 33868,
+      "pairs": 502170
+    },
+    "relabel_graphs": 0,
+    "relabel_pairs": 0,
+    "safe": 155199,
+    "safe_candidate_only": 7476,
+    "safe_rejected": 139035,
+    "skipped": {
+      "graphs": 0,
+      "pairs": 0
+    },
+    "unsafe": 21566
+  },
+  "exhaustive_by_n": {
+    "0": {
+      "baseline_accepted": 0,
+      "baseline_false_positives": 0,
+      "baseline_pairs_missed_by_candidate": 0,
+      "candidate_accepted": 0,
+      "candidate_false_positives": 0,
+      "comparable": 0,
+      "graphs": 1,
+      "incomparable": 0,
+      "pairs": 0,
+      "planned": {
+        "graphs": 1,
+        "pairs": 0
+      },
+      "relabel_graphs": 0,
+      "relabel_pairs": 0,
+      "safe": 0,
+      "safe_candidate_only": 0,
+      "safe_rejected": 0,
+      "skipped": {
+        "graphs": 0,
+        "pairs": 0
+      },
+      "unsafe": 0
+    },
+    "1": {
+      "baseline_accepted": 0,
+      "baseline_false_positives": 0,
+      "baseline_pairs_missed_by_candidate": 0,
+      "candidate_accepted": 0,
+      "candidate_false_positives": 0,
+      "comparable": 0,
+      "graphs": 1,
+      "incomparable": 0,
+      "pairs": 0,
+      "planned": {
+        "graphs": 1,
+        "pairs": 0
+      },
+      "relabel_graphs": 0,
+      "relabel_pairs": 0,
+      "safe": 0,
+      "safe_candidate_only": 0,
+      "safe_rejected": 0,
+      "skipped": {
+        "graphs": 0,
+        "pairs": 0
+      },
+      "unsafe": 0
+    },
+    "2": {
+      "baseline_accepted": 1,
+      "baseline_false_positives": 0,
+      "baseline_pairs_missed_by_candidate": 0,
+      "candidate_accepted": 1,
+      "candidate_false_positives": 0,
+      "comparable": 1,
+      "graphs": 2,
+      "incomparable": 1,
+      "pairs": 2,
+      "planned": {
+        "graphs": 2,
+        "pairs": 2
+      },
+      "relabel_graphs": 0,
+      "relabel_pairs": 0,
+      "safe": 1,
+      "safe_candidate_only": 0,
+      "safe_rejected": 0,
+      "skipped": {
+        "graphs": 0,
+        "pairs": 0
+      },
+      "unsafe": 0
+    },
+    "3": {
+      "baseline_accepted": 5,
+      "baseline_false_positives": 0,
+      "baseline_pairs_missed_by_candidate": 0,
+      "candidate_accepted": 5,
+      "candidate_false_positives": 0,
+      "comparable": 13,
+      "graphs": 8,
+      "incomparable": 11,
+      "pairs": 24,
+      "planned": {
+        "graphs": 8,
+        "pairs": 24
+      },
+      "relabel_graphs": 0,
+      "relabel_pairs": 0,
+      "safe": 11,
+      "safe_candidate_only": 0,
+      "safe_rejected": 6,
+      "skipped": {
+        "graphs": 0,
+        "pairs": 0
+      },
+      "unsafe": 0
+    },
+    "4": {
+      "baseline_accepted": 34,
+      "baseline_false_positives": 0,
+      "baseline_pairs_missed_by_candidate": 0,
+      "candidate_accepted": 38,
+      "candidate_false_positives": 0,
+      "comparable": 223,
+      "graphs": 64,
+      "incomparable": 161,
+      "pairs": 384,
+      "planned": {
+        "graphs": 64,
+        "pairs": 384
+      },
+      "relabel_graphs": 0,
+      "relabel_pairs": 0,
+      "safe": 155,
+      "safe_candidate_only": 4,
+      "safe_rejected": 117,
+      "skipped": {
+        "graphs": 0,
+        "pairs": 0
+      },
+      "unsafe": 6
+    },
+    "5": {
+      "baseline_accepted": 392,
+      "baseline_false_positives": 0,
+      "baseline_pairs_missed_by_candidate": 0,
+      "candidate_accepted": 544,
+      "candidate_false_positives": 0,
+      "comparable": 6313,
+      "graphs": 1024,
+      "incomparable": 3927,
+      "pairs": 10240,
+      "planned": {
+        "graphs": 1024,
+        "pairs": 10240
+      },
+      "relabel_graphs": 0,
+      "relabel_pairs": 0,
+      "safe": 3605,
+      "safe_candidate_only": 152,
+      "safe_rejected": 3061,
+      "skipped": {
+        "graphs": 0,
+        "pairs": 0
+      },
+      "unsafe": 322
+    },
+    "6": {
+      "baseline_accepted": 8256,
+      "baseline_false_positives": 0,
+      "baseline_pairs_missed_by_candidate": 0,
+      "candidate_accepted": 15576,
+      "candidate_false_positives": 0,
+      "comparable": 318855,
+      "graphs": 32768,
+      "incomparable": 172665,
+      "pairs": 491520,
+      "planned": {
+        "graphs": 32768,
+        "pairs": 491520
+      },
+      "relabel_graphs": 0,
+      "relabel_pairs": 0,
+      "safe": 151427,
+      "safe_candidate_only": 7320,
+      "safe_rejected": 135851,
+      "skipped": {
+        "graphs": 0,
+        "pairs": 0
+      },
+      "unsafe": 21238
+    }
+  },
+  "file_sha256": {
+    "preregistration.md": "8cc198a2ce83eb52008eb82a4d1316590b08d56934c88309e8e071d209483c96",
+    "run.py": "ca32211b71e1b60484da35bb7e314aebb34e06de6759e3f7b5d0aebff9b7c78e",
+    "test_oracle.py": "a2a06f775c241eaed3cb76943ea18d9316cd357db67ede1feb3838ed84419d73"
+  },
+  "generated": {
+    "baseline_accepted": 129,
+    "baseline_false_positives": 0,
+    "baseline_pairs_missed_by_candidate": 0,
+    "candidate_accepted": 191,
+    "candidate_false_positives": 0,
+    "comparable": 16774,
+    "graphs": 128,
+    "incomparable": 8186,
+    "pairs": 24960,
+    "planned": {
+      "graphs": 128,
+      "pairs": 24960,
+      "relabel_graphs": 128,
+      "relabel_pairs": 24960
+    },
+    "relabel_graphs": 128,
+    "relabel_pairs": 24960,
+    "safe": 4006,
+    "safe_candidate_only": 62,
+    "safe_rejected": 3815,
+    "skipped": {
+      "graphs": 0,
+      "pairs": 0,
+      "relabel_graphs": 0,
+      "relabel_pairs": 0
+    },
+    "unsafe": 4180
+  },
+  "reproduction_argv": [
+    "python3",
+    "-B",
+    "experiments/cloud50/wkg-08/run.py",
+    "--output",
+    "experiments/cloud50/wkg-08/result.json"
+  ],
+  "runtime": {
+    "elapsed_seconds": 1.271514,
+    "peak_rss_bytes": 23216128
+  },
+  "settings": {
+    "edge_thresholds_out_of_256": [
+      32,
+      64,
+      128,
+      192
+    ],
+    "exhaustive_sizes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "generator_version": 1,
+    "memory_bytes_limit": 4294967296,
+    "memory_enforcement": {
+      "address_space_limit_error": "current limit exceeds maximum limit",
+      "method": "peak RSS checked at graph boundaries"
+    },
+    "sample_seeds_inclusive": [
+      0,
+      127
+    ],
+    "sample_sizes": [
+      8,
+      12,
+      20,
+      32
+    ],
+    "wall_seconds_limit": 1500
+  },
+  "verdict": "PASS",
+  "versions": {
+    "python": "3.15.2",
+    "third_party_packages": {}
+  },
+  "witnesses": {
+    "added_value": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "layers": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "n": 4,
+      "origin_seed": null,
+      "pair": [
+        2,
+        3
+      ],
+      "projected_only": [],
+      "quotient_only": []
+    }
+  }
+}
