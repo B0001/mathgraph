@@ -1,0 +1,286 @@
+{
+  "bead": "mathgraph-1at",
+  "checkout_sha": "7b164f8f2157adb1f5efac8b12336dfed92e4c39",
+  "file_sha256": {
+    "preregistration.md": "eb12a7690c20ae274e053d09ac5e2d7e535ba39fecce2133c897665d0399dfd7",
+    "run.py": "c6d6409e0283a6489c7a17b29638d93515fff8cee8d7c0ef52b1797105963e09",
+    "independent.py": "3170e25072c289b61cb35fee3d83df2fa45466181b8894679738350134060f60",
+    "test_confluence.py": "1b9a8a489921eba8db6774890401908f31fe6a5520b9d5c915f2c1334df51642"
+  },
+  "reproduction": "MATHGRAPH_ARTIFACT_DIR=\"$(mktemp -d)\" uv run python experiments/cloud50/wkg-08-confluence/run.py",
+  "versions": {
+    "python": "3.12.13",
+    "third_party_packages": {}
+  },
+  "settings": {
+    "sizes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "required_n": 6,
+    "independent_max_n": 5,
+    "wall_seconds_limit": 5400,
+    "memory_bytes_limit": 4294967296,
+    "memory_enforcement": {
+      "method": "peak RSS checked at closure boundaries",
+      "address_space_limit_error": "current limit exceeds maximum limit"
+    }
+  },
+  "artifact_dir": "/Users/benjaminhess/Downloads/mathgraph/.gc/artifacts/mathgraph-1at/local-FXvq4J/results",
+  "verdict": "FALSIFIED",
+  "exhaustive_pass_through_n": null,
+  "error": null,
+  "levels": {
+    "0": {
+      "masks": 1,
+      "closures": 1,
+      "states": 1,
+      "decisions": 0,
+      "confluent_closures": 1,
+      "confluent_masks": 1,
+      "unique_partition_closures": 1,
+      "unique_partition_masks": 1,
+      "isomorphic_terminal_closures": 1,
+      "isomorphic_terminal_masks": 1,
+      "max_states": 1,
+      "closures_processed": 1,
+      "terminal_size_histogram_by_masks": {
+        "0": 1
+      },
+      "independent_masks_checked": 1,
+      "status": "complete"
+    },
+    "1": {
+      "masks": 1,
+      "closures": 1,
+      "states": 1,
+      "decisions": 0,
+      "confluent_closures": 1,
+      "confluent_masks": 1,
+      "unique_partition_closures": 1,
+      "unique_partition_masks": 1,
+      "isomorphic_terminal_closures": 1,
+      "isomorphic_terminal_masks": 1,
+      "max_states": 1,
+      "closures_processed": 1,
+      "terminal_size_histogram_by_masks": {
+        "1": 1
+      },
+      "independent_masks_checked": 1,
+      "status": "complete"
+    },
+    "2": {
+      "masks": 2,
+      "closures": 2,
+      "states": 3,
+      "decisions": 1,
+      "confluent_closures": 2,
+      "confluent_masks": 2,
+      "unique_partition_closures": 2,
+      "unique_partition_masks": 2,
+      "isomorphic_terminal_closures": 2,
+      "isomorphic_terminal_masks": 2,
+      "max_states": 2,
+      "closures_processed": 2,
+      "terminal_size_histogram_by_masks": {
+        "1": 1,
+        "2": 1
+      },
+      "independent_masks_checked": 2,
+      "status": "complete"
+    },
+    "3": {
+      "masks": 8,
+      "closures": 7,
+      "states": 19,
+      "decisions": 14,
+      "confluent_closures": 7,
+      "confluent_masks": 8,
+      "unique_partition_closures": 4,
+      "unique_partition_masks": 5,
+      "isomorphic_terminal_closures": 7,
+      "isomorphic_terminal_masks": 8,
+      "max_states": 5,
+      "closures_processed": 7,
+      "terminal_size_histogram_by_masks": {
+        "1": 1,
+        "2": 5,
+        "3": 2
+      },
+      "independent_masks_checked": 8,
+      "status": "complete"
+    },
+    "4": {
+      "masks": 64,
+      "closures": 40,
+      "states": 178,
+      "decisions": 240,
+      "confluent_closures": 26,
+      "confluent_masks": 33,
+      "unique_partition_closures": 5,
+      "unique_partition_masks": 5,
+      "isomorphic_terminal_closures": 26,
+      "isomorphic_terminal_masks": 33,
+      "max_states": 15,
+      "closures_processed": 27,
+      "status": "falsified"
+    }
+  },
+  "counterexample": {
+    "n": 4,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "edge_count": 3,
+    "masks_with_same_closure": 1,
+    "min_size": 2,
+    "max_size": 3,
+    "min_sequence": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "min_terminal_partition": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "max_sequence": [
+      [
+        1,
+        2
+      ]
+    ],
+    "max_terminal_partition": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "independent_replay_sizes": [
+      2,
+      3
+    ]
+  },
+  "secondary_witnesses": {
+    "several_terminal_partitions": {
+      "n": 3,
+      "reduction_edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "masks": 1,
+      "states": 3,
+      "decisions": 2,
+      "min": 2,
+      "max": 2,
+      "terminal_partitions": [
+        [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "terminals_isomorphic": true
+    },
+    "nonisomorphic_terminals": {
+      "n": 4,
+      "reduction_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "masks": 1,
+      "states": 5,
+      "decisions": 5,
+      "min": 2,
+      "max": 3,
+      "terminal_partitions": [
+        [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "terminals_isomorphic": false
+    }
+  },
+  "runtime": {
+    "elapsed_seconds": 0.016,
+    "peak_rss_bytes": 24363008
+  }
+}
