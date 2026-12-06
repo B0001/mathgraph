@@ -1,0 +1,307 @@
+{
+ "bead": "mathgraph-lgb",
+ "statements": {
+  "a": {
+   "statement": "dq in {0,+1} for every DAG and transitive shortcut",
+   "verdict": "FALSIFIED",
+   "counterexamples": 1313600,
+   "minimal_witness": {
+    "n": 4,
+    "base_edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "shortcut": [
+     0,
+     2
+    ],
+    "q_before": 1,
+    "q_after": 0,
+    "oracle_before": 1,
+    "oracle_after": 0,
+    "L": false,
+    "predicted_dq": -1,
+    "new_generators": 2,
+    "verified": true
+   }
+  },
+  "b": {
+   "statement": "dq == 0 iff L: N(G,e) nonempty and all pairwise sums of N lie in B(G)",
+   "verdict": "PASS (exhaustive through n=7)",
+   "counterexamples": 0,
+   "minimal_witness": null
+  },
+  "c": {
+   "statement": "q(TC(G)) == beta1(order complex of reachability poset)",
+   "verdict": "PASS (exhaustive through n=7)",
+   "counterexamples": 0,
+   "minimal_witness": null
+  }
+ },
+ "secondary": {
+  "identity_dq_equals_1_minus_rank_B_N": {
+   "mismatches": 0,
+   "cases": 7886185
+  },
+  "literal_b_reading_S": {
+   "max_n": 6,
+   "checked": 74320,
+   "dq0_but_not_S": 1040,
+   "S_but_dq_nonzero": 10920,
+   "minimal_dq0_but_not_S": {
+    "n": 5,
+    "base_edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "shortcut": [
+     1,
+     4
+    ],
+    "q_before": 1,
+    "q_after": 1,
+    "oracle_before": 1,
+    "oracle_after": 1,
+    "L": true,
+    "predicted_dq": 0,
+    "new_generators": 1,
+    "verified": true,
+    "S": false
+   },
+   "minimal_S_but_dq_nonzero": {
+    "n": 4,
+    "base_edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "shortcut": [
+     0,
+     2
+    ],
+    "q_before": 1,
+    "q_after": 0,
+    "oracle_before": 1,
+    "oracle_after": 0,
+    "L": false,
+    "predicted_dq": -1,
+    "new_generators": 2,
+    "verified": true,
+    "S": true
+   }
+  }
+ },
+ "checks": {
+  "graph_oracle_mismatch": 0,
+  "aug_oracle_mismatch": 0,
+  "tc_oracle_mismatch": 0,
+  "relabel_sampled": 78814,
+  "relabel_mismatch": 0,
+  "relabel_h_mismatch": 0
+ },
+ "sizes": {
+  "0": {
+   "complete": true,
+   "seconds": 0.0,
+   "graphs": 1,
+   "graph_oracle_mismatch": 0,
+   "closures": 1,
+   "tc_oracle_mismatch": 0,
+   "dq_histogram": {}
+  },
+  "1": {
+   "complete": true,
+   "seconds": 0.0,
+   "graphs": 1,
+   "graph_oracle_mismatch": 0,
+   "closures": 1,
+   "tc_oracle_mismatch": 0,
+   "dq_histogram": {}
+  },
+  "2": {
+   "complete": true,
+   "seconds": 0.0,
+   "graphs": 2,
+   "graph_oracle_mismatch": 0,
+   "closures": 2,
+   "tc_oracle_mismatch": 0,
+   "dq_histogram": {}
+  },
+  "3": {
+   "complete": true,
+   "seconds": 0.0,
+   "graphs": 8,
+   "graph_oracle_mismatch": 0,
+   "closures": 7,
+   "tc_oracle_mismatch": 0,
+   "shortcuts": 1,
+   "aug_oracle_mismatch": 0,
+   "identity_mismatch": 0,
+   "literal_checked": 1,
+   "dq_histogram": {
+    "0": 1
+   }
+  },
+  "4": {
+   "complete": true,
+   "seconds": 0.0,
+   "graphs": 64,
+   "graph_oracle_mismatch": 0,
+   "closures": 40,
+   "tc_oracle_mismatch": 0,
+   "shortcuts": 31,
+   "aug_oracle_mismatch": 0,
+   "identity_mismatch": 0,
+   "literal_checked": 31,
+   "a_fail": 2,
+   "literal_S_but_dq_nonzero": 2,
+   "dq_histogram": {
+    "-1": 2,
+    "0": 28,
+    "1": 1
+   }
+  },
+  "5": {
+   "complete": true,
+   "seconds": 0.0,
+   "graphs": 1024,
+   "graph_oracle_mismatch": 0,
+   "closures": 357,
+   "tc_oracle_mismatch": 0,
+   "shortcuts": 1193,
+   "aug_oracle_mismatch": 0,
+   "identity_mismatch": 0,
+   "literal_checked": 1193,
+   "relabel_sampled": 15,
+   "relabel_mismatch": 0,
+   "relabel_h_mismatch": 0,
+   "a_fail": 136,
+   "literal_S_but_dq_nonzero": 136,
+   "literal_dq0_but_not_S": 8,
+   "dq_histogram": {
+    "-2": 2,
+    "-1": 134,
+    "0": 1004,
+    "1": 53
+   }
+  },
+  "6": {
+   "complete": true,
+   "seconds": 2.2,
+   "graphs": 32768,
+   "graph_oracle_mismatch": 0,
+   "closures": 4824,
+   "tc_oracle_mismatch": 0,
+   "shortcuts": 73095,
+   "aug_oracle_mismatch": 0,
+   "identity_mismatch": 0,
+   "literal_checked": 73095,
+   "relabel_sampled": 739,
+   "relabel_mismatch": 0,
+   "relabel_h_mismatch": 0,
+   "a_fail": 10826,
+   "literal_S_but_dq_nonzero": 10782,
+   "literal_dq0_but_not_S": 1032,
+   "dq_histogram": {
+    "-3": 2,
+    "-2": 336,
+    "-1": 10488,
+    "0": 58990,
+    "1": 3279
+   }
+  },
+  "7": {
+   "complete": true,
+   "seconds": 231.7,
+   "graphs": 2097152,
+   "graph_oracle_mismatch": 0,
+   "closures": 96428,
+   "tc_oracle_mismatch": 0,
+   "shortcuts": 7811865,
+   "aug_oracle_mismatch": 0,
+   "identity_mismatch": 0,
+   "relabel_sampled": 78060,
+   "relabel_mismatch": 0,
+   "relabel_h_mismatch": 0,
+   "a_fail": 1302636,
+   "dq_histogram": {
+    "-4": 2,
+    "-3": 882,
+    "-2": 59850,
+    "-1": 1241902,
+    "0": 6200692,
+    "1": 308537
+   }
+  }
+ },
+ "settings": {
+  "n_required": 6,
+  "n_attempt": 7,
+  "wall_seconds": 6600,
+  "memory_bytes": 4294967296,
+  "memory_cap": "not enforced: current limit exceeds maximum limit",
+  "relabel_seed": 20261205,
+  "relabel_rate": 0.01,
+  "literal_max_n": 6,
+  "failure_log_cap": 2000
+ },
+ "errors": [],
+ "provenance": {
+  "checkout": "7b164f8f2157adb1f5efac8b12336dfed92e4c39",
+  "protocol_sha256": "7c2ec379ed546c7fe187baf39806286fe540935e1a811f26c403a7db0d939966",
+  "run_py_sha256": "349c02d8261e89644c51249390213a33948bf47617db5706b6547a0d2b56a224",
+  "wkg29_run_py_sha256": "4d18e967832ed7ff6b6f5c85eb1b500726523b4d4a52057d685b1cfb36ec9628",
+  "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "packages": "stdlib only",
+  "reproduction": "MATHGRAPH_ARTIFACT_DIR=\"$(mktemp -d)\" uv run python experiments/cloud50/wkg-29-law/run.py",
+  "artifacts": "/Users/benjaminhess/Downloads/mathgraph/.gc/artifacts/mathgraph-lgb/local-mdNXN5/worktree/.gc/worker-artifacts/mathgraph-lgb",
+  "elapsed_seconds": 234.0,
+  "peak_rss_bytes": 37830656
+ }
+}
