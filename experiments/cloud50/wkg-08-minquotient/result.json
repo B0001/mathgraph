@@ -1,0 +1,1538 @@
+{
+  "bead": "mathgraph-rb4",
+  "checkout_sha": "4f4577040e80fac7239df866c09cccf195387716",
+  "file_sha256": {
+    "wkg-08-minquotient/preregistration.md": "1ebbd7fe15b3479022745a642d635c245580a760d206d71ede888adfea60ddce",
+    "wkg-08-minquotient/run.py": "7e102f31794b4c62f8d78bdfacc490b4376028da82da20b59ccb241a6b47a219",
+    "wkg-08-minquotient/test_minquotient.py": "373f5288e1b98deef851117a3cff63c07c533afd0cc16f121b29ccd87c8380a5",
+    "wkg-08-confluence/run.py": "c6d6409e0283a6489c7a17b29638d93515fff8cee8d7c0ef52b1797105963e09",
+    "wkg-08-confluence/independent.py": "3170e25072c289b61cb35fee3d83df2fa45466181b8894679738350134060f60",
+    "wkg-08/run.py": "ca32211b71e1b60484da35bb7e314aebb34e06de6759e3f7b5d0aebff9b7c78e"
+  },
+  "python": "3.12.13",
+  "settings": {
+    "max_n": 7,
+    "required_n": 6,
+    "independent_max_n": 5,
+    "wall_seconds": 5400,
+    "memory_bytes": 4294967296,
+    "memory_enforcement": {
+      "method": "peak RSS checked at closure boundaries",
+      "address_space_limit_error": "current limit exceeds maximum limit"
+    }
+  },
+  "case_fields": [
+    "n",
+    "mask",
+    "min",
+    "greedy",
+    "local_min",
+    "local_greedy"
+  ],
+  "reproduction": "MATHGRAPH_ARTIFACT_DIR=\"$(mktemp -d)\" uv run python experiments/cloud50/wkg-08-minquotient/run.py",
+  "verdicts": {
+    "greedy_le_double_min": "PASS",
+    "two_hop_attains_min": "FALSIFIED"
+  },
+  "levels": [
+    {
+      "n": 0,
+      "complete": true,
+      "masks": 1,
+      "planned": 1,
+      "closures": 1,
+      "independent_masks": 1,
+      "double_failures": 0,
+      "local_failures": 0,
+      "local_greedy_minus_min_histogram": {
+        "0": 1
+      },
+      "max_gap": 0,
+      "max_ratio": null
+    },
+    {
+      "n": 1,
+      "complete": true,
+      "masks": 1,
+      "planned": 1,
+      "closures": 1,
+      "independent_masks": 1,
+      "double_failures": 0,
+      "local_failures": 0,
+      "local_greedy_minus_min_histogram": {
+        "0": 1
+      },
+      "max_gap": 0,
+      "max_ratio": "1"
+    },
+    {
+      "n": 2,
+      "complete": true,
+      "masks": 2,
+      "planned": 2,
+      "closures": 2,
+      "independent_masks": 2,
+      "double_failures": 0,
+      "local_failures": 0,
+      "local_greedy_minus_min_histogram": {
+        "0": 2
+      },
+      "max_gap": 0,
+      "max_ratio": "1"
+    },
+    {
+      "n": 3,
+      "complete": true,
+      "masks": 8,
+      "planned": 8,
+      "closures": 7,
+      "independent_masks": 8,
+      "double_failures": 0,
+      "local_failures": 3,
+      "local_greedy_minus_min_histogram": {
+        "0": 5,
+        "1": 3
+      },
+      "max_gap": 0,
+      "max_ratio": "1"
+    },
+    {
+      "n": 4,
+      "complete": true,
+      "masks": 64,
+      "planned": 64,
+      "closures": 40,
+      "independent_masks": 64,
+      "double_failures": 0,
+      "local_failures": 42,
+      "local_greedy_minus_min_histogram": {
+        "0": 22,
+        "1": 34,
+        "2": 8
+      },
+      "max_gap": 0,
+      "max_ratio": "1"
+    },
+    {
+      "n": 5,
+      "complete": true,
+      "masks": 1024,
+      "planned": 1024,
+      "closures": 357,
+      "independent_masks": 1024,
+      "double_failures": 0,
+      "local_failures": 829,
+      "local_greedy_minus_min_histogram": {
+        "0": 195,
+        "1": 447,
+        "2": 326,
+        "3": 56
+      },
+      "max_gap": 0,
+      "max_ratio": "1"
+    },
+    {
+      "n": 6,
+      "complete": true,
+      "masks": 32768,
+      "planned": 32768,
+      "closures": 4824,
+      "independent_masks": 0,
+      "double_failures": 0,
+      "local_failures": 29350,
+      "local_greedy_minus_min_histogram": {
+        "0": 3418,
+        "1": 10066,
+        "2": 12720,
+        "3": 6164,
+        "4": 400
+      },
+      "max_gap": 0,
+      "max_ratio": "1"
+    },
+    {
+      "n": 7,
+      "complete": true,
+      "masks": 2097152,
+      "planned": 2097152,
+      "closures": 96428,
+      "independent_masks": 0,
+      "double_failures": 0,
+      "local_failures": 1978815,
+      "local_greedy_minus_min_histogram": {
+        "0": 118333,
+        "1": 431081,
+        "2": 747752,
+        "3": 619102,
+        "4": 175732,
+        "5": 5152
+      },
+      "max_gap": 0,
+      "max_ratio": "1"
+    }
+  ],
+  "witnesses": {
+    "0": {
+      "max_gap": {
+        "n": 0,
+        "edges": [],
+        "sizes": {
+          "min": 0,
+          "greedy": 0,
+          "local_min": 0,
+          "local_greedy": 0
+        },
+        "sequences": {
+          "min": [],
+          "greedy": [],
+          "local_min": [],
+          "local_greedy": []
+        },
+        "restricted_terminal_sizes": [
+          0
+        ]
+      }
+    },
+    "1": {
+      "max_gap": {
+        "n": 1,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [],
+          "greedy": [],
+          "local_min": [],
+          "local_greedy": []
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "max_ratio": {
+        "n": 1,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [],
+          "greedy": [],
+          "local_min": [],
+          "local_greedy": []
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      }
+    },
+    "2": {
+      "max_gap": {
+        "n": 2,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "max_ratio": {
+        "n": 2,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      }
+    },
+    "3": {
+      "max_gap": {
+        "n": 3,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "max_ratio": {
+        "n": 3,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "local_failure": {
+        "n": 3,
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "sizes": {
+          "min": 2,
+          "greedy": 2,
+          "local_min": 3,
+          "local_greedy": 3
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              2
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              2
+            ]
+          ],
+          "local_min": [],
+          "local_greedy": []
+        },
+        "restricted_terminal_sizes": [
+          3
+        ]
+      }
+    },
+    "4": {
+      "max_gap": {
+        "n": 4,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "max_ratio": {
+        "n": 4,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "local_failure": {
+        "n": 4,
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "sizes": {
+          "min": 2,
+          "greedy": 2,
+          "local_min": 3,
+          "local_greedy": 3
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "local_min": [
+            [
+              2,
+              3
+            ]
+          ],
+          "local_greedy": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          3
+        ]
+      }
+    },
+    "5": {
+      "max_gap": {
+        "n": 5,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "max_ratio": {
+        "n": 5,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "local_failure": {
+        "n": 5,
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "sizes": {
+          "min": 2,
+          "greedy": 2,
+          "local_min": 3,
+          "local_greedy": 3
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "local_min": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "local_greedy": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          3
+        ]
+      }
+    },
+    "6": {
+      "max_gap": {
+        "n": 6,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "max_ratio": {
+        "n": 6,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "local_failure": {
+        "n": 6,
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "sizes": {
+          "min": 2,
+          "greedy": 2,
+          "local_min": 3,
+          "local_greedy": 3
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "local_min": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "local_greedy": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          3
+        ]
+      }
+    },
+    "7": {
+      "max_gap": {
+        "n": 7,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "max_ratio": {
+        "n": 7,
+        "edges": [],
+        "sizes": {
+          "min": 1,
+          "greedy": 1,
+          "local_min": 1,
+          "local_greedy": 1
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "local_min": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "local_greedy": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          1
+        ]
+      },
+      "local_failure": {
+        "n": 7,
+        "edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "sizes": {
+          "min": 2,
+          "greedy": 2,
+          "local_min": 3,
+          "local_greedy": 3
+        },
+        "sequences": {
+          "min": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "greedy": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "local_min": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "local_greedy": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ]
+        },
+        "restricted_terminal_sizes": [
+          3
+        ]
+      }
+    }
+  },
+  "error": null,
+  "peak_rss_bytes": 47202304,
+  "elapsed_seconds": 137.156
+}

@@ -267,10 +267,13 @@ def main():
     sources += [CONFLUENCE / "run.py", CONFLUENCE / "independent.py", TWO_HOP / "run.py"]
     hashes = {str(f.relative_to(HERE.parent)): hashlib.sha256(f.read_bytes()).hexdigest() for f in sources}
     require(hashes[f"{HERE.name}/preregistration.md"] == PROTOCOL, "protocol hash mismatch")
+    memory_enforcement = exact.apply_memory_limit()
+    if "address_space_limit_error" in memory_enforcement:
+        memory_enforcement["method"] = "peak RSS checked every 8192 masks and after each level"
     result = dict(bead="mathgraph-rb4", checkout_sha=subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=HERE, text=True).strip(), file_sha256=hashes,
         python=sys.version.split()[0], settings=dict(max_n=7, required_n=6, independent_max_n=5,
-        wall_seconds=5400, memory_bytes=4 * 1024**3, memory_enforcement=exact.apply_memory_limit()),
+        wall_seconds=5400, memory_bytes=4 * 1024**3, memory_enforcement=memory_enforcement),
         case_fields=CASE_FIELDS, reproduction='MATHGRAPH_ARTIFACT_DIR="$(mktemp -d)" uv run python '
         'experiments/cloud50/wkg-08-minquotient/run.py')
     levels, witnesses, error = [], {}, None
