@@ -1,0 +1,50 @@
+{
+ "bead": "mathgraph-t98",
+ "stage": "merge",
+ "checkout": "ecfe1a4f59af53eb308263b4d187091ca1e44a46",
+ "dirty": true,
+ "hashes": {
+  "preregistration.md": "8543dd174f19f998f172047aed307930cc9d56233134750ab3724e0b21c920d7",
+  "run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "bw4/run.py": "22e1b26ff7722b6963695a270ebe0b88476d34b27bd7556543d42524a9a9a8b0"
+ },
+ "geng": {
+  "path": "/opt/homebrew/bin/geng",
+  "sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84"
+ },
+ "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "cpus": 8,
+ "n": 11,
+ "mod": 512,
+ "residues": 512,
+ "missing": [],
+ "counts": {
+  "graphs": 1006700565,
+  "chi1": 81681478,
+  "core": 79037980,
+  "minimal": 9719001,
+  "sampled": 9450
+ },
+ "gf2_b2": {
+  "1": 22572,
+  "2": 1200002,
+  "3": 5410551,
+  "4": 2669629,
+  "5": 389541,
+  "6": 25546,
+  "7": 1095,
+  "8": 63,
+  "9": 2
+ },
+ "gf2_acyclic": [],
+ "witnesses": [],
+ "oeis": 1006700565,
+ "residue_elapsed_s": {
+  "sum": 23634.4,
+  "max": 150.9
+ },
+ "verdict": "INCONCLUSIVE: no witness at n=11 (exhaustive negative through n=11)",
+ "elapsed_s": 0.1,
+ "command": "experiments/cloud50/wkg-28-n11/run.py merge .gc/artifacts/mathgraph-t98/host-run --out experiments/cloud50/wkg-28-n11/result.json"
+}
