@@ -1,0 +1,138 @@
+{
+ "bead": "mathgraph-t98",
+ "stage": "validate",
+ "checkout": "80ce3b643c1f24c456ee9240d4059526cb1c3577",
+ "dirty": false,
+ "hashes": {
+  "preregistration.md": "8543dd174f19f998f172047aed307930cc9d56233134750ab3724e0b21c920d7",
+  "run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "bw4/run.py": "22e1b26ff7722b6963695a270ebe0b88476d34b27bd7556543d42524a9a9a8b0"
+ },
+ "geng": {
+  "path": "/opt/homebrew/bin/geng",
+  "sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84"
+ },
+ "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "cpus": 8,
+ "per_n": {
+  "1": {
+   "counts": {
+    "graphs": 1,
+    "chi1": 1
+   },
+   "gf2_b2": {}
+  },
+  "2": {
+   "counts": {
+    "graphs": 1,
+    "chi1": 1,
+    "lemma_checked": 1
+   },
+   "gf2_b2": {}
+  },
+  "3": {
+   "counts": {
+    "graphs": 2,
+    "chi1": 2,
+    "lemma_checked": 2
+   },
+   "gf2_b2": {}
+  },
+  "4": {
+   "counts": {
+    "graphs": 6,
+    "chi1": 4,
+    "lemma_checked": 4
+   },
+   "gf2_b2": {}
+  },
+  "5": {
+   "counts": {
+    "graphs": 21,
+    "chi1": 12,
+    "lemma_checked": 12
+   },
+   "gf2_b2": {}
+  },
+  "6": {
+   "counts": {
+    "graphs": 112,
+    "chi1": 45,
+    "lemma_checked": 42,
+    "core": 3,
+    "bw4_witnesses": 0,
+    "minimal": 3
+   },
+   "gf2_b2": {
+    "1": 3
+   }
+  },
+  "7": {
+   "counts": {
+    "graphs": 853,
+    "chi1": 233,
+    "lemma_checked": 222,
+    "core": 49,
+    "bw4_witnesses": 0,
+    "minimal": 11
+   },
+   "gf2_b2": {
+    "1": 8,
+    "2": 3
+   }
+  },
+  "8": {
+   "counts": {
+    "graphs": 11117,
+    "chi1": 2059,
+    "lemma_checked": 1896,
+    "core": 995,
+    "bw4_witnesses": 0,
+    "minimal": 163
+   },
+   "gf2_b2": {
+    "1": 25,
+    "2": 134,
+    "3": 4
+   }
+  },
+  "9": {
+   "counts": {
+    "graphs": 261080,
+    "chi1": 35737,
+    "lemma_checked": 32514,
+    "core": 26825,
+    "bw4_witnesses": 0,
+    "minimal": 3223
+   },
+   "gf2_b2": {
+    "1": 105,
+    "2": 2423,
+    "3": 646,
+    "4": 49
+   }
+  },
+  "10": {
+   "counts": {
+    "graphs": 11716571,
+    "chi1": 1243074,
+    "lemma_checked": 1118568,
+    "core": 1125518,
+    "bw4_witnesses": 0,
+    "minimal": 124506
+   },
+   "gf2_b2": {
+    "1": 819,
+    "2": 40165,
+    "3": 71523,
+    "4": 11332,
+    "5": 634,
+    "6": 33
+   }
+  }
+ },
+ "verdict": "PASS: bw4 counts reproduced, reduction and prefilter consistent through n=10",
+ "elapsed_s": 967.6,
+ "command": "experiments/cloud50/wkg-28-n11/run.py validate --max-n 10 --out experiments/cloud50/wkg-28-n11/validate.json"
+}
