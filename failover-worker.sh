@@ -40,6 +40,9 @@ write_prompt() {
   printf '\n# Current project instructions\n\n'
   cat "$worker_root/AGENTS.md"
   printf '\n# Assigned bead\n\n%s\n' "$issue"
+  printf '\n# Paths for this run\n\nShell variables cannot be expanded in approved commands, so use these literal paths.\n'
+  printf -- '- MATHGRAPH_ARTIFACT_DIR (writable): %s\n- MATHGRAPH_DATA: %s\n' "$MATHGRAPH_ARTIFACT_DIR" "$MATHGRAPH_DATA"
+  if [[ -n "$inputs" ]]; then sed 's/^/- Staged read-only input: /' <<< "$inputs"; fi
 }
 
 run_harness() {
@@ -59,7 +62,9 @@ run_harness() {
     # Workers hand back for review: no closing, pushing, syncing or dispatching.
     # Subscription auth: a stale host ANTHROPIC_API_KEY would override it ("Invalid API key").
     if env -u ANTHROPIC_API_KEY claude --permission-mode acceptEdits \
+        ${add_dirs[@]+--add-dir "${add_dirs[@]}"} \
         --disallowedTools "Bash(git push:*)" "Bash(bd dolt:*)" "Bash(bd close:*)" "Bash(./sandbox.sh:*)" "Bash(sbx:*)" \
+        ${input_deny[@]+"${input_deny[@]}"} \
         -p -- "$prompt" 2>&1 | tee "$log"; then
       rc=0
     else
@@ -139,6 +144,34 @@ HELP
   mkdir -p "$run/results"
   export MATHGRAPH_DATA="${MATHGRAPH_DATA:-$worker_root/mathgraph-data}"
   export MATHGRAPH_ARTIFACT_DIR="$run/results"
+  # Host-staged inputs, the same mathgraph.cloud_inputs metadata the cloud pool
+  # uses: readable by the worker, not editable. Workers have no network; the
+  # host fetches external data into mathgraph-data/ before dispatch.
+  inputs=$(python3 -c '
+import json, pathlib, re, sys
+root = pathlib.Path(sys.argv[1]).resolve()
+bead = json.load(sys.stdin)
+bead = bead[0] if isinstance(bead, list) else bead
+values = (bead.get("metadata") or {}).get("mathgraph.cloud_inputs", [])
+if isinstance(values, str):
+    values = json.loads(values)
+if not isinstance(values, list):
+    sys.exit("mathgraph.cloud_inputs must be an array")
+for path in values:
+    if not isinstance(path, str) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_./-]*", path) or ".." in path.split("/"):
+        sys.exit(f"Invalid input path: {path!r}")
+    source = (root / path).resolve()
+    if not source.exists() or root not in source.parents:
+        sys.exit(f"Missing or out-of-root staged input: {path}")
+    print(source)
+' "$MATHGRAPH_DATA" <<< "$issue")
+  # The run's results dir sits beside the worktree, so grant it explicitly.
+  add_dirs=("$MATHGRAPH_ARTIFACT_DIR") input_deny=()
+  while IFS= read -r input; do
+    [[ -n "$input" ]] || continue
+    add_dirs+=("$input")
+    input_deny+=("Edit(/$input/**)")  # Edit rules cover every file-writing tool
+  done <<< "$inputs"
   prompt=$(write_prompt)
   cd "$run/worktree"
   run_harness "$prompt" "$run/claude.log" | tee "$run/worker.log"

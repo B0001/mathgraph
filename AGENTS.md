@@ -101,7 +101,10 @@ Keep host credentials and
 Beads state on the host. Each run exports its source revision, patch, log, and
 any files written to `MATHGRAPH_ARTIFACT_DIR` before sandbox removal. Stage
 required inputs through the bead's `mathgraph.cloud_inputs` metadata, using
-a JSON array of paths relative to `mathgraph-data/`. Inspect
+a JSON array of paths relative to `mathgraph-data/`. Local workers read the
+same metadata: each listed path is readable but not editable, and the run's
+`MATHGRAPH_ARTIFACT_DIR` is writable. Workers have no network, so the host
+fetches external data into `mathgraph-data/` and lists it before dispatch. Inspect
 the listed artifact directory and verify cleanup with `sbx --cloud ls`. Use
 `runner.log` for provisioning and staging phase diagnostics and `worker.log`
 for the research process output.
