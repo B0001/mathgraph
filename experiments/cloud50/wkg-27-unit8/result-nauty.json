@@ -1,0 +1,117 @@
+{
+  "atlas_orders": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 4,
+    "4": 11,
+    "5": 34,
+    "6": 156,
+    "7": 1044
+  },
+  "atlas_sha256": "73fc416df0164923607751cb759f4ae81deb5f6550bf25be59c86de3b747e41d",
+  "bead": "mathgraph-b6a",
+  "cases_sha256": "be126d4db217b2a820151efc6f4978c0ee0374ace3cf8a41c545b0a6798461ea",
+  "dirty": false,
+  "elapsed_s": 329.722,
+  "graph_source": "supplied graph6 file",
+  "graphs_sha256": "6b740e1c1ec4f6c7d5539e2e236da0f1ad6aa3120d534590b0ea1f09ddc0b345",
+  "gx8_cases_sha256": "0fc9b551d1e0568cacdd3d659043a3b7be1de0668cb52b7d6003454a233d4cb9",
+  "gx8_replay": {
+    "by_length": {
+      "3": 5660,
+      "4": 9312,
+      "5": 11448,
+      "6": 10453,
+      "7": 4966
+    },
+    "counts": {
+      "cycles": 41839,
+      "equal": 34286,
+      "graphs_entered": 1253,
+      "representatives": 15989,
+      "unfillable": 7553
+    },
+    "last_case": {
+      "cycle": [
+        4,
+        5,
+        6
+      ],
+      "graph": 1252
+    },
+    "routes": {
+      "joint": 619,
+      "polygon": 11731,
+      "unfillable": 3639
+    }
+  },
+  "gx8_replay_sha256": "2861800eadd052488850391e7aee5a0d83069eb2164bc62574da2dee060a0997",
+  "hashes": {
+    "experiments/cloud50/wkg-27-duality/run.py": "60e7f65884ec14cc249fe323ee1a89c5ed9b4efffc2b656bca1295996f8bd295",
+    "experiments/cloud50/wkg-27-duality/verify.py": "ac34c1d6f6a9f222a1c7850cb14087db141178455719eed600038e8bc5946245",
+    "experiments/cloud50/wkg-27-joint/run.py": "0e7ea0583b864e87a94416c04c48e2c6d4b2dc55a15e9519657d1a6649e2ac31",
+    "experiments/cloud50/wkg-27-unit7/run.py": "5171b3c71b1332e8ac3f0a01e70edfd842ee37608634c122e3f9f3c79e363e52",
+    "experiments/cloud50/wkg-27-unit8/preregistration.md": "bc56451940b61f5e25be9a1e002b02d620264d1bd919477d539ebfcc737ba39c",
+    "experiments/cloud50/wkg-27-unit8/run.py": "8a4e9a8d4d3db1a1ea289435af953de8748232f4e0cc8f74df01a01a976872f9",
+    "experiments/cloud50/wkg-27/run.py": "a09948859e892c209d6a9f830af30b48bae4f7a736714268904daaaeb5646331"
+  },
+  "ilp_limit_s": 60,
+  "labeled_graphs_covered": 268435456,
+  "memory_enforcement": "peak RSS; RLIMIT_AS unavailable: current limit exceeds maximum limit",
+  "memory_limit_bytes": 8589934592,
+  "networkx": "3.7",
+  "numpy": "2.5.1",
+  "order8": {
+    "by_length": {
+      "3": 92020,
+      "4": 183512,
+      "5": 297298,
+      "6": 391120,
+      "7": 353754,
+      "8": 166693
+    },
+    "counts": {
+      "cycles": 1484397,
+      "equal": 1131708,
+      "graphs_entered": 12346,
+      "representatives": 732066,
+      "unfillable": 352689
+    },
+    "last_case": {
+      "cycle": [
+        5,
+        6,
+        7
+      ],
+      "graph": 12345
+    },
+    "planned": {
+      "cycles": 1484397,
+      "graphs": 12346
+    },
+    "routes": {
+      "joint": 41309,
+      "polygon": 491686,
+      "unfillable": 199071
+    }
+  },
+  "peak_rss_bytes": 238010368,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "processes": 1,
+  "python": "3.12.13",
+  "reproduction": "export MATHGRAPH_ARTIFACT_DIR=\"$(mktemp -d)\"; uv run --offline --with scipy==1.18.1 --with networkx==3.7 python experiments/cloud50/wkg-27-unit8/run.py --graphs \"$MATHGRAPH_ARTIFACT_DIR/order8.g6\" --gx8-cases GX8_CASES_JSONL",
+  "revision": "bc99bd3ab4aa5536bec058669a4d78e4073d5c58",
+  "scipy": "1.18.1",
+  "solver_status": {
+    "fill_0": 41928,
+    "joint_0": 41928,
+    "route_joint": 41928,
+    "route_polygon": 503417,
+    "route_unfillable": 202710
+  },
+  "solver_threads": 1,
+  "timeouts": 0,
+  "verdict": "EXHAUSTIVE PASS",
+  "wall_limit_s": 10800
+}
