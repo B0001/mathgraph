@@ -98,7 +98,7 @@ elementary collapse orders. Free edge–triangle and leaf vertex–edge pairs
 are explored with memoized dead states, as in the wkg-28 oracle. Compare its
 verdict with "core empty". A limit of 200,000 states per graph applies.
 Exceeding it, or any disagreement, makes the run INCONCLUSIVE. Unit tests
-also check controls: the 8-vertex wkg-28 dunce hat (not collapsible,
+also check controls: the 13-vertex wkg-28 dunce hat (not collapsible,
 Z-acyclic, A and B agree), RP² from the 6-vertex triangulation (B and A both
 report Z/2 torsion), the octahedron (H₂ = Z) and a cone (collapsible).
 
