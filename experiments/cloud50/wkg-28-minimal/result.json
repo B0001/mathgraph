@@ -1,0 +1,711 @@
+{
+ "bead": "mathgraph-bw4",
+ "command": "MATHGRAPH_ARTIFACT_DIR=\"$(mktemp -d)\" uv run python experiments/cloud50/wkg-28-minimal/run.py --max-n 10",
+ "checkout": "18d14078a58ec39104bbec65d13b2699a2624e8e",
+ "dirty": false,
+ "hashes": {
+  "preregistration.md": "5cb0c7d11011cd3624f9b48869f9b20ce6f37f244fb0ec6464f7a9dcf6a1c0c7",
+  "run.py": "22e1b26ff7722b6963695a270ebe0b88476d34b27bd7556543d42524a9a9a8b0"
+ },
+ "geng": {
+  "path": "/opt/homebrew/bin/geng",
+  "sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84",
+  "expected_sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84",
+  "source": [
+   "https://pallini.di.uniroma1.it/nauty2_9_3.tar.gz",
+   "9fc4edae04f88a0f5883985be3b39cf7f898fd6cc96e96b9ee25452743cc1b5b"
+  ],
+  "usage": []
+ },
+ "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "max_n": 10,
+ "mod": 8,
+ "per_n": {
+  "1": {
+   "counts": {
+    "graphs": 1,
+    "chi1": 1,
+    "candidates": 0
+   },
+   "by_res": {
+    "0": {
+     "graphs": 1,
+     "chi1": 1,
+     "candidates": 0
+    },
+    "1": {
+     "candidates": 0
+    },
+    "2": {
+     "candidates": 0
+    },
+    "3": {
+     "candidates": 0
+    },
+    "4": {
+     "candidates": 0
+    },
+    "5": {
+     "candidates": 0
+    },
+    "6": {
+     "candidates": 0
+    },
+    "7": {
+     "candidates": 0
+    }
+   },
+   "oeis": 1,
+   "candidate_homology": [],
+   "oracle": {
+    "checked": 1,
+    "max_states": 1
+   }
+  },
+  "2": {
+   "counts": {
+    "graphs": 1,
+    "chi1": 1,
+    "candidates": 0
+   },
+   "by_res": {
+    "0": {
+     "graphs": 1,
+     "chi1": 1,
+     "candidates": 0
+    },
+    "1": {
+     "candidates": 0
+    },
+    "2": {
+     "candidates": 0
+    },
+    "3": {
+     "candidates": 0
+    },
+    "4": {
+     "candidates": 0
+    },
+    "5": {
+     "candidates": 0
+    },
+    "6": {
+     "candidates": 0
+    },
+    "7": {
+     "candidates": 0
+    }
+   },
+   "oeis": 1,
+   "candidate_homology": [],
+   "oracle": {
+    "checked": 1,
+    "max_states": 2
+   }
+  },
+  "3": {
+   "counts": {
+    "graphs": 2,
+    "chi1": 2,
+    "candidates": 0
+   },
+   "by_res": {
+    "0": {
+     "graphs": 2,
+     "chi1": 2,
+     "candidates": 0
+    },
+    "1": {
+     "candidates": 0
+    },
+    "2": {
+     "candidates": 0
+    },
+    "3": {
+     "candidates": 0
+    },
+    "4": {
+     "candidates": 0
+    },
+    "5": {
+     "candidates": 0
+    },
+    "6": {
+     "candidates": 0
+    },
+    "7": {
+     "candidates": 0
+    }
+   },
+   "oeis": 2,
+   "candidate_homology": [],
+   "oracle": {
+    "checked": 2,
+    "max_states": 4
+   }
+  },
+  "4": {
+   "counts": {
+    "graphs": 6,
+    "chi1": 4,
+    "candidates": 0
+   },
+   "by_res": {
+    "0": {
+     "graphs": 6,
+     "chi1": 4,
+     "candidates": 0
+    },
+    "1": {
+     "candidates": 0
+    },
+    "2": {
+     "candidates": 0
+    },
+    "3": {
+     "candidates": 0
+    },
+    "4": {
+     "candidates": 0
+    },
+    "5": {
+     "candidates": 0
+    },
+    "6": {
+     "candidates": 0
+    },
+    "7": {
+     "candidates": 0
+    }
+   },
+   "oeis": 6,
+   "candidate_homology": [],
+   "oracle": {
+    "checked": 4,
+    "max_states": 6
+   }
+  },
+  "5": {
+   "counts": {
+    "graphs": 21,
+    "chi1": 12,
+    "candidates": 0
+   },
+   "by_res": {
+    "0": {
+     "graphs": 21,
+     "chi1": 12,
+     "candidates": 0
+    },
+    "1": {
+     "candidates": 0
+    },
+    "2": {
+     "candidates": 0
+    },
+    "3": {
+     "candidates": 0
+    },
+    "4": {
+     "candidates": 0
+    },
+    "5": {
+     "candidates": 0
+    },
+    "6": {
+     "candidates": 0
+    },
+    "7": {
+     "candidates": 0
+    }
+   },
+   "oeis": 21,
+   "candidate_homology": [],
+   "oracle": {
+    "checked": 12,
+    "max_states": 9
+   }
+  },
+  "6": {
+   "counts": {
+    "graphs": 112,
+    "chi1": 45,
+    "candidates": 3,
+    "core": 3,
+    "witnesses": 0
+   },
+   "by_res": {
+    "0": {
+     "graphs": 75,
+     "chi1": 35,
+     "candidates": 0
+    },
+    "1": {
+     "graphs": 29,
+     "chi1": 8,
+     "core": 2,
+     "witnesses": 0,
+     "candidates": 2
+    },
+    "2": {
+     "graphs": 7,
+     "chi1": 2,
+     "core": 1,
+     "witnesses": 0,
+     "candidates": 1
+    },
+    "3": {
+     "graphs": 1,
+     "candidates": 0
+    },
+    "4": {
+     "candidates": 0
+    },
+    "5": {
+     "candidates": 0
+    },
+    "6": {
+     "candidates": 0
+    },
+    "7": {
+     "candidates": 0
+    }
+   },
+   "oeis": 112,
+   "candidate_homology": [
+    {
+     "betti": [
+      0,
+      1,
+      1
+     ],
+     "torsion": [],
+     "count": 3
+    }
+   ],
+   "oracle": {
+    "checked": 45,
+    "max_states": 12
+   }
+  },
+  "7": {
+   "counts": {
+    "graphs": 853,
+    "chi1": 233,
+    "candidates": 49,
+    "core": 49,
+    "witnesses": 0
+   },
+   "by_res": {
+    "0": {
+     "graphs": 224,
+     "chi1": 84,
+     "candidates": 0
+    },
+    "1": {
+     "graphs": 374,
+     "chi1": 102,
+     "core": 24,
+     "witnesses": 0,
+     "candidates": 24
+    },
+    "2": {
+     "graphs": 129,
+     "chi1": 25,
+     "core": 12,
+     "witnesses": 0,
+     "candidates": 12
+    },
+    "3": {
+     "graphs": 11,
+     "chi1": 2,
+     "candidates": 0
+    },
+    "4": {
+     "graphs": 76,
+     "chi1": 18,
+     "core": 12,
+     "witnesses": 0,
+     "candidates": 12
+    },
+    "5": {
+     "graphs": 25,
+     "chi1": 2,
+     "core": 1,
+     "witnesses": 0,
+     "candidates": 1
+    },
+    "6": {
+     "graphs": 13,
+     "candidates": 0
+    },
+    "7": {
+     "graphs": 1,
+     "candidates": 0
+    }
+   },
+   "oeis": 853,
+   "candidate_homology": [
+    {
+     "betti": [
+      0,
+      1,
+      1
+     ],
+     "torsion": [],
+     "count": 46
+    },
+    {
+     "betti": [
+      0,
+      2,
+      2
+     ],
+     "torsion": [],
+     "count": 3
+    }
+   ],
+   "oracle": {
+    "checked": 233,
+    "max_states": 96
+   }
+  },
+  "8": {
+   "counts": {
+    "graphs": 11117,
+    "chi1": 2059,
+    "core": 995,
+    "witnesses": 0,
+    "candidates": 995
+   },
+   "by_res": {
+    "0": {
+     "graphs": 924,
+     "chi1": 240,
+     "core": 40,
+     "witnesses": 0,
+     "candidates": 40
+    },
+    "1": {
+     "graphs": 2268,
+     "chi1": 491,
+     "core": 113,
+     "witnesses": 0,
+     "candidates": 113
+    },
+    "2": {
+     "graphs": 2141,
+     "chi1": 347,
+     "core": 179,
+     "witnesses": 0,
+     "candidates": 179
+    },
+    "3": {
+     "graphs": 273,
+     "chi1": 33,
+     "core": 13,
+     "witnesses": 0,
+     "candidates": 13
+    },
+    "4": {
+     "graphs": 97,
+     "chi1": 5,
+     "core": 3,
+     "witnesses": 0,
+     "candidates": 3
+    },
+    "5": {
+     "graphs": 2562,
+     "chi1": 486,
+     "core": 305,
+     "witnesses": 0,
+     "candidates": 305
+    },
+    "6": {
+     "graphs": 1473,
+     "chi1": 219,
+     "core": 156,
+     "witnesses": 0,
+     "candidates": 156
+    },
+    "7": {
+     "graphs": 1379,
+     "chi1": 238,
+     "core": 186,
+     "witnesses": 0,
+     "candidates": 186
+    }
+   },
+   "oeis": 11117,
+   "candidate_homology": [
+    {
+     "betti": [
+      0,
+      1,
+      1
+     ],
+     "torsion": [],
+     "count": 797
+    },
+    {
+     "betti": [
+      0,
+      2,
+      2
+     ],
+     "torsion": [],
+     "count": 194
+    },
+    {
+     "betti": [
+      0,
+      3,
+      3
+     ],
+     "torsion": [],
+     "count": 4
+    }
+   ]
+  },
+  "9": {
+   "counts": {
+    "graphs": 261080,
+    "chi1": 35737,
+    "core": 26825,
+    "witnesses": 0,
+    "candidates": 26825
+   },
+   "by_res": {
+    "0": {
+     "graphs": 44686,
+     "chi1": 6504,
+     "core": 4799,
+     "witnesses": 0,
+     "candidates": 4799
+    },
+    "1": {
+     "graphs": 35236,
+     "chi1": 4940,
+     "core": 3224,
+     "witnesses": 0,
+     "candidates": 3224
+    },
+    "2": {
+     "graphs": 38391,
+     "chi1": 5208,
+     "core": 3692,
+     "witnesses": 0,
+     "candidates": 3692
+    },
+    "3": {
+     "graphs": 18939,
+     "chi1": 2132,
+     "core": 1708,
+     "witnesses": 0,
+     "candidates": 1708
+    },
+    "4": {
+     "graphs": 20847,
+     "chi1": 2750,
+     "core": 2224,
+     "witnesses": 0,
+     "candidates": 2224
+    },
+    "5": {
+     "graphs": 12060,
+     "chi1": 1160,
+     "core": 1006,
+     "witnesses": 0,
+     "candidates": 1006
+    },
+    "6": {
+     "graphs": 56096,
+     "chi1": 8382,
+     "core": 6477,
+     "witnesses": 0,
+     "candidates": 6477
+    },
+    "7": {
+     "graphs": 34825,
+     "chi1": 4661,
+     "core": 3695,
+     "witnesses": 0,
+     "candidates": 3695
+    }
+   },
+   "oeis": 261080,
+   "candidate_homology": [
+    {
+     "betti": [
+      0,
+      1,
+      1
+     ],
+     "torsion": [],
+     "count": 16444
+    },
+    {
+     "betti": [
+      0,
+      2,
+      2
+     ],
+     "torsion": [],
+     "count": 9571
+    },
+    {
+     "betti": [
+      0,
+      3,
+      3
+     ],
+     "torsion": [],
+     "count": 761
+    },
+    {
+     "betti": [
+      0,
+      4,
+      4
+     ],
+     "torsion": [],
+     "count": 49
+    }
+   ]
+  },
+  "10": {
+   "counts": {
+    "graphs": 11716571,
+    "chi1": 1243074,
+    "core": 1125518,
+    "witnesses": 0,
+    "candidates": 1125518
+   },
+   "by_res": {
+    "0": {
+     "graphs": 1276749,
+     "chi1": 123843,
+     "core": 110659,
+     "witnesses": 0,
+     "candidates": 110659
+    },
+    "1": {
+     "graphs": 1331812,
+     "chi1": 144846,
+     "core": 127645,
+     "witnesses": 0,
+     "candidates": 127645
+    },
+    "2": {
+     "graphs": 1373011,
+     "chi1": 147292,
+     "core": 132345,
+     "witnesses": 0,
+     "candidates": 132345
+    },
+    "3": {
+     "graphs": 1686434,
+     "chi1": 185519,
+     "core": 170660,
+     "witnesses": 0,
+     "candidates": 170660
+    },
+    "4": {
+     "graphs": 1654975,
+     "chi1": 180461,
+     "core": 163607,
+     "witnesses": 0,
+     "candidates": 163607
+    },
+    "5": {
+     "graphs": 1376331,
+     "chi1": 145056,
+     "core": 131856,
+     "witnesses": 0,
+     "candidates": 131856
+    },
+    "6": {
+     "graphs": 1644213,
+     "chi1": 175913,
+     "core": 163046,
+     "witnesses": 0,
+     "candidates": 163046
+    },
+    "7": {
+     "graphs": 1373046,
+     "chi1": 140144,
+     "core": 125700,
+     "witnesses": 0,
+     "candidates": 125700
+    }
+   },
+   "oeis": 11716571,
+   "candidate_homology": [
+    {
+     "betti": [
+      0,
+      1,
+      1
+     ],
+     "torsion": [],
+     "count": 460206
+    },
+    {
+     "betti": [
+      0,
+      2,
+      2
+     ],
+     "torsion": [],
+     "count": 521694
+    },
+    {
+     "betti": [
+      0,
+      3,
+      3
+     ],
+     "torsion": [],
+     "count": 129317
+    },
+    {
+     "betti": [
+      0,
+      4,
+      4
+     ],
+     "torsion": [],
+     "count": 13634
+    },
+    {
+     "betti": [
+      0,
+      5,
+      5
+     ],
+     "torsion": [],
+     "count": 634
+    },
+    {
+     "betti": [
+      0,
+      6,
+      6
+     ],
+     "torsion": [],
+     "count": 33
+    }
+   ]
+  }
+ },
+ "witnesses": [],
+ "error": null,
+ "verdict": "INCONCLUSIVE: no witness through n=10",
+ "elapsed_s": 301.5,
+ "peak_rss": {
+  "self": 1121550336,
+  "children": 225771520,
+  "unit": "bytes"
+ }
+}
