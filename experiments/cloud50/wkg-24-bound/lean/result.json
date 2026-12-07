@@ -1,0 +1,2454 @@
+{
+  "all_declarations": [
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_B_eq_bot",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_Omega2_eq_bot",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_Z1_equiv",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_adj_lt",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_attains_order_bound",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_beta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_delta_beta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_insertEdge_beta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_isDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_isShortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_mStar",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.attainmentDAG_reachPlus_lt",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.baseCycle",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.baseCycle_eval_v0_sink",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.baseCycle_mem_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.eq_zero_of_mem_attainmentDAG_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.path3DAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.path3DAG_delta_beta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.path3DAG_isDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.path3DAG_isShortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.path3DAG_mStar_eq_zero",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.sink",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.sink_inj_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.sink_injective",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.sink_ne_v0",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.sink_ne_v1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.sink_ne_v2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.v0",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.v0_ne_v1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.v0_ne_v2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.v1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.v1_ne_v2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Attainment.v2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Digraph.delta_beta1_coarse_degree_bound",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "name": "Wkg24Bound.Digraph.delta_beta1_universal_order_bound",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "inductive",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG.asym",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG.insert_shortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG.irrefl",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG.ne_of_adj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG.ne_of_reachPlus",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG.not_adj_rev_of_reachPlus",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG.not_reachPlus_rev",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsDAG.not_reach_rev",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.IsShortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.PStar",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.PStarChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.PStarDiam",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.Reach",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.Reach.mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.Reach.trans_reachPlus",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.ReachPlus",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.ReachPlus.mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.ReachPlus.toReach",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.ReachPlus.trans_reach",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.SStar",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.SStarChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.SStarDiam",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.adj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.card_PStarDiam_add_PStarChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.card_PStar_le_predSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.card_SStarDiam_add_SStarChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.card_SStar_le_succSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.casesOn",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.ctorIdx",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.edges",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.exists_step_of_isShortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.insertEdge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mStar",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mStar_le_degree_sum",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mediators",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_PStar",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_PStarChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_PStarDiam",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_SStar",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_SStarChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_SStarDiam",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_edges",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_mediators",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_predSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_succSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mem_wedges",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "ctor",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mk",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mk.inj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mk.injEq",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mk.noConfusion",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.mk.sizeOf_spec",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.noConfusion",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.noConfusionType",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.predSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.reachPlus_insertEdge_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.reach_insertEdge_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "recursor",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.rec",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.recOn",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.succSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.three_le_card_of_isShortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.two_add_degree_sum_le_card",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.DAG",
+      "name": "Wkg24Bound.Digraph.wedges",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Chain0",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Chain1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Chain2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.A1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.A1_mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.A2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.A2_mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.BInZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.B_le_A1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.B_le_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.B_mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.Edge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.H1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.Omega2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.Omega2Wedge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.Omega2_mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.Wedge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.beta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.beta1Nat",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.beta1_eq_finrank_Z1_sub_finrank_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.beta1_eq_glmy",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.d1Edge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.d2Wedge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.d2_apply_of_not_adj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.diamond_mem_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.e1_mem_A1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.e2_mem_A2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.edgeFunEquivA1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.finrank_BInZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.finrank_H1_add_finrank_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.finrank_ker_d1Edge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.map_d2Wedge_Omega2Wedge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.mem_A1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.mem_A2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.mem_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.mem_Omega2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.mem_Omega2_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.mem_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.triangle_mem_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.Digraph.wedgeFunEquivA2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.chain1_eq_sum",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.chain2_eq_sum",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.d1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.d1_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.d1_comp_d2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.d1_d2_eq_zero",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.d1_e1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.d2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.d2_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.d2_e2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.e0",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.e0_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.e1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.e1_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.e2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.e2_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "name": "Wkg24Bound.instFactPrimeOfNatNat_wkg24Bound",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Main",
+      "name": "Wkg24Bound.theorem_1_tightened_and_coarse_local_bounds",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Main",
+      "name": "Wkg24Bound.theorem_2_exact_plus_one_characterization",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Main",
+      "name": "Wkg24Bound.theorem_3_sharp_attainment_family",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Main",
+      "name": "Wkg24Bound.theorem_3_universal_order_bound",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.B_insertEdge_eq_sup_span_genSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.card_genSet_le_mStar",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.chain2_eq_sum_slice2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.d2_slice2_eq_sum_diamonds_of_not_adj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.delta_beta1_eq_one_iff_mStar_eq_zero",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.delta_beta1_tightened_local_bound",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.eval_uv_eq_one_of_mem_genSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.exists_path_chain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.finrank_B_insertEdge_bounds",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.finrank_Z1_insertEdge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genPChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genPChord_add_genSChord_mem_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genPChord_mem_B_sup_genSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genPDiam",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genPDiam_mem_B_sup_genSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genSChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genSChord_mem_B_sup_genSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genSDiam",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genSDiam_mem_B_sup_genSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genSetChord",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genSetW",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genSet_subset_B_insertEdge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genUV",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.genUV.congr_simp",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.mStar_eq_zero_iff_genSet_empty",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.mem_of_add_mem",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.slice2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.slice2_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.slice2_eq_sum_univ",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.slice2_mem_Omega2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "name": "Wkg24Bound.Digraph.uv_triangle_mem_B_sup_genSet",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    }
+  ],
+  "audit_summary": {
+    "allowed_standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "audited_declarations": 195,
+    "declarations_with_nonstandard_axioms": [],
+    "declarations_with_sorry": [],
+    "key_theorems_verified": 19,
+    "missing_key_theorems": [],
+    "observed_axioms_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "bead": "mathgraph-5c3",
+  "clean_build_peak_rss_bytes": 1090109440,
+  "clean_build_wall_seconds": 13.777,
+  "file_sha256": {
+    "Wkg24Bound.lean": "65f599ba4a489a4afab4fb72f112fdcf08f2251c9a37b998c9af039088d8588d",
+    "Wkg24Bound/Attainment.lean": "08180e4cb7e99d1e58298458505bfdfd765e0652d89a8fca7b7269119c1360c9",
+    "Wkg24Bound/AxiomCheck.lean": "12f64c86cc2d915ad7e49b73840dfeefa07719ad5a955bffca6e07c0d69b3715",
+    "Wkg24Bound/DAG.lean": "43779377534456b7cbc07dac373e3261db9fb025fc152ada1fdc24339d130606",
+    "Wkg24Bound/GLMY.lean": "3abce8d20c737332cab7d5252da2ce3ec9b2f6a46e2e77f4731b022f92751477",
+    "Wkg24Bound/Main.lean": "75c4b403663174a90451ecefe8d6a1e4d3456329c8fe342e710db5978af678b9",
+    "Wkg24Bound/Shortcut.lean": "b83507055b0ca54fabcfd84fd3af00dda7deed49cd554729dd7cda9941f3b3e0",
+    "lake-manifest.json": "eabe018bf1ebd485313312d2d82f1d0ece56a569b3b06ac6f3b4ecd4f7497a0d",
+    "lakefile.toml": "201648582ce76878a328711bc0d01854d8b48d42d35e36220a062f6dadad481c",
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  },
+  "key_theorems": {
+    "Wkg24Bound.Attainment.attainmentDAG_attains_order_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Attainment.attainmentDAG_beta1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Attainment.attainmentDAG_delta_beta1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Attainment.attainmentDAG_insertEdge_beta1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Attainment.attainmentDAG_mStar": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Attainment.path3DAG_delta_beta1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.B_insertEdge_eq_sup_span_genSet": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.IsDAG.insert_shortcut": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.beta1_eq_glmy": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.GLMY",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.delta_beta1_coarse_degree_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.delta_beta1_eq_one_iff_mStar_eq_zero": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.delta_beta1_tightened_local_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.delta_beta1_universal_order_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Attainment",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.finrank_Z1_insertEdge": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Shortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.Digraph.reach_insertEdge_iff": {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg24Bound.DAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.theorem_1_tightened_and_coarse_local_bounds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Main",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.theorem_2_exact_plus_one_characterization": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Main",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.theorem_3_sharp_attainment_family": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Main",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg24Bound.theorem_3_universal_order_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg24Bound.Main",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    }
+  },
+  "lake_version": "Lake version 5.0.0-src+b35cb10 (Lean version 4.36.0-rc2)",
+  "lean_version": "Lean (version 4.36.0-rc2, arm64-apple-darwin24.6.0, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "mathlib_local_mirror": "mathgraph-data/mathlib4-v4.36.0-rc2",
+  "mathlib_revision": "8fe7ce475b056f0b266d7107893f2c4d772c712f",
+  "network_used": false,
+  "parent_bead": "mathgraph-oll",
+  "print_axioms_output": [
+    "'Wkg24Bound.theorem_1_tightened_and_coarse_local_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.theorem_2_exact_plus_one_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.theorem_3_universal_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.theorem_3_sharp_attainment_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Digraph.beta1_eq_glmy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Digraph.finrank_Z1_insertEdge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Digraph.B_insertEdge_eq_sup_span_genSet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Digraph.delta_beta1_tightened_local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Digraph.delta_beta1_coarse_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Digraph.delta_beta1_eq_one_iff_mStar_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Digraph.delta_beta1_universal_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Attainment.attainmentDAG_beta1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Attainment.attainmentDAG_insertEdge_beta1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Attainment.attainmentDAG_delta_beta1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Attainment.attainmentDAG_mStar' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Attainment.attainmentDAG_attains_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Attainment.path3DAG_delta_beta1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg24Bound.Digraph.reach_insertEdge_iff' does not depend on any axioms",
+    "'Wkg24Bound.Digraph.IsDAG.insert_shortcut' depends on axioms: [propext]"
+  ],
+  "reproduction_command": "cd experiments/cloud50/wkg-24-bound/lean && lake build",
+  "source_revision": "5deab9703d91e498c60439257387656450af25a3",
+  "source_sorry_occurrences": {
+    "Wkg24Bound.lean": 0,
+    "Wkg24Bound/Attainment.lean": 0,
+    "Wkg24Bound/AxiomCheck.lean": 0,
+    "Wkg24Bound/DAG.lean": 0,
+    "Wkg24Bound/GLMY.lean": 0,
+    "Wkg24Bound/Main.lean": 0,
+    "Wkg24Bound/Shortcut.lean": 0
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "verdict": "PASS",
+  "verdict_type": "kernel_checked_formal_proof"
+}
