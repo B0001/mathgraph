@@ -40,9 +40,11 @@ write_prompt() {
   printf '\n# Current project instructions\n\n'
   cat "$worker_root/AGENTS.md"
   printf '\n# Assigned bead\n\n%s\n' "$issue"
+  # Local runs only: the cloud runner exports these inside the sandbox.
+  [[ -n "${MATHGRAPH_ARTIFACT_DIR:-}" ]] || return 0
   printf '\n# Paths for this run\n\nShell variables cannot be expanded in approved commands, so use these literal paths.\n'
   printf -- '- MATHGRAPH_ARTIFACT_DIR (writable): %s\n- MATHGRAPH_DATA: %s\n' "$MATHGRAPH_ARTIFACT_DIR" "$MATHGRAPH_DATA"
-  if [[ -n "$inputs" ]]; then sed 's/^/- Staged read-only input: /' <<< "$inputs"; fi
+  if [[ -n "${inputs:-}" ]]; then sed 's/^/- Staged read-only input: /' <<< "$inputs"; fi
 }
 
 run_harness() {
