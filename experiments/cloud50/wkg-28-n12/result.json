@@ -1,0 +1,39 @@
+{
+ "bead": "mathgraph-3tz",
+ "stage": "merge",
+ "checkout": "5b5a0e1b17f3fb24f2afd2ae14991e57e169c1de",
+ "dirty": true,
+ "hashes": {
+  "preregistration.md": "8543dd174f19f998f172047aed307930cc9d56233134750ab3724e0b21c920d7",
+  "run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "bw4/run.py": "22e1b26ff7722b6963695a270ebe0b88476d34b27bd7556543d42524a9a9a8b0",
+  "n12/preregistration.md": "b7938ec4248083a7138e1297c9c1e6d676429e1ea171914ba45171c6df2cf518",
+  "n12/run.py": "a8071546f3f2a482850bdaf6d54ad394fb9c0d02e55c4a6c89257bd30bb33f02",
+  "n12/prune.c": "377d8729eaad36f8514e2fd5345e8baf76bb979d12f0cf030b378acc2ff57226",
+  "t98/run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e"
+ },
+ "geng": {
+  "path": "/opt/homebrew/bin/geng",
+  "sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84"
+ },
+ "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "cpus": 8,
+ "n": 12,
+ "mod": 64,
+ "residues": 64,
+ "missing": [],
+ "geng_m7": [
+  "ff61de1d5362d644fabd218590ee1c2ccfb2388f0a1e6db7f784aca1b28610ea"
+ ],
+ "reduced_class": 0,
+ "graphs": [],
+ "witnesses": [],
+ "residue_elapsed_s": {
+  "sum": 1101.4,
+  "max": 22.4
+ },
+ "verdict": "INCONCLUSIVE: no witness at n=12 (reduced class has 0 graphs, none Z-acyclic; with bw4/t98, no witness through n=12)",
+ "elapsed_s": 0.1,
+ "command": "experiments/cloud50/wkg-28-n12/run.py merge --n 12 --mod 64 .gc/artifacts/mathgraph-3tz/host-run --out experiments/cloud50/wkg-28-n12/result.json"
+}
