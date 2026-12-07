@@ -1,0 +1,110 @@
+{
+  "atlas_sha256": "73fc416df0164923607751cb759f4ae81deb5f6550bf25be59c86de3b747e41d",
+  "baseline": "staged msz log",
+  "bead": "mathgraph-gx8",
+  "by_n": {
+    "0": {
+      "graphs_entered": 1
+    },
+    "1": {
+      "graphs_entered": 1
+    },
+    "2": {
+      "graphs_entered": 2
+    },
+    "3": {
+      "cycles": 1,
+      "equal": 1,
+      "graphs_entered": 4,
+      "representatives": 1
+    },
+    "4": {
+      "cycles": 13,
+      "equal": 12,
+      "graphs_entered": 11,
+      "representatives": 7,
+      "unfillable": 1
+    },
+    "5": {
+      "cycles": 143,
+      "equal": 131,
+      "graphs_entered": 34,
+      "representatives": 55,
+      "unfillable": 12
+    },
+    "6": {
+      "cycles": 1994,
+      "equal": 1721,
+      "graphs_entered": 156,
+      "representatives": 682,
+      "unfillable": 273
+    },
+    "7": {
+      "cycles": 39688,
+      "equal": 32421,
+      "graphs_entered": 1044,
+      "representatives": 15244,
+      "unfillable": 7267
+    }
+  },
+  "cases_sha256": "0fc9b551d1e0568cacdd3d659043a3b7be1de0668cb52b7d6003454a233d4cb9",
+  "controls": {
+    "0ud_minimized": {
+      "atlas": 1124,
+      "counts": {
+        "equal": 70
+      },
+      "planned": 70
+    },
+    "K7": {
+      "atlas": 1252,
+      "counts": {
+        "equal": 1172
+      },
+      "planned": 1172
+    }
+  },
+  "elapsed_s": 51.115,
+  "hashes": {
+    "experiments/cloud50/wkg-27-duality/result.json": "f15d41f4afb7a97a2bda81d8508ef54b8af9390126d61f9c39e5713638055c2c",
+    "experiments/cloud50/wkg-27-duality/run.py": "60e7f65884ec14cc249fe323ee1a89c5ed9b4efffc2b656bca1295996f8bd295",
+    "experiments/cloud50/wkg-27-duality/verify.py": "ac34c1d6f6a9f222a1c7850cb14087db141178455719eed600038e8bc5946245",
+    "experiments/cloud50/wkg-27-joint/run.py": "0e7ea0583b864e87a94416c04c48e2c6d4b2dc55a15e9519657d1a6649e2ac31",
+    "experiments/cloud50/wkg-27-unit7/preregistration.md": "57954b0ca68c9fd16238fc60eacba503e7e853b0c2656965da1a2aaabb146d4a",
+    "experiments/cloud50/wkg-27-unit7/run.py": "5171b3c71b1332e8ac3f0a01e70edfd842ee37608634c122e3f9f3c79e363e52",
+    "experiments/cloud50/wkg-27-weighted/result.json": "7a34ade34a86db73171ae50d186a726c5eb98336d84d90c54230e716308d1440",
+    "experiments/cloud50/wkg-27-weighted/verify.py": "5efcf3dd72b29c99eb40b9ef5fefe89a2dceda5cc76586796149d8ede18d3924",
+    "experiments/cloud50/wkg-27/run.py": "a09948859e892c209d6a9f830af30b48bae4f7a736714268904daaaeb5646331"
+  },
+  "ilp_limit_s": 60,
+  "last_case": {
+    "atlas": 1252,
+    "cycle": [
+      4,
+      5,
+      6
+    ]
+  },
+  "memory_enforcement": "peak RSS; RLIMIT_AS unavailable: current limit exceeds maximum limit",
+  "memory_limit_bytes": 8589934592,
+  "msz_cases_sha256": "90140d7a2573955786131d7f7f70f4aae2b24590c4323c51e62f606039da9103",
+  "msz_comparisons": 2151,
+  "networkx": "3.7",
+  "numpy": "2.5.1",
+  "peak_rss_bytes": 140722176,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "processes": 1,
+  "python": "3.12.13",
+  "reproduction": "MATHGRAPH_ARTIFACT_DIR=\"$(mktemp -d)\" uv run --offline --with scipy==1.18.1 --with networkx==3.7 python experiments/cloud50/wkg-27-unit7/run.py",
+  "revision": "6cda45b87f63f72c7e2dbdc24353e36a56563925",
+  "scipy": "1.18.1",
+  "solver_status": {
+    "fill_0": 12350,
+    "fill_2": 3639,
+    "joint_0": 12350
+  },
+  "solver_threads": 1,
+  "timeouts": 0,
+  "verdict": "EXHAUSTIVE PASS",
+  "wall_limit_s": 10800
+}
