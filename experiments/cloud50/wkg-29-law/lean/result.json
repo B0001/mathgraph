@@ -1,0 +1,3027 @@
+{
+  "all_declarations": [
+    {
+      "axioms": [],
+      "kind": "inductive",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.asym",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.insert_shortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.irrefl",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.ne_of_adj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.ne_of_reachPlus",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.not_adj_rev_of_reachPlus",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.not_reachPlus_rev",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.not_reach_rev",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsDAG.transitiveClosure",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.IsShortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.Reach",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.Reach.mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.Reach.trans_reachPlus",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.ReachPlus",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.ReachPlus.mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.ReachPlus.toReach",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.ReachPlus.trans_reach",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.adj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.casesOn",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.ctorIdx",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.ext",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.ext_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.insertEdge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "ctor",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.mk",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.mk.inj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.mk.injEq",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.mk.noConfusion",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.mk.sizeOf_spec",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.noConfusion",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.noConfusionType",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.reachPlus_insertEdge_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.reach_insertEdge_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "recursor",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.rec",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.recOn",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.transitiveClosure",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.transitiveClosure_adj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.transitiveClosure_insert_shortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.Digraph.transitiveClosure_reachPlus_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "inductive",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.casesOn",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.ctorIdx",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.equivVertex",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.ext",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.ext_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.instFintype",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.instPartialOrder",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.le_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.lt_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "ctor",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.mk",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.mk.inj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.mk.injEq",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.mk.noConfusion",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.mk.sizeOf_spec",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.noConfusion",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.noConfusionType",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "recursor",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.rec",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.recOn",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DAG",
+      "name": "Wkg29Law.ReachPoset.val",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.baseCycle",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.baseCycle_eval_v0_sink",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.baseCycle_mem_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_B_eq_bot",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_Z1_equiv",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_adj_lt",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_delta_q",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_diamondGens_eq_empty",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_finrank_newFilledQuotient",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_insertEdge_q",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_insertEdge_qNat",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_isDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_isShortcut",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_q",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_qNat",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.decreaseDAG_reachPlus_lt",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.eq_zero_of_mem_decreaseDAG_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.sink",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.sink_inj_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.sink_injective",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.sink_ne_v0",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.sink_ne_v1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.sink_ne_v2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.statement_a_unbounded_decrease",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.v0",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.v0_ne_v1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.v0_ne_v2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.v1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.v1_ne_v2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DecreaseFamily",
+      "name": "Wkg29Law.DecreaseFamily.v2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Chain0",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Chain1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Chain2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.A1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.A1_mono",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.A2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.BInZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.B_eq_glmyB",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.B_le_A1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.B_le_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.DiamondQuotient",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.Edge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.Omega2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.d1Edge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.diamondGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.diamondGens_subset_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.e1_mem_A1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.e2_mem_A2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.edgeFunEquivA1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.eval_eq_zero_of_mem_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.finrank_BInZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.finrank_ker_d1Edge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.glmyB",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.glmyBeta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.kerD1EdgeEquivZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.mem_A1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.mem_A2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.mem_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.mem_diamondGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.mem_sqGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.mem_triGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.q",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.qNat",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.qNat_add_finrank_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.q_eq_finrank_Z1_sub_finrank_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.q_eq_glmyBeta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.sqBoundary_apply_of_isDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.sqBoundary_mem_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.sqBoundary_mem_B_of_not_adj",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.sqBoundary_mem_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.sqGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.sqTuples",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.triBoundary_apply_of_isDAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.triBoundary_mem_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.triBoundary_mem_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.triGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.Digraph.triTuples",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.chain1_eq_sum",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.chain2_eq_sum",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d1_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d1_d2_eq_zero",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d1_e1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d1_sqBoundary",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d1_triBoundary",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d2_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d2_e2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d2_e2_add_e2_eq_sqBoundary",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.d2_e2_eq_triBoundary",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.e0",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.e0_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.e1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.e1_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.e2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.e2_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.instFactPrimeOfNatNat_wkg29Law",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.mem_of_add_mem",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.sqBoundary",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.sqBoundary_comm",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.sqBoundary_self",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.triBoundary",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.triBoundary_add_triBoundary",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.zmod2_eq_zero_or_one",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "name": "Wkg29Law.zmod2_ne_zero_iff_eq_one",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.Main",
+      "name": "Wkg29Law.family_a_unbounded_decrease",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.Main",
+      "name": "Wkg29Law.law_b_shortcut_rank_and_invariance",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.Main",
+      "name": "Wkg29Law.law_c_transitive_closure_order_complex",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.d1_reachChain1ToChain1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.map_OrderB1_eq_transitiveClosure_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.map_OrderZ1_eq_transitiveClosure_Z1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.mkReachSimplex1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.mkReachSimplex2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.orderZ1EquivTransitiveClosureZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.qNat_transitiveClosure_eq_orderComplexBeta1Nat",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.q_transitiveClosure_eq_orderComplexBeta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.reachChain0Equiv",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.reachChain0Equiv_simplexChain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.reachChain1EquivA1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.reachChain1ToChain1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.reachChain1ToChain1_injective",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.reachChain1ToChain1_simplexChain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.reachSimplex0Equiv",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.reachSimplex1EquivEdge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.transitiveClosureQuotientEquivOrderH1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.Digraph.transitiveClosure_sqGens_eq_empty",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.OrderB1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.OrderB1InZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.OrderB1_le_OrderZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.OrderChain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.OrderH1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.OrderSimplex",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.OrderZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.face",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.finrank_OrderB1InZ1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.neg_one_zmod2",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderBoundary",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderBoundary_comp_eq_zero",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderBoundary_one_simplexChain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderBoundary_simplexChain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderBoundary_zero_apply_one",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderBoundary_zero_simplexChain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderChain_eq_sum",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderComplexBeta1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderComplexBeta1Nat",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderComplexBeta1Nat_add_finrank_OrderB1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderComplexBeta1_eq_card_sub_ranks",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.orderComplexBeta1_eq_finrank_Z1_sub_finrank_B1",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.simplexChain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.simplexChain_apply",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "name": "Wkg29Law.strictMono_fin_succAbove",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.BInSupNewSpan",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.B_insertEdge_eq_sup_span_newGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.B_le_B_insertEdge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.NewFilledQuotient",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.delta_q_eq_one_iff_newGens_empty",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.delta_q_eq_one_sub_finrank_quotient",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.delta_q_eq_zero_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.delta_q_eq_zero_iff_anchor",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.delta_q_le_one",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.eval_uv_eq_one_of_mem_newGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.exists_path_chain",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.finrank_BInSupNewSpan",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.finrank_Z1_insertEdge",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.finrank_newFilledQuotient_add_finrank_B",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.localNewGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.mem_newGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.mem_newGens_iff_eval_one",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.newGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.newGens_eq_localNewGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.newSpan",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.newSqDown",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.newSqUp",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.newTriDown",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.newTriMed",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "def",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.newTriUp",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.notMem_B_of_mem_newGens",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.pairwise_sum_mem_B_iff_anchor",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "name": "Wkg29Law.Digraph.q_insertEdge_eq_iff",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    }
+  ],
+  "audit_summary": {
+    "allowed_standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "audited_declarations": 242,
+    "declarations_with_nonstandard_axioms": [],
+    "declarations_with_sorry": [],
+    "key_theorems_verified": 27,
+    "missing_key_theorems": [],
+    "observed_axioms_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "bead": "mathgraph-xhj",
+  "clean_build_peak_rss_bytes": 1070530560,
+  "clean_build_wall_seconds": 9.248,
+  "file_sha256": {
+    "Wkg29Law.lean": "a5a2e7043e76bd049a061d6597444c22f9964471e6f80e29887b0cc6a66a1f58",
+    "Wkg29Law/AxiomCheck.lean": "1728289161c06d9ee5b7251008840eab9e62d65953c864ac28db652c54d09590",
+    "Wkg29Law/DAG.lean": "7714d3370baedfcb591ea356fc358cd76512dc281a9bf3fb73961dd4cb55dc35",
+    "Wkg29Law/DecreaseFamily.lean": "0a591a3febd303212b458961dfbdb86c74d0fe8af68605715e016291b269dfad",
+    "Wkg29Law/DiamondQuotient.lean": "34269ea3f66ef2d7c28631ce1c4c3f8dadefc56c9aee339b2c0e53bb6b906f49",
+    "Wkg29Law/Main.lean": "92f01113c3ca6657dae7fb200a9b9164d89e3062b41827f098b9adfabbcf94eb",
+    "Wkg29Law/OrderComplex.lean": "953a1bcbe1a18c3374f57b8af22933e161021905b4ec23ad9f5d108a6b3dffbc",
+    "Wkg29Law/ShortcutLaw.lean": "6126c50f3732c1990f4c620d2fdff582eaaeb4513e9576c11a315b4e9433e1f6",
+    "lake-manifest.json": "a2841be1a009302892d4bdfe95eb21f1e0b6d87536ca5cd3704ab58c469ca91f",
+    "lakefile.toml": "1082a3cb3faa2f3b309574d59cf5bab61631bf8b0d8ff959dae608fba4b41714",
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  },
+  "key_theorems": {
+    "Wkg29Law.DecreaseFamily.decreaseDAG_delta_q": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.DecreaseFamily.decreaseDAG_finrank_newFilledQuotient": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.DecreaseFamily.decreaseDAG_insertEdge_q": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.DecreaseFamily.decreaseDAG_insertEdge_qNat": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.DecreaseFamily.decreaseDAG_q": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.DecreaseFamily.decreaseDAG_qNat": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.DecreaseFamily.statement_a_unbounded_decrease": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DecreaseFamily",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.B_eq_glmyB": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.B_insertEdge_eq_sup_span_newGens": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.IsDAG.insert_shortcut": {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.delta_q_eq_one_iff_newGens_empty": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.delta_q_eq_one_sub_finrank_quotient": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.delta_q_eq_zero_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.delta_q_eq_zero_iff_anchor": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.delta_q_le_one": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.finrank_Z1_insertEdge": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.newGens_eq_localNewGens": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.qNat_transitiveClosure_eq_orderComplexBeta1Nat": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.q_eq_glmyBeta1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.DiamondQuotient",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.q_insertEdge_eq_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.ShortcutLaw",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.q_transitiveClosure_eq_orderComplexBeta1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.reach_insertEdge_iff": {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "Wkg29Law.DAG",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.Digraph.transitiveClosure_sqGens_eq_empty": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.family_a_unbounded_decrease": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.Main",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.law_b_shortcut_rank_and_invariance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.Main",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.law_c_transitive_closure_order_complex": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.Main",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    },
+    "Wkg29Law.orderComplexBeta1_eq_card_sub_ranks": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "Wkg29Law.OrderComplex",
+      "type_has_sorry": false,
+      "value_has_sorry": false
+    }
+  },
+  "lake_version": "Lake version 5.0.0-src+b35cb10 (Lean version 4.36.0-rc2)",
+  "lean_version": "Lean (version 4.36.0-rc2, arm64-apple-darwin24.6.0, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "mathlib_local_mirror": "mathgraph-data/mathlib4-v4.36.0-rc2",
+  "mathlib_revision": "8fe7ce475b056f0b266d7107893f2c4d772c712f",
+  "network_used": false,
+  "parent_bead": "mathgraph-lgb",
+  "print_axioms_output": [
+    "'Wkg29Law.law_b_shortcut_rank_and_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.law_c_transitive_closure_order_complex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.family_a_unbounded_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.delta_q_eq_one_sub_finrank_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.q_insertEdge_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.delta_q_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.delta_q_eq_zero_iff_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.delta_q_eq_one_iff_newGens_empty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.delta_q_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.newGens_eq_localNewGens' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.B_insertEdge_eq_sup_span_newGens' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.finrank_Z1_insertEdge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.B_eq_glmyB' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.q_eq_glmyBeta1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.qNat_transitiveClosure_eq_orderComplexBeta1Nat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.q_transitiveClosure_eq_orderComplexBeta1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.transitiveClosure_sqGens_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.orderComplexBeta1_eq_card_sub_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.DecreaseFamily.decreaseDAG_qNat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.DecreaseFamily.decreaseDAG_insertEdge_qNat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.DecreaseFamily.decreaseDAG_q' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.DecreaseFamily.decreaseDAG_insertEdge_q' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.DecreaseFamily.decreaseDAG_delta_q' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.DecreaseFamily.decreaseDAG_finrank_newFilledQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.DecreaseFamily.statement_a_unbounded_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wkg29Law.Digraph.reach_insertEdge_iff' does not depend on any axioms",
+    "'Wkg29Law.Digraph.IsDAG.insert_shortcut' depends on axioms: [propext]"
+  ],
+  "reproduction_command": "cd experiments/cloud50/wkg-29-law/lean && lake build",
+  "source_revision": "00e3f9d41c73767b883d3b12f3657056a279b3e6",
+  "source_sorry_occurrences": {
+    "Wkg29Law.lean": 0,
+    "Wkg29Law/AxiomCheck.lean": 0,
+    "Wkg29Law/DAG.lean": 0,
+    "Wkg29Law/DecreaseFamily.lean": 0,
+    "Wkg29Law/DiamondQuotient.lean": 0,
+    "Wkg29Law/Main.lean": 0,
+    "Wkg29Law/OrderComplex.lean": 0,
+    "Wkg29Law/ShortcutLaw.lean": 0
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "verdict": "PASS",
+  "verdict_type": "kernel_checked_formal_proof"
+}
