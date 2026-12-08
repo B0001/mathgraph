@@ -1,0 +1,121 @@
+{
+ "stage": "validate",
+ "checkout": "28992014975ae2745143af7da1acc7d94eb736a9",
+ "dirty": false,
+ "hashes": {
+  "preregistration.md": "8543dd174f19f998f172047aed307930cc9d56233134750ab3724e0b21c920d7",
+  "run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "bw4/run.py": "22e1b26ff7722b6963695a270ebe0b88476d34b27bd7556543d42524a9a9a8b0",
+  "n12/preregistration.md": "b7938ec4248083a7138e1297c9c1e6d676429e1ea171914ba45171c6df2cf518",
+  "n12/run.py": "a8071546f3f2a482850bdaf6d54ad394fb9c0d02e55c4a6c89257bd30bb33f02",
+  "n12/prune.c": "377d8729eaad36f8514e2fd5345e8baf76bb979d12f0cf030b378acc2ff57226",
+  "t98/run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "pre/preregistration.md": "a209ffd01dd3aaa73ee1c5db81a5536e00e09a1310bd13704c79b4392461e4a5",
+  "pre/run.py": "ccb275a28002a6f7efac9d411c96be1e26bca2464a4a49bdf189667008a2e490",
+  "pre/prune_pre.c": "f2f44630e311f6b378d914dd7438b1f8fa61d30e48d796d3ea49425130a1604d"
+ },
+ "geng": {
+  "path": "/opt/homebrew/bin/geng",
+  "sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84"
+ },
+ "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "cpus": 8,
+ "bins": {
+  "geng-m0p2": "7299f6ccd97ecf4e7a1142e2c520e7f3e686b4ddab2b25324d478de11f34e3d2",
+  "geng-m0p4": "1343faf26c1ea9cd488395dc0669f8c29a49b4814c3a1786df6603b48f2008f5",
+  "geng-m0p6": "ee8ec747b8e7a497bb98d885907b8267159ee91bf28d149f4dec66cd035f727a",
+  "geng-m1p4": "13a2c7a60cd76d9eb83f31b3e7a1a2b80b405c4c078382ae6da73845bd7310eb",
+  "geng-m2": "1ad2eb14d2e4745bd2d3ee48065056633846e21cd2d581e7355c61f307c2f508",
+  "geng-m2p2": "a2c7eef938ab158b6955c22e030f0a385f6a4ddfb5522555fac08ad43c6da035",
+  "geng-m7": "ff61de1d5362d644fabd218590ee1c2ccfb2388f0a1e6db7f784aca1b28610ea",
+  "geng-m7p6": "e681d6529805cf68b9c0ad4a1f38d89b71ab35d3b638f621d661003d2b918b93"
+ },
+ "per_n": {
+  "1": {
+   "m0p2": 1,
+   "m0p4": 1,
+   "m0p6": 1,
+   "m1p4": 1,
+   "m2p2": 1,
+   "m7p6": 1
+  },
+  "2": {
+   "m0p2": 0,
+   "m0p4": 1,
+   "m0p6": 0,
+   "m1p4": 1,
+   "m2p2": 0,
+   "m7p6": 0
+  },
+  "3": {
+   "m0p2": 0,
+   "m0p4": 2,
+   "m0p6": 0,
+   "m1p4": 2,
+   "m2p2": 0,
+   "m7p6": 0
+  },
+  "4": {
+   "m0p2": 1,
+   "m0p4": 4,
+   "m0p6": 0,
+   "m1p4": 4,
+   "m2p2": 1,
+   "m7p6": 0
+  },
+  "5": {
+   "m0p2": 2,
+   "m0p4": 12,
+   "m0p6": 0,
+   "m1p4": 12,
+   "m2p2": 2,
+   "m7p6": 0
+  },
+  "6": {
+   "m0p2": 8,
+   "m0p4": 45,
+   "m0p6": 0,
+   "m1p4": 42,
+   "m2p2": 8,
+   "m7p6": 0
+  },
+  "7": {
+   "m0p2": 37,
+   "m0p4": 233,
+   "m0p6": 0,
+   "m1p4": 184,
+   "m2p2": 37,
+   "m7p6": 0
+  },
+  "8": {
+   "m0p2": 325,
+   "m0p4": 2059,
+   "m0p6": 0,
+   "m1p4": 1064,
+   "m2p2": 325,
+   "m7p6": 0
+  },
+  "9": {
+   "m0p2": 5402,
+   "m0p4": 35737,
+   "m0p6": 0,
+   "m1p4": 8912,
+   "m2p2": 5402,
+   "m7p6": 0
+  },
+  "10": {
+   "m0p2": 209840,
+   "m0p4": 1243074,
+   "m0p6": 0,
+   "m1p4": 117556,
+   "m2p2": 209840,
+   "m7p6": 0
+  }
+ },
+ "n12_m2p2_22:24": 49,
+ "verdict": "PASS: geng-mMpQ equals the Python oracle (mask M|Q) for ((0, 2), (0, 4), (0, 6), (1, 4), (2, 2), (7, 6)) through n=10",
+ "bead": "mathgraph-gdi4",
+ "elapsed_s": 123.1,
+ "command": "experiments/cloud50/wkg-28-pre/run.py validate --bins .gc/artifacts/mathgraph-gdi4/host-run/bins --max-n 10 --out experiments/cloud50/wkg-28-pre/validate.json"
+}

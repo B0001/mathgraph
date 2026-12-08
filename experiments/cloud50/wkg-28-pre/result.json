@@ -1,0 +1,413 @@
+{
+ "stage": "measure",
+ "checkout": "28992014975ae2745143af7da1acc7d94eb736a9",
+ "dirty": true,
+ "hashes": {
+  "preregistration.md": "8543dd174f19f998f172047aed307930cc9d56233134750ab3724e0b21c920d7",
+  "run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "bw4/run.py": "22e1b26ff7722b6963695a270ebe0b88476d34b27bd7556543d42524a9a9a8b0",
+  "n12/preregistration.md": "b7938ec4248083a7138e1297c9c1e6d676429e1ea171914ba45171c6df2cf518",
+  "n12/run.py": "a8071546f3f2a482850bdaf6d54ad394fb9c0d02e55c4a6c89257bd30bb33f02",
+  "n12/prune.c": "377d8729eaad36f8514e2fd5345e8baf76bb979d12f0cf030b378acc2ff57226",
+  "t98/run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "pre/preregistration.md": "a209ffd01dd3aaa73ee1c5db81a5536e00e09a1310bd13704c79b4392461e4a5",
+  "pre/run.py": "ccb275a28002a6f7efac9d411c96be1e26bca2464a4a49bdf189667008a2e490",
+  "pre/prune_pre.c": "f2f44630e311f6b378d914dd7438b1f8fa61d30e48d796d3ea49425130a1604d"
+ },
+ "geng": {
+  "path": "/opt/homebrew/bin/geng",
+  "sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84"
+ },
+ "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "cpus": 8,
+ "bins": {
+  "geng-m0p2": "7299f6ccd97ecf4e7a1142e2c520e7f3e686b4ddab2b25324d478de11f34e3d2",
+  "geng-m0p4": "1343faf26c1ea9cd488395dc0669f8c29a49b4814c3a1786df6603b48f2008f5",
+  "geng-m0p6": "ee8ec747b8e7a497bb98d885907b8267159ee91bf28d149f4dec66cd035f727a",
+  "geng-m1p4": "13a2c7a60cd76d9eb83f31b3e7a1a2b80b405c4c078382ae6da73845bd7310eb",
+  "geng-m2": "1ad2eb14d2e4745bd2d3ee48065056633846e21cd2d581e7355c61f307c2f508",
+  "geng-m2p2": "a2c7eef938ab158b6955c22e030f0a385f6a4ddfb5522555fac08ad43c6da035",
+  "geng-m7": "ff61de1d5362d644fabd218590ee1c2ccfb2388f0a1e6db7f784aca1b28610ea",
+  "geng-m7p6": "e681d6529805cf68b9c0ad4a1f38d89b71ab35d3b638f621d661003d2b918b93"
+ },
+ "procs": 4,
+ "n13": [
+  0,
+  58,
+  82,
+  285,
+  286,
+  447,
+  511,
+  530,
+  577,
+  621,
+  733,
+  788,
+  829,
+  861,
+  976,
+  995
+ ],
+ "n14": [
+  8271,
+  15455,
+  17611,
+  33432,
+  49756,
+  58915,
+  61898,
+  64937
+ ],
+ "residues": [
+  {
+   "n": 13,
+   "res": 0,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 91.55,
+   "cpu_m7p6": 44.38,
+   "wall_m7": 91.82,
+   "wall_m7p6": 44.48
+  },
+  {
+   "n": 13,
+   "res": 58,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [
+    "L?qa``{wttym~o"
+   ],
+   "cpu_m7": 102.13,
+   "cpu_m7p6": 49.87,
+   "wall_m7": 102.4,
+   "wall_m7p6": 50.02
+  },
+  {
+   "n": 13,
+   "res": 82,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 116.48,
+   "cpu_m7p6": 53.88,
+   "wall_m7": 116.77,
+   "wall_m7p6": 54.06
+  },
+  {
+   "n": 13,
+   "res": 285,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 44.9,
+   "cpu_m7": 108.4,
+   "wall_m7p6": 45.08,
+   "wall_m7": 108.62
+  },
+  {
+   "n": 13,
+   "res": 286,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 105.53,
+   "cpu_m7p6": 46.91,
+   "wall_m7": 105.89,
+   "wall_m7p6": 47.08
+  },
+  {
+   "n": 13,
+   "res": 447,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 57.2,
+   "cpu_m7": 138.35,
+   "wall_m7p6": 57.3,
+   "wall_m7": 139.01
+  },
+  {
+   "n": 13,
+   "res": 511,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 40.99,
+   "cpu_m7": 90.85,
+   "wall_m7p6": 41.03,
+   "wall_m7": 91.29
+  },
+  {
+   "n": 13,
+   "res": 530,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 136.08,
+   "cpu_m7p6": 56.32,
+   "wall_m7": 136.59,
+   "wall_m7p6": 56.52
+  },
+  {
+   "n": 13,
+   "res": 577,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 47.93,
+   "cpu_m7": 102.75,
+   "wall_m7p6": 48.21,
+   "wall_m7": 103.18
+  },
+  {
+   "n": 13,
+   "res": 621,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 45.16,
+   "cpu_m7": 100.29,
+   "wall_m7p6": 45.45,
+   "wall_m7": 100.73
+  },
+  {
+   "n": 13,
+   "res": 733,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 53.33,
+   "cpu_m7": 122.07,
+   "wall_m7p6": 53.6,
+   "wall_m7": 122.95
+  },
+  {
+   "n": 13,
+   "res": 788,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 104.93,
+   "cpu_m7p6": 51.79,
+   "wall_m7": 105.43,
+   "wall_m7p6": 52.33
+  },
+  {
+   "n": 13,
+   "res": 829,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 50.58,
+   "cpu_m7": 109.72,
+   "wall_m7p6": 50.81,
+   "wall_m7": 110.49
+  },
+  {
+   "n": 13,
+   "res": 861,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 47.82,
+   "cpu_m7": 104.54,
+   "wall_m7p6": 48.06,
+   "wall_m7": 105.35
+  },
+  {
+   "n": 13,
+   "res": 976,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 97.32,
+   "cpu_m7p6": 48.55,
+   "wall_m7": 97.74,
+   "wall_m7p6": 56.49
+  },
+  {
+   "n": 13,
+   "res": 995,
+   "mod": 1024,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 48.71,
+   "cpu_m7": 108.61,
+   "wall_m7p6": 48.88,
+   "wall_m7": 117.89
+  },
+  {
+   "n": 14,
+   "res": 8271,
+   "mod": 65536,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 93.47,
+   "cpu_m7": 292.33,
+   "wall_m7p6": 102.62,
+   "wall_m7": 294.1
+  },
+  {
+   "n": 14,
+   "res": 15455,
+   "mod": 65536,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 68.49,
+   "cpu_m7": 162.24,
+   "wall_m7p6": 75.45,
+   "wall_m7": 165.82
+  },
+  {
+   "n": 14,
+   "res": 17611,
+   "mod": 65536,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 66.73,
+   "cpu_m7": 172.37,
+   "wall_m7p6": 68.22,
+   "wall_m7": 173.7
+  },
+  {
+   "n": 14,
+   "res": 33432,
+   "mod": 65536,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 169.81,
+   "cpu_m7p6": 80.7,
+   "wall_m7": 171.2,
+   "wall_m7p6": 80.83
+  },
+  {
+   "n": 14,
+   "res": 49756,
+   "mod": 65536,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 511.96,
+   "cpu_m7p6": 199.48,
+   "wall_m7": 513.19,
+   "wall_m7p6": 200.01
+  },
+  {
+   "n": 14,
+   "res": 58915,
+   "mod": 65536,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 185.4,
+   "cpu_m7": 554.55,
+   "wall_m7p6": 185.8,
+   "wall_m7": 555.8
+  },
+  {
+   "n": 14,
+   "res": 61898,
+   "mod": 65536,
+   "order": [
+    "m7",
+    "m7p6"
+   ],
+   "out": [],
+   "cpu_m7": 268.93,
+   "cpu_m7p6": 98.31,
+   "wall_m7": 269.63,
+   "wall_m7p6": 98.57
+  },
+  {
+   "n": 14,
+   "res": 64937,
+   "mod": 65536,
+   "order": [
+    "m7p6",
+    "m7"
+   ],
+   "out": [],
+   "cpu_m7p6": 144.46,
+   "cpu_m7": 515.25,
+   "wall_m7p6": 144.8,
+   "wall_m7": 516.27
+  }
+ ],
+ "ratio_n13": 0.4532,
+ "est_core_hours_m7_n13": 30.9,
+ "est_core_hours_m7p6_n13": 14.0,
+ "ratio_n14": 0.3539,
+ "est_core_hours_m7_n14": 6024.4,
+ "est_core_hours_m7p6_n14": 2132.3,
+ "verdict": "FAIL: projected n=14 cost 2132.3 core-hours (budget 300); r13=0.4532, r14=0.3539",
+ "bead": "mathgraph-gdi4",
+ "elapsed_s": 1659.6,
+ "command": "experiments/cloud50/wkg-28-pre/run.py measure --bins .gc/artifacts/mathgraph-gdi4/host-run/bins --procs 4 --out experiments/cloud50/wkg-28-pre/result.json"
+}
