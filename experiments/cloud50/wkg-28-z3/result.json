@@ -1,0 +1,577 @@
+{
+ "stage": "measure",
+ "checkout": "ceb65732feb625a51f1a63def4baf3998a3aaa92",
+ "dirty": true,
+ "hashes": {
+  "preregistration.md": "8543dd174f19f998f172047aed307930cc9d56233134750ab3724e0b21c920d7",
+  "run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "bw4/run.py": "22e1b26ff7722b6963695a270ebe0b88476d34b27bd7556543d42524a9a9a8b0",
+  "n12/preregistration.md": "b7938ec4248083a7138e1297c9c1e6d676429e1ea171914ba45171c6df2cf518",
+  "n12/run.py": "a8071546f3f2a482850bdaf6d54ad394fb9c0d02e55c4a6c89257bd30bb33f02",
+  "n12/prune.c": "377d8729eaad36f8514e2fd5345e8baf76bb979d12f0cf030b378acc2ff57226",
+  "t98/run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "z3/preregistration.md": "9193339b5e49493e4e168a2dc7b83c877c315f0e81f392415986c3bb2f31b2ca",
+  "z3/run.py": "e4c4054f65bc15fe924036ff99267ca23b569c05b738e8bdd6f6b151f8ffd0db",
+  "z3/prune_z3.c": "ad3978548148aeb3bdff01f76cb49da386f1f4a77e826bdac0dc1165533a4744"
+ },
+ "geng": {
+  "path": "/opt/homebrew/bin/geng",
+  "sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84"
+ },
+ "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "cpus": 8,
+ "bins": {
+  "m7": "fa3789be2e15345c4ec9299f11314765916df307d210b8eb3ab4a2183313daf6",
+  "m8": "2fb236bf864c06d73ed2718809d9cb8eea5c28cefb2955b46d59817761df71ea",
+  "m9": "f4a3004117aab3b3816e85707db3fff9020f47c0048cd98e562dc896c7e3997d",
+  "m15": "4a15835f0c53707ec6cf5829b6e7642680428c71139d84eb622caaedeb450d25",
+  "m7c": "0a2bee43eaf13fb34c692da1b81b40b4a51bbcaf8029cc120b304c24efe9bd35",
+  "m15c": "43d4531cc09e4f048f0cb82a10f5a888b77e3348177c3fbbb151a774eb816cfb"
+ },
+ "procs": 4,
+ "n13": [
+  0,
+  58,
+  82,
+  285,
+  286,
+  447,
+  511,
+  530,
+  577,
+  621,
+  733,
+  788,
+  829,
+  861,
+  976,
+  995
+ ],
+ "n14": [
+  8271,
+  15455,
+  17611,
+  33432,
+  49756,
+  58915,
+  61898,
+  64937
+ ],
+ "residues": [
+  {
+   "n": 13,
+   "res": 0,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 89.11,
+   "cpu_m15": 93.38,
+   "wall_m7": 89.28,
+   "wall_m15": 93.54
+  },
+  {
+   "n": 13,
+   "res": 58,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [
+    "L?qa``{wttym~o"
+   ],
+   "out_m15": 0,
+   "cpu_m7": 99.5,
+   "cpu_m15": 104.91,
+   "wall_m7": 99.67,
+   "wall_m15": 105.13
+  },
+  {
+   "n": 13,
+   "res": 82,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 114.21,
+   "cpu_m15": 119.55,
+   "wall_m7": 114.42,
+   "wall_m15": 119.78
+  },
+  {
+   "n": 13,
+   "res": 285,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 103.92,
+   "cpu_m7": 107.85,
+   "wall_m15": 104.09,
+   "wall_m7": 108.08
+  },
+  {
+   "n": 13,
+   "res": 286,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 103.74,
+   "cpu_m15": 104.2,
+   "wall_m7": 103.96,
+   "wall_m15": 104.43
+  },
+  {
+   "n": 13,
+   "res": 447,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 134.32,
+   "cpu_m7": 133.31,
+   "wall_m15": 134.58,
+   "wall_m7": 133.51
+  },
+  {
+   "n": 13,
+   "res": 511,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 90.67,
+   "cpu_m7": 89.22,
+   "wall_m15": 90.89,
+   "wall_m7": 89.38
+  },
+  {
+   "n": 13,
+   "res": 530,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 131.66,
+   "cpu_m15": 134.56,
+   "wall_m7": 131.88,
+   "wall_m15": 134.86
+  },
+  {
+   "n": 13,
+   "res": 577,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 99.99,
+   "cpu_m7": 100.7,
+   "wall_m15": 100.15,
+   "wall_m7": 100.92
+  },
+  {
+   "n": 13,
+   "res": 621,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 97.5,
+   "cpu_m7": 98.21,
+   "wall_m15": 97.63,
+   "wall_m7": 98.42
+  },
+  {
+   "n": 13,
+   "res": 733,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 116.05,
+   "cpu_m7": 114.54,
+   "wall_m15": 116.33,
+   "wall_m7": 114.75
+  },
+  {
+   "n": 13,
+   "res": 788,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 100.81,
+   "cpu_m15": 102.08,
+   "wall_m7": 101.01,
+   "wall_m15": 102.29
+  },
+  {
+   "n": 13,
+   "res": 829,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 105.71,
+   "cpu_m7": 105.19,
+   "wall_m15": 105.97,
+   "wall_m7": 105.34
+  },
+  {
+   "n": 13,
+   "res": 861,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 100.56,
+   "cpu_m7": 99.51,
+   "wall_m15": 100.78,
+   "wall_m7": 99.65
+  },
+  {
+   "n": 13,
+   "res": 976,
+   "mod": 1024,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 94.49,
+   "cpu_m15": 95.4,
+   "wall_m7": 94.64,
+   "wall_m15": 95.53
+  },
+  {
+   "n": 13,
+   "res": 995,
+   "mod": 1024,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 100.37,
+   "cpu_m7": 99.89,
+   "wall_m15": 100.5,
+   "wall_m7": 100.02
+  },
+  {
+   "n": 14,
+   "res": 8271,
+   "mod": 65536,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 285.43,
+   "cpu_m7": 287.94,
+   "wall_m15": 285.9,
+   "wall_m7": 288.45
+  },
+  {
+   "n": 14,
+   "res": 15455,
+   "mod": 65536,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 154.76,
+   "cpu_m7": 154.59,
+   "wall_m15": 155.05,
+   "wall_m7": 154.82
+  },
+  {
+   "n": 14,
+   "res": 17611,
+   "mod": 65536,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 171.37,
+   "cpu_m7": 173.34,
+   "wall_m15": 171.66,
+   "wall_m7": 173.64
+  },
+  {
+   "n": 14,
+   "res": 33432,
+   "mod": 65536,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 169.32,
+   "cpu_m15": 167.61,
+   "wall_m7": 169.62,
+   "wall_m15": 167.9
+  },
+  {
+   "n": 14,
+   "res": 49756,
+   "mod": 65536,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 507.77,
+   "cpu_m15": 483.94,
+   "wall_m7": 508.86,
+   "wall_m15": 484.7
+  },
+  {
+   "n": 14,
+   "res": 58915,
+   "mod": 65536,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 579.57,
+   "cpu_m7": 517.74,
+   "wall_m15": 580.95,
+   "wall_m7": 518.04
+  },
+  {
+   "n": 14,
+   "res": 61898,
+   "mod": 65536,
+   "order": [
+    "m7",
+    "m15"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m7": 264.52,
+   "cpu_m15": 265.03,
+   "wall_m7": 265.16,
+   "wall_m15": 265.76
+  },
+  {
+   "n": 14,
+   "res": 64937,
+   "mod": 65536,
+   "order": [
+    "m15",
+    "m7"
+   ],
+   "out_m7": [],
+   "out_m15": 0,
+   "cpu_m15": 533.81,
+   "cpu_m7": 476.01,
+   "wall_m15": 535.02,
+   "wall_m7": 476.23
+  }
+ ],
+ "ratio_n13": 1.0126,
+ "est_core_hours_m7_n13": 29.9,
+ "est_core_hours_m15_n13": 30.3,
+ "ratio_n14": 1.0354,
+ "est_core_hours_m7_n14": 5805.5,
+ "est_core_hours_m15_n14": 6010.9,
+ "counts": {
+  "m7c": {
+   "cpu_s": 89.94,
+   "levels": {
+    "1": {
+     "calls": 1,
+     "rej_frozen": 0,
+     "rej_z3": 0
+    },
+    "2": {
+     "calls": 2,
+     "rej_frozen": 0,
+     "rej_z3": 0
+    },
+    "3": {
+     "calls": 4,
+     "rej_frozen": 0,
+     "rej_z3": 0
+    },
+    "4": {
+     "calls": 11,
+     "rej_frozen": 1,
+     "rej_z3": 0
+    },
+    "5": {
+     "calls": 33,
+     "rej_frozen": 4,
+     "rej_z3": 0
+    },
+    "6": {
+     "calls": 149,
+     "rej_frozen": 30,
+     "rej_z3": 0
+    },
+    "7": {
+     "calls": 952,
+     "rej_frozen": 274,
+     "rej_z3": 0
+    },
+    "8": {
+     "calls": 10470,
+     "rej_frozen": 4147,
+     "rej_z3": 0
+    },
+    "9": {
+     "calls": 51361,
+     "rej_frozen": 13793,
+     "rej_z3": 0
+    },
+    "10": {
+     "calls": 8535,
+     "rej_frozen": 5420,
+     "rej_z3": 0
+    },
+    "11": {
+     "calls": 502115,
+     "rej_frozen": 366930,
+     "rej_z3": 0
+    },
+    "12": {
+     "calls": 48912902,
+     "rej_frozen": 48568261,
+     "rej_z3": 0
+    },
+    "13": {
+     "calls": 180292385,
+     "rej_frozen": 180292384,
+     "rej_z3": 0
+    }
+   }
+  },
+  "m15c": {
+   "cpu_s": 90.67,
+   "levels": {
+    "1": {
+     "calls": 1,
+     "rej_frozen": 0,
+     "rej_z3": 0
+    },
+    "2": {
+     "calls": 2,
+     "rej_frozen": 0,
+     "rej_z3": 0
+    },
+    "3": {
+     "calls": 4,
+     "rej_frozen": 0,
+     "rej_z3": 0
+    },
+    "4": {
+     "calls": 11,
+     "rej_frozen": 1,
+     "rej_z3": 0
+    },
+    "5": {
+     "calls": 33,
+     "rej_frozen": 4,
+     "rej_z3": 0
+    },
+    "6": {
+     "calls": 149,
+     "rej_frozen": 30,
+     "rej_z3": 0
+    },
+    "7": {
+     "calls": 952,
+     "rej_frozen": 274,
+     "rej_z3": 0
+    },
+    "8": {
+     "calls": 10470,
+     "rej_frozen": 4147,
+     "rej_z3": 0
+    },
+    "9": {
+     "calls": 51361,
+     "rej_frozen": 13793,
+     "rej_z3": 0
+    },
+    "10": {
+     "calls": 8535,
+     "rej_frozen": 5420,
+     "rej_z3": 0
+    },
+    "11": {
+     "calls": 502115,
+     "rej_frozen": 366930,
+     "rej_z3": 0
+    },
+    "12": {
+     "calls": 48912902,
+     "rej_frozen": 48568261,
+     "rej_z3": 0
+    },
+    "13": {
+     "calls": 180292385,
+     "rej_frozen": 180292384,
+     "rej_z3": 1
+    }
+   }
+  }
+ },
+ "verdict": "NEGLIGIBLE: cost ratio 1.0126 at n=13, 1.0354 at n=14",
+ "bead": "mathgraph-kivn",
+ "elapsed_s": 2559.3,
+ "command": "experiments/cloud50/wkg-28-z3/run.py measure --bins .gc/artifacts/mathgraph-kivn/host-run/bins --procs 4 --out experiments/cloud50/wkg-28-z3/result.json"
+}

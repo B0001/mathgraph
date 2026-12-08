@@ -1,0 +1,99 @@
+{
+ "stage": "validate",
+ "checkout": "ceb65732feb625a51f1a63def4baf3998a3aaa92",
+ "dirty": false,
+ "hashes": {
+  "preregistration.md": "8543dd174f19f998f172047aed307930cc9d56233134750ab3724e0b21c920d7",
+  "run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "bw4/run.py": "22e1b26ff7722b6963695a270ebe0b88476d34b27bd7556543d42524a9a9a8b0",
+  "n12/preregistration.md": "b7938ec4248083a7138e1297c9c1e6d676429e1ea171914ba45171c6df2cf518",
+  "n12/run.py": "a8071546f3f2a482850bdaf6d54ad394fb9c0d02e55c4a6c89257bd30bb33f02",
+  "n12/prune.c": "377d8729eaad36f8514e2fd5345e8baf76bb979d12f0cf030b378acc2ff57226",
+  "t98/run.py": "371846ae353801e8f05aac0500070db7c5b7857f27102397cb4bbb53c85e910e",
+  "z3/preregistration.md": "9193339b5e49493e4e168a2dc7b83c877c315f0e81f392415986c3bb2f31b2ca",
+  "z3/run.py": "e4c4054f65bc15fe924036ff99267ca23b569c05b738e8bdd6f6b151f8ffd0db",
+  "z3/prune_z3.c": "ad3978548148aeb3bdff01f76cb49da386f1f4a77e826bdac0dc1165533a4744"
+ },
+ "geng": {
+  "path": "/opt/homebrew/bin/geng",
+  "sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84"
+ },
+ "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "cpus": 8,
+ "bins": {
+  "m7": "fa3789be2e15345c4ec9299f11314765916df307d210b8eb3ab4a2183313daf6",
+  "m8": "2fb236bf864c06d73ed2718809d9cb8eea5c28cefb2955b46d59817761df71ea",
+  "m9": "f4a3004117aab3b3816e85707db3fff9020f47c0048cd98e562dc896c7e3997d",
+  "m15": "4a15835f0c53707ec6cf5829b6e7642680428c71139d84eb622caaedeb450d25",
+  "m7c": "0a2bee43eaf13fb34c692da1b81b40b4a51bbcaf8029cc120b304c24efe9bd35",
+  "m15c": "43d4531cc09e4f048f0cb82a10f5a888b77e3348177c3fbbb151a774eb816cfb"
+ },
+ "per_n": {
+  "1": {
+   "7": 1,
+   "8": 1,
+   "9": 1,
+   "15": 1
+  },
+  "2": {
+   "7": 0,
+   "8": 1,
+   "9": 1,
+   "15": 0
+  },
+  "3": {
+   "7": 0,
+   "8": 2,
+   "9": 2,
+   "15": 0
+  },
+  "4": {
+   "7": 0,
+   "8": 5,
+   "9": 5,
+   "15": 0
+  },
+  "5": {
+   "7": 0,
+   "8": 17,
+   "9": 17,
+   "15": 0
+  },
+  "6": {
+   "7": 0,
+   "8": 81,
+   "9": 81,
+   "15": 0
+  },
+  "7": {
+   "7": 0,
+   "8": 530,
+   "9": 530,
+   "15": 0
+  },
+  "8": {
+   "7": 0,
+   "8": 5506,
+   "9": 5506,
+   "15": 0
+  },
+  "9": {
+   "7": 0,
+   "8": 93410,
+   "9": 93410,
+   "15": 0
+  }
+ },
+ "n12_m9_12:15": 654640,
+ "hook_m8": {
+  "graphs": 2200,
+  "dependent": 734,
+  "independent": 1466,
+  "max_edges": 59
+ },
+ "verdict": "PASS: pruned geng equals the Python oracle for modes (7, 8, 9, 15) through n=9 and m9 n=12 12:15",
+ "bead": "mathgraph-kivn",
+ "elapsed_s": 9.2,
+ "command": "experiments/cloud50/wkg-28-z3/run.py validate --bins .gc/artifacts/mathgraph-kivn/host-run/bins --max-n 9 --out experiments/cloud50/wkg-28-z3/validate.json"
+}
