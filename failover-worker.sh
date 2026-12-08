@@ -26,6 +26,24 @@ heartbeat() {
   "${city[@]}" bd heartbeat "$bead" >/dev/null
 }
 
+# gc's execution backstop drains a pool slot whose tmux pane has no output for
+# 90 s (#{window_activity}; gc 1.5.1 cmd/gc/execution_backstop.go). claude -p
+# and long cloud staging steps print nothing for minutes, so tick the pane with
+# each lease heartbeat. A failed heartbeat ends the runner ($$ is the parent).
+start_ticker() {
+  (
+    while sleep 30; do
+      heartbeat || { kill -TERM $$ 2>/dev/null || true; exit 1; }
+      printf '[%s] %s heartbeat\n' "$(date -u +%FT%TZ)" "$bead"
+    done
+  ) &
+  monitor=$!
+}
+
+stop_ticker() {
+  if [[ -n "${monitor:-}" ]]; then kill "$monitor" 2>/dev/null || true; fi
+}
+
 hold_for_review() {
   local rc=$1 location=$2
   echo "$bead worker exit=$rc review=$location"
@@ -91,7 +109,7 @@ run_harness() {
 local_cleanup() {
   local rc=$?
   trap - EXIT
-  if [[ -n "${monitor:-}" ]]; then kill "$monitor" 2>/dev/null || true; fi
+  stop_ticker
   hold_for_review "$rc" "$run" || { [[ "$rc" -ne 0 ]] || rc=1; }
   exit "$rc"
 }
@@ -131,16 +149,7 @@ HELP
   mkdir -p "$run"
   run_dir=$(mktemp -d "$run/local-XXXXXX")
   run=$run_dir
-  # gc's execution backstop drains a pool slot whose tmux pane has no output for
-  # 90 s (#{window_activity}; gc 1.5.1 cmd/gc/execution_backstop.go). claude -p
-  # prints nothing until it exits, so tick the pane with each lease heartbeat.
-  (
-    while sleep 30; do
-      heartbeat || { kill -TERM "$parent" 2>/dev/null || true; exit 1; }
-      printf '[%s] %s heartbeat\n' "$(date -u +%FT%TZ)" "$bead"
-    done
-  ) &
-  monitor=$!
+  start_ticker
   git -C "$worker_root" worktree add --detach "$run/worktree" "${MATHGRAPH_LOCAL_REF:-HEAD}"
   git -C "$run/worktree" rev-parse HEAD > "$run/base"
   mkdir -p "$run/results"

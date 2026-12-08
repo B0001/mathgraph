@@ -213,6 +213,8 @@ cleanup() {
   if "$deletion_failed"; then
     printf 'Removal unconfirmed for %s\n' "$sandbox" > "$out/cleanup-error" || true
   fi
+  # The ticker runs through export and removal so the pane never goes quiet.
+  stop_ticker
   hold_for_review "$rc" "$out" || { [[ "$rc" -ne 0 ]] || rc=1; }
   exit "$rc"
 }
@@ -223,6 +225,7 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
 heartbeat
+start_ticker
 if [[ -n "${GC_SESSION_NAME:-}" ]]; then
   # Keep Gas City from draining a healthy detached worker during quiet phases.
   "${city[@]}" runtime heartbeat --duration "${ttl}m" >/dev/null
@@ -388,13 +391,7 @@ run_attempted=true
 retry 30 exec "$sandbox_ref" bash "$remote/runner" start "$remote" "$agent" "$codex_model"
 
 set_phase "wait for research worker"
-next_progress=$((SECONDS + 30))
 while (( SECONDS < deadline )); do
-  heartbeat
-  if (( SECONDS >= next_progress )); then
-    printf '[%s] Cloud worker still running for %s\n' "$(date -u +%FT%TZ)" "$bead"
-    next_progress=$((SECONDS + 30))
-  fi
   worker_status=$(timeout -k 5 15 "${cloud[@]}" exec "$sandbox_ref" bash -c '
     if [[ -f "$1/worker.exit" ]]; then cat "$1/worker.exit"; fi
   ' bash "$remote" || true)
