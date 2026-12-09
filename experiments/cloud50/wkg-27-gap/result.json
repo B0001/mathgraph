@@ -1,0 +1,503 @@
+{
+ "bead": "mathgraph-3e9z",
+ "source_revision": "8ac52e8d8b6402f0866d1026771cef14c0d2d1cc",
+ "run_sha256": "d6da6badd423896f8b611c98535fd411f9fa9ff9a436ade5e1b507370605f42a",
+ "command": "uv run --offline --with scipy==1.18.1 python experiments/cloud50/wkg-27-gap/run.py",
+ "python": "3.12.13",
+ "wall_s": 5415.5,
+ "peak_rss_mb": 155,
+ "cells": {
+  "A1 r=3 all subsets": {
+   "sets": 127,
+   "unfillable": 63,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.2857142857142858,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "mu": 3,
+    "opt": 18,
+    "pack": 14
+   }
+  },
+  "A1 r=4 all subsets": {
+   "sets": 32767,
+   "unfillable": 2880,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.5,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "mu": 3,
+    "opt": 24,
+    "pack": 16
+   }
+  },
+  "A2 r=3 PG": {
+   "sets": 1,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.2857142857142858,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "mu": 3,
+    "opt": 18,
+    "pack": 14
+   }
+  },
+  "A2 r=4 PG": {
+   "sets": 1,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.5,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "mu": 3,
+    "opt": 24,
+    "pack": 16
+   }
+  },
+  "A2 r=5 PG": {
+   "sets": 1,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.6666666666666667,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "mu": 3,
+    "opt": 30,
+    "pack": 18
+   }
+  },
+  "A2 r=6 PG": {
+   "sets": 1,
+   "unfillable": 0,
+   "unresolved": 1,
+   "hits": 0,
+   "max_ratio": null,
+   "max_ratio_set": null
+  },
+  "A2 r=7 PG": {
+   "sets": 1,
+   "unfillable": 0,
+   "unresolved": 1,
+   "hits": 0,
+   "max_ratio": null,
+   "max_ratio_set": null
+  },
+  "A3 r=5 mu0=5": {
+   "status": "EXHAUSTIVE",
+   "dfs_nodes": 785,
+   "sets": 56,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.1904761904761905,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     15,
+     16,
+     19,
+     21,
+     22
+    ],
+    "mu": 5,
+    "opt": 50,
+    "pack": 42
+   }
+  },
+  "A3 r=6 mu0=5": {
+   "status": "EXHAUSTIVE",
+   "dfs_nodes": 30803185,
+   "sets": 84096,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.3636363636363635,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     15,
+     16,
+     19,
+     21,
+     25,
+     32,
+     35,
+     37,
+     41,
+     55,
+     59,
+     61,
+     62
+    ],
+    "mu": 5,
+    "opt": 60,
+    "pack": 44
+   }
+  },
+  "A3 r=6 mu0=7": {
+   "status": "EXHAUSTIVE",
+   "dfs_nodes": 1,
+   "sets": 1,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.0,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     63
+    ],
+    "mu": 7,
+    "opt": 84,
+    "pack": 84
+   }
+  },
+  "A3 r=7 mu0=5": {
+   "status": "TIMEOUT",
+   "dfs_nodes": 231882752
+  },
+  "A3 r=7 mu0=7": {
+   "status": "EXHAUSTIVE",
+   "dfs_nodes": 15265,
+   "sets": 624,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.1136363636363635,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     63,
+     64,
+     67,
+     69,
+     70
+    ],
+    "mu": 7,
+    "opt": 98,
+    "pack": 88
+   }
+  },
+  "B r=6 mu0=5": {
+   "status": "SAMPLED",
+   "runs": 300,
+   "sets": 281,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.3636363636363635,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     15,
+     16,
+     21,
+     27,
+     28,
+     34,
+     37,
+     41,
+     44,
+     51,
+     52,
+     58,
+     63
+    ],
+    "mu": 5,
+    "opt": 60,
+    "pack": 44
+   }
+  },
+  "B r=6 mu0=7": {
+   "status": "SAMPLED",
+   "runs": 300,
+   "sets": 1,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.0,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     63
+    ],
+    "mu": 7,
+    "opt": 84,
+    "pack": 84
+   }
+  },
+  "B r=7 mu0=5": {
+   "status": "SAMPLED",
+   "runs": 300,
+   "sets": 300,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.5217391304347827,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     15,
+     16,
+     19,
+     29,
+     30,
+     35,
+     37,
+     38,
+     47,
+     52,
+     55,
+     65,
+     72,
+     75,
+     77,
+     89,
+     90,
+     96,
+     99,
+     113,
+     114,
+     119,
+     123
+    ],
+    "mu": 5,
+    "opt": 70,
+    "pack": 46
+   }
+  },
+  "B r=7 mu0=7": {
+   "status": "SAMPLED",
+   "runs": 300,
+   "sets": 122,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.1136363636363635,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     63,
+     64,
+     69,
+     73,
+     76
+    ],
+    "mu": 7,
+    "opt": 98,
+    "pack": 88
+   }
+  },
+  "B r=8 mu0=5": {
+   "status": "SAMPLED",
+   "runs": 300,
+   "sets": 300,
+   "unfillable": 0,
+   "unresolved": 3,
+   "hits": 0,
+   "max_ratio": 1.6666666666666667,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     15,
+     16,
+     19,
+     21,
+     22,
+     45,
+     46,
+     50,
+     53,
+     67,
+     69,
+     79,
+     88,
+     105,
+     111,
+     115,
+     129,
+     134,
+     153,
+     154,
+     156,
+     159,
+     176,
+     182,
+     186,
+     200,
+     207,
+     209,
+     212,
+     215,
+     224,
+     231,
+     235,
+     237
+    ],
+    "mu": 5,
+    "opt": 80,
+    "pack": 48
+   }
+  },
+  "B r=8 mu0=7": {
+   "status": "SAMPLED",
+   "runs": 300,
+   "sets": 300,
+   "unfillable": 0,
+   "unresolved": 0,
+   "hits": 0,
+   "max_ratio": 1.2444444444444445,
+   "max_ratio_set": {
+    "points": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     63,
+     65,
+     66,
+     80,
+     127,
+     137,
+     138,
+     152,
+     183,
+     219,
+     229,
+     230,
+     244
+    ],
+    "mu": 7,
+    "opt": 112,
+    "pack": 90
+   }
+  }
+ },
+ "hit_count": 0,
+ "minimized": [],
+ "witness": null,
+ "verdict_q1": "INCONCLUSIVE"
+}
