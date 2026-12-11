@@ -1,0 +1,789 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\bt}{\tilde\beta}
+\newcommand{\Ht}{\tilde H}
+\newcommand{\Ct}{\vec C_3}
+\newcommand{\e}{e}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\spn}{span}
+
+\title{A Mantel theorem for the path homology of digraphs}
+\author{}
+% Author names and affiliations to be added.
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+How large can a Betti number of the path homology of Grigor'yan, Lin, Muranov
+and Yau be on a digraph with $n$ vertices? For flag complexes the answer is
+known: the $k$-th reduced Betti number is at most
+$T_k(n)=\max\prod_{i=0}^{k}(a_i-1)$ over $a_0+\dots+a_k=n$, attained by
+Turán graphs. We prove the degree-one analogue for path homology. Let $G$
+have at least one arc, and suppose some vertex of maximum degree $\Delta$ lies
+on no induced directed triangle. Then
+$\beta_1\le(n-1-\Delta)(\Delta-1)\le\lfloor(n-2)^2/4\rfloor$ over every
+field. This covers every directed acyclic graph (DAG) and every digraph without
+induced directed triangles.
+
+For $n\ge4$ and digraphs without induced directed triangles we characterise
+equality: the underlying graph is $K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$,
+and no two directed $2$-paths join the same pair of distinct vertices. For
+DAGs the extremal digraphs are the one-way orientations of
+$K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$ and these orientations with one arc
+reversed.
+
+In higher degrees, we prove the Turán bound for transitive DAGs and in the top
+degree of every DAG. Deleting a vertex of degree two can change $\bt_2$ by an
+arbitrary amount, so the vertex-by-vertex induction used for flag complexes
+does not carry over. The bound fails for general digraphs in every degree. We
+also prove $\beta_1\le n-3$ for semicomplete digraphs with $n\ge4$. Two
+conjectures are supported by exhaustive computations over $\F_2$ and $\F_3$:
+the Turán bound for DAGs in every degree, and the degree-one bound for all
+digraphs with $n\ge4$. The computations cover all $20{,}286{,}025$ DAGs on
+$8$ vertices and all $1{,}540{,}944$ digraphs on $6$ vertices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Path homology, introduced by Grigor'yan, Lin, Muranov and Yau~\cite{GLMY},
+assigns to a digraph $G$ a chain complex $\Omega_\ast(G)$ of
+boundary-invariant combinations of directed paths. On a transitive DAG, that
+is a poset, it coincides with the simplicial homology of the order complex
+(Section~\ref{sec:higher}). On a general digraph it need not be the homology
+of a flag complex on the vertex set. For example, $\Ct\ast\Ct$ has $\bt_3=1$ on
+six vertices (Proposition~\ref{prop:joins}), whereas a flag complex needs
+eight (Lemma~\ref{lem:flagdeg}). It satisfies Künneth formulas for the
+Cartesian product and the join~\cite{GMY}, and its first Betti number on
+random digraphs has been studied by Chaplin~\cite{Cha}.
+
+We ask how large the reduced Betti numbers $\bt_k(G;\F)$ can be when $G$ has
+$n$ vertices. For flag complexes this has a complete answer. Kozlov
+\cite[Thm.~3.4]{Koz} showed that the extremal values are attained by Turán
+complexes. Beers and Botnan \cite[Thm.~10, Cor.~11]{BB}, adapting an argument
+of Adamaszek~\cite{Ada}, proved that for every graph on $n$ vertices, every
+$k\ge0$ and every field,
+\[
+  \bt_k(\mathrm{Fl}(G))\le T_k(n):=\max\Bigl\{\prod_{i=0}^{k}(a_i-1):
+  a_0+\dots+a_k=n,\ a_i\ge1\Bigr\},
+\]
+with equality for the Turán graph $T(n,k+1)$. Beers and Botnan also showed
+that the maximiser is unique for $k=1$ \cite[Prop.~24]{BB}. Chong and
+Nevo~\cite{CN} prove a top-degree version together with $f$-vector bounds.
+Because the order complex of a poset is a flag complex, these results bound
+the path homology of transitive DAGs. We set $T_k(n)=0$ for $n\le k$, where
+the maximum is over an empty set.
+
+Musin's Morse--Maxwell theory of DAGs~\cite{Mus} studies the homology of the
+order complex of the reachability order. This is the path homology of the
+transitive closure. Musin asks \cite[\S5.7, question~(3)]{Mus} for sharp
+bounds on Betti numbers when the number of vertices and the dimension are both
+fixed. Here we study the path homology of the digraph itself, which changes
+when arcs implied by transitivity are added or removed.
+
+Throughout, a \emph{digraph} has no loops and at most one arc in each
+direction between two vertices, so digons $a\rightleftarrows b$ are allowed.
+Degrees count distinct neighbours in the underlying simple graph~$G^\circ$. An
+\emph{induced directed triangle} is a set of three vertices that induces
+exactly the arcs of a directed $3$-cycle~$\Ct$. A \emph{diamond} is a pair of
+distinct directed $2$-paths $a\to b\to c$ and $a\to b'\to c$ with $a\ne c$.
+Note that $T_1(n)=\lfloor (n-2)^2/4\rfloor$ for $n\ge2$, and that
+$T_k(n)>0$ if and only if $n\ge 2k+2$.
+
+\begin{theorem}[Mantel bound]\label{thm:main}
+Let $G$ be a digraph with $n$ vertices, at least one arc, and maximum degree
+$\Delta$. Suppose some vertex of degree $\Delta$ lies on no induced directed
+triangle. Then for every field $\F$,
+\[
+  \beta_1(G;\F)\le (n-1-\Delta)(\Delta-1)\le \Bigl\lfloor\frac{(n-2)^2}{4}\Bigr\rfloor .
+\]
+In particular the bound holds for every DAG and for every digraph with no
+induced directed triangle.
+\end{theorem}
+
+\begin{theorem}[Equality]\label{thm:equality}
+Let $n\ge4$ and let $G$ be a digraph on $n$ vertices with no induced directed
+triangle. Then $\beta_1(G;\F)=\lfloor (n-2)^2/4\rfloor$ if and only if
+$G^\circ\cong K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$ and $G$ has no
+diamond. A DAG attains equality if and only if it is a one-way orientation of
+$K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$, with all arcs from one side to the
+other, or such an orientation with exactly one arc reversed. These form $2$
+isomorphism classes for even $n$ and $4$ for odd~$n$.
+\end{theorem}
+
+The extremal family for digraphs is larger. For example, reversing the arcs
+of any matching in a one-way $K_{p,q}$ leaves it diamond-free
+(Example~\ref{ex:matching}); the directed $4$-cycle is the case $p=q=2$.
+
+\begin{theorem}[Higher degrees for DAGs]\label{thm:higher}
+Let $G$ be a DAG with $n$ vertices whose longest directed path has $\ell$
+arcs, and let $k\ge0$. Then $\bt_k(G;\F)\le T_k(n)$ in either of these cases:
+\begin{enumerate}
+\item $G$ is transitive;
+\item $k\ge \ell$.
+\end{enumerate}
+More precisely, $\bt_\ell(G;\F)\le\prod_{i=0}^{\ell}(|L_i|-1)$, where $L_i$ is
+the set of vertices at which the longest directed path ending there has $i$
+arcs. Equality holds when every arc from $L_i$ to $L_{i+1}$ is present.
+\end{theorem}
+
+\begin{proposition}[Vertex deletion in degree two]\label{prop:nonlocal}
+For $a\ge2$ let $G_a$ be the DAG with layers of sizes $a,2,2$ and every arc
+from each layer to the next. Then $\bt_2(G_a)=a-1$, but deleting a sink, a
+vertex of degree~$2$, gives $\bt_2=0$. For $k\ge1$, the DAG with $k+1$ layers
+of size~$2$ and every arc between consecutive layers has $\bt_k=1$ and maximum
+degree at most~$4$. A flag complex with $\bt_k\ne0$, in contrast, has a
+vertex of degree at least~$2k$, which exceeds $4$ when $k\ge3$.
+\end{proposition}
+
+So there is no function $f$ with
+$|\bt_2(G)-\bt_2(G-v)|\le f(\deg v)$ for every DAG $G$ and every vertex~$v$.
+Lemma~\ref{lem:vertex} gives such a bound in degree one. For flag complexes,
+the Mayer--Vietoris sequence of a vertex star gives one in every degree, and
+the inductive proofs of~\cite{Ada,BB} rest on it. The proposition does not
+exclude a bound for a well-chosen vertex: deleting a source of $G_a$ changes
+$\bt_2$ by one.
+
+\begin{proposition}[General digraphs]\label{prop:joins}
+Let $D_m$ denote $m$ isolated vertices and $\ast$ the join of
+digraphs~\cite{GMY}. Then:
+\begin{itemize}
+\item $\beta_1(\Ct)=1$, on $3$ vertices;
+\item $\bt_2(\Ct\ast D_m)=m-1$, on $m+3$ vertices, which exceeds $T_2(m+3)$
+  for $m=2,3,4$;
+\item $\bt_3(\Ct\ast\Ct)=1$, on $6$ vertices, while $T_3(6)=0$;
+\item for every $j\ge1$, the $j$-fold join $\Ct^{\ast j}$ has
+  $\bt_{2j-1}=1$ on $3j$ vertices, and $\Ct^{\ast j}\ast D_2$ has $\bt_{2j}=1$
+  on $3j+2$ vertices.
+\end{itemize}
+In particular, for every $k\ge1$ some digraph on fewer than $2k+2$ vertices has
+$\bt_k=1>T_k(n)=0$.
+\end{proposition}
+
+\begin{conjecture}[Turán bound for DAGs]\label{conj:dag}
+For every DAG $G$ with $n$ vertices, every $k\ge0$ and every field $\F$,
+$\bt_k(G;\F)\le T_k(n)$.
+\end{conjecture}
+
+\begin{conjecture}[Mantel bound for digraphs]\label{conj:digraph}
+For every digraph $G$ with $n\ge4$ vertices and every field $\F$,
+$\beta_1(G;\F)\le\lfloor (n-2)^2/4\rfloor$.
+\end{conjecture}
+
+Conjecture~\ref{conj:dag} holds in these cases:
+\begin{itemize}
+\item $k=0$, trivially, since $\bt_0=c(G)-1\le n-1$;
+\item $k=1$, by Theorem~\ref{thm:main}; a DAG without arcs has $\beta_1=0$;
+\item transitive DAGs, and $k\ge\ell$, by Theorem~\ref{thm:higher}.
+\end{itemize}
+In Section~\ref{sec:conj} we show the following:
+\begin{itemize}
+\item over a field of characteristic $0$, $2$ or $3$, a minimal counterexample
+  to Conjecture~\ref{conj:digraph} has at least $7$ vertices and minimum degree
+  greater than $n/2$, and each of its vertices lies on an induced directed
+  triangle;
+\item in those characteristics the conjecture would follow from a purely
+  combinatorial statement about links of vertices;
+\item the conjecture holds for semicomplete digraphs.
+\end{itemize}
+Section~\ref{sec:comp} reports exhaustive computations: all DAGs with
+$n\le8$ in every degree, and all digraphs with $n\le6$ in degrees $\le3$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection*{Path homology}
+Fix a finite vertex set $V$ and a field $\F$. An elementary $p$-path is a
+sequence $\e_{i_0\cdots i_p}$ of vertices. It is \emph{regular} if
+consecutive entries differ. Let $\Lambda_p$ be the span of the regular
+elementary $p$-paths and $\Lambda_{-1}=\F\e_\varnothing$. The (regular)
+boundary is
+\[
+  \partial\,\e_{i_0\cdots i_p}=\sum_{q=0}^{p}(-1)^q\,\e_{i_0\cdots\widehat{i_q}\cdots i_p},
+\]
+where non-regular terms are omitted and $\partial\e_i=\e_\varnothing$. Then
+$\partial^2=0$ \cite{GLMY}.
+
+For a digraph $G=(V,E)$, the allowed paths span $A_p(G)$: these are the
+elementary paths whose consecutive pairs are arcs. Put $A_{-1}=\Lambda_{-1}$
+and $\Omega_p(G)=\{w\in A_p:\partial w\in A_{p-1}\}$. The reduced path
+homology is $\Ht_p(G;\F)=\ker(\partial|_{\Omega_p})/\partial\Omega_{p+1}$, and
+$\bt_p=\dim\Ht_p$. Here $\bt_p=\beta_p$ for $p\ge1$. We write $\e_{ab}$ for
+the arc $a\to b$, $N(u)$ for the neighbours of $u$ in $G^\circ$, $N^-(u)$ and
+$N^+(u)$ for its in- and out-neighbours, and $c(G)$ for the number of
+components of~$G^\circ$.
+
+\subsection*{Degree one}
+A \emph{transitive triangle} is a triple $(a,b,c)$ with $a\to b\to c$ and
+$a\to c$. A \emph{square} $(a;b,b';c)$ consists of $2$-paths $a\to b\to c$ and
+$a\to b'\to c$ with $b\ne b'$, $a\ne c$ and $a\not\to c$. Write
+\begin{align*}
+  \tau_{abc}&=\e_{ab}+\e_{bc}-\e_{ac}, &
+  \sigma_{a;b,b';c}&=\e_{ab}+\e_{bc}-\e_{ab'}-\e_{b'c}, &
+  \delta_{ab}&=\e_{ab}+\e_{ba}.
+\end{align*}
+
+\begin{lemma}[\cite{GLMY}]\label{lem:omega2}
+$\Omega_1=\F^{E}$ and $\dim\ker(\partial|_{\Omega_1})=|E|-n+c(G)$. The space
+$B:=\partial\Omega_2$ is spanned by three kinds of vector:
+\begin{itemize}
+\item $\tau_{abc}$ for the transitive triangles;
+\item $\sigma_{a;b,b';c}$ for the squares;
+\item $\delta_{ab}$ for the digons.
+\end{itemize}
+Hence $\beta_1(G;\F)=|E|-n+c(G)-\dim B$, and $\beta_1(G;\F)$ depends only on
+the characteristic of $\F$. Moreover $\beta_1(G;\Q)\le\beta_1(G;\F_p)$ for
+every prime~$p$.
+\end{lemma}
+
+\begin{proof}
+The faces of an arc are vertices, which are allowed, so $\Omega_1=A_1=\F^E$.
+The kernel of $\partial$ on $\F^E$ is the cycle space of $G^\circ$, with digons
+counted as two parallel edges; its dimension is $|E|-n+c(G)$.
+
+Write $w=\sum w_{abc}\e_{abc}\in A_2$. Then
+$\partial\e_{abc}=\e_{bc}-\e_{ac}+\e_{ab}$, with $\e_{aa}$ omitted. The outer
+faces $\e_{ab}$ and $\e_{bc}$ are arcs, and $\e_{ac}$ is allowed exactly when
+$a\to c$. Grouping the $2$-paths by their endpoints $(a,c)$, we get
+$w\in\Omega_2$ if and only if $\sum_b w_{abc}=0$ for every pair $a\ne c$ with
+$a\not\to c$. So $\Omega_2$ is spanned by three kinds of element:
+\begin{itemize}
+\item $\e_{abc}$ with $a\to c$;
+\item $\e_{aba}$ for each digon;
+\item $\e_{abc}-\e_{ab'c}$ for each pair $a\ne c$ with $a\not\to c$.
+\end{itemize}
+Their boundaries are $\tau_{abc}$, $\delta_{ab}$ and $\sigma_{a;b,b';c}$.
+These generators are integer vectors, independent of~$\F$, so $\dim B$ is the
+rank of a fixed integer matrix over $\F$. That rank depends only on the
+characteristic, and it is largest over~$\Q$.
+\end{proof}
+
+\begin{lemma}\label{lem:triangle}
+If three vertices are pairwise adjacent and do not form an induced directed
+triangle, they carry a transitive triangle.
+\end{lemma}
+
+\begin{proof}
+Suppose first that some pair is a digon $p\rightleftarrows q$, and let $r$ be
+the third vertex. Each choice of one arc between $r$ and $p$ and one between
+$r$ and $q$ completes a transitive triangle:
+\begin{itemize}
+\item $r\to p$, $r\to q$: the triangle $(r,p,q)$;
+\item $p\to r$, $q\to r$: the triangle $(p,q,r)$;
+\item $r\to p$, $q\to r$: the triangle $(q,r,p)$;
+\item $p\to r$, $r\to q$: the triangle $(p,r,q)$.
+\end{itemize}
+Otherwise the three vertices span a tournament. A tournament on three vertices
+that is not cyclic is transitive.
+\end{proof}
+
+\section{The vertex lemma and the cone lemma}\label{sec:lemmas}
+
+\begin{definition}\label{def:link}
+Let $u$ be a vertex. For distinct $x,y\in N(u)$, write $x\approx y$ if one of
+the following holds:
+\begin{enumerate}
+\item[(R1)] $x$ and $y$ are adjacent, and $\{u,x,y\}$ is not an induced
+  directed triangle;
+\item[(R2)] $x,y\in N^-(u)$ and they have a common in-neighbour
+  $w\notin\{u,x,y\}$; or $x,y\in N^+(u)$ and they have a common out-neighbour
+  $w\notin\{u,x,y\}$;
+\item[(R3)] $x\in N^-(u)$, $y\in N^+(u)$, and $x\to w\to y$ for some
+  $w\notin\{u,x,y\}$.
+\end{enumerate}
+Let $c_u$ be the number of classes of the equivalence relation on $N(u)$
+generated by~$\approx$. Let $j_u$ be the number of components of
+$(G-u)^\circ$ that contain a neighbour of~$u$.
+\end{definition}
+
+\begin{lemma}[Vertex lemma]\label{lem:vertex}
+For every vertex $u$ and every field $\F$,
+\[
+  \beta_1(G)-\beta_1(G-u)\le c_u-j_u\le\max(\deg u-1,\,0).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $G'=G-u$ and let $a$ be the number of arcs at $u$. Removing $u$ deletes
+$a$ arcs and one vertex. The $j_u$ components that $u$ touches merge with $u$
+into one. So by Lemma~\ref{lem:omega2} the cycle spaces satisfy
+$\dim Z_1(G)-\dim Z_1(G')=a-j_u$.
+
+Every transitive triangle, square or digon of the induced subdigraph $G'$ is
+one of $G$, so $B(G')\subseteq B(G)$. Let $\pi:\F^{E}\to\F^{E_u}$ be the
+projection onto the coordinates of the arcs at $u$. Since
+$B(G')\subseteq B(G)\cap\ker\pi$,
+\[
+  \dim B(G)-\dim B(G')\ \ge\ \dim\pi(B(G)).
+\]
+
+Define $\varphi:\F^{E_u}\to\F^{N(u)}$ by $\varphi(\e_{xu})=g_x$ and
+$\varphi(\e_{ux})=-g_x$. The map $\varphi$ is onto. Its kernel $W$ is spanned
+by the $\delta_{ux}$ over the digon neighbours~$x$, so $\dim W=a-\deg u$. Each
+such $\delta_{ux}$ lies in $B(G)$ and is fixed by~$\pi$. Hence
+$W\subseteq\pi(B(G))$ and
+\[
+  \dim\pi(B(G))=(a-\deg u)+\dim\varphi\pi(B(G)).
+\]
+
+We claim that $g_x-g_y\in\varphi\pi(B(G))$ whenever $x\approx y$.
+
+\emph{Transitive triangles through $u$.} One computes
+\begin{itemize}
+\item $\varphi\pi(\tau_{uxy})=g_y-g_x$;
+\item $\varphi\pi(\tau_{xuy})=g_x-g_y$;
+\item $\varphi\pi(\tau_{xyu})=g_y-g_x$.
+\end{itemize}
+By Lemma~\ref{lem:triangle} this gives the claim under (R1).
+
+\emph{(R2).} Take $x,y\in N^+(u)$ with $x\to w$ and $y\to w$. If $u\not\to w$,
+then $\varphi\pi(\sigma_{u;x,y;w})=g_y-g_x$. If $u\to w$, use
+$\varphi\pi(\tau_{uxw})-\varphi\pi(\tau_{uyw})=g_y-g_x$. The in-neighbour case
+is symmetric.
+
+\emph{(R3).} If $x\to y$, then $\varphi\pi(\tau_{xuy})=g_x-g_y$. Otherwise
+$(x;u,w;y)$ is a square and $\varphi\pi(\sigma_{x;u,w;y})=g_x-g_y$.
+
+The differences $g_x-g_y$ along the edges of a graph on $N(u)$ with $c_u$
+components span a space of dimension $\deg u-c_u$. Therefore
+\begin{align*}
+  \beta_1(G)-\beta_1(G')
+  &=(a-j_u)-\bigl(\dim B(G)-\dim B(G')\bigr)\\
+  &\le a-j_u-(a-\deg u)-(\deg u-c_u)=c_u-j_u .
+\end{align*}
+
+For the second inequality: if $\deg u=0$ then $c_u=j_u=0$. Otherwise
+$j_u\ge1$ and $c_u\le\deg u$.
+\end{proof}
+
+\begin{lemma}[Cone lemma]\label{lem:cone}
+If $v$ is adjacent to every other vertex and lies on no induced directed
+triangle, then $\beta_1(G;\F)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\e_{xy}$ be an arc with $v\notin\{x,y\}$. By Lemma~\ref{lem:triangle},
+$\{v,x,y\}$ carries a transitive triangle. That triangle uses exactly one arc
+between $x$ and $y$, with coefficient $\pm1$ in its $\tau$. If that arc is
+$\e_{xy}$, rescale the $\tau$ by $\pm1$ to get a vector $b_{xy}\in B$. If it is
+$\e_{yx}$, then $x\rightleftarrows y$ is a digon, and we subtract the rescaled
+$\tau$ from $\delta_{xy}$ to get $b_{xy}\in B$. In either case $b_{xy}-\e_{xy}$
+is supported on arcs at~$v$.
+
+Given a cycle $z$, the cycle $z'=z-\sum_{v\notin\{x,y\}}z_{xy}b_{xy}$ is
+supported on arcs at~$v$. Its boundary has coefficient $z'_{vx}-z'_{xv}$ at
+$x\ne v$, so these two coefficients are equal. Hence $z'$ is a combination of
+the $\delta_{vx}$, and $z\in B$.
+\end{proof}
+
+\section{Proof of Theorems~\ref{thm:main} and~\ref{thm:equality}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $v$ have degree $\Delta$ and lie on no induced directed triangle. Let
+$M=V\setminus(N(v)\cup\{v\})$ and $m=|M|=n-1-\Delta$. Enumerate
+$M=\{u_1,\dots,u_m\}$ and put $H_i=G[N(v)\cup\{v,u_1,\dots,u_i\}]$.
+
+In $H_0$, the vertex $v$ is adjacent to every other vertex and lies on no
+induced directed triangle, so $\beta_1(H_0)=0$ by Lemma~\ref{lem:cone}. By
+Lemma~\ref{lem:vertex}, applied to $u_i$ in $H_i$,
+\[
+  \beta_1(H_i)-\beta_1(H_{i-1})\le\max(\deg_{H_i}u_i-1,\,0)\le\Delta-1 ,
+\]
+using $\Delta\ge1$.
+Summing gives $\beta_1(G)\le m(\Delta-1)=m(n-2-m)\le\lfloor(n-2)^2/4\rfloor$.
+
+A DAG has no directed cycle, so it has no induced directed triangle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equality}]
+\emph{Sufficiency.} Let $G^\circ=K_{p,q}$ and let $G$ have $d$ digons. Then
+$|E|=pq+d$, and $G$ has no transitive triangle. The endpoints of two $2$-paths
+lie on the same side, so they are non-adjacent. Hence the squares of $G$ are
+exactly its diamonds. If $G$ has no diamond, then $B$ is spanned by the $d$
+vectors $\delta$, which have disjoint supports. So
+\[
+  \beta_1=pq+d-(p+q)+1-d=(p-1)(q-1),
+\]
+which equals $\lfloor(n-2)^2/4\rfloor$ when $\{p,q\}=\{\lfloor n/2\rfloor,\lceil n/2\rceil\}$.
+
+\emph{Necessity.} Suppose $\beta_1(G)=T:=\lfloor(n-2)^2/4\rfloor\ge1$, and let
+$v$ be any vertex of maximum degree~$\Delta$. All the inequalities in the proof
+above must then be equalities, for every enumeration of~$M$. In particular
+$m(n-2-m)=T$, so $\{m+1,\Delta\}=\{\lfloor n/2\rfloor,\lceil n/2\rceil\}$ and
+$\Delta\ge2$.
+
+Fix $u\in M$ and enumerate $M$ starting with~$u$. Then
+$1\le\Delta-1\le c_u-j_u$, computed in $H_1$, where
+$N_{H_1}(u)=N(u)\cap N(v)$. If this set were empty, $c_u-j_u$ would be~$0$.
+So $j_u\ge1$ and $|N(u)\cap N(v)|\ge c_u\ge\Delta$. Since $\deg u\le\Delta$,
+this forces $N(u)=N(v)$ and $c_u=\Delta$.
+
+If two vertices $x,y\in N(v)$ were adjacent, then $\{u,x,y\}$ would be a
+triangle that is not an induced directed triangle, and so $x\approx y$ by (R1),
+contradicting $c_u=\Delta$. Hence $N(v)$ is independent. Every vertex of
+$M\cup\{v\}$ has neighbourhood exactly $N(v)$, so $G^\circ=K_{m+1,\Delta}$.
+
+The computation in the sufficiency part, without the diamond-free assumption,
+gives $\beta_1=(p-1)(q-1)+d-\dim B$. Let $\sigma=\sigma_{a;b,b';c}$ be a
+square. It has coefficient $1$ on $\e_{ab}$ and coefficient $0$ on
+$\e_{ba}$, since $\e_{ba}$ is none of $\e_{bc},\e_{ab'},\e_{b'c}$. Every vector
+in $\spn\{\delta\}$ has equal coefficients on $\e_{ab}$ and $\e_{ba}$, and
+coefficient $0$ on single arcs. So $\sigma\notin\spn\{\delta\}$, and
+$\dim B>d$. Equality therefore forces $G$ to be diamond-free.
+
+\emph{DAGs.} Let $G$ be a diamond-free acyclic orientation of $K_{p,q}$ with
+sides $P$ and $Q$, where $2\le p\le q$. Choose a source $s$, and say
+$s\in P$; the other case is symmetric. Then $s\to y$ for all $y\in Q$.
+
+If some $x\in P\setminus\{s\}$ had two in-arcs $y\to x$ and $y'\to x$, then
+$s\to y\to x$ and $s\to y'\to x$ would form a diamond. So each such $x$ has at
+most one in-arc. Suppose two vertices $x\ne x'$ of $P\setminus\{s\}$ have
+in-arcs $y\to x$ and $y'\to x'$.
+\begin{itemize}
+\item If $y\ne y'$, then $y\to x\to y'\to x'\to y$ is a directed cycle.
+\item If $y=y'$, pick $z\in Q\setminus\{y\}$. Then $y\to x\to z$ and
+  $y\to x'\to z$ form a diamond.
+\end{itemize}
+Both are impossible, so at most one arc points from $Q$ to~$P$.
+
+Conversely, the one-way orientation has no $2$-paths at all. Reversing a single
+arc $x\to y$ creates the $2$-paths $y\to x\to z$ and $w\to y\to x$. No two of
+them share both endpoints, and the result is still acyclic.
+
+\emph{Counting classes.} There are two one-way orientations, $P\to Q$ and
+$Q\to P$. The automorphisms of each act transitively on its arcs, so
+reversing one arc gives a single class for each direction.
+
+A one-way orientation is not isomorphic to a one-reversed one, since only the
+latter has $2$-paths. If $p=q$, swapping the sides identifies the two
+directions, which leaves $2$ classes.
+
+If $p<q$, the two one-way orientations differ in the size of their source set.
+The two one-reversed orientations have $p-1$ and $q-1$ sources respectively.
+This gives $4$ classes.
+\end{proof}
+
+\begin{example}\label{ex:matching}
+Orient $K_{p,q}$ from $Q$ to $P$. Choose a matching, given by an injective
+map $b\mapsto a_b$ from a set of vertices $b\in Q$ into $P$, and reverse its
+arcs, so that they become $a_b\to b$. Unmatched vertices of $Q$ remain
+sources. The resulting digraph is diamond-free:
+\begin{itemize}
+\item the $2$-paths through a matched vertex $b\in Q$ are $a_b\to b\to c$
+  with $c\ne a_b$, and different $b$ have different~$a_b$;
+\item the $2$-paths through $x\in P$ all end at the partner of~$x$, if it has
+  one.
+\end{itemize}
+So it attains $\beta_1=(p-1)(q-1)$. A matching of size $\ge2$ creates a
+directed $4$-cycle, so these digraphs are not DAGs. With digons allowed, the
+extremal class counts for digraphs without induced directed triangles are
+$6$, $12$ and $10$ at $n=4,5,6$ (Section~\ref{sec:comp}).
+\end{example}
+
+\section{Higher degrees}\label{sec:higher}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher}]
+(i) Let $G$ be a transitive DAG. Each allowed path $a_0\to\dots\to a_p$ has
+distinct vertices, and each of its faces is allowed, because
+$a_{i-1}\to a_{i+1}$ by transitivity. So $\Omega_p=A_p$ is spanned by the
+$p$-chains of the poset $(V,<)$, and $\partial$ is the simplicial boundary of
+its order complex. The order complex is the flag complex of the comparability
+graph, which has $n$ vertices. The bound is therefore \cite[Thm.~10]{BB}.
+
+(ii) If $k>\ell$ then $A_k=0$. If $\ell=0$ then $\bt_0=n-1=T_0(n)$. So let
+$k=\ell\ge1$, and let $\lambda(v)$ be the number of arcs of a longest path
+ending at~$v$. Then $\lambda$ increases strictly along arcs and takes the
+values $0,\dots,\ell$, so the level sets $L_i=\lambda^{-1}(i)$ are non-empty.
+On an $\ell$-path $a_0\cdots a_\ell$ we have $\lambda(a_i)\ge i$ and
+$\lambda(a_\ell)\le\ell$, hence $\lambda(a_i)=i$. Thus
+\[
+  A_\ell\subseteq X:=\F^{L_0}\otimes\cdots\otimes\F^{L_\ell}\subseteq\Lambda_\ell .
+\]
+Since $A_{\ell+1}=0$, $\bt_\ell=\dim\{w\in A_\ell:\partial w=0\}$, and such a
+$w$ automatically lies in $\Omega_\ell$. On $X$ we have
+$\partial=\sum_i(-1)^i d_i$, where $d_i$ deletes the $i$-th entry and so equals
+$\mathrm{id}\otimes\cdots\otimes\varepsilon\otimes\cdots\otimes\mathrm{id}$,
+with $\varepsilon$ the sum of coordinates. The images of the $d_i$ are spanned
+by paths that visit different sequences of levels, so they are independent.
+Hence
+\[
+  \ker(\partial|_X)=\bigcap_i\ker d_i=\bigotimes_{i=0}^{\ell}\ker\varepsilon,
+\]
+which has dimension $\prod_i(|L_i|-1)\le T_\ell(n)$. If every arc from $L_i$
+to $L_{i+1}$ is present, then $A_\ell=X$ and equality holds.
+\end{proof}
+
+\begin{lemma}\label{lem:flagdeg}
+Let $X$ be a flag complex with $\bt_k(X;\F)\ne0$ for some $k\ge0$. Then $X$
+has at least $2k+2$ vertices. If $k\ge1$, some vertex of $X$ has degree at
+least~$2k$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $k$. For $k=0$, $\bt_0\ne0$ needs two vertices. Let
+$k\ge1$.
+
+Enumerate the vertices $v_1,\dots,v_N$ and let $X_i$ be the full subcomplex
+on $\{v_i,\dots,v_N\}$. Since $\Ht_k(X_N)=0$, some inclusion
+$\Ht_k(X_{i+1})\to\Ht_k(X_i)$ is not onto, so $\Ht_k(X_i)\ne0$. The vertex
+$v_i$ is not isolated in $X_i$, since otherwise this inclusion would be an
+isomorphism.
+
+As $X_{i+1}$ is a full subcomplex, $X_{i+1}\cap\mathrm{St}(v_i)=\mathrm{Lk}_{X_i}(v_i)$.
+The Mayer--Vietoris sequence therefore gives $\Ht_{k-1}(\mathrm{Lk}_{X_i}v_i)\ne0$.
+Because $X$ is flag, this link is the full subcomplex of $X_i$ on the
+neighbours of $v_i$, and it is again flag. By induction, $v_i$ has at least
+$2k$ neighbours.
+
+If every vertex of $X_i$ were adjacent to $v_i$, flagness would make $X_i$ a
+cone with apex $v_i$, contradicting $\Ht_k(X_i)\ne0$. So $X_i$ also has a
+vertex not adjacent to $v_i$, and $X$ has at least $1+2k+1$ vertices.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nonlocal}]
+By the equality case of Theorem~\ref{thm:higher}(ii),
+$\bt_2(G_a)=(a-1)(2-1)(2-1)=a-1$. After deleting a sink, the levels have
+sizes $a,2,1$, so $\bt_2\le(a-1)\cdot1\cdot0=0$. The DAG with $k+1$ layers of
+size~$2$ has $\bt_k=1$, and each of its vertices has at most two neighbours in
+each adjacent layer. The statement about flag complexes is
+Lemma~\ref{lem:flagdeg}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:joins}]
+The three $2$-paths of $\Ct$ have non-allowed middle faces, so $\Omega_2=0$.
+Also $\dim Z_1=3-3+1=1$, so $\beta_1(\Ct)=1$. By the join Künneth formula
+\cite[Thm.~3.3, (3.3)]{GMY}, over a field,
+\[
+  \Ht_r(X\ast Y)\cong\bigoplus_{p+q=r-1}\Ht_p(X)\otimes\Ht_q(Y).
+\]
+This gives $\Ht_2(\Ct\ast D_m)\cong\Ht_1(\Ct)\otimes\Ht_0(D_m)\cong\F^{m-1}$.
+For the joins $\Ct^{\ast j}$, induction on $j$ shows that $\Ht(\Ct^{\ast j})$ is
+one-dimensional and concentrated in degree $2j-1$: the only non-zero term for
+$\Ct^{\ast(j-1)}\ast\Ct$ is $(p,q)=(2j-3,1)$. Joining with $D_2$, where
+$\Ht_0(D_2)=\F$, moves this class to degree $2j$.
+
+The two families have $3j=3(k+1)/2$ vertices for $k=2j-1$, and
+$3j+2=3k/2+2$ vertices for $k=2j$. Both are fewer than $2k+2$, so
+$T_k(n)=0$. Finally, $T_2(5)=0$, $T_2(6)=1$ and $T_2(7)=2$. The values for
+$\Ct$, $\Ct\ast D_m$ and $\Ct\ast\Ct$ were also computed directly
+(Section~\ref{sec:comp}).
+\end{proof}
+
+\section{The conjectures}\label{sec:conj}
+
+\begin{proposition}\label{prop:reduction}
+Fix a field $\F$, and suppose Conjecture~\ref{conj:digraph} holds over $\F$
+for all digraphs with $4\le n\le n_0$, for some $n_0\ge4$. Let $G$ be a
+counterexample over $\F$ with the least number $n$ of vertices. Then
+$n>n_0$ and:
+\begin{enumerate}
+\item $c_u\ge\lfloor n/2\rfloor+1$ for every vertex $u$; in particular the
+  minimum degree is greater than $n/2$;
+\item every vertex lies on an induced directed triangle.
+\end{enumerate}
+Consequently, over $\F$, Conjecture~\ref{conj:digraph} follows from the
+following \emph{link lemma}. Every digraph with $n>n_0$ vertices and minimum
+degree greater than $n/2$, in which every vertex lies on an induced directed
+triangle, has a vertex $u$ with $c_u\le\lfloor n/2\rfloor$. By
+Section~\ref{sec:comp} one may take $n_0=6$ when $\F$ has characteristic $0$,
+$2$ or~$3$.
+\end{proposition}
+
+\begin{proof}
+Since $n>n_0\ge4$, minimality gives $\beta_1(G-u)\le T_1(n-1)$ for every
+vertex~$u$. If $u$ were isolated, then
+$\beta_1(G)=\beta_1(G-u)\le T_1(n-1)$, so $u$ is not isolated and $j_u\ge1$. By
+minimality and Lemma~\ref{lem:vertex},
+\[
+  T_1(n)<\beta_1(G)\le T_1(n-1)+c_u-1 .
+\]
+Since $T_1(n)-T_1(n-1)=\lfloor(n-2)/2\rfloor$, this gives
+$c_u\ge\lfloor n/2\rfloor+1$, and $\deg u\ge c_u$. This proves~(1).
+
+For~(2), suppose $u$ lies on no induced directed triangle, and let
+$d=\deg u$. Each $x\in N(u)$ has at most $n-1-d$ neighbours outside
+$N(u)\cup\{u\}$, so it has at least $\deg x+d-n\ge1$ neighbours in~$N(u)$.
+Each of these is $\approx$-related to $x$ by (R1). So every class has at least
+two elements, and $c_u\le\lfloor d/2\rfloor\le\lfloor n/2\rfloor$,
+contradicting~(1).
+\end{proof}
+
+\begin{proposition}\label{prop:semicomplete}
+If $G^\circ$ is complete and $n\ge4$, then $\beta_1(G;\F)\le n-3\le\lfloor(n-2)^2/4\rfloor$.
+In particular Conjecture~\ref{conj:digraph} holds for tournaments.
+\end{proposition}
+
+\begin{proof}
+Two in-neighbours $x,x'$ of $u$ are adjacent. The triple $\{u,x,x'\}$ is not
+an induced directed triangle, since $u$ has in-degree~$2$ inside it. So
+$N^-(u)$ lies in one class by (R1), and likewise $N^+(u)$. Hence
+$c_u\le2$, and $j_u=1$, so each vertex deletion lowers $\beta_1$ by at most
+one. It therefore suffices to show $\beta_1\le1$ for $n=4$.
+
+If some vertex lies on no induced directed triangle, it is a cone apex, and
+$\beta_1=0$ by Lemma~\ref{lem:cone}. Otherwise choose a triple that is not an
+induced directed triangle. One exists, because a $4$-vertex tournament has at
+most two cyclic triples, and a triple containing a digon is not one. Delete
+the remaining vertex. The three vertices left are semicomplete and every one
+of them is a cone apex, so $\beta_1$ of that subdigraph is~$0$. Adding the
+vertex back raises $\beta_1$ by at most one.
+\end{proof}
+
+The bound $n-3$ is probably far from the truth. We ask whether every
+semicomplete digraph has $\beta_1\le1$.
+
+\section{Computations}\label{sec:comp}
+
+\subsection*{Method}
+For a digraph we enumerate the allowed paths $A_p$ and the matrix $D_p$ of
+the regular boundary $A_p\to\Lambda_{p-1}$, with $D_0$ the augmentation. Let
+$F_p$ be the block of $D_p$ formed by the non-allowed faces. Then
+$\dim\Omega_p=|A_p|-\rk F_p$, and $\partial\Omega_p$ has dimension
+$\rk D_p-\rk F_p$, so
+\[
+  \bt_p=|A_p|-\rk D_p-\rk D_{p+1}+\rk F_{p+1}.
+\]
+Ranks are computed by exact elimination over $\F_2$ and over $\F_3$. One
+representative of each isomorphism class is generated with
+\texttt{nauty}~\cite{nauty} (\texttt{geng | directg}, with \texttt{-a} for
+DAGs). The class counts match OEIS A003087 (DAGs) and A000273 (digraphs). An
+independent implementation of $\beta_1$ over $\F_2$ agrees on every DAG with
+$n\le7$. The closed formulas of Theorem~\ref{thm:higher} and
+Propositions~\ref{prop:nonlocal} and~\ref{prop:joins} are reproduced
+exactly, on the test families listed in the protocol. The inequality of
+Lemma~\ref{lem:vertex} was checked at every vertex of every digraph with
+$n\le5$, with no violation. On the face poset of the $6$-vertex
+$\mathbb{RP}^2$ the computed Betti numbers are $(0,1,1)$ over $\F_2$ and
+$(0,0,0)$ over $\F_3$. The protocol, including all decision rules, was frozen
+before the runs.
+
+\subsection*{Results}
+The scored run checks every isomorphism class in the stated domains, over both
+fields. Table~\ref{tab:dag} lists DAGs and Table~\ref{tab:digraph} lists
+digraphs. Over $\F_2$ and $\F_3$ the Betti vectors agree for every DAG with
+$n\le8$, and in degrees $\le3$ for every digraph with $n\le6$.
+
+\begin{table}[ht]
+\centering
+\caption{All DAGs with $n\le8$. The maxima of $\bt_1,\bt_2,\bt_3$ are the same
+over $\F_2$ and $\F_3$. In every degree above $3$, $\bt_k=0$.}
+\label{tab:dag}
+\begin{tabular}{rrcccrrr}
+\toprule
+$n$ & DAGs & $\max\bt_1$ & $\max\bt_2$ & $\max\bt_3$ &
+\multicolumn{3}{c}{\# attaining $T_1,T_2,T_3$}\\
+\midrule
+4 & 31 & 1 & 0 & 0 & 2 & -- & --\\
+5 & 302 & 2 & 0 & 0 & 4 & -- & --\\
+6 & 5{,}984 & 4 & 1 & 0 & 2 & 17 & --\\
+7 & 243{,}668 & 6 & 2 & 0 & 4 & 75 & --\\
+8 & 20{,}286{,}025 & 9 & 4 & 1 & 2 & 130 & 2{,}108\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:dag}, every maximum equals $T_k(n)$. The DAGs attaining
+$T_1(n)$ are exactly the classes of Theorem~\ref{thm:equality}.
+
+\begin{table}[ht]
+\centering
+\caption{All digraphs with $4\le n\le6$, in degrees $\le3$. The last column
+is $\max\beta_1$ over digraphs with minimum degree greater than $n/2$.}
+\label{tab:digraph}
+\begin{tabular}{rrrcccc}
+\toprule
+$n$ & digraphs & no induced $\Ct$ & $\max\beta_1$ (and $T_1$) & $\max\bt_2$ &
+$\max\bt_3$ & dense\\
+\midrule
+4 & 218 & 195 & 1\ (1) & 0 & 0 & 1\\
+5 & 9{,}608 & 7{,}325 & 2\ (2) & 1 & 0 & 2\\
+6 & 1{,}540{,}944 & 901{,}091 & 4\ (4) & 2 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \emph{Conjecture~\ref{conj:digraph}.} It holds for $4\le n\le6$ over
+  $\F_2$ and $\F_3$, and hence over every field of characteristic $0$, $2$
+  or~$3$ (Lemma~\ref{lem:omega2}).
+\item \emph{Without induced directed triangles.} Equality holds exactly for
+  the digraphs of Theorem~\ref{thm:equality}, in $6$, $12$ and $10$
+  isomorphism classes for $n=4,5,6$.
+\item \emph{With induced directed triangles.} Equality is not confined to that
+  family: $12$, $33$ and $7$ further classes attain $T_1(n)$ for $n=4,5,6$.
+  At $n=6$, all seven lie on the triangular prism, with both triangles
+  directed $3$-cycles and no diamond. For these, $B=0$ and
+  $\beta_1=9-6+1=4$.
+\item \emph{Other checks.} The cone lemma holds in every case. The link lemma
+  of Proposition~\ref{prop:reduction} holds for every digraph with $n=5,6$.
+\item \emph{Higher degrees.} The maxima of $\bt_2$ and $\bt_3$ equal the
+  values $n-4$ and $1$ of the joins in Proposition~\ref{prop:joins}.
+\end{itemize}
+
+\subsection*{Search beyond exhaustive range}
+A seeded annealing search with a small budget ran over arc toggles:
+\begin{itemize}
+\item DAGs with $n=9,\dots,12$ and $k=2,3$;
+\item digraphs with $n=7,\dots,10$ and $k=1$.
+\end{itemize}
+It used $8$ restarts of $1500$ steps per cell over $\F_2$, with a quarter of
+the restarts starting from layered DAGs. It found nothing above $T_k(n)$. It
+reached $T_k(n)$ in seven of twelve cells: every DAG cell with $n\le11$, and
+the digraph cell $n=7$. This is weak evidence, and we do not rely on it.
+
+\subsection*{Reproducibility}
+All code, the frozen protocol and the machine-readable results are available
+from the author. A first run was voided because of a defect in the code's
+induced-triangle predicate, which mistook a digon plus an incident arc for a
+directed triangle. The numbers above come from the rerun with the defect
+repaired and the protocol unchanged.
+
+\begin{thebibliography}{99}
+\bibitem{Ada} M.~Adamaszek, \emph{Extremal problems related to Betti numbers of
+  flag complexes}, Discrete Appl. Math. \textbf{173} (2014), 8--15;
+  arXiv:1109.4775.
+\bibitem{BB} L.~Beers and M.~B.~Botnan, \emph{Extremal Betti numbers and
+  persistence in flag complexes}, 41st International Symposium on
+  Computational Geometry (SoCG 2025), LIPIcs \textbf{332}, 14:1--14:18;
+  arXiv:2502.21294.
+\bibitem{Cha} T.~Chaplin, \emph{First Betti number of the path homology of
+  random directed graphs}, J. Appl. Comput. Topol. \textbf{8} (2024),
+  1503--1549; arXiv:2111.13493.
+\bibitem{CN} K.~F.~E.~Chong and E.~Nevo, \emph{Flag complexes and homology},
+  arXiv:1908.08308 (2019).
+\bibitem{GLMY} A.~Grigor'yan, Y.~Lin, Yu.~Muranov and S.-T.~Yau,
+  \emph{Homologies of path complexes and digraphs}, arXiv:1207.2834 (2012);
+  revised as \emph{Path complexes and their homologies}, J. Math. Sci.
+  \textbf{248} (2020), 564--599.
+\bibitem{GMY} A.~Grigor'yan, Yu.~Muranov and S.-T.~Yau, \emph{Homologies of
+  digraphs and Künneth formulas}, preprint (2015),
+  \url{https://www.math.uni-bielefeld.de/~grigor/kun.pdf}.
+  % Journal version to be confirmed before submission.
+\bibitem{Koz} D.~N.~Kozlov, \emph{Convex hulls of $f$- and $\beta$-vectors},
+  Discrete Comput. Geom. \textbf{18} (1997), 421--431.
+\bibitem{nauty} B.~D.~McKay and A.~Piperno, \emph{Practical graph
+  isomorphism, II}, J. Symbolic Comput. \textbf{60} (2014), 94--112.
+\bibitem{Mus} O.~R.~Musin, \emph{Morse--Maxwell theory for directed acyclic
+  graphs}, arXiv:2610.36372v3 (2026). The arXiv listing gives the singular
+  ``Graph''.
+\end{thebibliography}
+
+\end{document}

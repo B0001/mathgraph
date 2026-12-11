@@ -1,0 +1,3221 @@
+{
+ "bead": "mathgraph-xdt1",
+ "statement": "GLMY regular path homology, reduced Betti numbers, GF(2) and GF(3). Theorem A: beta1 <= floor((n-2)^2/4) when some maximum-degree vertex lies on no induced directed triangle; C3-free equality iff underlying K_{floor(n/2),ceil(n/2)} and diamond-free. Conjecture E: beta~_k <= T_k(n) for DAGs. Conjecture F: beta1 <= T_1(n) for digraphs, n >= 4.",
+ "S3": {
+  "verdict": "PASS",
+  "cases": 271,
+  "vertex_lemma_checks": 48967,
+  "failures": [],
+  "seconds": 2.7
+ },
+ "S1": {
+  "verdict_theorem_A": "PASS (proof; exhaustive over DAGs n <= 8)",
+  "verdict_conjecture_E": "PASS (exhaustive over DAGs n <= 8, GF(2) and GF(3))",
+  "gates": {
+   "counts_match_A003087": true,
+   "oracle_agrees_n_le_7": true,
+   "completed": true,
+   "family_counts_match": true
+  },
+  "expected_family_counts": {
+   "4": 2,
+   "5": 4,
+   "6": 2,
+   "7": 4,
+   "8": 2
+  },
+  "per_n": {
+   "1": {
+    "n": 1,
+    "count": 1,
+    "extremal_A": 0,
+    "oracle_checked": 1,
+    "field_diff": 0,
+    "violations_E": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "classification_mismatch": [],
+    "oracle_mismatch": [],
+    "field_diff_examples": [],
+    "timeout": false,
+    "max": {
+     "2": [
+      0
+     ],
+     "3": [
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      null
+     ],
+     "3": [
+      null
+     ]
+    },
+    "attain": {
+     "2": [
+      0
+     ],
+     "3": [
+      0
+     ]
+    }
+   },
+   "2": {
+    "n": 2,
+    "count": 2,
+    "extremal_A": 0,
+    "oracle_checked": 2,
+    "field_diff": 0,
+    "violations_E": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "classification_mismatch": [],
+    "oracle_mismatch": [],
+    "field_diff_examples": [],
+    "timeout": false,
+    "max": {
+     "2": [
+      1,
+      0
+     ],
+     "3": [
+      1,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      null
+     ],
+     "3": [
+      [],
+      null
+     ]
+    },
+    "attain": {
+     "2": [
+      1,
+      0
+     ],
+     "3": [
+      1,
+      0
+     ]
+    }
+   },
+   "3": {
+    "n": 3,
+    "count": 6,
+    "extremal_A": 0,
+    "oracle_checked": 6,
+    "field_diff": 0,
+    "violations_E": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "classification_mismatch": [],
+    "oracle_mismatch": [],
+    "field_diff_examples": [],
+    "timeout": false,
+    "max": {
+     "2": [
+      2,
+      0,
+      0
+     ],
+     "3": [
+      2,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      null,
+      null
+     ],
+     "3": [
+      [],
+      null,
+      null
+     ]
+    },
+    "attain": {
+     "2": [
+      1,
+      0,
+      0
+     ],
+     "3": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "4": {
+    "n": 4,
+    "count": 31,
+    "extremal_A": 2,
+    "oracle_checked": 31,
+    "field_diff": 0,
+    "violations_E": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "classification_mismatch": [],
+    "oracle_mismatch": [],
+    "field_diff_examples": [],
+    "timeout": false,
+    "max": {
+     "2": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "3": [
+      3,
+      1,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      null,
+      null
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      null,
+      null
+     ]
+    },
+    "attain": {
+     "2": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "3": [
+      1,
+      2,
+      0,
+      0
+     ]
+    }
+   },
+   "5": {
+    "n": 5,
+    "count": 302,
+    "extremal_A": 4,
+    "oracle_checked": 302,
+    "field_diff": 0,
+    "violations_E": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "classification_mismatch": [],
+    "oracle_mismatch": [],
+    "field_diff_examples": [],
+    "timeout": false,
+    "max": {
+     "2": [
+      4,
+      2,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      4,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      null,
+      null,
+      null
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      null,
+      null,
+      null
+     ]
+    },
+    "attain": {
+     "2": [
+      1,
+      4,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      1,
+      4,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "6": {
+    "n": 6,
+    "count": 5984,
+    "extremal_A": 2,
+    "oracle_checked": 5984,
+    "field_diff": 0,
+    "violations_E": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "classification_mismatch": [],
+    "oracle_mismatch": [],
+    "field_diff_examples": [],
+    "timeout": false,
+    "max": {
+     "2": [
+      5,
+      4,
+      1,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      5,
+      4,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ]
+      ],
+      null,
+      null,
+      null
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ]
+      ],
+      null,
+      null,
+      null
+     ]
+    },
+    "attain": {
+     "2": [
+      1,
+      2,
+      17,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      1,
+      2,
+      17,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "7": {
+    "n": 7,
+    "count": 243668,
+    "extremal_A": 4,
+    "oracle_checked": 243668,
+    "field_diff": 0,
+    "violations_E": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "classification_mismatch": [],
+    "oracle_mismatch": [],
+    "field_diff_examples": [],
+    "timeout": false,
+    "max": {
+     "2": [
+      6,
+      6,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      6,
+      6,
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        6
+       ]
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ],
+      null,
+      null,
+      null,
+      null
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        6
+       ]
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ],
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "attain": {
+     "2": [
+      1,
+      4,
+      75,
+      0,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      1,
+      4,
+      75,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "8": {
+    "n": 8,
+    "count": 20286025,
+    "extremal_A": 2,
+    "oracle_checked": 0,
+    "field_diff": 0,
+    "violations_E": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "classification_mismatch": [],
+    "oracle_mismatch": [],
+    "field_diff_examples": [],
+    "timeout": false,
+    "max": {
+     "2": [
+      7,
+      9,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      7,
+      9,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        7
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        7
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        7,
+        3
+       ]
+      ],
+      null,
+      null,
+      null,
+      null
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        7
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        7
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        7
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        7,
+        3
+       ]
+      ],
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "attain": {
+     "2": [
+      1,
+      2,
+      130,
+      2108,
+      0,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      1,
+      2,
+      130,
+      2108,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "seconds": 1150.3
+ },
+ "S2": {
+  "verdict_theorem_A_c3free": "PASS (proof; exhaustive over digraphs n <= 6)",
+  "verdict_conjecture_F": "PASS (exhaustive over digraphs 4 <= n <= 6, GF(2) and GF(3))",
+  "verdict_key_lemma": "HOLDS (exhaustive 5 <= n <= 6)",
+  "gates": {
+   "counts_match_A000273": true,
+   "completed": true,
+   "c3free_family_counts_match": true
+  },
+  "expected_c3free_family_counts": {
+   "4": 6,
+   "5": 12,
+   "6": 10
+  },
+  "join_constructions": {
+   "beta2_C3_join_D": {
+    "5": 1,
+    "6": 2
+   },
+   "beta3_C3_join_C3": {
+    "6": 1
+   }
+  },
+  "observed_maxima": {
+   "beta2_max": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 2
+   },
+   "beta3_max": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 1
+   }
+  },
+  "per_n": {
+   "1": {
+    "n": 1,
+    "count": 1,
+    "c3free": 1,
+    "c3free_extremal": 0,
+    "extremal_with_c3": 0,
+    "field_diff": 0,
+    "violations_F": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "cone_mismatch": [],
+    "key_lemma_fail": [],
+    "extremal_with_c3_examples": [],
+    "field_diff_examples": [],
+    "dense_max_beta1": 0,
+    "timeout": false,
+    "max": {
+     "2": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "3": [
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "2": {
+    "n": 2,
+    "count": 3,
+    "c3free": 3,
+    "c3free_extremal": 0,
+    "extremal_with_c3": 0,
+    "field_diff": 0,
+    "violations_F": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "cone_mismatch": [],
+    "key_lemma_fail": [],
+    "extremal_with_c3_examples": [],
+    "field_diff_examples": [],
+    "dense_max_beta1": 0,
+    "timeout": false,
+    "max": {
+     "2": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "3": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      null,
+      null,
+      null
+     ],
+     "3": [
+      [],
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "3": {
+    "n": 3,
+    "count": 16,
+    "c3free": 15,
+    "c3free_extremal": 0,
+    "extremal_with_c3": 0,
+    "field_diff": 0,
+    "violations_F": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "cone_mismatch": [],
+    "key_lemma_fail": [],
+    "extremal_with_c3_examples": [],
+    "field_diff_examples": [],
+    "dense_max_beta1": 1,
+    "timeout": false,
+    "max": {
+     "2": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "3": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      null,
+      null
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      null,
+      null
+     ]
+    }
+   },
+   "4": {
+    "n": 4,
+    "count": 218,
+    "c3free": 195,
+    "c3free_extremal": 6,
+    "extremal_with_c3": 12,
+    "field_diff": 0,
+    "violations_F": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "cone_mismatch": [],
+    "key_lemma_fail": [],
+    "extremal_with_c3_examples": [
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    ],
+    "field_diff_examples": [],
+    "dense_max_beta1": 1,
+    "timeout": false,
+    "max": {
+     "2": [
+      3,
+      1,
+      0,
+      0
+     ],
+     "3": [
+      3,
+      1,
+      0,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      null,
+      null
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        3
+       ]
+      ],
+      null,
+      null
+     ]
+    }
+   },
+   "5": {
+    "n": 5,
+    "count": 9608,
+    "c3free": 7325,
+    "c3free_extremal": 12,
+    "extremal_with_c3": 33,
+    "field_diff": 0,
+    "violations_F": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "cone_mismatch": [],
+    "key_lemma_fail": [],
+    "extremal_with_c3_examples": [
+     [
+      [
+       0,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ]
+    ],
+    "field_diff_examples": [],
+    "dense_max_beta1": 2,
+    "timeout": false,
+    "max": {
+     "2": [
+      4,
+      2,
+      1,
+      0
+     ],
+     "3": [
+      4,
+      2,
+      1,
+      0
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      null
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      null
+     ]
+    }
+   },
+   "6": {
+    "n": 6,
+    "count": 1540944,
+    "c3free": 901091,
+    "c3free_extremal": 10,
+    "extremal_with_c3": 7,
+    "field_diff": 0,
+    "violations_F": [],
+    "violations_A": [],
+    "family_mismatch": [],
+    "cone_mismatch": [],
+    "key_lemma_fail": [],
+    "extremal_with_c3_examples": [
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    ],
+    "field_diff_examples": [],
+    "dense_max_beta1": 2,
+    "timeout": false,
+    "max": {
+     "2": [
+      5,
+      4,
+      2,
+      1
+     ],
+     "3": [
+      5,
+      4,
+      2,
+      1
+     ]
+    },
+    "argmax": {
+     "2": [
+      [],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     ],
+     "3": [
+      [],
+      [
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "seconds": 1262.4
+ },
+ "S4": {
+  "verdict": "PARTIAL",
+  "restarts": 8,
+  "steps": 1500,
+  "seeds": "random.Random(1000 * cell_index + restart), cells in S4_CELLS order",
+  "cells": [
+   {
+    "kind": "dag",
+    "n": 9,
+    "k": 2,
+    "bound": 8,
+    "best": 8,
+    "verdict": "PASS",
+    "witness": null,
+    "start_values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "dag",
+    "n": 9,
+    "k": 3,
+    "bound": 2,
+    "best": 2,
+    "verdict": "PASS",
+    "witness": null,
+    "start_values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "dag",
+    "n": 10,
+    "k": 2,
+    "bound": 12,
+    "best": 12,
+    "verdict": "PASS",
+    "witness": null,
+    "start_values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "dag",
+    "n": 10,
+    "k": 3,
+    "bound": 4,
+    "best": 4,
+    "verdict": "PASS",
+    "witness": null,
+    "start_values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "dag",
+    "n": 11,
+    "k": 2,
+    "bound": 18,
+    "best": 18,
+    "verdict": "PASS",
+    "witness": null,
+    "start_values": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "dag",
+    "n": 11,
+    "k": 3,
+    "bound": 8,
+    "best": 8,
+    "verdict": "PASS",
+    "witness": null,
+    "start_values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "dag",
+    "n": 12,
+    "k": 2,
+    "bound": 27,
+    "best": 24,
+    "verdict": "INCONCLUSIVE",
+    "witness": null,
+    "start_values": [
+     0,
+     0,
+     0,
+     2,
+     14,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "dag",
+    "n": 12,
+    "k": 3,
+    "bound": 16,
+    "best": 12,
+    "verdict": "INCONCLUSIVE",
+    "witness": null,
+    "start_values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "digraph",
+    "n": 7,
+    "k": 1,
+    "bound": 6,
+    "best": 6,
+    "verdict": "PASS",
+    "witness": null,
+    "start_values": [
+     2,
+     0,
+     3,
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "digraph",
+    "n": 8,
+    "k": 1,
+    "bound": 9,
+    "best": 7,
+    "verdict": "INCONCLUSIVE",
+    "witness": null,
+    "start_values": [
+     5,
+     0,
+     0,
+     0,
+     2,
+     0,
+     1,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "digraph",
+    "n": 9,
+    "k": 1,
+    "bound": 12,
+    "best": 11,
+    "verdict": "INCONCLUSIVE",
+    "witness": null,
+    "start_values": [
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   },
+   {
+    "kind": "digraph",
+    "n": 10,
+    "k": 1,
+    "bound": 16,
+    "best": 13,
+    "verdict": "INCONCLUSIVE",
+    "witness": null,
+    "start_values": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "timeout": false
+   }
+  ],
+  "seconds": 4.8
+ },
+ "settings": {
+  "primes": [
+   2,
+   3
+  ],
+  "processes": 8,
+  "wall_seconds": 21600,
+  "witness_cap": 10,
+  "s1": "DAGs n=1..8 via geng -q n res/mod | directg -q -T -a (mod 64 at n=7,8)",
+  "s2": "digraphs n=1..6 via geng -q n res/mod | directg -q -T (mod 32 at n=6), degrees <= 3",
+  "s4": {
+   "cells": [
+    [
+     "dag",
+     9,
+     2
+    ],
+    [
+     "dag",
+     9,
+     3
+    ],
+    [
+     "dag",
+     10,
+     2
+    ],
+    [
+     "dag",
+     10,
+     3
+    ],
+    [
+     "dag",
+     11,
+     2
+    ],
+    [
+     "dag",
+     11,
+     3
+    ],
+    [
+     "dag",
+     12,
+     2
+    ],
+    [
+     "dag",
+     12,
+     3
+    ],
+    [
+     "digraph",
+     7,
+     1
+    ],
+    [
+     "digraph",
+     8,
+     1
+    ],
+    [
+     "digraph",
+     9,
+     1
+    ],
+    [
+     "digraph",
+     10,
+     1
+    ]
+   ],
+   "restarts": 8,
+   "steps": 1500
+  }
+ },
+ "provenance": {
+  "checkout": "f377d2dd18910f4d54dfe947ab7569274451b108",
+  "protocol_sha256": "af28f34a619bcccfa385a99bc025a36e7f97c9a4dbb1e0ae4f90bf4402473483",
+  "run_py_sha256": "9e35fb3632fc40f545fda2e45e146f10e17c0a3f19131e3bd2794c0c27fdf01b",
+  "wkg24_homology_sha256": "2c348e764817fd858a47675d1d9e1e79668ed2ed154c44b64c0afc0eae44c75b",
+  "nauty": {
+   "geng": "/opt/homebrew/bin/geng",
+   "geng_sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84",
+   "directg": "/opt/homebrew/bin/directg",
+   "directg_sha256": "f86f17e413e3f0924648eb9c5b7921c9a2bc7cfae2f889fa2d508d9077348731",
+   "version": "2.9.3"
+  },
+  "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "packages": "stdlib only",
+  "reproduction": "uv run python experiments/cloud50/glmy-turan/run.py",
+  "elapsed_seconds": 2420.2,
+  "peak_rss_bytes_driver": 27901952,
+  "peak_rss_bytes_children": 32096256
+ }
+}
