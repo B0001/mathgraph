@@ -10,7 +10,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
-# Stochastic Hamiltonian Simulation (qDRIFT) Diamond-Norm Error Bounds
+# Stochastic Hamiltonian Simulation (qDRIFT)
 
 Formalizes:
 1. Finite-dimensional quantum superoperators `SuperOp d := Op d →L[ℂ] Op d` and unitary
@@ -19,7 +19,7 @@ Formalizes:
    via variation-of-constants / uniqueness of linear Banach-space ODEs.
 3. Second-order exponential Taylor remainder bound via double Bochner interval integration.
 4. `PMF (Fin L)`-sampled random unitary channels (`qdriftChannel`), Campbell's second-order
-   single-step bound `2 * λ^2 * τ^2 * exp (2 * λ * τ)`, and `N`-step diamond-norm telescoping.
+   single-step full-norm bound `4 * λ^2 * τ^2 * exp (2 * λ * τ)`, and telescoping for contractive channel factors.
 
 Compiles with zero `sorry`s against Mathlib 4.
 -/
@@ -319,10 +319,10 @@ theorem exactChannel_sub_linear_opNorm_le
       rw [show τ * (2 * ‖H‖) = 2 * ‖H‖ * τ by ring]
       ring
 
-/-- **Theorem 5 (Campbell's Single-Step qDRIFT Diamond-Norm Bound):**
+/-- **Theorem 5 (Single-Step qDRIFT Bound in a Full Norm):**
 Given a normalized Hermitian decomposition `H = ∑ j, h j • Hs j` with `h j ≥ 0`, `‖Hs j‖ ≤ 1`,
 `λ = ∑ j, h j > 0`, and `p j = h j / λ`, the single-step qDRIFT channel `𝒰_τ` approximates the
-exact channel `ℰ_τ` within `2 * λ^2 * τ^2 * Real.exp (2 * λ * τ)`. -/
+exact channel `ℰ_τ` within `4 * λ^2 * τ^2 * Real.exp (2 * λ * τ)`. -/
 theorem qdrift_single_step_bound
     (dNorm : SuperOp d → ℝ)
     (h_tri : ∀ Φ Ψ : SuperOp d, dNorm (Φ + Ψ) ≤ dNorm Φ + dNorm Ψ)
@@ -332,7 +332,7 @@ theorem qdrift_single_step_bound
       dNorm (∑ j ∈ s, F j) ≤ ∑ j ∈ s, dNorm (F j))
     (h_exp_rem : ∀ (A : Op d), IsSelfAdjoint A → ∀ τ : ℝ, 0 ≤ τ →
       dNorm (exactChannel A τ - (1 + (τ : ℂ) • liouvillian A)) ≤
-        1 * (‖A‖ * τ) ^ 2 * Real.exp (2 * ‖A‖ * τ))
+        2 * (‖A‖ * τ) ^ 2 * Real.exp (2 * ‖A‖ * τ))
     (h : Fin L → ℝ) (Hs : Fin L → Op d) (p : PMF (Fin L))
     (hh_nonneg : ∀ j : Fin L, 0 ≤ h j)
     (hHs_sa : ∀ j : Fin L, IsSelfAdjoint (Hs j))
@@ -341,7 +341,7 @@ theorem qdrift_single_step_bound
     (hlam_eq : lam = ∑ j : Fin L, h j)
     (hp : ∀ j : Fin L, (p j).toReal = h j / lam) :
     dNorm (exactChannel (∑ j : Fin L, (h j : ℂ) • Hs j) τ - qdriftChannel p lam Hs τ) ≤
-      2 * lam ^ 2 * τ ^ 2 * Real.exp (2 * lam * τ) := by
+      4 * lam ^ 2 * τ ^ 2 * Real.exp (2 * lam * τ) := by
   set H : Op d := ∑ j : Fin L, (h j : ℂ) • Hs j
   have hH_sa : IsSelfAdjoint H := by
     change star (∑ j, (h j : ℂ) • Hs j) = _
@@ -387,20 +387,20 @@ theorem qdrift_single_step_bound
   refine (h_tri _ _).trans ?_
   have h_exact_rem_bound :
       dNorm (exactChannel H τ - (1 + (τ : ℂ) • liouvillian H)) ≤
-        1 * (lam * τ) ^ 2 * Real.exp (2 * lam * τ) := by
+        2 * (lam * τ) ^ 2 * Real.exp (2 * lam * τ) := by
     refine (h_exp_rem H hH_sa τ hτ).trans ?_
     gcongr
   have h_term_rem_bound :
       dNorm (∑ j : Fin L, ((p j).toReal : ℂ) •
         ((1 + (τ : ℂ) • liouvillian ((lam : ℂ) • Hs j)) -
           unitaryChannel (unitaryPropagator (Hs j) (lam * τ)))) ≤
-        1 * (lam * τ) ^ 2 * Real.exp (2 * lam * τ) := by
+        2 * (lam * τ) ^ 2 * Real.exp (2 * lam * τ) := by
     refine (h_sum _ _).trans ?_
     have h_each : ∀ j ∈ Finset.univ,
         dNorm (((p j).toReal : ℂ) •
           ((1 + (τ : ℂ) • liouvillian ((lam : ℂ) • Hs j)) -
             unitaryChannel (unitaryPropagator (Hs j) (lam * τ)))) ≤
-          (p j).toReal * (1 * (lam * τ) ^ 2 * Real.exp (2 * lam * τ)) := by
+          (p j).toReal * (2 * (lam * τ) ^ 2 * Real.exp (2 * lam * τ)) := by
       intro j _
       rw [h_smul, Complex.norm_real, Real.norm_of_nonneg ENNReal.toReal_nonneg]
       refine mul_le_mul_of_nonneg_left ?_ ENNReal.toReal_nonneg
@@ -424,17 +424,16 @@ theorem qdrift_single_step_bound
     rw [← Finset.sum_mul, hp_sum, one_mul]
   linarith [show (lam * τ) ^ 2 = lam ^ 2 * τ ^ 2 by ring]
 
-/-- **Theorem 6 (N-Step qDRIFT Telescoping Error Bound):**
-Telescopes the single-step diamond-norm error `ε_step` across `N` independent qDRIFT steps
-(`τ = t / N`) via CPTP composition submultiplicativity:
-`‖ℰ_τ^N - 𝒰_τ^N‖_◇ ≤ N * ε_step`. -/
+/-- Telescoping gives an `N * ε_step` bound whenever left composition by the
+averaged step and right composition by powers of the exact step contract `dNorm`. -/
 theorem qdrift_n_step_telescoping
     (dNorm : SuperOp d → ℝ)
     (h_zero : dNorm 0 = 0)
     (h_tri : ∀ Φ Ψ : SuperOp d, dNorm (Φ + Ψ) ≤ dNorm Φ + dNorm Ψ)
-    (h_comp_left : ∀ (Φ Ψ₁ Ψ₂ : SuperOp d), dNorm (Φ.comp (Ψ₁ - Ψ₂)) ≤ dNorm (Ψ₁ - Ψ₂))
-    (h_comp_right : ∀ (Φ₁ Φ₂ Ψ : SuperOp d), dNorm ((Φ₁ - Φ₂).comp Ψ) ≤ dNorm (Φ₁ - Φ₂))
-    (ℰ 𝒰 : SuperOp d) (ε_step : ℝ)
+    (ℰ 𝒰 : SuperOp d)
+    (h_comp_left : ∀ Δ, dNorm (𝒰.comp Δ) ≤ dNorm Δ)
+    (h_comp_right : ∀ Δ (n : ℕ), dNorm (Δ.comp (ℰ ^ n)) ≤ dNorm Δ)
+    (ε_step : ℝ)
     (h_step : dNorm (ℰ - 𝒰) ≤ ε_step) :
     ∀ N : ℕ, dNorm (ℰ ^ N - 𝒰 ^ N) ≤ (N : ℝ) * ε_step
   | 0 => by simp [h_zero]
@@ -448,9 +447,9 @@ theorem qdrift_n_step_telescoping
       calc dNorm ((ℰ - 𝒰).comp (ℰ ^ N) + 𝒰.comp (ℰ ^ N - 𝒰 ^ N))
         _ ≤ dNorm ((ℰ - 𝒰).comp (ℰ ^ N)) + dNorm (𝒰.comp (ℰ ^ N - 𝒰 ^ N)) := h_tri _ _
         _ ≤ dNorm (ℰ - 𝒰) + dNorm (ℰ ^ N - 𝒰 ^ N) :=
-            add_le_add (h_comp_right _ _ _) (h_comp_left _ _ _)
+            add_le_add (h_comp_right _ _) (h_comp_left _)
         _ ≤ ε_step + (N : ℝ) * ε_step :=
-            add_le_add h_step (qdrift_n_step_telescoping dNorm h_zero h_tri h_comp_left h_comp_right ℰ 𝒰 ε_step h_step N)
+            add_le_add h_step (qdrift_n_step_telescoping dNorm h_zero h_tri ℰ 𝒰 h_comp_left h_comp_right ε_step h_step N)
         _ = ((N + 1 : ℕ) : ℝ) * ε_step := by push_cast; ring
 
 end SqDriftFormal.Stochastic
