@@ -43,6 +43,65 @@ The proofs are in `paper/main.tex`, and in
 `sandbox-handoffs/mathgraph-xdt1.md` with the evidence tables. The protocol,
 frozen before scoring, is `sandbox-handoffs/mathgraph-xdt1-prereg.md`.
 
+## Locally semicomplete digraphs (mathgraph-t1ez)
+
+A digraph is *locally in-semicomplete* (LiS) if any two in-neighbours of a
+vertex are adjacent, i.e. it has no unshielded collider x→v←y.
+*Locally out-semicomplete* (LoS) is the reverse condition. Semicomplete
+digraphs (every pair adjacent) and tournaments are both.
+
+- **Theorem L (proof, any field).** A connected LiS or LoS digraph has
+  β₁ ≤ 1.
+  - Proof sketch: induced directed cycles span H₁. The initial strong
+    component D₁ is unique, and β₁(G) ≤ β₁(G[D₁]). Strong LiS digraphs are
+    Hamiltonian. Along a Hamiltonian cycle some vertex has c_u = 1, unless G
+    is a directed cycle. The vertex lemma then finishes the proof.
+  - Consequently Conjecture F holds whenever every component is LiS or LoS.
+  - A counterexample to F needs a component with both an unshielded
+    collider and an unshielded fork.
+- **Theorem S (proof).** For a semicomplete digraph:
+  - H₁(G; ℤ) is 0 or ℤ, and β₁ ∈ {0, 1} over every field;
+  - β₁ = κ, the number of "share an arc" components of induced directed
+    triangles that contain no killed member;
+  - β₁ = 1 iff G = R[G₁..G_m] with R a strong, locally transitive tournament
+    on m ≥ 3 vertices;
+  - a uniform random tournament has β₁ = 0 with probability
+    1 − O(n³(3/4)ⁿ).
+- **Verdicts** (`results/mathgraph-t1ez.json`; protocol
+  `sandbox-handoffs/mathgraph-t1ez-prereg.md`, frozen before scoring):
+  all five stages PASS, with zero violations; every count matches its
+  OEIS gate.
+  - T: every tournament with n ≤ 9 (191,536 at n = 9; 719 with β₁ = 1).
+  - S: every semicomplete digraph with n ≤ 7 (2,142,288 at n = 7; 843 with
+    β₁ = 1). β₁ = κ and the substitution criterion hold throughout, and
+    GF(2) = GF(3).
+  - L: every connected LiS digraph with n ≤ 6, digons allowed (65,310 at
+    n = 6).
+  - O: every connected oriented LiS digraph with n = 7 (40,734).
+  - R: 20,000 seeded random LiS digraphs for each n = 7, 8, 9. This part is
+    empirical.
+  - No LiS digraph has β₁ over GF(2) different from GF(3).
+  - Wall time 25 min on 8 processes.
+
+The proofs are in `paper/main.tex` (Section 7) and in the protocol's
+appendix. Files:
+
+- `lis.py` scores the stages:
+  - T: every tournament with n ≤ 9, from `gentourng`;
+  - S: every semicomplete digraph with n ≤ 7;
+  - L: every connected LiS digraph with n ≤ 6;
+  - O: every connected oriented LiS digraph with n = 7;
+  - R: 20,000 seeded random LiS digraphs for each n = 7, 8, 9.
+
+  It imports `run.py` for β₁ and the link classes.
+- `test_lis.py` tests every predicate exhaustively on its smallest labelled
+  domain, and `round_quotient` against all set partitions through n = 6.
+
+```sh
+uv run python -m pytest experiments/cloud50/glmy-turan/test_lis.py
+uv run python experiments/cloud50/glmy-turan/lis.py   # about 25 min on 8 cores
+```
+
 ## Files
 
 - `run.py` scores the four preregistered stages and writes

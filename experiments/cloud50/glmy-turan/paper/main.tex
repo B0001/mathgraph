@@ -53,8 +53,12 @@ reversed.
 In higher degrees, we prove the Turán bound for transitive DAGs and in the top
 degree of every DAG. Deleting a vertex of degree two can change $\bt_2$ by an
 arbitrary amount, so the vertex-by-vertex induction used for flag complexes
-does not carry over. The bound fails for general digraphs in every degree. We
-also prove $\beta_1\le n-3$ for semicomplete digraphs with $n\ge4$. Two
+does not carry over. The bound fails for general digraphs in every degree.
+Every connected digraph in which any two in-neighbours of a vertex are
+adjacent, or any two out-neighbours are, has $\beta_1\le1$. For semicomplete
+digraphs $\beta_1\in\{0,1\}$ over every field, and $\beta_1=1$ exactly when
+the digraph arises from a strong, locally transitive tournament on at least
+three vertices by substituting semicomplete digraphs for its vertices. Two
 conjectures are supported by exhaustive computations over $\F_2$ and $\F_3$:
 the Turán bound for DAGs in every degree, and the degree-one bound for all
 digraphs with $n\ge4$. The computations cover all $20{,}286{,}025$ DAGs on
@@ -199,14 +203,65 @@ In Section~\ref{sec:conj} we show the following:
 \begin{itemize}
 \item over a field of characteristic $0$, $2$ or $3$, a minimal counterexample
   to Conjecture~\ref{conj:digraph} has at least $7$ vertices and minimum degree
-  greater than $n/2$, and each of its vertices lies on an induced directed
-  triangle;
+  greater than $n/2$, each of its vertices lies on an induced directed
+  triangle, and it contains an unshielded collider and an unshielded fork
+  (defined below);
 \item in those characteristics the conjecture would follow from a purely
-  combinatorial statement about links of vertices;
-\item the conjecture holds for semicomplete digraphs.
+  combinatorial statement about links of vertices.
 \end{itemize}
-Section~\ref{sec:comp} reports exhaustive computations: all DAGs with
-$n\le8$ in every degree, and all digraphs with $n\le6$ in degrees $\le3$.
+
+\subsection*{Locally semicomplete digraphs}
+An \emph{unshielded collider} is an induced subdigraph $x\to v\leftarrow y$
+with $x$ and $y$ non-adjacent; an \emph{unshielded fork} is its reverse
+$x\leftarrow v\to y$. A digraph without unshielded colliders is \emph{locally
+in-semicomplete}: any two in-neighbours of a vertex are adjacent. A digraph
+without unshielded forks is \emph{locally out-semicomplete}. These classes
+were introduced by Bang-Jensen, Huang and Prisner~\cite{BHP} and
+Bang-Jensen~\cite{BJ}; see the survey~\cite{BJG}. They contain the
+\emph{semicomplete} digraphs, whose underlying graph is complete, and in
+particular the tournaments.
+
+\begin{theorem}\label{thm:lis}
+Let $G$ be a connected digraph that is locally in-semicomplete or locally
+out-semicomplete. Then $\beta_1(G;\F)\le1$ for every field~$\F$.
+\end{theorem}
+
+Every directed cycle on at least three vertices attains the bound. Since
+$\beta_1$ is additive over components, Conjecture~\ref{conj:digraph} holds
+for every digraph whose components are locally in- or out-semicomplete
+(Corollary~\ref{cor:lisconj}).
+
+For semicomplete digraphs we determine $\beta_1$ exactly. A tournament is
+\emph{locally transitive} if every out-neighbourhood and every
+in-neighbourhood induces a transitive tournament. For a digraph $R$ on
+$\{1,\dots,m\}$ and digraphs $G_1,\dots,G_m$, the \emph{substitution}
+$R[G_1,\dots,G_m]$ replaces each vertex $i$ by $G_i$, and adds an arc from
+every vertex of $G_i$ to every vertex of $G_j$ whenever $i\to j$ in~$R$.
+
+\begin{theorem}\label{thm:semicomplete}
+Let $G$ be a semicomplete digraph. Then $H_1(G;\mathbb Z)$ is $0$ or
+$\mathbb Z$, and $\beta_1(G;\F)\in\{0,1\}$ does not depend on~$\F$. Moreover
+$\beta_1(G)=1$ if and only if $G=R[G_1,\dots,G_m]$ for a strong, locally
+transitive tournament $R$ on $m\ge3$ vertices and semicomplete digraphs
+$G_1,\dots,G_m$.
+\end{theorem}
+
+For example, the rotational tournament on $\mathbb Z/(2k+1)$, with $i\to i+d$
+for $1\le d\le k$, has $\beta_1=1$, and so does every substitution into it.
+Theorem~\ref{thm:semicomplete} rests on a combinatorial formula for $\beta_1$
+(Proposition~\ref{prop:kappa}). The formula also shows that a uniformly
+random tournament has $\beta_1=0$ with probability
+$1-O(n^3(3/4)^n)$ (Corollary~\ref{cor:random}). Both theorems are proved in
+Section~\ref{sec:local}.
+
+Section~\ref{sec:comp} reports exhaustive computations:
+\begin{itemize}
+\item all DAGs with $n\le8$, in every degree;
+\item all digraphs with $n\le6$, in degrees $\le3$;
+\item checks of Theorems~\ref{thm:lis} and~\ref{thm:semicomplete} on every
+  tournament with $n\le9$, every semicomplete digraph with $n\le7$ and every
+  connected locally in-semicomplete digraph with $n\le6$.
+\end{itemize}
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -597,7 +652,8 @@ $n>n_0$ and:
 \begin{enumerate}
 \item $c_u\ge\lfloor n/2\rfloor+1$ for every vertex $u$; in particular the
   minimum degree is greater than $n/2$;
-\item every vertex lies on an induced directed triangle.
+\item every vertex lies on an induced directed triangle;
+\item $G$ contains an unshielded collider and an unshielded fork.
 \end{enumerate}
 Consequently, over $\F$, Conjecture~\ref{conj:digraph} follows from the
 following \emph{link lemma}. Every digraph with $n>n_0$ vertices and minimum
@@ -624,31 +680,439 @@ $N(u)\cup\{u\}$, so it has at least $\deg x+d-n\ge1$ neighbours in~$N(u)$.
 Each of these is $\approx$-related to $x$ by (R1). So every class has at least
 two elements, and $c_u\le\lfloor d/2\rfloor\le\lfloor n/2\rfloor$,
 contradicting~(1).
+
+For~(3), note that $G$ is connected, because by~(1) any two non-adjacent
+vertices have a common neighbour. If $G$ had no unshielded collider, or no
+unshielded fork, then Theorem~\ref{thm:lis} would give
+$\beta_1(G)\le1\le T_1(n)$.
 \end{proof}
 
-\begin{proposition}\label{prop:semicomplete}
-If $G^\circ$ is complete and $n\ge4$, then $\beta_1(G;\F)\le n-3\le\lfloor(n-2)^2/4\rfloor$.
-In particular Conjecture~\ref{conj:digraph} holds for tournaments.
-\end{proposition}
+\section{Locally semicomplete digraphs}\label{sec:local}
+
+An \emph{induced directed cycle} is a set of $k\ge3$ vertices
+$v_0,\dots,v_{k-1}$ that induces exactly the arcs $v_i\to v_{i+1}$, with
+indices mod~$k$. For $k=3$ these are the induced directed triangles. Its
+cycle is $z_C=\sum_i\e_{v_iv_{i+1}}$. The digraph $\vec C_n$ is the directed
+cycle on $n$ vertices.
+
+\begin{lemma}\label{lem:reverse}
+Let $G^{\mathrm{rev}}$ be $G$ with every arc reversed. Then
+$\beta_1(G^{\mathrm{rev}};\F)=\beta_1(G;\F)$.
+\end{lemma}
 
 \begin{proof}
-Two in-neighbours $x,x'$ of $u$ are adjacent. The triple $\{u,x,x'\}$ is not
-an induced directed triangle, since $u$ has in-degree~$2$ inside it. So
-$N^-(u)$ lies in one class by (R1), and likewise $N^+(u)$. Hence
-$c_u\le2$, and $j_u=1$, so each vertex deletion lowers $\beta_1$ by at most
-one. It therefore suffices to show $\beta_1\le1$ for $n=4$.
-
-If some vertex lies on no induced directed triangle, it is a cone apex, and
-$\beta_1=0$ by Lemma~\ref{lem:cone}. Otherwise choose a triple that is not an
-induced directed triangle. One exists, because a $4$-vertex tournament has at
-most two cyclic triples, and a triple containing a digon is not one. Delete
-the remaining vertex. The three vertices left are semicomplete and every one
-of them is a cone apex, so $\beta_1$ of that subdigraph is~$0$. Adding the
-vertex back raises $\beta_1$ by at most one.
+The linear isomorphism $\F^{E(G)}\to\F^{E(G^{\mathrm{rev}})}$ given by
+$\e_{xy}\mapsto\e_{yx}$ negates boundaries, so it maps cycles onto cycles. It
+also maps $\tau_{abc}$ to $\tau_{cba}$, $\sigma_{a;b,b';c}$ to
+$\sigma_{c;b,b';a}$ and $\delta_{ab}$ to $\delta_{ba}$. By
+Lemma~\ref{lem:omega2} it therefore maps $B(G)$ onto $B(G^{\mathrm{rev}})$.
 \end{proof}
 
-The bound $n-3$ is probably far from the truth. We ask whether every
-semicomplete digraph has $\beta_1\le1$.
+Reversal exchanges the two classes in Theorem~\ref{thm:lis}, and induced
+subdigraphs of a locally in-semicomplete digraph are again locally
+in-semicomplete.
+
+\begin{lemma}\label{lem:chordless}
+Let $G$ be locally in-semicomplete.
+\begin{enumerate}
+\item Every chordless cycle of $G^\circ$ of length at least $4$ is an induced
+  directed cycle of~$G$, with one of its two orientations.
+\item $H_1(G;\F)$ is spanned by the classes of the cycles $z_C$ of the induced
+  directed cycles~$C$ of~$G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $v_0,\dots,v_{k-1}$ be a chordless cycle of $G^\circ$ with $k\ge4$.
+Suppose some $v_i$ were the head of arcs from both $v_{i-1}$ and $v_{i+1}$.
+Then these two vertices would be adjacent, giving a chord. So each $v_i$ is
+the head of at most one arc on the two cycle edges at~$v_i$. The $k$ cycle
+edges carry at least $k$ arcs. Hence each edge carries exactly one arc, and
+each vertex is the head of exactly one. So either $v_i\to v_{i+1}$ for every
+$i$, or $v_{i+1}\to v_i$ for every~$i$. Because the cycle is chordless, there
+are no other arcs among its vertices.
+
+(2) Send $\e_{xy}$ to the edge $xy$ of $G^\circ$, oriented from $x$ to~$y$.
+This map takes $Z_1(G)$ onto the cycle space of $G^\circ$, and its kernel is
+spanned by the vectors $\delta_{ab}$, which lie in~$B$. The cycle space of
+$G^\circ$ is spanned by chordless cycles, since a cycle with a chord is the
+sum of two shorter cycles. Consider a chordless triangle that is not an
+induced directed triangle. By Lemma~\ref{lem:triangle} it carries a
+transitive triangle, whose $\tau\in B$ maps to the triangle up to sign. By
+(1), every other chordless cycle is an induced directed cycle~$C$, and $z_C$
+maps to it up to sign.
+\end{proof}
+
+\begin{lemma}\label{lem:initial}
+Let $G$ be connected and locally in-semicomplete.
+\begin{enumerate}
+\item Let $D$ be a strong component, and let $x\notin D$ have an arc to a
+  vertex of~$D$. Then $x\to d$ and $d\not\to x$ for every $d\in D$.
+\item $G$ has exactly one \emph{initial} strong component, that is, one that
+  no arc enters.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $S$ be the set of $d\in D$ with $x\to d$; it is not empty.
+\begin{itemize}
+\item Let $d\in S$ and $d'\to d$ with $d'\in D$. Then $x$ and $d'$ are
+  in-neighbours of~$d$, so they are adjacent.
+\item An arc $d'\to x$ would put $x$ on a closed directed walk through~$D$.
+  So $x\to d'$, and $d'\in S$.
+\item Every vertex of $D$ has a directed path inside $D$ to a vertex of~$S$,
+  so $S=D$.
+\end{itemize}
+No arc $d\to x$ exists, since $x\notin D$.
+
+(2) The strong components form an acyclic digraph, so an initial one exists.
+Suppose $C\ne C'$ are both initial, and choose a shortest path
+$p_0,\dots,p_m$ of $G^\circ$ with $p_0\in C$ and $p_m\in C'$.
+\begin{itemize}
+\item No internal vertex $p_i$ is the head of arcs from both $p_{i-1}$ and
+  $p_{i+1}$. Otherwise $p_{i-1}$ and $p_{i+1}$ would be adjacent, and the
+  path could be shortened.
+\item A directed path that ends in an initial component lies inside it.
+\item Let $j$ be the largest index with $p_j\to p_{j-1}\to\dots\to p_0$.
+  Then $p_j\in C$, and so $j<m$. By the choice of $j$ we have
+  $p_{j+1}\not\to p_j$, hence $p_j\to p_{j+1}$.
+\item Inductively $p_i\to p_{i+1}$ for $j\le i<m$. Given
+  $p_{i-1}\to p_i$ with $0<i<m$, an arc $p_{i+1}\to p_i$ would make $p_i$ the
+  head of two path arcs.
+\end{itemize}
+So $p_j\to\dots\to p_m$ is a directed path ending in~$C'$, and $p_j\in C'$.
+This contradicts $p_j\in C$.
+\end{proof}
+
+\begin{lemma}\label{lem:initialreduce}
+Let $G$ be connected and locally in-semicomplete with initial strong
+component~$D_1$. Then $\beta_1(G;\F)\le\beta_1(G[D_1];\F)$.
+\end{lemma}
+
+\begin{proof}
+An induced directed cycle $C$ lies in one strong component~$D$. Suppose
+$D\ne D_1$.
+\begin{itemize}
+\item Since $D$ is not initial, some $x\notin D$ has an arc into~$D$.
+\item By Lemma~\ref{lem:initial}(1), $x$ dominates~$D$. So in
+  $H=G[D\cup\{x\}]$ the vertex $x$ is adjacent to every other vertex.
+\item $x$ lies on no induced directed triangle of~$H$, since both of its arcs
+  in any triangle leave it.
+\item By Lemma~\ref{lem:cone}, $\beta_1(H)=0$, so
+  $z_C\in B(H)\subseteq B(G)$.
+\end{itemize}
+By Lemma~\ref{lem:chordless}(2), $H_1(G)$ is therefore spanned by the classes
+$z_C$ with $C\subseteq D_1$. These are images of classes of~$H_1(G[D_1])$.
+\end{proof}
+
+\begin{lemma}[Bang-Jensen, Huang and Prisner~\cite{BHP}]\label{lem:ham}
+A strong locally in-semicomplete digraph with at least two vertices has a
+directed Hamiltonian cycle.
+\end{lemma}
+
+\begin{proof}
+We include the short argument, which allows digons. A strong digraph with at
+least two vertices has a directed cycle. Let $c_0\to c_1\to\dots\to
+c_{k-1}\to c_0$ be a longest one, with indices mod~$k$, and suppose $k<n$.
+\begin{itemize}
+\item As $G$ is strong, some vertex $x$ off the cycle has an arc
+  to some~$c_i$.
+\item Then $x$ and $c_{i-1}$ are in-neighbours of $c_i$, so they are
+  adjacent.
+\item If $c_{i-1}\to x$, inserting $x$ between $c_{i-1}$ and $c_i$ would give
+  a longer cycle. Hence $x\to c_{i-1}$ and $c_{i-1}\not\to x$.
+\item Repeating this, $x\to c$ and $c\not\to x$ for every vertex $c$ of the
+  cycle.
+\end{itemize}
+Let $c_j\to y_1\to\dots\to y_r\to x$ be a shortest directed path from the
+cycle to~$x$. Then $r\ge1$, and no $y_s$ lies on the cycle. The cycle
+$x\to c_{j+1}\to\dots\to c_j\to y_1\to\dots\to y_r\to x$ is longer, a
+contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:linklis}
+Let $G$ be locally in-semicomplete, and let $u$ be a vertex with
+$N^-(u)\ne\emptyset$. Then $N^-(u)$ lies in a single class of the relation of
+Definition~\ref{def:link}. Every other class $W$ satisfies
+$W\subseteq N^+(u)\setminus N^-(u)$ and $N^-(w)\subseteq W\cup\{u\}$ for
+every $w\in W$.
+\end{lemma}
+
+\begin{proof}
+Two in-neighbours $x,y$ of $u$ are adjacent. Since both arcs at $u$ enter
+$u$, $\{u,x,y\}$ is not an induced directed triangle. So $x\approx y$
+by~(R1).
+
+Now let $W$ be another class and $w\in W$, so that $u\to w$ and
+$w\notin N^-(u)$. Let $v\ne u$ be an in-neighbour of~$w$.
+\begin{itemize}
+\item Then $u$ and $v$ are in-neighbours of $w$, so $v\in N(u)$.
+\item Both arcs at $w$ in $\{u,v,w\}$ enter $w$, so this is not an induced
+  directed triangle.
+\item Hence $v\approx w$ by (R1), and $v\in W$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:good}
+Let $G$ be strong and locally in-semicomplete with $n\ge3$ vertices, and
+$G\ne\vec C_n$. Then $c_u=1$ for some vertex~$u$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ham}, $G$ has a Hamiltonian cycle
+$v_0\to v_1\to\dots\to v_{n-1}\to v_0$, with indices mod~$n$. Suppose
+$c_v\ge2$ for every vertex~$v$.
+\begin{itemize}
+\item For each $k$, choose a class $W_k$ of $N(v_k)$ other than the class
+  containing $N^-(v_k)$.
+\item By Lemma~\ref{lem:linklis}, if $v_l\in W_k$, then its predecessor
+  $v_{l-1}$ is $v_k$ or lies in~$W_k$.
+\item Hence $W_k=\{v_{k+1},\dots,v_{k+r_k}\}$ for some $r_k\ge1$, and
+  $v_k\to v$ for every $v\in W_k$.
+\end{itemize}
+Suppose $r_k\ge2$ for some~$k$.
+\begin{itemize}
+\item Then $v_k\to v_{k+2}$, and $v_{k+2}\in W_{k+1}$ because $W_{k+1}$
+  begins at~$v_{k+2}$.
+\item By Lemma~\ref{lem:linklis} applied at $v_{k+1}$, the in-neighbour
+  $v_k$ of $v_{k+2}$ lies in $W_{k+1}\cup\{v_{k+1}\}$.
+\item But $v_k\in N^-(v_{k+1})$, which lies in a class other than
+  $W_{k+1}$. This is a contradiction.
+\end{itemize}
+Hence $W_k=\{v_{k+1}\}$ for every~$k$. Lemma~\ref{lem:linklis} then gives
+$N^-(v_{k+1})\subseteq W_k\cup\{v_k\}$, so $N^-(v_{k+1})=\{v_k\}$. Thus
+$G=\vec C_n$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lis}]
+By Lemma~\ref{lem:reverse} we may assume that $G$ is locally
+in-semicomplete. We induct on~$n$.
+\begin{itemize}
+\item \emph{$n\le2$.} A connected digraph on at most two vertices has
+  $\beta_1=0$.
+\item \emph{$G$ not strong.} Let $D_1$ be its initial strong component
+  (Lemma~\ref{lem:initial}). Then $G[D_1]$ is connected, locally
+  in-semicomplete and smaller, so Lemma~\ref{lem:initialreduce} gives
+  $\beta_1(G)\le\beta_1(G[D_1])\le1$.
+\item \emph{$G=\vec C_n$.} $G$ has no transitive triangle, square or digon,
+  so $B=0$ and $\beta_1(G)=1$.
+\end{itemize}
+Otherwise, Lemma~\ref{lem:good} gives a vertex $u$ with $c_u=1$.
+\begin{itemize}
+\item Since $G$ is connected, every component $K$ of $G-u$ contains a
+  neighbour of~$u$. So $j_u$ is the number of components.
+\item Each $K$ is connected and locally in-semicomplete, so $\beta_1(K)\le1$
+  by induction.
+\end{itemize}
+By Lemma~\ref{lem:vertex},
+\[
+  \beta_1(G)\le\beta_1(G-u)+c_u-j_u=\sum_K\beta_1(K)+1-j_u\le1 .\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:lisconj}
+Let $G$ have $n\ge4$ vertices, and suppose each component of $G$ is locally
+in-semicomplete or locally out-semicomplete. Then for every field~$\F$,
+\[
+  \beta_1(G;\F)\le\lfloor n/3\rfloor\le\lfloor(n-2)^2/4\rfloor .
+\]
+A DAG without unshielded colliders, or without unshielded forks, has
+$\beta_1=0$.
+\end{corollary}
+
+\begin{proof}
+$\beta_1$ is additive over components. Components with at most two vertices
+contribute~$0$, and each other component contributes at most~$1$ by
+Theorem~\ref{thm:lis}. For a DAG, Lemma~\ref{lem:chordless}(2), applied to
+$G$ or to its reverse, gives $\beta_1=0$, because a DAG has no directed cycle.
+\end{proof}
+
+\subsection*{Semicomplete digraphs}
+
+Let $G$ be semicomplete, and let $\mathcal C$ be the set of its induced
+directed triangles. Join two members of $\mathcal C$ when they share an arc.
+Call $X\in\mathcal C$ \emph{killed} if some vertex $w\notin X$ makes $X$ the
+only member of $\mathcal C$ contained in $X\cup\{w\}$. In a tournament this
+means that $w$ dominates $X$ or is dominated by it. Let $\kappa(G)$ be the
+number of components of $\mathcal C$ that contain no killed member.
+
+\begin{lemma}\label{lem:fourset}
+Let $Q$ be a set of four vertices of a semicomplete digraph. At most two of
+the four triples in $Q$ are induced directed triangles. If two are, they share
+an arc.
+\end{lemma}
+
+\begin{proof}
+A digon in $Q$ lies in two of the triples, and neither of them is an induced
+directed triangle. Otherwise $Q$ spans a tournament with scores
+$s_1,\dots,s_4$, where $\sum s_i=6$. Each transitive triple has exactly one
+vertex with two out-arcs inside it, so $Q$ has $4-\sum_i\binom{s_i}2$ cyclic
+triples. This is at most $2$, since $\sum_i\binom{s_i}2\ge2$, with equality
+at the scores $2,2,1,1$. Two triples in $Q$ share two vertices, and an
+induced directed triangle joins these by a single arc.
+\end{proof}
+
+Consequently, if $X\in\mathcal C$ is not killed and $w\notin X$, then exactly
+one other member of $\mathcal C$ lies in $X\cup\{w\}$. It consists of $w$ and
+one arc of~$X$, and it lies in the component of~$X$. We say that $w$
+\emph{transmits}~$X$.
+
+\begin{proposition}\label{prop:kappa}
+Let $G$ be semicomplete. Then $H_1(G;\mathbb Z)\cong\mathbb Z^{\kappa(G)}$ and
+$\beta_1(G;\F)=\kappa(G)$ for every field~$\F$.
+\end{proposition}
+
+Here $H_1(G;\mathbb Z)$ is defined as in Section~\ref{sec:prelim}, with
+integer coefficients. The proof of Lemma~\ref{lem:omega2} shows that the
+integer vectors $\tau$, $\sigma$ and $\delta$ span $B$ over~$\mathbb Z$. The
+reason is that an integer vector whose entries sum to zero is an integer
+combination of differences of unit vectors.
+
+\begin{proof}
+Let $k$ be $\mathbb Z$ or a field. Let $C_\ast(\Delta)$ be the oriented
+simplicial chain complex over $k$ of the full simplex $\Delta$ on~$V$, with
+oriented simplices $[v_0,\dots,v_p]$.
+
+\emph{Reduction to the simplex.} Define $\psi:k^E\to C_1(\Delta)$ by
+$\e_{xy}\mapsto[x,y]$.
+\begin{itemize}
+\item Every pair of vertices is adjacent, so $\psi(Z_1(G))=Z_1(\Delta)$.
+\item $\ker\psi$ is spanned by the vectors $\delta_{xy}$, which lie in~$B$.
+\item Hence $H_1(G;k)\cong Z_1(\Delta)/\psi(B)$.
+\end{itemize}
+
+\emph{The image of $B$.} We claim that $\psi(B)$ is spanned by the boundaries
+$\partial[T]$ of the triples $T\notin\mathcal C$.
+\begin{itemize}
+\item $\psi(\tau_{abc})=\partial[a,b,c]$.
+\item Take a square $(a;b,b';c)$. Since $a\not\to c$ and $G$ is semicomplete,
+  $c\to a$, and
+  $\psi(\sigma_{a;b,b';c})=\partial[a,b,b']-\partial[b,b',c]$.
+\item Neither of these triples is in $\mathcal C$: $a$ has two out-arcs in
+  the first, and $c$ has two in-arcs in the second.
+\item By Lemma~\ref{lem:triangle}, every triple $T\notin\mathcal C$ carries a
+  transitive triangle, which gives $\pm\partial[T]\in\psi(B)$.
+\end{itemize}
+
+\emph{The relations.} The simplex is acyclic over~$k$. So
+$\partial:C_2(\Delta)\to Z_1(\Delta)$ is onto, with kernel
+$\partial C_3(\Delta)$, and
+\[
+  H_1(G;k)\cong C_2(\Delta)\big/\bigl(\partial C_3(\Delta)+
+  \spn\{[T]:T\notin\mathcal C\}\bigr).
+\]
+Write each $X\in\mathcal C$ as $[a,b,c]$ with $a\to b\to c\to a$, which
+corresponds to the class of~$z_X$. Then $H_1(G;k)$ is the free module
+$k^{\mathcal C}$ modulo the images of the boundaries $\partial[Q]$ of
+$4$-sets~$Q$. By Lemma~\ref{lem:fourset} each image has one of three forms:
+\begin{itemize}
+\item $0$;
+\item $\pm X$, when $X$ is the only member of $\mathcal C$ in~$Q$;
+\item $\pm(X-X')$, when $Q$ contains two members $X=[a,b,c]$ and
+  $X'=[a,b,d]$. Here $\partial[a,b,c,d]=[b,c,d]-[a,c,d]+[a,b,d]-[a,b,c]$.
+\end{itemize}
+So $H_1(G;k)$ is $k^{\mathcal C}$ modulo two kinds of relation: $X=X'$ for
+members sharing an arc, and $X=0$ for killed members. This quotient is
+$k^{\kappa(G)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:semicomplete}]
+A semicomplete digraph is connected and locally in-semicomplete. So
+Proposition~\ref{prop:kappa} and Theorem~\ref{thm:lis} give
+$\kappa(G)=\beta_1(G;\Q)\le1$, and the first two claims follow. It remains to
+show that $\kappa(G)=1$ if and only if $G=R[G_1,\dots,G_m]$ as stated.
+
+\emph{Only if.} Let $\mathcal K$ be the component without killed members. For
+distinct vertices write $x\approx y$ if no member of $\mathcal K$ contains
+both, and put $x\approx x$.
+\begin{itemize}
+\item \emph{$\approx$ is transitive.} Let $x\approx y\approx z$ with
+  $x\ne z$, and suppose $Y\in\mathcal K$ contains $x$ and~$z$. Then
+  $y\notin Y$. Transmission gives a member of $\mathcal K$ formed by $y$ and an
+  arc of~$Y$. Every arc of $Y$ contains $x$ or~$z$, a contradiction.
+\item \emph{The classes are modules.} Let $x\approx x'$ be distinct, and
+  $v\not\approx x$.
+  \begin{itemize}
+  \item Some $Y=\{v,x,t\}\in\mathcal K$ contains $v$ and~$x$. Then
+    $x'\notin Y$, since $x'\ne v$ and no member of $\mathcal K$ contains $x$
+    and~$x'$.
+  \item By transmission, $x'$ forms a member of $\mathcal K$ with an arc of
+    $Y$ that avoids~$x$, namely the arc between $v$ and~$t$.
+  \item That member is $Y$ with $x$ replaced by~$x'$. So $x'$ is joined to
+    $v$ by a single arc, in the same direction as~$x$.
+  \end{itemize}
+  Hence each class is a module, and two classes are joined by single arcs,
+  all in one direction.
+\item \emph{The quotient.} Let $R$ be the quotient tournament on the $m$
+  classes. The vertices of a member of $\mathcal K$ lie in three classes, so
+  $m\ge3$. Let $T\in\mathcal C$ have its vertices in three classes. Two of
+  them lie in a common $Y\in\mathcal K$, and $T$ shares their arc with~$Y$.
+  So $T\in\mathcal K$.
+\item \emph{$R$ is locally transitive.} Suppose a vertex $i$ of $R$
+  dominated, or were dominated by, a directed triangle of~$R$. Lift the
+  triangle to some $T\in\mathcal C$ with vertices in three classes; then
+  $T\in\mathcal K$. Any vertex in class $i$ dominates $T$ or is dominated
+  by~it, so $T$ is killed, a contradiction.
+\item \emph{$R$ is strong.} $R$ contains a directed triangle, the image of a
+  member of~$\mathcal K$. If $R$ were not strong, any vertex outside the
+  strong component of this triangle would dominate it or be dominated
+  by~it. This was excluded in the previous step.
+\end{itemize}
+Thus $G=R[G_1,\dots,G_m]$, where $G_i$ is induced by the $i$-th class.
+
+\emph{If.} Let $M_i$ be the vertex set of~$G_i$.
+\begin{itemize}
+\item \emph{A transversal member exists.} A strong tournament on $m\ge3$
+  vertices is not transitive, so it contains a directed triangle. Lifting one
+  gives a member of $\mathcal C$ with vertices in three different sets~$M_i$;
+  call such a member \emph{transversal}.
+\item \emph{Transversal members form whole components.} No member of
+  $\mathcal C$ has exactly two vertices in one~$M_i$, because the third vertex
+  would be joined to both by arcs in the same direction. A member inside a
+  single $M_i$ shares no arc with a transversal one.
+\end{itemize}
+It remains to show that no transversal member is killed. Let $X$ be
+transversal and $w\notin X$.
+\begin{itemize}
+\item If $w$ lies in the same set $M_i$ as a vertex $x$ of~$X$, then
+  $(X\setminus\{x\})\cup\{w\}\in\mathcal C$.
+\item Otherwise $w\in M_j$, where $M_j$ contains no vertex of~$X$. Local
+  transitivity of $R$ gives vertex $j$ one or two out-neighbours among the
+  three classes of~$X$. Then $X\cup\{w\}$ spans a tournament with scores
+  $1,1,2,2$, which has two cyclic triples.
+\end{itemize}
+In either case $X$ is not the only member of $\mathcal C$ in $X\cup\{w\}$.
+So $\kappa(G)\ge1$.
+\end{proof}
+
+\begin{corollary}\label{cor:random}
+Let $T_n$ be a uniformly random labelled tournament on $n$ vertices. Then
+\[
+  \Pr[\beta_1(T_n)\ne0]\le\tfrac14\tbinom n3\bigl(\tfrac34\bigr)^{n-3}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:kappa}, $\beta_1(T_n)\ne0$ requires a cyclic triple
+$X$ that is not killed. A fixed triple is cyclic with probability~$1/4$.
+Given that it is cyclic, each of the other $n-3$ vertices independently
+dominates it or is dominated by it with probability~$1/4$, and then kills it.
+The union bound over the $\binom n3$ triples completes the proof.
+\end{proof}
+
+Chaplin~\cite{Cha} gives a sufficient condition for $\beta_1=0$. Part of it
+asks every directed cycle of length $2$ or $3$ to be dominated by, or to
+dominate, some vertex. For tournaments, Proposition~\ref{prop:kappa} shows that
+one such triangle in each component of $\mathcal C$ is enough, and is also
+necessary. The union bound above is the one Chaplin uses for dense random
+digraphs.
+
+By Corollary~\ref{cor:lisconj}, every counterexample to
+Conjecture~\ref{conj:digraph} has a component that contains both an
+unshielded collider and an unshielded fork. We do not know whether
+$\beta_1(G;\F)$ is independent of $\F$ for every locally in-semicomplete
+digraph. In the computations of Section~\ref{sec:comp}, $\F_2$ and $\F_3$
+always agree.
 
 \section{Computations}\label{sec:comp}
 
@@ -738,6 +1202,80 @@ $\max\bt_3$ & dense\\
   values $n-4$ and $1$ of the joins in Proposition~\ref{prop:joins}.
 \end{itemize}
 
+\subsection*{Locally semicomplete digraphs}
+A second protocol, also frozen before its run, checks
+Theorems~\ref{thm:lis} and~\ref{thm:semicomplete} and the lemmas of
+Section~\ref{sec:local} over $\F_2$ and $\F_3$. It covers:
+\begin{itemize}
+\item every tournament with $n\le9$, generated by \texttt{gentourng};
+\item every semicomplete digraph with $n\le7$;
+\item every connected locally in-semicomplete digraph with $n\le6$, digons
+  allowed;
+\item every connected oriented one with $n=7$;
+\item $20{,}000$ seeded random connected locally in-semicomplete digraphs
+  with digons for each $n=7,8,9$.
+\end{itemize}
+
+The class counts match OEIS: A000568 for tournaments; A001174 for
+semicomplete digraphs, through the bijection that exchanges digons and
+non-edges; and A003085 and A086345 for the streams filtered here.
+
+For semicomplete digraphs the run checks three things:
+\begin{itemize}
+\item $\beta_1\in\{0,1\}$ over both fields;
+\item $\beta_1=\kappa(G)$;
+\item $\beta_1=1$ exactly when the substitution condition holds. This
+  condition is computed independently from the modular decomposition, and
+  tested against all set partitions for $n\le6$.
+\end{itemize}
+
+For the other digraphs it checks:
+\begin{itemize}
+\item $\beta_1\le1$;
+\item the uniqueness of the initial strong component;
+\item $\beta_1(G)\le\beta_1(G[D_1])$;
+\item Hamiltonicity of the strong digraphs and of every $G[D_1]$;
+\item a vertex with $c_u=1$ in each of these that is not a directed cycle.
+\end{itemize}
+
+Table~\ref{tab:local} gives the counts, and no violation occurred.
+
+\begin{table}[ht]
+\centering
+\caption{Checks of Theorems~\ref{thm:lis} and~\ref{thm:semicomplete}. Top:
+isomorphism classes of tournaments and semicomplete digraphs, and those with
+$\beta_1=1$. Bottom: connected digraphs streamed or sampled, the locally
+in-semicomplete ones (LiS) among them, the strong ones, those with
+$\beta_1=1$, and those whose $\beta_1$ differs over $\F_2$ and $\F_3$.}
+\label{tab:local}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$n$ & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+tournaments & 2 & 4 & 12 & 56 & 456 & 6{,}880 & 191{,}536\\
+\quad with $\beta_1=1$ & 1 & 1 & 4 & 10 & 31 & 119 & 719\\
+semicomplete & 7 & 42 & 582 & 21{,}480 & 2{,}142{,}288 & -- & --\\
+\quad with $\beta_1=1$ & 1 & 2 & 12 & 76 & 843 & -- & --\\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{tabular}{llrrrrr}
+\toprule
+domain & $n$ & digraphs & LiS & strong & $\beta_1=1$ & $\F_2\ne\F_3$\\
+\midrule
+connected & 2 & 2 & 2 & 1 & 0 & 0\\
+connected & 3 & 13 & 10 & 4 & 1 & 0\\
+connected & 4 & 199 & 91 & 37 & 7 & 0\\
+connected & 5 & 9{,}364 & 1{,}652 & 749 & 121 & 0\\
+connected & 6 & 1{,}530{,}843 & 65{,}310 & 33{,}889 & 2{,}857 & 0\\
+connected, oriented & 7 & 2{,}120{,}098 & 40{,}734 & 6{,}120 & 16{,}316 & 0\\
+random, seeded & 7 & 20{,}000 & 20{,}000 & 2{,}646 & 3{,}463 & 0\\
+random, seeded & 8 & 20{,}000 & 20{,}000 & 2{,}341 & 3{,}489 & 0\\
+random, seeded & 9 & 20{,}000 & 20{,}000 & 2{,}087 & 3{,}424 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection*{Search beyond exhaustive range}
 A seeded annealing search with a small budget ran over arc toggles:
 \begin{itemize}
@@ -760,6 +1298,13 @@ repaired and the protocol unchanged.
 \bibitem{Ada} M.~Adamaszek, \emph{Extremal problems related to Betti numbers of
   flag complexes}, Discrete Appl. Math. \textbf{173} (2014), 8--15;
   arXiv:1109.4775.
+\bibitem{BJ} J.~Bang-Jensen, \emph{Locally semicomplete digraphs: a
+  generalization of tournaments}, J. Graph Theory \textbf{14} (1990),
+  371--390.
+\bibitem{BJG} J.~Bang-Jensen and G.~Gutin, \emph{Generalizations of
+  tournaments: a survey}, J. Graph Theory \textbf{28} (1998), 171--202.
+\bibitem{BHP} J.~Bang-Jensen, J.~Huang and E.~Prisner, \emph{In-tournament
+  digraphs}, J. Combin. Theory Ser. B \textbf{59} (1993), 267--287.
 \bibitem{BB} L.~Beers and M.~B.~Botnan, \emph{Extremal Betti numbers and
   persistence in flag complexes}, 41st International Symposium on
   Computational Geometry (SoCG 2025), LIPIcs \textbf{332}, 14:1--14:18;

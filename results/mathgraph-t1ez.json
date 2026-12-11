@@ -1,0 +1,524 @@
+{
+ "bead": "mathgraph-t1ez",
+ "statement": "GLMY regular path homology, GF(2) and GF(3). Theorem L: connected locally in- (or out-) semicomplete digraphs have beta1 <= 1. Theorem S: semicomplete digraphs have beta1 in {0,1}, field-independent, = kappa, and = 1 iff G = R[G_1..G_m] with R a strong locally transitive tournament on m >= 3 vertices.",
+ "verdicts": {
+  "T": "PASS (proof; exhaustive over tournaments 3 <= n <= 9)",
+  "S": "PASS (proof; exhaustive over semicomplete digraphs 3 <= n <= 7)",
+  "L": "PASS (proof; exhaustive over connected LiS digraphs 2 <= n <= 6)",
+  "O": "PASS (proof; exhaustive over connected oriented LiS digraphs n = 7)",
+  "R": "PASS (proof; empirical, seeded random LiS digraphs n <= 9)"
+ },
+ "per_domain": {
+  "L2": {
+   "stage": "L",
+   "n": 2,
+   "count": 2,
+   "lis": 2,
+   "ones": 0,
+   "round": 0,
+   "strong": 1,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "L3": {
+   "stage": "L",
+   "n": 3,
+   "count": 13,
+   "lis": 10,
+   "ones": 1,
+   "round": 0,
+   "strong": 4,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "L4": {
+   "stage": "L",
+   "n": 4,
+   "count": 199,
+   "lis": 91,
+   "ones": 7,
+   "round": 0,
+   "strong": 37,
+   "field_diff": 0,
+   "reduction_strict": 1,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "L5": {
+   "stage": "L",
+   "n": 5,
+   "count": 9364,
+   "lis": 1652,
+   "ones": 121,
+   "round": 0,
+   "strong": 749,
+   "field_diff": 0,
+   "reduction_strict": 15,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "L6": {
+   "stage": "L",
+   "n": 6,
+   "count": 1530843,
+   "lis": 65310,
+   "ones": 2857,
+   "round": 0,
+   "strong": 33889,
+   "field_diff": 0,
+   "reduction_strict": 420,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "O7": {
+   "stage": "O",
+   "n": 7,
+   "count": 2120098,
+   "lis": 40734,
+   "ones": 16316,
+   "round": 0,
+   "strong": 6120,
+   "field_diff": 0,
+   "reduction_strict": 5451,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "R7": {
+   "stage": "R",
+   "n": 7,
+   "count": 20000,
+   "lis": 20000,
+   "ones": 3463,
+   "round": 0,
+   "strong": 2646,
+   "field_diff": 0,
+   "reduction_strict": 259,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "R8": {
+   "stage": "R",
+   "n": 8,
+   "count": 20000,
+   "lis": 20000,
+   "ones": 3489,
+   "round": 0,
+   "strong": 2341,
+   "field_diff": 0,
+   "reduction_strict": 241,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "R9": {
+   "stage": "R",
+   "n": 9,
+   "count": 20000,
+   "lis": 20000,
+   "ones": 3424,
+   "round": 0,
+   "strong": 2087,
+   "field_diff": 0,
+   "reduction_strict": 214,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "S3": {
+   "stage": "S",
+   "n": 3,
+   "count": 7,
+   "lis": 0,
+   "ones": 1,
+   "round": 1,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "S4": {
+   "stage": "S",
+   "n": 4,
+   "count": 42,
+   "lis": 0,
+   "ones": 2,
+   "round": 2,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "S5": {
+   "stage": "S",
+   "n": 5,
+   "count": 582,
+   "lis": 0,
+   "ones": 12,
+   "round": 12,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "S6": {
+   "stage": "S",
+   "n": 6,
+   "count": 21480,
+   "lis": 0,
+   "ones": 76,
+   "round": 76,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "S7": {
+   "stage": "S",
+   "n": 7,
+   "count": 2142288,
+   "lis": 0,
+   "ones": 843,
+   "round": 843,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "T3": {
+   "stage": "T",
+   "n": 3,
+   "count": 2,
+   "lis": 0,
+   "ones": 1,
+   "round": 1,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "T4": {
+   "stage": "T",
+   "n": 4,
+   "count": 4,
+   "lis": 0,
+   "ones": 1,
+   "round": 1,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "T5": {
+   "stage": "T",
+   "n": 5,
+   "count": 12,
+   "lis": 0,
+   "ones": 4,
+   "round": 4,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "T6": {
+   "stage": "T",
+   "n": 6,
+   "count": 56,
+   "lis": 0,
+   "ones": 10,
+   "round": 10,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "T7": {
+   "stage": "T",
+   "n": 7,
+   "count": 456,
+   "lis": 0,
+   "ones": 31,
+   "round": 31,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "T8": {
+   "stage": "T",
+   "n": 8,
+   "count": 6880,
+   "lis": 0,
+   "ones": 119,
+   "round": 119,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  },
+  "T9": {
+   "stage": "T",
+   "n": 9,
+   "count": 191536,
+   "lis": 0,
+   "ones": 719,
+   "round": 719,
+   "strong": 0,
+   "field_diff": 0,
+   "reduction_strict": 0,
+   "timeout": false,
+   "violations_H1": [],
+   "violations_H2": [],
+   "violations_H3": [],
+   "field_diff_examples": []
+  }
+ },
+ "oeis": {
+  "A000568": {
+   "3": 2,
+   "4": 4,
+   "5": 12,
+   "6": 56,
+   "7": 456,
+   "8": 6880,
+   "9": 191536
+  },
+  "A001174": {
+   "3": 7,
+   "4": 42,
+   "5": 582,
+   "6": 21480,
+   "7": 2142288
+  },
+  "A003085": {
+   "2": 2,
+   "3": 13,
+   "4": 199,
+   "5": 9364,
+   "6": 1530843
+  },
+  "A086345": {
+   "7": 2120098
+  }
+ },
+ "settings": {
+  "primes": [
+   2,
+   3
+  ],
+  "processes": 8,
+  "wall_seconds": 14400,
+  "witness_cap": 10,
+  "domains": [
+   [
+    "T",
+    3,
+    1
+   ],
+   [
+    "T",
+    4,
+    1
+   ],
+   [
+    "T",
+    5,
+    1
+   ],
+   [
+    "T",
+    6,
+    1
+   ],
+   [
+    "T",
+    7,
+    1
+   ],
+   [
+    "T",
+    8,
+    1
+   ],
+   [
+    "T",
+    9,
+    8
+   ],
+   [
+    "S",
+    3,
+    4
+   ],
+   [
+    "S",
+    4,
+    4
+   ],
+   [
+    "S",
+    5,
+    4
+   ],
+   [
+    "S",
+    6,
+    4
+   ],
+   [
+    "S",
+    7,
+    8
+   ],
+   [
+    "L",
+    2,
+    4
+   ],
+   [
+    "L",
+    3,
+    4
+   ],
+   [
+    "L",
+    4,
+    4
+   ],
+   [
+    "L",
+    5,
+    4
+   ],
+   [
+    "L",
+    6,
+    8
+   ],
+   [
+    "O",
+    7,
+    8
+   ],
+   [
+    "R",
+    7,
+    20
+   ],
+   [
+    "R",
+    8,
+    20
+   ],
+   [
+    "R",
+    9,
+    20
+   ]
+  ],
+  "random": {
+   "ns": [
+    7,
+    8,
+    9
+   ],
+   "count_per_n": 20000,
+   "seed": "random.Random(10**6 * n + i), i < count"
+  }
+ },
+ "provenance": {
+  "checkout": "6f7dad60e68f71a1f3e2e993a5f18954a322901a",
+  "protocol_sha256": "1c2156c085f29b8af9c394c8add42689e34bc088b31ebc5c19f1c567c66e4769",
+  "lis_py_sha256": "c7ec7025cd840980169cef40cbe9831329c9a627365c8346cffba5a41a82da57",
+  "run_py_sha256": "9e35fb3632fc40f545fda2e45e146f10e17c0a3f19131e3bd2794c0c27fdf01b",
+  "nauty": {
+   "geng": "/opt/homebrew/bin/geng",
+   "geng_sha256": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84",
+   "directg": "/opt/homebrew/bin/directg",
+   "directg_sha256": "f86f17e413e3f0924648eb9c5b7921c9a2bc7cfae2f889fa2d508d9077348731",
+   "gentourng": "/opt/homebrew/bin/gentourng",
+   "gentourng_sha256": "196cc4258a55d99352fe6c8ca1b0d21554173aab34265419e025d370abb74938",
+   "version": "2.9.3"
+  },
+  "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "packages": "stdlib only",
+  "reproduction": "uv run python experiments/cloud50/glmy-turan/lis.py",
+  "elapsed_seconds": 1502.9,
+  "peak_rss_bytes_driver": 26165248,
+  "peak_rss_bytes_children": 26787840
+ }
+}
