@@ -1,0 +1,19 @@
+name = "GlmyTuran"
+version = "0.1.0"
+defaultTargets = ["GlmyTuran"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "Wkg29Law"
+path = "../../wkg-29-law/lean"
+
+[[require]]
+name = "mathlib"
+path = "../../../../mathgraph-data/mathlib4-v4.36.0-rc2"
+
+[[lean_lib]]
+name = "GlmyTuran"
