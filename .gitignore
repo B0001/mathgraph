@@ -57,3 +57,6 @@ hooks/
 .claude/skills/.gc-skill-ownership.json
 .beads/dolt-backup*.json
 /bench_release/
+
+# Lake dependencies and build products
+.lake/
