@@ -7,6 +7,7 @@ import math
 import subprocess
 import tempfile
 import time
+from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -36,10 +37,10 @@ class Excitation:
         return np.r_[self.src, self.dst], np.r_[self.dst, self.src], np.tile(self.sign, 2)
 
 
-def excitation(I, J, coeff, basis, pos):
-    """A_I^dagger A_J acts right to left. Count occupied lower modes before each action."""
-    occupied = sum(1 << j for j in J)
-    empty = sum(1 << i for i in I if i not in J)
+def excitation(I, J, coeff, basis, pos, n=(), h=()):
+    """Apply A_I^dagger A_J with disjoint occupied (n) and empty (h) spectators."""
+    occupied = sum(1 << j for j in (*J, *n))
+    empty = sum(1 << i for i in I if i not in J) | sum(1 << i for i in h)
     src = np.flatnonzero((basis & (occupied | empty)) == occupied)
     bits = basis[src]
     parity = np.zeros_like(bits)
@@ -50,6 +51,32 @@ def excitation(I, J, coeff, basis, pos):
     if np.any(dst < 0):
         raise ValueError(f"basis not closed under {I}, {J}")
     return Excitation(I, J, coeff, src, dst, 1 - 2 * (parity & 1))
+
+
+def normal_order(coeffs, hf_index):
+    """Return the HF scalar correction and (I, J, d, n, h) terms for excitation().
+
+    Input labels are increasing as in recover(). Strip shared modes before
+    expanding occupied spectators as n_m = 1 - h_m, then merge adjoint pairs.
+    """
+    merged = defaultdict(float)
+    for I, J, c in coeffs:
+        shared = tuple(i for i in I if i in J)
+        left = tuple(i for i in I if i not in shared)
+        right = tuple(j for j in J if j not in shared)
+        # On source J the original JW sign is +1. The stripped hop sees
+        # each lower shared mode once per exclusive ladder operator.
+        if sum(m < k for m in shared for k in left + right) % 2:
+            c = -c
+        if left > right:
+            left, right = right, left
+        n = tuple(m for m in shared if not hf_index & (1 << m))
+        occupied = tuple(m for m in shared if m not in n)
+        for r in range(len(occupied) + 1):
+            for h in itertools.combinations(occupied, r):
+                merged[left, right, n, h] += (-1)**r * c
+    scalar = merged.pop(((), (), (), ()), 0.)
+    return scalar, [(I, J, d, n, h) for (I, J, n, h), d in merged.items() if abs(d) > 1e-12]
 
 
 def positions(s, basis):
@@ -80,10 +107,14 @@ def recover(s):
 
 
 class Partition:
-    def __init__(self, s, basis):
+    def __init__(self, s, basis, normal=False):
+        # vacuum is the excluded scalar (the HF diagonal when normal=True).
         self.vacuum, coeffs = recover(s)
+        if normal:
+            shift, coeffs = normal_order(coeffs, s["hf_index"])
+            self.vacuum += shift
         pos = positions(s, basis)
-        self.terms = [excitation(I, J, c, basis, pos) for I, J, c in coeffs]
+        self.terms = [excitation(I, J, c, basis, pos, *masks) for I, J, c, *masks in coeffs]
         weights = np.abs([term.coeff for term in self.terms])
         self.lam = weights.sum()
         self.p = weights / self.lam

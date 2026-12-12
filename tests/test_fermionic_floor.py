@@ -1,4 +1,4 @@
-"""Independent four-mode oracle for mathgraph-zn2s."""
+"""Independent four-mode oracles for mathgraph-zn2s and mathgraph-v0uf."""
 import itertools
 import math
 import unittest
@@ -6,10 +6,10 @@ from functools import reduce
 
 import numpy as np
 
-from mathgraph.discovery import coherent_floor as cf, fermionic_floor as ff
+from mathgraph.discovery import coherent_floor as cf, fermionic_floor as ff, fermionic_structure as fs
 
 
-def toy():
+def toy(seed=None):
     # Spinless JW annihilators from tensor products, qubit 0 rightmost.
     pauli = dict(I=np.eye(2), X=np.array([[0, 1], [1, 0]]),
                  Y=np.array([[0, -1j], [1j, 0]]), Z=np.diag([1, -1]))
@@ -18,6 +18,10 @@ def toy():
     spec = [((0,), (0,), -0.8), ((0,), (3,), 0.4), ((1,), (2,), -0.2),
             ((0, 1), (0, 1), 0.7), ((0, 1), (1, 3), -0.3),
             ((0, 1), (2, 3), 0.6), ((0, 2), (1, 3), -0.5)]
+    if seed is not None:
+        rng = np.random.default_rng(seed)
+        spec = [(I, J, rng.normal()) for r in (1, 2) for I, J in
+                itertools.combinations_with_replacement(itertools.combinations(range(4), r), 2)]
     mats = []
     for I, J, _ in spec:
         m = reduce(np.matmul, [a[i].T for i in I] + [a[j] for j in reversed(J)])
@@ -38,6 +42,85 @@ def toy():
 
 
 class FermionicOracle(unittest.TestCase):
+    def test_normal_order_one_step(self):
+        try:
+            from scipy.linalg import expm
+        except ImportError:
+            # The standard environment has only NumPy for linear algebra.
+            def expm(x):
+                e, V = np.linalg.eigh(1j * x)
+                return (V * np.exp(-1j * e)) @ V.conj().T
+
+        s, _, _, H = toy(seed=20261212)
+        hf = s["hf_index"] = 0b0101
+        other = s["idx"] != hf
+        theta = .73
+        rho = np.zeros_like(H)
+        rho[hf, hf] = 1
+        for normal in (False, True):
+            part = ff.Partition(s, s["idx"], normal=normal)
+            np.testing.assert_allclose(part.H + part.vacuum * np.eye(16), H + 2.3 * np.eye(16),
+                                       rtol=0, atol=1e-12)
+            gates, amplitudes = [], []
+            for t in part.terms:
+                i, j, sign = t.entries()
+                m = np.zeros_like(H)
+                m[i, j] = np.sign(t.coeff) * sign
+                np.testing.assert_array_equal(m @ m @ m, m)
+                gates.append(expm(-1j * theta * m))
+                amplitudes.append(m[other, hf])
+            x = np.array(amplitudes)
+            mean = np.einsum("i,ijk->jk", part.p, gates)
+            mix = sum(p * g @ rho @ g.conj().T for p, g in zip(part.p, gates))
+            np.testing.assert_allclose(part.mean(theta), mean, rtol=0, atol=1e-12)
+            np.testing.assert_allclose(ff.channel(part, theta)(rho), mix, rtol=0, atol=1e-12)
+            sampled = mix.diagonal()[other]
+            coherent = abs(mean[other, hf])**2
+            factor = math.sin(theta)**2
+            np.testing.assert_allclose(sampled, factor * (part.p @ x**2), rtol=0, atol=1e-12)
+            np.testing.assert_allclose(coherent, factor * (H[other, hf] / part.lam)**2,
+                                       rtol=0, atol=1e-12)
+            variance = part.p @ (x - part.p @ x)**2
+            np.testing.assert_allclose(sampled - coherent, factor * variance, rtol=0, atol=1e-12)
+            if normal:
+                self.assertAlmostEqual(part.vacuum, 2.3 + H[hf, hf], delta=1e-12)
+                self.assertEqual(np.count_nonzero(x, axis=0).max(), 1)
+                np.testing.assert_allclose(sampled, factor * abs(H[other, hf]) / part.lam,
+                                           rtol=0, atol=1e-12)
+            else:
+                self.assertGreater(np.count_nonzero(x, axis=0).max(), 1)
+
+    def test_spectator_cancellation(self):
+        # Mode 1 between 0 and 2 reverses the sign of the stripped hop.
+        specs = [((0,), (2,), 1.), ((0, 1), (1, 2), 1.)]
+        scalar, normal = ff.normal_order(specs, 0b011)
+        self.assertEqual(scalar, 0.)
+        self.assertEqual(normal, [((0,), (2,), 1., (), (1,))])
+
+    def test_sparse_structure(self):
+        basis = np.array([5, 6, 9, 10])
+        terms = [((0,), (1,), 1.), ((0, 2), (1, 2), -.75), ((0, 2), (0, 2), 2.)]
+        row = fs.check(basis, 2, 5, .5, terms)
+        self.assertEqual(row["normal"]["reconstruction_max_error"], 0.)
+        self.assertEqual(row["normal"]["scalar"], 2.5)
+        self.assertEqual(row["vacuum"]["singles_kick"], 1.75)
+        self.assertEqual(row["normal"]["singles_kick"], .25)
+        self.assertEqual(row["faithfulness_error"], 0.)
+
+    if all((cf.DATA / f"{name}.json").exists() for name in cf.ORACLE):
+        def test_normal_control_sectors(self):
+            for name in cf.ORACLE:
+                s = cf.load(name)
+                basis = s["sector"]
+                H = cf.block(s, basis, basis)
+                part = ff.Partition(s, basis, normal=True)
+                np.testing.assert_allclose(part.H + part.vacuum * np.eye(len(basis)), H,
+                                           rtol=0, atol=1e-12)
+                row = fs.check(basis, s["num_spatial_orbitals"], s["hf_index"], *ff.recover(s), H)
+                self.assertAlmostEqual(row["normal"]["lam"], part.lam, delta=1e-12)
+                self.assertLessEqual(row["faithfulness_error"], 1e-12)
+                self.assertEqual(row["normal"]["max_terms_per_target"], 1)
+
     def test_exhaustive_floor_and_walks(self):
         s, spec, mats, H = toy()
         part = ff.Partition(s, s["idx"])

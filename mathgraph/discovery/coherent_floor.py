@@ -15,6 +15,8 @@ numpy only. Protocol and decision rules: sandbox-handoffs/mathgraph-f0ri-coheren
 
 For the number-conserving excitation partition (mathgraph-zn2s), use
   uv run python -m mathgraph.discovery.coherent_floor fermionic --out results/mathgraph-zn2s.json
+For the HF normal-ordering checks (mathgraph-v0uf), use
+  uv run python -m mathgraph.discovery.coherent_floor structure --out results/mathgraph-v0uf.json
 """
 import argparse
 import hashlib
@@ -410,10 +412,14 @@ def requirements(results, delta=0.01):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["run", "explore", "requirements", "fermionic"])
+    ap.add_argument("command", choices=["run", "explore", "requirements", "fermionic", "structure"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--walks", type=int, default=R)
     a = ap.parse_args()
+    if a.command == "structure":
+        from .fermionic_structure import structure
+        print(structure(a.out)["sector_checks"])
+        return
     if a.command == "fermionic":
         from .fermionic_floor import run as run_fermionic
         if a.walks != R:
