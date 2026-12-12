@@ -4,7 +4,8 @@ import json
 import math
 import statistics
 import subprocess
-from decimal import Decimal, ROUND_CEILING, localcontext
+from decimal import Decimal, localcontext
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -64,43 +65,47 @@ def relaxed_bound(j, f, d, n, theta):
         return Decimal(math.sin(theta)**2) * Decimal(float(j)) * (a**n - b**n) / (a - b)
 
 
+@lru_cache(maxsize=128)
+def log_budget(count, delta, precision):
+    with localcontext() as ctx:
+        ctx.prec = precision
+        return (Decimal(count) / delta).ln()
+
+
 def repetitions(q, count):
-    """Equal union allocation. Round astronomically large budgets up for display."""
+    """Least integer meeting the equal allocation for the numerical bound q."""
     if not q:
         return None
     if q == 1:
         return 1
-    cost = (Decimal(count) / Decimal(str(DELTA))).ln()
-    if q >= Decimal('1e-14'):
-        return math.ceil(cost / -(1 - q).ln())
-    # -log(1-q) >= q, relative loss below 1e-14. Keep 12 significant digits.
+    # Leave guard digits beyond the units place even for 1000-digit answers.
+    # Form 1-q without cancellation before taking the logarithm.
     with localcontext() as ctx:
-        ctx.prec, ctx.rounding = 12, ROUND_CEILING
-        return str(cost / q)
+        digits = max(32, len(q.as_tuple().digits)) - q.adjusted()
+        ctx.prec = 64 * math.ceil(digits / 64)  # reuse log budgets in blocks
+        cost = log_budget(count, Decimal(str(DELTA)), ctx.prec)
+        return math.ceil(cost / -(1 - q).ln())
 
 
 def direct_union(best):
     """Bisect the sum of miss bounds without imposing equal allocation."""
     if not min(best):
         return None
-    rates = [q if q < Decimal("1e-14") else -(1-q).ln() for q in best if q < 1]
-    lo, hi = 0, int(Decimal(repetitions(min(best), len(best))))
-    # Beyond 12 significant digits only report an upper estimate, as above.
-    for _ in range(64):
-        if hi - lo <= 1:
-            return hi
-        mid = (lo + hi) // 2
-        if math.fsum(math.exp(-float(mid*x)) for x in rates) <= DELTA:
-            hi = mid
-        else:
-            lo = mid
+    lo, hi = 0, repetitions(min(best), len(best))
     with localcontext() as ctx:
-        ctx.prec, ctx.rounding = 12, ROUND_CEILING
-        return str(+Decimal(hi))
+        ctx.prec = len(str(hi)) + 64
+        miss = [1-q for q in best if q < 1]
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if sum(p**mid for p in miss) <= Decimal(str(DELTA)):
+                hi = mid
+            else:
+                lo = mid
+    return hi
 
 
 def display(q):
-    return float(q) if q >= Decimal("1e-300") or not q else f"{q:.12E}"
+    return float(q) if q >= Decimal("1e-14") or not q else str(q)
 
 
 def cell(shell, count, lam, dt, length, paper=False, r=None):
@@ -127,10 +132,12 @@ def cell(shell, count, lam, dt, length, paper=False, r=None):
 def summarize(by_time, count):
     rows, best = [], []
     for values in by_time:
-        q = max(values)
+        k = values.index(max(values)) + 1
+        shown = display(values[k-1])
+        q = Decimal(str(shown))
         best.append(q)
-        rows.append([values.index(q)+1, display(q), repetitions(q, count)])
-    certified = sum(isinstance(n, int) and n <= cf.R for _, _, n in rows)
+        rows.append([k, shown, repetitions(q, count)])
+    certified = sum(n is not None and n <= cf.R for _, _, n in rows)
     return dict(certified=certified, median_shell=display(statistics.median(best)) if best else None,
                 all_targets_Nr=repetitions(min(best), count) if len(best) == count else None,
                 direct_union_Nr=direct_union(best) if len(best) == count else None, rows=rows)
@@ -232,8 +239,8 @@ def run(out_path, include_naphthalene=False):
         command=f"{command} --out {out_path}", numpy=np.__version__, baseline_sha256=hashes,
         delta=DELTA, R=cf.R, systems=systems,
         schema="masses lists [determinant,pJ,pT,pFixHF,pFixD]. rows in masses order are [best k, bound, Nr]. "
-               "Other targets have [1,0,null]. null Nr means infinity. Scientific strings for "
-               "tiny bounds or large (rounded up) budgets. Theorem 1' status applies to all targets.",
+               "Other targets have [1,0,null]. null Nr means infinity. Tiny bounds are decimal "
+               "strings. Nr uses the displayed decimal bound. Theorem 1' status applies to all targets.",
         verdict="PASS" if passed else "INCONCLUSIVE" if any_hit else "KILL")
     if include_naphthalene:
         import scipy

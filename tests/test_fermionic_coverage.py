@@ -2,7 +2,7 @@
 import itertools
 import math
 import unittest
-from decimal import Decimal
+from decimal import Decimal, localcontext
 
 import numpy as np
 
@@ -67,7 +67,15 @@ class CoverageTests(unittest.TestCase):
         self.assertGreater(sum((1-q)**(n-1) for q in qs), .01)
         tiny = fc.bound(.1, .5, 2000, .4)
         self.assertGreater(tiny, 0)
-        self.assertGreaterEqual(Decimal(fc.repetitions(tiny, 20))*tiny, Decimal(2000).ln())
+        with localcontext() as ctx:
+            ctx.prec = 1300
+            n = fc.repetitions(tiny, 20)
+            self.assertLessEqual(20*(1-tiny)**n, Decimal(".01"))
+            self.assertGreater(20*(1-tiny)**(n-1), Decimal(".01"))
+            small = Decimal("1e-40")
+            self.assertEqual(fc.direct_union([small]*2), fc.repetitions(small, 2))
+            self.assertEqual(fc.direct_union([Decimal(1)]), 1)
+            self.assertIsNone(fc.direct_union([small, Decimal(0)]))
 
     def test_best_time_and_outside_shell(self):
         d1 = fc.cell([[2, .01, .97, .98, .98]], 2, 5., 1., 10)
