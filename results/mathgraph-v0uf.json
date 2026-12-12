@@ -1,0 +1,229 @@
+{
+  "bead": "mathgraph-v0uf",
+  "revision": "a264f5a810d2bfd52915a90a359c3a71756969fe",
+  "command": "uv run python -m mathgraph.discovery.coherent_floor structure --out results/mathgraph-v0uf.json",
+  "numpy": "2.5.1",
+  "units": "Ha",
+  "coefficient_cutoff": 1e-12,
+  "systems": {
+    "h2o_cas44": {
+      "sector_dim": 36,
+      "hf_diagonal": -1.8506215933792114,
+      "scalar_error": 3.9968028886505635e-15,
+      "faithfulness_error": 2.7755575615628914e-17,
+      "vacuum": {
+        "scalar": 4.3051190556297785,
+        "n_terms": 70,
+        "lam": 36.59013833871183,
+        "lam_offdiag": 2.7750990061388014,
+        "reconstruction_max_error": 3.9968028886505635e-15,
+        "max_terms_per_target": 4,
+        "total_kick": 1.6223358674377473,
+        "singles_kick": 1.4217881433461825,
+        "singles_kick_fraction": 0.8763833506262166
+      },
+      "normal": {
+        "scalar": -1.8506215933792154,
+        "n_terms": 70,
+        "lam": 23.25153385951656,
+        "lam_offdiag": 2.064206736804363,
+        "reconstruction_max_error": 4.884981308350689e-15,
+        "max_terms_per_target": 1,
+        "total_kick": 0.20054892565066654,
+        "singles_kick": 1.2015591017988658e-06,
+        "singles_kick_fraction": 5.9913514764564005e-06
+      },
+      "sha256": "bc5c5808ff518436a92e5f9454927f68a4d03ca6ffb6bdc233421f6be8ef830b",
+      "chem_revision": "4f990d82b63501a8b8833814db12d6361a38f73a",
+      "reference": "Pauli block"
+    },
+    "h4_chain_r1.5": {
+      "sector_dim": 36,
+      "hf_diagonal": -0.9081943106551015,
+      "scalar_error": 5.551115123125783e-16,
+      "faithfulness_error": 2.6020852139652106e-17,
+      "vacuum": {
+        "scalar": 2.449677266577584,
+        "n_terms": 110,
+        "lam": 24.434351292027312,
+        "lam_offdiag": 5.834146717445131,
+        "reconstruction_max_error": 2.55351295663786e-15,
+        "max_terms_per_target": 4,
+        "total_kick": 1.8897615546323554,
+        "singles_kick": 0.9519001542196216,
+        "singles_kick_fraction": 0.5037144246512145
+      },
+      "normal": {
+        "scalar": -0.908194310655102,
+        "n_terms": 110,
+        "lam": 16.985407950498892,
+        "lam_offdiag": 5.411290294017333,
+        "reconstruction_max_error": 2.9282132274488504e-15,
+        "max_terms_per_target": 1,
+        "total_kick": 0.9378726633018402,
+        "singles_kick": 1.1262889106522511e-05,
+        "singles_kick_fraction": 1.200897472250742e-05
+      },
+      "sha256": "5b3b9acd05261c02ddae1df7d31fbba3df0cb10d9c7a38bc778f9cfeddbf8cf5",
+      "chem_revision": "4f990d82b63501a8b8833814db12d6361a38f73a",
+      "reference": "Pauli block"
+    },
+    "h2o": {
+      "sector_dim": 441,
+      "hf_diagonal": -28.54225674880202,
+      "scalar_error": 1.4566126083082054e-13,
+      "faithfulness_error": 9.020562075079397e-16,
+      "vacuum": {
+        "scalar": 55.61460306836014,
+        "n_terms": 595,
+        "lam": 244.56581509599064,
+        "lam_offdiag": 34.278261166033694,
+        "reconstruction_max_error": 3.801403636316536e-13,
+        "max_terms_per_target": 10,
+        "total_kick": 19.464556604076673,
+        "singles_kick": 17.927577782255703,
+        "singles_kick_fraction": 0.9210370493875487
+      },
+      "normal": {
+        "scalar": -28.542256748801876,
+        "n_terms": 595,
+        "lam": 137.5565340032338,
+        "lam_offdiag": 22.87753614854663,
+        "reconstruction_max_error": 4.156675004196586e-13,
+        "max_terms_per_target": 1,
+        "total_kick": 1.536981101319984,
+        "singles_kick": 2.279499013768671e-06,
+        "singles_kick_fraction": 1.483101524027199e-06
+      },
+      "sha256": "1f994d0ca2ef7b23c2ae15b82388adfe9fef825364e126ac2f2fd2bf7237fdd2",
+      "chem_revision": "4f990d82b63501a8b8833814db12d6361a38f73a",
+      "reference": "Pauli block"
+    },
+    "beh2": {
+      "sector_dim": 1225,
+      "hf_diagonal": -6.857171286460964,
+      "scalar_error": 1.5987211554602254e-14,
+      "faithfulness_error": 2.992397996059992e-16,
+      "vacuum": {
+        "scalar": 12.095325257987762,
+        "n_terms": 385,
+        "lam": 94.14457388900814,
+        "lam_offdiag": 11.334176857522042,
+        "reconstruction_max_error": 4.75175454539567e-14,
+        "max_terms_per_target": 6,
+        "total_kick": 3.8679917423379195,
+        "singles_kick": 2.9744771198913886,
+        "singles_kick_fraction": 0.7689977947299168
+      },
+      "normal": {
+        "scalar": -6.857171286460948,
+        "n_terms": 385,
+        "lam": 63.15193361906431,
+        "lam_offdiag": 9.595287662633005,
+        "reconstruction_max_error": 4.929390229335695e-14,
+        "max_terms_per_target": 1,
+        "total_kick": 0.8935153072223825,
+        "singles_kick": 6.847758518696567e-07,
+        "singles_kick_fraction": 7.663840186447151e-07
+      },
+      "sha256": "edff82430de069ce5c9243e5bc2c7ac411bab18fe7a8a4068171e0f693f20e71",
+      "chem_revision": "4f990d82b63501a8b8833814db12d6361a38f73a",
+      "reference": "Pauli block"
+    },
+    "h6_chain_r2.0": {
+      "sector_dim": 400,
+      "hf_diagonal": -0.7915038611621595,
+      "scalar_error": 5.551115123125783e-16,
+      "faithfulness_error": 3.8163916471489756e-17,
+      "vacuum": {
+        "scalar": 3.878838290619835,
+        "n_terms": 498,
+        "lam": 46.932065182734235,
+        "lam_offdiag": 18.397864253854106,
+        "reconstruction_max_error": 1.2698175844150228e-14,
+        "max_terms_per_target": 6,
+        "total_kick": 4.000080510957655,
+        "singles_kick": 1.3032266017022824,
+        "singles_kick_fraction": 0.3258000928062016
+      },
+      "normal": {
+        "scalar": -0.791503861162159,
+        "n_terms": 498,
+        "lam": 33.67569832281976,
+        "lam_offdiag": 17.49884410580775,
+        "reconstruction_max_error": 1.2698175844150228e-14,
+        "max_terms_per_target": 1,
+        "total_kick": 2.6968557577982257,
+        "singles_kick": 1.848542852931484e-06,
+        "singles_kick_fraction": 6.854437237090783e-07
+      },
+      "sha256": "9115a13eacbbc1a3ec6e685616f55d6ffbdb41512e2083f7463b030705cf43ef",
+      "chem_revision": "4f990d82b63501a8b8833814db12d6361a38f73a",
+      "reference": "Pauli block"
+    },
+    "n2_cas66_r1.6": {
+      "sector_dim": 400,
+      "hf_diagonal": -1.3146658863873153,
+      "scalar_error": 1.2434497875801753e-14,
+      "faithfulness_error": 3.688997891881929e-17,
+      "vacuum": {
+        "scalar": 8.159291131722586,
+        "n_terms": 700,
+        "lam": 77.03649973359234,
+        "lam_offdiag": 12.298694593327351,
+        "reconstruction_max_error": 3.4083846855992306e-14,
+        "max_terms_per_target": 6,
+        "total_kick": 4.427014500216885,
+        "singles_kick": 2.447377405148962,
+        "singles_kick_fraction": 0.5528279622822699
+      },
+      "normal": {
+        "scalar": -1.3146658863873029,
+        "n_terms": 702,
+        "lam": 48.3059766990879,
+        "lam_offdiag": 12.099608600917199,
+        "reconstruction_max_error": 3.319566843629218e-14,
+        "max_terms_per_target": 1,
+        "total_kick": 1.9796435611354095,
+        "singles_kick": 6.46606748651626e-06,
+        "singles_kick_fraction": 3.266278644024026e-06
+      },
+      "sha256": "a11cf222b3f939922d0ee5ac4dba802959b0443a7aa227568c88504d0f56a6b2",
+      "chem_revision": "4f990d82b63501a8b8833814db12d6361a38f73a",
+      "reference": "Pauli block"
+    },
+    "naphthalene_cas1010": {
+      "sector_dim": 63504,
+      "hf_diagonal": -13.639239835853736,
+      "scalar_error": 0.0,
+      "faithfulness_error": 0.0,
+      "vacuum": {
+        "scalar": 0.0,
+        "n_terms": 1904,
+        "lam": 123.72608619693877,
+        "lam_offdiag": 37.58578240383208,
+        "reconstruction_max_error": 0.0,
+        "max_terms_per_target": 10,
+        "total_kick": 6.0907352372213746,
+        "singles_kick": 2.5857461040142153,
+        "singles_kick_fraction": 0.42453759740077723
+      },
+      "normal": {
+        "scalar": -13.639239835853736,
+        "n_terms": 1904,
+        "lam": 85.42767791537261,
+        "lam_offdiag": 35.87125462557089,
+        "reconstruction_max_error": 2.4868995751603507e-14,
+        "max_terms_per_target": 1,
+        "total_kick": 3.504989217208723,
+        "singles_kick": 8.400156421232291e-08,
+        "singles_kick_fraction": 2.396628320563549e-08
+      },
+      "sha256": "ead68ac98c510ccdbea856ec58ff9a8feda0f18a6d5f749f44f60afa9e80646b",
+      "export_revision": "6b2829f30816f7f913309770d35a32fb2ceefb0b",
+      "reference": "qins vacuum integrals",
+      "exported_hf_error": 5.684341886080802e-14
+    }
+  },
+  "sector_checks": "PASS"
+}
