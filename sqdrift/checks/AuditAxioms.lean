@@ -18,3 +18,10 @@ elab "#audit_sqdrift" : command => do
   logInfo m!"{count} SqDriftFormal declarations, standard axioms only"
 
 #audit_sqdrift
+
+-- Check that the root module exports the one-step identities and report each axiom set.
+#print axioms SqDriftFormal.Stochastic.unitaryPropagator_of_tripotent
+#print axioms SqDriftFormal.Stochastic.inner_unitaryPropagator_of_tripotent
+#print axioms SqDriftFormal.Stochastic.qdriftMean_offDiag_of_tripotent
+#print axioms SqDriftFormal.Stochastic.qdriftChannel_offDiag_of_tripotent
+#print axioms SqDriftFormal.Stochastic.qdriftChannel_offDiag_of_faithful
