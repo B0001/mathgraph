@@ -87,7 +87,7 @@ def export():
     solver = fci.direct_spin1.FCI()
     solver.conv_tol_residual = 1e-9
     energy, ci = solver.kernel(h1, eri, n, particles, tol=1e-13, max_cycle=150,
-                               max_space=30, davidson_only=True)
+                               max_space=30, lindep=1e-24, davidson_only=True)
     if not solver.converged:
         raise ValueError("Davidson convergence")
     vec = ci.ravel(order="F")
