@@ -1,0 +1,74 @@
+{
+  "bead": "mathgraph-lnkk",
+  "commands": [
+    "uv run python -m mathgraph.discovery.sqdrift_lookup build-verify --revision 34dd0958162611467b5e3eaf5f36bbf78ed72fa2 --out mathgraph-data/sqdrift-lookup/34dd095 --report results/sqdrift-lookup.json",
+    "git archive --format=zip 34dd0958162611467b5e3eaf5f36bbf78ed72fa2 sqdrift",
+    "cp -cRp $ROOT/sqdrift/.lake/packages .lake/packages",
+    "lake build SqDriftFormal",
+    "lake env lean DumpLookup.lean"
+  ],
+  "counts": {
+    "converted": 83,
+    "eligible": 83,
+    "exported": 303028,
+    "indexed": 83,
+    "kinds": {
+      "def": 32,
+      "theorem": 51
+    },
+    "modules": {
+      "SqDriftFormal.Algebra.Krylov": 12,
+      "SqDriftFormal.Hybrid.ErrorBudget": 6,
+      "SqDriftFormal.Norms.SchattenDiamond": 33,
+      "SqDriftFormal.Stochastic.QDrift": 26,
+      "SqDriftFormal.Stochastic.TraceDistance": 6
+    },
+    "project": 83,
+    "verified": 83
+  },
+  "dependencies": {
+    "Cli": "ede83ee5d3be8ccd213d851768a67f53536c52b1",
+    "LeanSearchClient": "ea7f49dfb79d83c4be55752d361cac9a90586fb4",
+    "Qq": "7a1919c71246628c549c802b971212a21af77eb3",
+    "aesop": "b6c08e4ab3d2e53692e6ff1d59c05756b30633a7",
+    "batteries": "9366b6c3c179c5467e413af7137bd07c5e3b573b",
+    "importGraph": "8ed31b1765ebc5b43f2076e6c166c578db04cc12",
+    "mathlib": "c023b122913af98d2d33f8f20ace221de3b6688b",
+    "plausible": "10a034bc597af9a00d9a375e525ec4a2cc927a07",
+    "proofwidgets": "5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a"
+  },
+  "dump_sha256": "4569b8bc206898df94f5dbc1c20bef13e197384a51bb6b8c4d0f2d7b4e6a7639",
+  "dumper_sha256": "ed3b008926845ce65c4f9f99754a71b484f49aed37fef4506a1c4f4fc927acfc",
+  "index_sha256": "c26653dcdb09108e44124dd53cf2c6d943ddd2e3208764582df11e6c401cf411",
+  "lean_num_threads": 1,
+  "lean_version": "Lean (version 4.37.0-rc2, arm64-apple-darwin24.6.0, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "limits": {
+    "rss_bytes": 17179869184,
+    "scratch_bytes": 21474836480,
+    "wall_seconds": 10800
+  },
+  "manifest_sha256": "4bc7bf8f8d247fa81c03cb9b5df4d74804464a3edce74967f5e8735849f49d70",
+  "parameters": {
+    "holdout_frac": 0.0,
+    "pmi_holdout_frac": 0.0,
+    "seed": 0
+  },
+  "probes": {
+    "SqDriftFormal.Hybrid.sqdrift_concrete_error_bound": null,
+    "SqDriftFormal.Hybrid.sqdrift_reference_state_bound": {
+      "kind": "theorem",
+      "module": "SqDriftFormal.Hybrid.ErrorBudget"
+    }
+  },
+  "protocol_sha256": "b59fe9d8e461af3e1c946af1b5e8e7a4f545c88386971b0518360229f5d1e635",
+  "runner_revision": "5ded3522bbdee7ecd8cf3739487958f55d2d3a2d",
+  "runner_sha256": "37d32af0424855e940386ff1923026c865b7934c240cd019f80f1f331879a977",
+  "sampled_peaks": {
+    "rss_bytes": 3652304896,
+    "scratch_bytes": 8782397440,
+    "wall_seconds": 271.538
+  },
+  "source_revision": "34dd0958162611467b5e3eaf5f36bbf78ed72fa2",
+  "toolchain": "leanprover/lean4:v4.37.0-rc2",
+  "verdict": "PASS"
+}
