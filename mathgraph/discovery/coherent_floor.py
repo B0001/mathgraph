@@ -15,6 +15,8 @@ numpy only. Protocol and decision rules: sandbox-handoffs/mathgraph-f0ri-coheren
 
 For the number-conserving excitation partition (mathgraph-zn2s), use
   uv run python -m mathgraph.discovery.coherent_floor fermionic --out results/mathgraph-zn2s.json
+For single-swap coverage certificates (mathgraph-i1ok), use
+  uv run python -m mathgraph.discovery.coherent_floor coverage --out results/mathgraph-i1ok.json
 For the five-arm comparison (mathgraph-n1oc), use
   uv run python -m mathgraph.discovery.coherent_floor normal --out results/mathgraph-n1oc.json
 For the HF normal-ordering checks (mathgraph-v0uf), use
@@ -414,10 +416,17 @@ def requirements(results, delta=0.01):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["run", "explore", "requirements", "fermionic", "normal", "structure"])
+    ap.add_argument("command", choices=["run", "explore", "requirements", "coverage", "fermionic", "normal", "structure"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--walks", type=int, default=R)
+    ap.add_argument("--naphthalene", action="store_true", help="include qins coverage (requires SciPy)")
     a = ap.parse_args()
+    if a.command == "coverage":
+        from .fermionic_coverage import run as coverage
+        print(coverage(a.out, a.naphthalene)["verdict"])
+        return
+    if a.naphthalene:
+        ap.error("--naphthalene requires coverage")
     if a.command == "structure":
         from .fermionic_structure import structure
         print(structure(a.out)["sector_checks"])
