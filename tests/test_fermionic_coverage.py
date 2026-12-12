@@ -57,6 +57,10 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(fc.bound(1., 0., 2, math.pi/2), 0)
         self.assertIsNone(fc.repetitions(Decimal(0), 20))
         self.assertEqual(fc.repetitions(Decimal(1), 20), 1)
+        # Normal N2, r=1/4, determinant 845. Subtracting q from 1 at
+        # the default Decimal precision undercounts this budget by one.
+        self.assertEqual(fc.repetitions(Decimal("1.3933289876556286e-14"), 139),
+                         684665588933869)
         for q in (.0025, .00011, .9):
             n = fc.repetitions(Decimal(q), 20)
             self.assertLessEqual(20*(1-q)**n, .01)
