@@ -15,7 +15,7 @@ DELTA = .01
 
 
 def masses(basis, hf, terms):
-    """Return lambda, p(J_D) and p(T_FD) in sector order for non-HF D.
+    """Return lambda, p(J_D) and p(T_FD), plus individual fixed-line probabilities.
 
     A non-diagonal excitation is a disjoint matching. If it moves HF,
     it contributes to exactly one J and no T. Otherwise only its endpoints
@@ -29,26 +29,39 @@ def masses(basis, hf, terms):
     lam = math.fsum(abs(t[2]) for t in terms)
     kick = np.zeros(len(basis))
     trivial = np.zeros(len(basis))
+    alone = np.zeros(len(basis))
     for I, J, c, *masks in terms:
         if I == J:
+            alone += abs(c)
             trivial += abs(c)
             continue
         t = ff.excitation(I, J, c, basis, pos, *masks)
+        fixed = np.ones(len(basis), dtype=bool)
+        fixed[t.src] = fixed[t.dst] = False
+        alone[fixed] += abs(c)
         if h0 in t.src:
             kick[t.dst[t.src == h0]] += abs(c)
         elif h0 in t.dst:
             kick[t.src[t.dst == h0]] += abs(c)
         else:
-            fixed = np.ones(len(basis), dtype=bool)
-            fixed[t.src] = fixed[t.dst] = False
             trivial[fixed] += abs(c)
-    return lam, kick / lam, np.minimum(trivial / lam, 1.)
+    return lam, kick / lam, np.minimum(trivial / lam, 1.), np.minimum(alone / lam, 1.)
 
 
 def bound(j, t, n, theta):
     """Use a wide exponent range even when t**(n-1) underflows binary64."""
     q = Decimal(math.sin(theta)**2) * n * Decimal(float(j))
     return q if n == 1 else q * Decimal(float(t))**(n - 1)
+
+
+def relaxed_bound(j, f, d, n, theta):
+    """First draw moving HF hits D. Later draws need only preserve the D line."""
+    if f == d or n == 1:
+        return bound(j, f, n, theta)
+    with localcontext() as ctx:
+        ctx.prec = 48  # protect the divided difference even for adjacent floats
+        a, b = Decimal(float(f)), Decimal(float(d))
+        return Decimal(math.sin(theta)**2) * Decimal(float(j)) * (a**n - b**n) / (a - b)
 
 
 def repetitions(q, count):
@@ -66,6 +79,26 @@ def repetitions(q, count):
         return str(cost / q)
 
 
+def direct_union(best):
+    """Bisect the sum of miss bounds without imposing equal allocation."""
+    if not min(best):
+        return None
+    rates = [q if q < Decimal("1e-14") else -(1-q).ln() for q in best if q < 1]
+    lo, hi = 0, int(Decimal(repetitions(min(best), len(best))))
+    # Beyond 12 significant digits only report an upper estimate, as above.
+    for _ in range(64):
+        if hi - lo <= 1:
+            return hi
+        mid = (lo + hi) // 2
+        if math.fsum(math.exp(-float(mid*x)) for x in rates) <= DELTA:
+            hi = mid
+        else:
+            lo = mid
+    with localcontext() as ctx:
+        ctx.prec, ctx.rounding = 12, ROUND_CEILING
+        return str(+Decimal(hi))
+
+
 def display(q):
     return float(q) if q >= Decimal("1e-300") or not q else f"{q:.12E}"
 
@@ -78,18 +111,29 @@ def cell(shell, count, lam, dt, length, paper=False, r=None):
     bias = ((d-1) * lam * dt)**2 / draws[-1]
     if bias < 1/d:
         raise ValueError("need a target-specific Theorem 1' comparison")
-    rows, best = [], []
-    for _, j, t in shell:
+    original, relaxed = [], []
+    for _, j, t, f, g in shell:
         values = [bound(j, t, n, a) for n, a in zip(draws, theta, strict=True)]
+        extra = [relaxed_bound(j, f, g, n, a) for n, a in zip(draws, theta, strict=True)]
+        if any(y < x*Decimal("0.999999999999") for x, y in zip(values, extra)):
+            raise ArithmeticError("relaxed event lost probability")
+        original.append(values)
+        relaxed.append(extra)
+    return dict(r=r, length=length, draws=draws, theta=theta, theorem1_prime="vacuous",
+                bias=bias, amplitude_ceiling=1/d, **summarize(original, count),
+                relaxed=summarize(relaxed, count))
+
+
+def summarize(by_time, count):
+    rows, best = [], []
+    for values in by_time:
         q = max(values)
         best.append(q)
         rows.append([values.index(q)+1, display(q), repetitions(q, count)])
     certified = sum(isinstance(n, int) and n <= cf.R for _, _, n in rows)
-    return dict(r=r, length=length, draws=draws, theta=theta, theorem1_prime="vacuous",
-                bias=bias, amplitude_ceiling=1/d, certified=certified,
-                median_shell=display(statistics.median(best)) if best else None,
+    return dict(certified=certified, median_shell=display(statistics.median(best)) if best else None,
                 all_targets_Nr=repetitions(min(best), count) if len(best) == count else None,
-                rows=rows)
+                direct_union_Nr=direct_union(best) if len(best) == count else None, rows=rows)
 
 
 def evaluate(targets, dt, basis, hf, terms, reference, *, schedule=None):
@@ -100,10 +144,12 @@ def evaluate(targets, dt, basis, hf, terms, reference, *, schedule=None):
         raise ValueError("invalid target set")
     out = dict(M_star=count+1, hf=hf, dt=dt, targets=targets, miss_budget=DELTA/count)
     for arm, specs in (("vacuum", terms), ("normal", ff.normal_order(terms, hf)[1])):
-        lam, j, t = masses(basis, hf, specs)
+        lam, j, t, fixed = masses(basis, hf, specs)
         if abs(lam - reference[arm]["lam"]) > 1e-9:
             raise ValueError("v0uf lambda mismatch")
-        shell = [[int(b), j[i], t[i]] for i, b in enumerate(basis) if j[i] and b in target_set]
+        f = fixed[np.flatnonzero(basis == hf)[0]]
+        shell = [[int(b), j[i], t[i], f, fixed[i]]
+                 for i, b in enumerate(basis) if j[i] and b in target_set]
         if schedule:
             cells = [cell(shell, count, lam, dt, n, paper=schedule == "paper") for n in nf.GRID]
         else:
@@ -185,7 +231,7 @@ def run(out_path, include_naphthalene=False):
         ["git", "-C", str(cf.ROOT), "rev-parse", "HEAD"], text=True).strip(),
         command=f"{command} --out {out_path}", numpy=np.__version__, baseline_sha256=hashes,
         delta=DELTA, R=cf.R, systems=systems,
-        schema="masses lists [determinant,pJ,pT]. rows in masses order are [best k, bound, Nr]. "
+        schema="masses lists [determinant,pJ,pT,pFixHF,pFixD]. rows in masses order are [best k, bound, Nr]. "
                "Other targets have [1,0,null]. null Nr means infinity. Scientific strings for "
                "tiny bounds or large (rounded up) budgets. Theorem 1' status applies to all targets.",
         verdict="PASS" if passed else "INCONCLUSIVE" if any_hit else "KILL")
