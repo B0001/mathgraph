@@ -12,6 +12,9 @@ This module measures the split on the chem repo's molecules (coherent_floor_expo
 numpy only. Protocol and decision rules: sandbox-handoffs/mathgraph-f0ri-coherent-floor-prereg.md.
 
   uv run python -m mathgraph.discovery.coherent_floor run --out results/mathgraph-f0ri.json
+
+For the number-conserving excitation partition (mathgraph-zn2s), use
+  uv run python -m mathgraph.discovery.coherent_floor fermionic --out results/mathgraph-zn2s.json
 """
 import argparse
 import hashlib
@@ -128,10 +131,14 @@ def sector_states(se, factors):
     return (se["V"] @ (factors * se["gamma"]).T).T
 
 
+def top_indices(P, M):
+    return np.lexsort((np.arange(len(P)), -P))[:min(M, int(np.count_nonzero(P > 1e-20)))]
+
+
 def top_m_error(se, P, M):
     """E_M - E_0: lowest eigenvalue of H on the M most probable sector bitstrings (ties by index,
     zero-probability bitstrings never selected), relative to the sector ground energy."""
-    keep = np.lexsort((np.arange(len(P)), -P))[:min(M, int(np.count_nonzero(P > 1e-20)))]
+    keep = top_indices(P, M)
     return float(np.linalg.eigvalsh(se["H"][np.ix_(keep, keep)])[0] - se["e"][0])
 
 
@@ -297,6 +304,12 @@ def run(out_path, n_walks=R):
     return res
 
 
+def selection_verdict(de):
+    """H3 at the shallowest grid point, one energy difference in Ha per main system."""
+    return ("neutral-or-helpful" if sum(x <= NEUTRAL for x in de) >= 3 else
+            "harmful" if sum(x >= CHEM_ACC for x in de) >= 3 else "mixed")
+
+
 def verdicts(res):
     """Apply the preregistered decision rules."""
     sy = res["systems"]
@@ -315,8 +328,7 @@ def verdicts(res):
     if any(c["coherent_share_se"] > 0.05 for c in shallow):
         h2 = "inconclusive"
     de = [c["dE_Mstar"] for c in shallow]
-    h3 = ("neutral-or-helpful" if sum(x <= NEUTRAL for x in de) >= 3 else
-          "harmful" if sum(x >= CHEM_ACC for x in de) >= 3 else "mixed")
+    h3 = selection_verdict(de)
     return dict(E0="pass" if e0 else "KILL", H2=h2, H3=h3, coherent_share=rho, dE_Mstar=de)
 
 
@@ -398,10 +410,16 @@ def requirements(results, delta=0.01):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["run", "explore", "requirements"])
+    ap.add_argument("command", choices=["run", "explore", "requirements", "fermionic"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--walks", type=int, default=R)
     a = ap.parse_args()
+    if a.command == "fermionic":
+        from .fermionic_floor import run as run_fermionic
+        if a.walks != R:
+            ap.error(f"fermionic requires the preregistered {R} walks")
+        print(json.dumps(run_fermionic(a.out)["verdicts"], indent=1))
+        return
     if a.command == "explore":
         explore(a.out, a.walks)
         return
