@@ -187,3 +187,49 @@ class FermionicOracle(unittest.TestCase):
         self.assertEqual(cf.selection_verdict([0.0005] * 3 + [0.01]), "neutral-or-helpful")
         self.assertEqual(cf.selection_verdict([0.0, 0.0006, 0.0016, 0.1]), "mixed")
         np.testing.assert_array_equal(cf.top_indices(np.array([0.1, 0.8, 0.1, 1e-20]), 4), [1, 0, 2])
+
+    def test_off_diagonal_partitions_and_equal_length(self):
+        s, _, _, H = toy()
+        O = H - np.diag(H.diagonal())
+        se = cf.sector_setup(s)
+        S = s["sector"]
+        level = np.bitwise_count(S ^ s["hf_index"]) // 2
+        v = ff.Partition(s, S)
+        no = ff.Partition(s, S, normal=True)
+        for normal in (False, True):
+            p = ff.Partition(s, s["idx"], normal=normal, off=True)
+            self.assertEqual(p.vacuum, 0)
+            self.assertTrue(all(t.creators != t.annihilators for t in p.terms))
+            np.testing.assert_allclose(p.H, O, atol=1e-12, rtol=0)
+            psi = np.eye(16)[s["hf_index"]]
+            draws = np.arange(len(p.p))[:, None, None]
+            states = p.states(.73, draws, s["hf_index"])[:, 1]
+            np.testing.assert_allclose(p.p @ states, p.mean(.73) @ psi, atol=1e-12)
+            mix = (states.T * p.p) @ states.conj()
+            np.testing.assert_allclose(mix, ff.channel(p, .73)(np.outer(psi, psi)), atol=1e-12)
+
+        dt = .5
+        length = ff.step_length(v, dt, 1)
+        self.assertNotEqual(length, ff.step_length(no, dt, 1))
+        ex = cf.sector_states(se, np.exp(-1j * np.outer(np.arange(cf.D) * dt, se["e"])))
+        P = np.mean(np.abs(ex)**2, axis=0)
+        c = ff.cell(no, se, dt, 1, [0], P, 3, level, True, 300, length=length)
+        self.assertTrue(ff.cell_passed(c))
+        self.assertEqual(c["L"], length)
+        self.assertEqual(c["theta"], no.lam * dt / length)
+        for key in ("added", "lost"):
+            self.assertEqual(sum(c[key + "_by_level"]), c[key])
+
+    def test_replay_and_primary(self):
+        ref = dict(r=1, L=3, dE_Mstar=.002, E_Mstar_error=dict(exact=.001, qdrift=.003))
+        ff.check_replay([ref.copy()], [ref])
+        for change in (dict(L=4), dict(dE_Mstar=.002000000002),
+                       dict(E_Mstar_error=dict(exact=.002, qdrift=.004))):
+            with self.assertRaises(ValueError):
+                ff.check_replay([ref | change], [ref])
+        bad = dict(dE_Mstar=.002, singles_mass=dict(qdrift=.25))
+        good = dict(dE_Mstar=.0005, singles_mass=dict(qdrift=.0025))
+        arms = {a: dict(cells=[good if a == "NO" else bad, bad]) for a in ff.NORMAL.arms}
+        result = ff.decisions({m: dict(arms=arms) for m in cf.MAIN}, ff.NORMAL)
+        self.assertEqual(result["H3"], "neutral-or-helpful")
+        self.assertEqual(result["predictions"]["h2o"], dict(energy=True, singles=True))

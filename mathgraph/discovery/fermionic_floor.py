@@ -1,4 +1,4 @@
-"""Fermionic-excitation qDRIFT, mathgraph-zn2s. See sandbox-handoffs/mathgraph-zn2s-prereg.md."""
+"""Fermionic-excitation qDRIFT, vacuum and HF partitions (mathgraph-zn2s and mathgraph-n1oc)."""
 import ctypes
 import hashlib
 import itertools
@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -18,6 +19,21 @@ from . import coherent_floor as cf
 
 PREREG = cf.ROOT / "sandbox-handoffs/mathgraph-zn2s-prereg.md"
 BASELINE = cf.ROOT / "results/mathgraph-f0ri.json"
+
+
+@dataclass(frozen=True)
+class Protocol:
+    bead: str
+    command: str
+    prereg: Path
+    arms: tuple[str, ...]
+    primary: str
+
+
+VACUUM = Protocol("mathgraph-zn2s", "fermionic", PREREG, ("V",), "V")
+NORMAL = Protocol("mathgraph-n1oc", "normal", PREREG.with_name("mathgraph-n1oc-prereg.md"),
+                  ("V", "NO", "V-off", "NO-off", "NO-eqL"), "NO")
+ZN2S = BASELINE.with_name("mathgraph-zn2s.json")
 
 
 @dataclass
@@ -107,12 +123,17 @@ def recover(s):
 
 
 class Partition:
-    def __init__(self, s, basis, normal=False):
+    def __init__(self, s, basis, normal=False, off=False):
         # vacuum is the excluded scalar (the HF diagonal when normal=True).
         self.vacuum, coeffs = recover(s)
         if normal:
             shift, coeffs = normal_order(coeffs, s["hf_index"])
             self.vacuum += shift
+        if off:
+            self.vacuum = 0.
+            coeffs = [t for t in coeffs if t[0] != t[1]]
+            if not coeffs:
+                raise ValueError("empty off-diagonal partition")
         pos = positions(s, basis)
         self.terms = [excitation(I, J, c, basis, pos, *masks) for I, J, c, *masks in coeffs]
         weights = np.abs([term.coeff for term in self.terms])
@@ -208,9 +229,13 @@ def exact_checks(part, theta, L, coh, P_mc, var, n_walks):
     return dict(steps=steps, mc_vs_exact_max_excess=float(dev.max()))
 
 
-def cell(part, se, dt, r, seed, P_ex, M, level, oracle, n_walks=cf.R):
+def step_length(part, dt, r):
+    return math.ceil(r * (cf.D - 1) * (part.lam * dt)**2)
+
+
+def cell(part, se, dt, r, seed, P_ex, M, level, oracle, n_walks=cf.R, *, length=None):
     """Compute the floor and the selection penalty with pooled walk probabilities."""
-    L = math.ceil(r * (cf.D - 1) * (part.lam * dt)**2)
+    L = length if length is not None else step_length(part, dt, r)
     theta = part.lam * dt / L
     U = part.mean(theta)
     coh = np.zeros((cf.D, len(level)), complex)
@@ -244,6 +269,8 @@ def cell(part, se, dt, r, seed, P_ex, M, level, oracle, n_walks=cf.R):
                M_star=M, E_Mstar_error=errors, dE_Mstar=errors["qdrift"] - errors["exact"],
                support={k: int(np.count_nonzero(p > 1e-20)) for k, p in picks.items()},
                singles_mass={k: float(p[level == 1].sum()) for k, p in picks.items()},
+               added_by_level=np.bincount(level[added], minlength=int(level.max()) + 1).tolist(),
+               lost_by_level=np.bincount(level[lost], minlength=int(level.max()) + 1).tolist(),
                added=len(added), added_singles=int(np.sum(level[added] == 1)),
                lost=len(lost), lost_doubles=int(np.sum(level[lost] == 2)))
     if oracle:
@@ -261,21 +288,31 @@ def cell_passed(c):
             all(st["min_eig_C"] >= -1e-10 and st["trace_error"] <= 1e-10 for st in dm["steps"]))
 
 
-def measure(s, i, baseline):
+def describe(part, target, norb, level, h0):
+    for t in part.terms:
+        if sum(x < norb for x in t.creators) != sum(x < norb for x in t.annihilators):
+            raise ValueError(f"spin-changing term {t.creators}, {t.annihilators}")
+    err = np.max(np.abs(part.H + part.vacuum * np.eye(len(level)) - target))
+    if not err <= 1e-9:
+        raise ValueError(f"sector reconstruction error {err}")
+    kick = np.zeros(len(level))
+    for term in part.terms:
+        a, b, _ = term.entries()
+        kick[b[a == h0]] += abs(term.coeff)
+    kick[h0] = 0
+    return dict(lam=part.lam, n_terms=len(part.terms), vacuum=part.vacuum,
+                reconstruction_max_error=err,
+                singles_max_amplitude=float(np.max(np.abs(part.H[level == 1, h0]))),
+                singles_kick_fraction=kick[level == 1].sum() / kick.sum())
+
+
+def measure(s, i, baseline, protocol=VACUUM):
     """Verify the input, reconstruction, spin symmetry and common exact baseline before sampling."""
     if s["sha256"] != baseline["sha256"]:
         raise ValueError(f"input hash mismatch for {s['name']}")
     se = cf.sector_setup(s)
     dt = cf.check_system(s, se)
     S = s["sector"]
-    part = Partition(s, S)
-    norb = s["num_spatial_orbitals"]
-    for t in part.terms:
-        if sum(x < norb for x in t.creators) != sum(x < norb for x in t.annihilators):
-            raise ValueError(f"spin-changing term {t.creators}, {t.annihilators}")
-    err = np.max(np.abs(part.H + part.vacuum * np.eye(len(S)) - se["H"]))
-    if not err <= 1e-9:
-        raise ValueError(f"sector reconstruction error {err}")
     ex = cf.sector_states(se, np.exp(-1j * np.outer(np.arange(cf.D) * dt, se["e"])))
     P_ex = np.mean(np.abs(ex)**2, axis=0)
     M = cf.m_star(se, P_ex)
@@ -285,46 +322,111 @@ def measure(s, i, baseline):
         raise ValueError("f0ri baseline mismatch")
 
     level = np.bitwise_count(S ^ s["hf_index"]) // 2
-    h0 = se["h0"]
-    kick = np.zeros(len(S))
-    for term in part.terms:
-        a, b, _ = term.entries()
-        kick[b[a == h0]] += abs(term.coeff)
-    kick[h0] = 0
-    return dict(sha256=s["sha256"], chem_revision=s["chem_revision"], sector_dim=len(S),
-                dt=dt, lam=part.lam, n_terms=len(part.terms), vacuum=part.vacuum,
-                reconstruction_max_error=err, exact_error_diff=exact_diff,
-                singles_max_amplitude=float(np.max(np.abs(part.H[level == 1, h0]))),
-                singles_kick_fraction=kick[level == 1].sum() / kick.sum(),
-                cells=[cell(part, se, dt, r, [cf.SEED, i, j], P_ex, M, level, s["name"] in cf.ORACLE)
-                       for j, r in enumerate(cf.GRID)])
+    row = dict(sha256=s["sha256"], chem_revision=s["chem_revision"], sector_dim=len(S),
+               dt=dt, exact_error_diff=exact_diff)
+    parts = {"V": Partition(s, S)}
+    if "NO" in protocol.arms:
+        parts["NO"] = Partition(s, S, normal=True)
+        parts["NO-eqL"] = parts["NO"]
+    if "V-off" in protocol.arms:
+        parts["V-off"] = Partition(s, S, off=True)
+        parts["NO-off"] = Partition(s, S, normal=True, off=True)
+        row["off_max_diff"] = np.max(np.abs(parts["V-off"].H - parts["NO-off"].H))
+        if not row["off_max_diff"] <= 1e-9:
+            raise ValueError("off-diagonal partitions disagree")
+    H = se["H"]
+    O = H - np.diag(H.diagonal())
+    arms = {a: describe(parts[a], O if a.endswith("-off") else H,
+                        s["num_spatial_orbitals"], level, se["h0"]) for a in protocol.arms}
+
+    def score(a):
+        return [cell(parts[a], se, dt, r, [cf.SEED, i, j], P_ex, M, level,
+                     s["name"] in cf.ORACLE,
+                     length=step_length(parts["V"], dt, r) if a == "NO-eqL" else None)
+                for j, r in enumerate(cf.GRID)]
+
+    if protocol == VACUUM:
+        return dict(row, **arms["V"], cells=score("V"))
+    # Each arm has private RNGs and walk buffers. Share read-only sector arrays.
+    kernel()
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for a, cells in zip(protocol.arms, pool.map(score, protocol.arms)):
+            arms[a]["cells"] = cells
+    for a, arm in arms.items():
+        for j, c in enumerate(arm["cells"]):
+            c["dE_minus_V"] = c["dE_Mstar"] - arms["V"]["cells"][j]["dE_Mstar"]
+            if a == "NO-off":
+                c["dE_minus_V_off"] = c["dE_Mstar"] - arms["V-off"]["cells"][j]["dE_Mstar"]
+    return dict(row, arms=arms)
 
 
-def run(out_path):
+def check_replay(cells, reference):
+    for c, ref in zip(cells, reference, strict=True):
+        diff = max(abs(c["dE_Mstar"] - ref["dE_Mstar"]),
+                   *(abs(c["E_Mstar_error"][k] - ref["E_Mstar_error"][k])
+                     for k in ("exact", "qdrift")))
+        c["replay_max_error"] = diff
+        if c["r"] != ref["r"] or c["L"] != ref["L"] or not diff <= 1e-12:
+            raise ValueError(f"zn2s replay mismatch at r={c['r']}")
+
+
+def decisions(systems, protocol):
+    def shallow(name, arm):
+        row = systems[name]
+        return (row if protocol == VACUUM else row["arms"][arm])["cells"][0]
+
+    de = [shallow(m, protocol.primary)["dE_Mstar"] for m in cf.MAIN]
+    out = dict(E0="pass", H3=cf.selection_verdict(de), dE_Mstar=de)
+    if protocol == NORMAL:
+        out["predictions"] = {"not_harmful": out["H3"] != "harmful"}
+        for name in ("h2o", "beh2"):
+            v, no = shallow(name, "V"), shallow(name, "NO")
+            out["predictions"][name] = dict(
+                energy=no["dE_Mstar"] <= cf.NEUTRAL,
+                singles=no["singles_mass"]["qdrift"] <= .01 * v["singles_mass"]["qdrift"])
+    return out
+
+
+def run(out_path, protocol=VACUUM):
     start = time.monotonic()
     baseline = BASELINE.read_bytes()
-    res = dict(bead="mathgraph-zn2s", revision=subprocess.check_output(
+    res = dict(bead=protocol.bead, revision=subprocess.check_output(
         ["git", "-C", str(cf.ROOT), "rev-parse", "HEAD"], text=True).strip(),
-        prereg_sha256=hashlib.sha256(PREREG.read_bytes()).hexdigest(),
+        prereg_sha256=hashlib.sha256(protocol.prereg.read_bytes()).hexdigest(),
         baseline_sha256=hashlib.sha256(baseline).hexdigest(), numpy=np.__version__,
-        command=f"uv run python -m mathgraph.discovery.coherent_floor fermionic --out {out_path}",
-        parameters=dict(D=cf.D, R=cf.R, SEED=cf.SEED, GRID=cf.GRID,
+        command=f"uv run python -m mathgraph.discovery.coherent_floor {protocol.command} --out {out_path}",
+        parameters=dict(D=cf.D, R=cf.R, SEED=cf.SEED, GRID=list(cf.GRID),
                         CHEM_ACC=cf.CHEM_ACC, NEUTRAL=cf.NEUTRAL), systems={})
     systems = res["systems"]
     try:
         if res["baseline_sha256"] != "71cad7093cbc19b3e013b20fd024a69f3b9a68a74ea7c43d1136412361e1ebcd":
             raise ValueError("f0ri hash mismatch")
         old = json.loads(baseline)["systems"]
+        if protocol == NORMAL:
+            replay = ZN2S.read_bytes()
+            res["zn2s_sha256"] = hashlib.sha256(replay).hexdigest()
+            if res["zn2s_sha256"] != "c6344142aac7d7d488376013ea795c16ba9cf4fa28242d5028bbc0f3e838e419":
+                raise ValueError("zn2s hash mismatch")
+            zn2s = json.loads(replay)
+            if hashlib.sha256(PREREG.read_bytes()).hexdigest() != zn2s["prereg_sha256"]:
+                raise ValueError("zn2s protocol mismatch")
+            if res["prereg_sha256"] != "42cac3087a5369a086dfc126da0363ca115a278693bffbb8a1ece766e4908d87":
+                raise ValueError("n1oc protocol mismatch")
+            if res["parameters"] != zn2s["parameters"]:
+                raise ValueError("zn2s parameters mismatch")
         for i, name in enumerate(cf.ORACLE + cf.MAIN):
-            systems[name] = measure(cf.load(name), i, old[name])
+            row = systems[name] = measure(cf.load(name), i, old[name], protocol)
             print(name, f"{time.monotonic() - start:.0f}s", flush=True)
-            if not all(cell_passed(c) for c in systems[name]["cells"]):
-                raise ValueError(f"failed cell gate on {name}")
+            if protocol == NORMAL:
+                check_replay(row["arms"]["V"]["cells"], zn2s["systems"][name]["cells"])
+            for a, arm in row.get("arms", {"V": row}).items():
+                for c in arm["cells"]:
+                    if not cell_passed(c) or (name in cf.ORACLE and "exact_dm" not in c):
+                        raise ValueError(f"failed cell gate on {name} {a} r={c['r']}")
     except (AssertionError, ValueError) as exc:
         res["verdicts"] = dict(E0="KILL", reason=str(exc))
     else:
-        de = [systems[m]["cells"][0]["dE_Mstar"] for m in cf.MAIN]
-        res["verdicts"] = dict(E0="pass", H3=cf.selection_verdict(de), dE_Mstar=de)
+        res["verdicts"] = decisions(systems, protocol)
     res["wall_seconds"] = time.monotonic() - start
     Path(out_path).write_text(json.dumps(res, indent=1, allow_nan=False) + "\n")
     return res
