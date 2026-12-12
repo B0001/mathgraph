@@ -403,6 +403,11 @@ def run(out_path, protocol=VACUUM):
             raise ValueError("f0ri hash mismatch")
         old = json.loads(baseline)["systems"]
         if protocol == NORMAL:
+            recovery = PREREG.with_name("mathgraph-33ir-prereg.md").read_bytes()
+            res["recovery_bead"] = "mathgraph-33ir"
+            res["recovery_prereg_sha256"] = hashlib.sha256(recovery).hexdigest()
+            if res["recovery_prereg_sha256"] != "89066e419aa978667d393ca15c1b1612119ac3189aca191b6141e1dc08fefdfb":
+                raise ValueError("33ir recovery protocol mismatch")
             replay = ZN2S.read_bytes()
             res["zn2s_sha256"] = hashlib.sha256(replay).hexdigest()
             if res["zn2s_sha256"] != "c6344142aac7d7d488376013ea795c16ba9cf4fa28242d5028bbc0f3e838e419":
