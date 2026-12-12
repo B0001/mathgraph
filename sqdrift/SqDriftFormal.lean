@@ -1,5 +1,6 @@
 import SqDriftFormal.Algebra.Krylov
 import SqDriftFormal.Stochastic.QDrift
+import SqDriftFormal.Stochastic.CoherentFloor
 import SqDriftFormal.Hybrid.ErrorBudget
 import SqDriftFormal.Norms.SchattenDiamond
 
@@ -10,6 +11,8 @@ Re-exports all formalization layers for `mathgraph` semantic extraction:
 - `SqDriftFormal.Algebra.Krylov`: Duhamel identity and Lanczos exponential error bounds.
 - `SqDriftFormal.Stochastic.QDrift`: `PMF`-sampled qDRIFT channel and bounds under the stated norm hypotheses.
 - `SqDriftFormal.Stochastic.TraceDistance`: Concrete trace-norm error via evolution of observables.
+- `SqDriftFormal.Stochastic.CoherentFloor`: Coherent floor `𝒬^N ρ ⪰ Ū^N ρ Ū^N†` of averaged qDRIFT,
+  Pauli first moment of the averaged step, and leakage out of a symmetry sector.
 - `SqDriftFormal.Hybrid.ErrorBudget`: One-time reference-state half-trace-distance bound and rational certificate.
 - `SqDriftFormal.Norms.SchattenDiamond`: Concrete Schatten-1 trace norm and stabilized diamond norm.
 -/
@@ -20,6 +23,14 @@ Re-exports all formalization layers for `mathgraph` semantic extraction:
 #print axioms SqDriftFormal.Algebra.lanczos_krylov_exp_error_bound
 #print axioms SqDriftFormal.Stochastic.qdrift_single_step_bound
 #print axioms SqDriftFormal.Stochastic.qdrift_n_step_telescoping
+#print axioms SqDriftFormal.Stochastic.qdriftChannel_sub_conj_mean
+#print axioms SqDriftFormal.Stochastic.coherent_floor
+#print axioms SqDriftFormal.Stochastic.coverage_floor
+#print axioms SqDriftFormal.Stochastic.unitaryPropagator_of_involution
+#print axioms SqDriftFormal.Stochastic.qdriftMean_pauli
+#print axioms SqDriftFormal.Stochastic.qdriftMean_pow_apply_of_fixed
+#print axioms SqDriftFormal.Stochastic.trace_leakage_le
+#print axioms SqDriftFormal.Stochastic.miss_prob_le
 #print axioms SqDriftFormal.Hybrid.sqdrift_reference_state_bound
 #print axioms SqDriftFormal.Hybrid.sqdrift_certified_bound_rat
 #print axioms SqDriftFormal.Norms.cptp_traceNorm_contractive
