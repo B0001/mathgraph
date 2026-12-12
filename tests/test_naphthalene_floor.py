@@ -38,11 +38,60 @@ class NaphthaleneTests(unittest.TestCase):
         self.assertEqual(nf.angles(4., .25, 10, False), [.1]*4)
         self.assertEqual(nf.angles(4., 1., 10, True), [.4, .8, 1.2])
 
+    def test_comparison(self):
+        self.assertEqual(nf.comparison(.0016, .0005), "NO helps")
+        self.assertEqual(nf.comparison(.0016, .00051), "no difference")
+        self.assertEqual(nf.comparison(.0032, .0016), "NO helps")
+        self.assertEqual(nf.comparison(.0016, .0032), "NO hurts")
+        self.assertEqual(nf.comparison(.00159, .0005), "no difference")
+
 
 # The project environment is NumPy-only. Run these additional tests in the
 # preregistered chemistry environment before using the sparse scorer.
 if importlib.util.find_spec("scipy"):
     class SparseTests(unittest.TestCase):
+        def test_normal_partition(self):
+            from scipy.linalg import expm
+
+            terms, h, B = example()
+            basis = np.array([5, 6, 9, 10])
+            H = np.kron(h, np.eye(2)) + np.kron(np.eye(2), h) + np.kron(B, B)
+            v = nf.SparsePartition(terms, basis, 4)
+            part, stats = nf.normal_partition(terms, basis, np.arange(4), v.H, 4)
+            self.assertAlmostEqual(stats["scalar_shift"], H[0, 0])
+            np.testing.assert_allclose(part.H.toarray(), H - H[0, 0]*np.eye(4), atol=1e-14)
+            # Reconstruct every signed generator from its sparse edges.
+            mean = np.zeros((4, 4), complex)
+            for j, p in enumerate(part.p):
+                a, b, sign = part.edges[part.offset[j]:part.offset[j+1]].T
+                G = np.zeros((4, 4))
+                G[a, b] = G[b, a] = sign
+                mean += p * expm(-.37j * G)
+            np.testing.assert_allclose(part.mean(.37).toarray(), mean, atol=1e-14)
+            with self.assertRaisesRegex(ValueError, "row sum"):
+                nf.normal_partition(terms, basis, np.arange(4), 2*v.H, 4)
+
+        def test_cartesian_selection(self):
+            from scipy.sparse import csr_matrix
+
+            # Three strings, with the lowest state outside the walk component.
+            # Both recombinations of 0 and 2 must be available to the solver.
+            H = np.diag(np.arange(9, dtype=float))
+            H[2, 6] = H[6, 2] = -5.
+            energy = np.linalg.eigvalsh(H)[0]
+            sel = nf.CartesianSelection(csr_matrix(H), energy, [.5, .25, .25], [0, 7, 8])
+            np.testing.assert_array_equal(sel.weights([.5, .25, .25]), [.5, .125, .375])
+            self.assertEqual(sel.M, 2)
+            self.assertAlmostEqual(sel.previous, -energy)
+            self.assertAlmostEqual(sel.exact_error, 0.)
+            # Tie for second place goes to string 1. A depleted ranking
+            # must use only the eligible string even when m* is larger.
+            tied = sel.score([.5, .5, 0.])
+            self.assertEqual((tied["common_with_exact"], tied["dimension"]), (1, 4))
+            self.assertAlmostEqual(tied["dE"], -energy)
+            short = sel.score([1., 1e-20, 0.])
+            self.assertEqual((short["support"], short["dimension"]), (1, 1))
+
         def test_cancelled_edge(self):
             terms = [((0,), (1,), 1.), ((0, 2), (1, 2), -1.)]
             part = nf.SparsePartition(terms, np.array([5, 6]), 4)

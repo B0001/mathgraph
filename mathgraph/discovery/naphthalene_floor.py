@@ -1,4 +1,4 @@
-"""Sparse D1 and fixed-length qDRIFT measurements. See mathgraph-qins-prereg.md."""
+"""Sparse qDRIFT measurements for mathgraph-qins and --partition both (mathgraph-13ph)."""
 import argparse
 import hashlib
 import itertools
@@ -7,6 +7,7 @@ import math
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,9 @@ from . import coherent_floor as cf, fermionic_floor as ff
 GRID = (10, 25, 50, 100, 200)
 PREREG = cf.ROOT / "sandbox-handoffs/mathgraph-qins-prereg.md"
 PROTOCOL_SHA = "43c13e4751f456235e1f39d5a795d9a93eb10ce8c77ba58b6fbb53bb53284e15"
+COMPARISON = cf.ROOT / "sandbox-handoffs/mathgraph-13ph-prereg.md"
+COMPARISON_SHA = "3af9e3f720bc6507b23cf6557fc5c2c482a90dea2ac5ee26a2c08e439fdd1dea"
+QINS_SHA = "203c167b93918d424659ffafca4f6fa0ff964e10c4fe3438c4f447a0948d8ad0"
 
 
 def require(ok, message):
@@ -52,7 +56,7 @@ class SparsePartition(ff.Partition):
         from scipy import sparse
 
         self.terms = terms
-        weights = np.abs([c for _, _, c in terms])
+        weights = np.abs([term[2] for term in terms])
         self.lam = weights.sum()
         self.p = weights / self.lam
         dim = len(basis)
@@ -60,8 +64,8 @@ class SparsePartition(ff.Partition):
         pos[basis] = np.arange(dim)
         self.K = np.zeros(dim)
         edges = []
-        for (I, J, c), p in zip(terms, self.p):
-            t = ff.excitation(I, J, c, basis, pos)
+        for (I, J, c, *masks), p in zip(terms, self.p):
+            t = ff.excitation(I, J, c, basis, pos, *masks)
             self.K[t.src] += p
             if I != J:
                 self.K[t.dst] += p
@@ -105,7 +109,36 @@ def lowest(H):
     return e[0], v[:, 0], residual
 
 
-def setup(record):
+def normal_partition(terms, basis, keep, H, n_bits):
+    """Check the whole sector before using the same walk coordinates for both arms."""
+    shift, normal = ff.normal_order(terms, int(basis[0]))
+    part = SparsePartition(normal, basis, n_bits)
+    diff = part.H - H
+    diff.setdiag(diff.diagonal() + shift)
+    error = float(abs(diff).sum(axis=1).max())
+    require(error <= 1e-9, f"NO Hamiltonian row sum error {error}")
+    reachable = part.reachable(0)
+    require(np.isin(reachable, keep).all(), "NO escapes V component")
+    stats = dict(terms=len(normal), lam=part.lam, scalar_shift=shift,
+                 max_abs_row_sum_error=error, reachable=len(reachable))
+    if len(keep) < len(basis):
+        del part
+        part = SparsePartition(normal, basis[keep], n_bits)
+    return part, stats
+
+
+@dataclass
+class Sector:
+    vacuum: SparsePartition
+    pi: np.ndarray
+    energy: float
+    system: dict
+    normal: SparsePartition | None
+    full_H: object
+    keep: np.ndarray
+
+
+def setup(record, both=False):
     from .naphthalene_export import operator
 
     h1, eri = np.array(record["h1"]), np.array(record["eri"])
@@ -141,10 +174,14 @@ def setup(record):
                davidson_residual=record["davidson_residual"], fci_residual=residual,
                action_error=diff, hf_diff=hf_diff, fci_diff=fci_diff,
                max_spectrum_residual=max(x["residual"] for x in spectrum))
+    full_H = part.H if both else None
     if len(keep) < len(basis):
         del part
         part = SparsePartition(terms, basis[keep], 20)
-    return part, pi, energy, out
+    normal = None
+    if both:
+        normal, out["NO"] = normal_partition(terms, basis, keep, full_H, 20)
+    return Sector(part, pi, energy, out, normal, full_H, keep)
 
 
 def exact_probabilities(H, dt, paper):
@@ -186,6 +223,34 @@ class Selection:
         e, _, residual = lowest(self.H[keep][:, keep])
         self.max_residual = max(self.max_residual, residual)
         return e - self.energy
+
+
+class CartesianSelection(Selection):
+    """Rank spin strings on a component but solve on their full sector square."""
+
+    def __init__(self, full_H, energy, exact, component):
+        self.size = math.isqrt(full_H.shape[0])
+        require(self.size**2 == full_H.shape[0], "unequal spin sectors")
+        self.component = component
+        super().__init__(full_H, energy, self.weights(exact))
+
+    def weights(self, probabilities):
+        # Full sector indices have beta on rows and alpha on columns.
+        joint = np.zeros(self.size**2)
+        joint[self.component] = probabilities
+        joint = joint.reshape(self.size, self.size)
+        return (joint.sum(axis=0) + joint.sum(axis=1)) / 2
+
+    def error(self, keep):
+        return super().error((keep[:, None] * self.size + keep).ravel())
+
+    def score(self, probabilities):
+        order = cf.top_indices(self.weights(probabilities), self.size)
+        chosen = order[:self.M]
+        error = self.error(chosen)
+        return dict(support=len(order), selected=len(chosen), dimension=len(chosen)**2,
+                    common_with_exact=len(np.intersect1d(chosen, self.order[:self.M])),
+                    error=error, dE=error - self.exact_error)
 
 
 def angles(lam, dt, N, paper):
@@ -269,7 +334,7 @@ def cell(part, pi, sel, dt, paper, j, R):
                 support=dict(qdrift=int((mc > 1e-20).sum()), coherent=int((floor > 1e-20).sum())),
                 selected=dict(qdrift=len(chosen), coherent=len(coh_chosen)),
                 common_with_exact=len(np.intersect1d(chosen, sel.order[:sel.M])),
-                E_Mstar_error=errors, dE_Mstar=errors["qdrift"] - sel.exact_error)
+                E_Mstar_error=errors, dE_Mstar=errors["qdrift"] - sel.exact_error), mc
 
 
 def decisions(c):
@@ -281,7 +346,16 @@ def decisions(c):
                     "neutral-or-helpful" if de <= cf.NEUTRAL else "mixed"))
 
 
-def schedule(part, pi, energy, dt, paper):
+def comparison(v, no):
+    if no <= v - cf.CHEM_ACC or (no <= cf.NEUTRAL and v >= cf.CHEM_ACC):
+        return "NO helps"
+    if no >= v + cf.CHEM_ACC:
+        return "NO hurts"
+    return "no difference"
+
+
+def schedule(sector, dt, paper, baseline=None):
+    part, pi, energy = sector.vacuum, sector.pi, sector.energy
     exact, error = exact_probabilities(part.H, dt, paper)
     sel = Selection(part.H, energy, exact)
     oracle = cf.top_indices(pi, sel.M)
@@ -289,10 +363,28 @@ def schedule(part, pi, energy, dt, paper):
                   M_star=sel.M, preceding_error=sel.previous, exact_error=sel.exact_error,
                   exact_norm_error=error, exact_support=len(sel.order),
                   ground_error=sel.error(oracle), ground_selected=len(oracle))
+    if sector.normal is not None:
+        strings = CartesianSelection(sector.full_H, energy, exact, sector.keep)
+        cells = []
+        for j, N in enumerate(GRID):
+            v, p_v = cell(part, pi, sel, dt, paper, j, cf.R)
+            reference = baseline["cells"][j]
+            require(v == reference, f"qins mismatch at N={N}, paper={paper}: "
+                    f"{[k for k in v if v[k] != reference.get(k)]}")
+            no, p_no = cell(sector.normal, pi, sel, dt, paper, j, cf.R)
+            sv, sn = strings.score(p_v), strings.score(p_no)
+            cells.append(dict(N=N, V=v, NO=no, strings=dict(V=sv, NO=sn),
+                              H3_str=comparison(sv["dE"], sn["dE"]),
+                              H3_det=comparison(v["dE_Mstar"], no["dE_Mstar"])))
+            print("paper" if paper else "D1", N, "both checked", flush=True)
+        result["strings"] = dict(m_star=strings.M, preceding_error=strings.previous,
+                                 exact_error=strings.exact_error, exact_support=len(strings.order),
+                                 max_selected_residual=strings.max_residual)
+        return dict(result, cells=cells, max_selected_residual=sel.max_residual)
     for R in (cf.R, 2*cf.R):
         cells = []
         for j, N in enumerate(GRID):
-            cells.append(cell(part, pi, sel, dt, paper, j, R))
+            cells.append(cell(part, pi, sel, dt, paper, j, R)[0])
             print("paper" if paper else "D1", N, R, "checked", flush=True)
         if cells[0]["coherent_share_se"] <= .05 or R == 2*cf.R:
             break
@@ -300,7 +392,7 @@ def schedule(part, pi, energy, dt, paper):
     return dict(result, cells=cells, max_selected_residual=sel.max_residual)
 
 
-def run(out):
+def run(out, partition="V"):
     import scipy
     from .naphthalene_export import INPUT
 
@@ -314,22 +406,40 @@ def run(out):
         parameters=dict(grid=GRID, R=cf.R, delta=.001, chemical_accuracy=cf.CHEM_ACC,
                         neutral=cf.NEUTRAL, units="Ha", coefficient_cutoff=1e-12))
     require(result["prereg_sha256"] == PROTOCOL_SHA, "protocol changed")
+    both = partition == "both"
+    if both:
+        raw_qins = (cf.ROOT / "results/mathgraph-qins.json").read_bytes()
+        result.update(bead="mathgraph-13ph", qins_sha256=hashlib.sha256(raw_qins).hexdigest(),
+                      qins_prereg_sha256=PROTOCOL_SHA,
+                      prereg_sha256=hashlib.sha256(COMPARISON.read_bytes()).hexdigest(),
+                      command=f"python -m mathgraph.discovery.naphthalene_floor --partition both --out {out}")
+        require(result["prereg_sha256"] == COMPARISON_SHA, "comparison protocol changed")
+        require(result["qins_sha256"] == QINS_SHA, "qins baseline changed")
+        baseline = json.loads(raw_qins)
+        require(result["input_sha256"] == baseline["input_sha256"], "qins input changed")
     record = json.loads(raw)
     result["export"] = {k: record[k] for k in ("revision", "name", "basis", "pyscf", "source")}
     try:
-        part, pi, energy, system = setup(record)
-        result["system"] = system
+        sector = setup(record, both)
+        system = result["system"] = sector.system
         dt = math.pi / (system["fock_max"] - system["fock_min"])
         print("sector checked", flush=True)
-        result["D1"] = schedule(part, pi, energy, dt, False)
-        result["paper"] = schedule(part, pi, energy, 1., True)
+        for name, step in (("D1", dt), ("paper", 1.)):
+            result[name] = schedule(sector, step, name == "paper", baseline[name] if both else None)
     except ValueError as exc:
         result["verdicts"] = dict(E0="KILL", reason=str(exc))
     except ArithmeticError as exc:
         result["verdicts"] = dict(E0="inconclusive", reason=str(exc))
     else:
-        result["verdicts"] = dict(E0="pass", D1=decisions(result["D1"]["cells"][0]),
-                                  paper=decisions(result["paper"]["cells"][0]))
+        if both:
+            shallow = {name: result[name]["cells"][0] for name in ("D1", "paper")}
+            result["verdicts"] = dict(
+                E0="pass", qins_cells_exact=2*len(GRID), H3_str=shallow["paper"]["H3_str"],
+                determinant_predictions_met={k: bool(c["NO"]["dE_Mstar"] < c["V"]["dE_Mstar"])
+                                             for k, c in shallow.items()})
+        else:
+            result["verdicts"] = dict(E0="pass", D1=decisions(result["D1"]["cells"][0]),
+                                      paper=decisions(result["paper"]["cells"][0]))
     result["wall_seconds"] = time.monotonic() - start
     with out.open("x") as f:
         json.dump(result, f, indent=2, allow_nan=False)
@@ -339,8 +449,9 @@ def run(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--partition", choices=("V", "both"), default="V")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
         raise FileExistsError(args.out)
-    run(args.out)
+    run(args.out, args.partition)
