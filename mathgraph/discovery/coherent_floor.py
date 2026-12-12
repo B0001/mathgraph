@@ -320,12 +320,94 @@ def verdicts(res):
     return dict(E0="pass" if e0 else "KILL", H2=h2, H3=h3, coherent_share=rho, dE_Mstar=de)
 
 
+def explore(out_path, n_walks=R):
+    """Post-hoc (not preregistered): why qDRIFT selection loses at matched M. Re-draws the scored
+    walks (same seeds) for the main systems at r = 1/16 and 4; reports the subspace size qDRIFT needs
+    for CHEM_ACC and what its top-M* adds: excitation level, coherent first-order amplitude
+    |<b|H|HF>| and incoherent first-order weight sum_{j: P_j HF ~ b} |c_j|."""
+    res = {}
+    for i, name in enumerate(ORACLE + MAIN):
+        if name not in MAIN:
+            continue
+        s = load(name)
+        se = sector_setup(s)
+        dt, sg, lam = check_system(s, se), signs(s), np.abs(s["c"]).sum()
+        S, h0, hf = s["sector"], se["h0"], s["hf_index"]
+        pos = np.full(len(s["idx"]), -1)
+        pos[S] = np.arange(len(S))
+        img = pos[hf ^ s["x"]]
+        w1 = np.bincount(img[img >= 0], np.abs(s["c"])[img >= 0], len(S))  # incoherent first order
+        amp1 = np.abs(se["H"][:, h0])  # coherent first order |<b|H|HF>|
+        amp1[h0] = w1[h0] = 0
+        level = np.bitwise_count(S ^ hf) // 2
+        for j, r in enumerate(GRID):
+            if r not in (GRID[0], GRID[-1]):
+                continue
+            L = math.ceil(r * (D - 1) * (lam * dt) ** 2)
+            P = np.zeros(len(S))
+            P[h0] = n_walks / D
+
+            def visit(_, k, v):
+                P[:] += np.abs(v[S]) ** 2 / D
+
+            walks(s, sg, lam * dt / L, L, D, n_walks, np.random.default_rng([SEED, i, j]), visit)
+            P /= n_walks
+            P_ex = np.mean(np.abs(sector_states(se, np.exp(-1j * np.outer(np.arange(D) * dt, se["e"])))) ** 2, axis=0)
+            M = m_star(se, P_ex)
+            top = lambda Q, m: set(np.lexsort((np.arange(len(Q)), -Q))[:m].tolist())
+            added, lost = sorted(top(P, M) - top(P_ex, M)), sorted(top(P_ex, M) - top(P, M))
+            reach = top_m_error(se, P, len(S)) <= CHEM_ACC
+            singles = level == 1
+            res[f"{name}/r={r}"] = dict(
+                M_star_exact=M, M_star_qdrift=m_star(se, P) if reach else None,
+                support_qdrift=int(np.count_nonzero(P > 1e-20)),
+                added=[dict(level=int(level[b]), amp1=float(amp1[b]), w1=float(w1[b]),
+                            P=float(P[b]), P_ex=float(P_ex[b]), pi=float(se["pi"][b])) for b in added],
+                lost=[dict(level=int(level[b]), amp1=float(amp1[b]), w1=float(w1[b]),
+                           P=float(P[b]), P_ex=float(P_ex[b]), pi=float(se["pi"][b])) for b in lost],
+                singles=dict(count=int(singles.sum()), P=float(P[singles].sum()),
+                             P_ex=float(P_ex[singles].sum()), pi=float(se["pi"][singles].sum()),
+                             max_amp1=float(amp1[singles].max(initial=0)),
+                             w1=float(w1[singles].sum()), w1_all=float(w1.sum())))
+            print(name, r, M, res[f"{name}/r={r}"]["M_star_qdrift"], flush=True)
+    Path(out_path).write_text(json.dumps(res, indent=1) + "\n")
+    return res
+
+
+def requirements(results, delta=0.01):
+    """mathgraph-l04h: qDRIFT length N needed for a nonvacuous coverage bound, in units of
+    (lam T)^2 with T = (D-1) dt. SqDRIFT Theorem 1 (concentration) needs
+    r > 11 ln(2^(n+1)/delta) D^2 / (|g0|^2 beta); the first-moment Theorem 1' needs
+    r > D / (|g0| sqrt(beta)). beta is the L-th largest ground-state weight with L = M* of the
+    scored run; that is the optimistic beta_L^(0), before any Krylov degradation, for both theorems."""
+    sy = json.loads(Path(results).read_text())["systems"]
+    out = {}
+    for name in MAIN:
+        s, c = load(name), sy[name]
+        se = sector_setup(s)
+        beta = float(np.sort(se["pi"])[::-1][c["cells"][0]["M_star"] - 1])
+        g0 = math.sqrt(c["hf_overlap_sq"])
+        old = 11 * math.log(2 ** (s["n_qubits"] + 1) / delta) * D**2 / (g0**2 * beta)
+        new = D / (g0 * math.sqrt(beta))
+        out[name] = dict(n=s["n_qubits"], L=c["cells"][0]["M_star"], beta=beta, g0=g0, delta=delta,
+                         r_old=old, r_new=new, ratio=old / new,
+                         N_old=old * (c["lam"] * (D - 1) * c["dt"]) ** 2,
+                         N_new=new * (c["lam"] * (D - 1) * c["dt"]) ** 2)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["run"])
+    ap.add_argument("command", choices=["run", "explore", "requirements"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--walks", type=int, default=R)
     a = ap.parse_args()
+    if a.command == "explore":
+        explore(a.out, a.walks)
+        return
+    if a.command == "requirements":
+        Path(a.out).write_text(json.dumps(requirements(ROOT / "results/mathgraph-f0ri.json"), indent=1) + "\n")
+        return
     print(json.dumps(run(a.out, a.walks)["verdicts"], indent=1))
 
 
