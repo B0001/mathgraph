@@ -54,8 +54,77 @@ def fig_tv():
     b.set_xticks(Ns)
     fig.tight_layout(h_pad=.6)
     OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT / "fig_tv.pdf")
+    fig.savefig(OUT / "fig_tv.pdf", metadata={"CreationDate": None})   # reproducible bytes
     fig.savefig(OUT / "fig_tv.png", dpi=200)
+
+
+def fig_energy(gfml=ROOT / "results/mathgraph-gfml.json"):
+    """Coronene energies above DMRG against subspace dimension D, one panel per excitation count N."""
+    r, fig = json.loads(Path(gfml).read_text()), load("mathgraph-gfml-fig5a.json")
+    dmrg = r["references"]["dmrg"]
+    mha = lambda e: 1e3 * (e - dmrg)
+    E = {(x["arm"], x["N"], x["D_target"]): x for x in r["sqd"]}
+    fig_, axes = plt.subplots(1, 4, figsize=(7.0, 2.2), sharey=True)
+    hci = fig["curves"]["hci"]
+    for ax, N in zip(axes, (5, 10, 15, 20)):
+        hw = [(d, e) for d, e in fig["curves"][f"sqdrift_{N}"] if d > 2e3]   # D = 1e3 lies outside the paper's axes
+        ax.plot([d for d, _ in hw], [mha(e) for _, e in hw], color=GRAY, lw=1.2, marker="o", ms=3, label="hardware")
+        ax.plot([d for d, _ in hci], [mha(e) for _, e in hci], color=INK, lw=.8, ls=":", label="HCI")
+        if r["cipsi"]:
+            ax.plot([c["D"] for c in r["cipsi"]], [mha(c["energy"]) for c in r["cipsi"]], color=INK, lw=.8, ls="-.",
+                    label="CIPSI")
+        big = E.get(("P", N, 10**7), {}).get("readoff")
+        if big:
+            ax.plot(list(map(int, big)), [mha(e) for e in big.values()], color=BLUE, lw=1.5, label="replay read-off")
+        for arm, color, marker in (("P", BLUE, "o"), ("C", AQUA, "^"), ("Pscr", ORANGE, "s")):
+            pts = sorted((D, mha(x["energy"])) for (a, n, D), x in E.items() if a == arm and n == N)
+            ax.plot(*zip(*pts), ls="none", marker=marker, ms=4, mfc="none", mec=color, mew=1,
+                    label={"P": "SQD, $P$", "C": "SQD, $C$", "Pscr": "SQD, $P'$"}[arm])
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(2e3, 2e7)
+        ax.set_ylim(2, 200)
+        ax.set_xticks([1e4, 1e5, 1e6, 1e7])
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_yticks([2, 5, 10, 20, 50, 100, 200])
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.text(.95, .95, f"$N={N}$", transform=ax.transAxes, ha="right", va="top", color=INK)
+        ax.grid(True, which="major", color="#e6e6e6", lw=.5)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.set_xlabel("subspace dimension $D$")
+    axes[0].set_ylabel(r"$E-E_{\rm DMRG}$ (mHa)")
+    axes[0].legend(loc="lower left", fontsize=5.5, handlelength=1.8, borderaxespad=.2)
+    fig_.tight_layout(w_pad=.3)
+    fig_.savefig(OUT / "fig_energy.pdf", metadata={"CreationDate": None})   # reproducible bytes
+    fig_.savefig(OUT / "fig_energy.png", dpi=200)
+
+
+def fig_replicates():
+    """Mean SQD energy of the cascade and scrambled laws minus the exact law over ten shot replicates (mathgraph-uzf4)."""
+    u = load("mathgraph-uzf4.json")
+    tests, margin = u["tests"], u["margin_mha"]
+    fig_, ax = plt.subplots(figsize=(3.4, 2.5))
+    for i, t in enumerate(tests):
+        color, marker = (AQUA, "^") if t["law"] == "C" else (ORANGE, "s")
+        lo, hi = t["ci95_mha"]
+        ax.errorbar(t["diff_mha"], i, xerr=[[t["diff_mha"] - lo], [hi - t["diff_mha"]]], color=color, marker=marker,
+                    ms=3.5, lw=1, capsize=0, label={"C": "cascade $C$", "Pscr": "scramble $P'$"}[t["law"]] if i < 2 else None)
+    ax.axvspan(-margin, margin, color="#f2f2f2", zorder=0)
+    ax.axvline(0, color=GRAY, lw=.6)
+    D = {29737: "29,737", 10**5: "$10^5$", 10**6: "$10^6$"}
+    ax.set_yticks([2 * k + .5 for k in range(len(tests) // 2)])
+    ax.set_yticklabels([f"$N={t['N']}$, $D=${D[t['D']]}" for t in tests[::2]], fontsize=6.5)
+    ax.tick_params(axis="y", length=0)
+    ax.invert_yaxis()
+    ax.set_xlim(-.6, .6)
+    ax.set_xlabel(r"$\bar E_{\rm law}-\bar E_P$ (mHa), mean and 95% CI")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.legend(loc="upper right", fontsize=6.5, handlelength=1.2)
+    fig_.tight_layout()
+    fig_.savefig(OUT / "fig_replicates.pdf", metadata={"CreationDate": None})   # reproducible bytes
+    fig_.savefig(OUT / "fig_replicates.png", dpi=200)
 
 
 def sci(x):
@@ -98,3 +167,6 @@ def tab_regime():
 if __name__ == "__main__":
     fig_tv()
     tab_regime()
+    fig_replicates()
+    if (ROOT / "results/mathgraph-gfml.json").exists():
+        fig_energy()
