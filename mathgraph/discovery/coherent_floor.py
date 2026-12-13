@@ -26,6 +26,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -33,7 +34,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "mathgraph-data/qchem"
+DATA = Path(os.environ.get("MATHGRAPH_DATA", ROOT / "mathgraph-data")) / "qchem"
 PREREG = ROOT / "sandbox-handoffs/mathgraph-f0ri-coherent-floor-prereg.md"
 ORACLE = ("h2o_cas44", "h4_chain_r1.5")
 MAIN = ("h2o", "beh2", "h6_chain_r2.0", "n2_cas66_r1.6")

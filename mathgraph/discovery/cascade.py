@@ -1370,6 +1370,9 @@ def parity(out, seeded_count=10**5, replicates=1000):
 
 
 def main():
+    if sys.argv[1:2] == ["study"]:   # mathgraph-1qqh, see cascade_study.py
+        from . import cascade_study
+        return cascade_study.main(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("verify")
