@@ -172,3 +172,28 @@ py=(uv run --no-project --python 3.13 --with numpy==2.4.6 --with scipy==1.15.3
 uv run python -m mathgraph.discovery.verify_cascade
 uv run python -m pytest tests/test_cascade.py tests/test_cascade_study.py
 ```
+
+## Host verification (2026-12-13)
+
+The study was rerun on main with a fresh cell cache. Main had merged this
+bead with mathgraph-p7qx and mathgraph-z8kj, and the code under test was
+unchanged from b5dc791.
+
+```bash
+MATHGRAPH_DATA=$PWD/mathgraph-data uv run --no-project --python 3.13 --with numpy==2.4.6 \
+  --with scipy==1.15.3 --with pyscf==2.13.1 --with networkx==3.7 --with pytest \
+  python -m mathgraph.discovery.cascade study --out <file> --cache <dir>
+```
+
+- **Run.** It finished in one pass, 2,408 s on the laptop.
+- **Decisions.** The same: "cascade-equivalent at hardware depth" and
+  "sign-blind", with the control passing.
+- **Record.** All 10,706 fields match the worker's record. The largest
+  relative numeric gap is 0.
+- **Differences.** Only three strings differ:
+  - two invocation timestamps;
+  - the preflight test tail, "11 passed" instead of "7 passed", because
+    main's `tests/test_cascade.py` also carries the parity tests.
+- **Verifier.** `python -m mathgraph.discovery.verify_cascade --json <file>`
+  prints `verified`.
+- **Committed record.** The host rerun is now `results/mathgraph-1qqh.json`.
