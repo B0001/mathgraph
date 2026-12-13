@@ -1,0 +1,184 @@
+{
+ "bead": "mathgraph-9bx0",
+ "date": "2026-12-12",
+ "verdict": "proceed",
+ "revision": "2a19880995e07779f16d8041df4630d49fb728e0",
+ "claims": {
+  "C1": "partially anticipated (GF(2) nullity as CAMPS cost: Liu & Clark arXiv:2412.17209; BR2^K bound: Kardashin arXiv:2611.35955); exact cascade law, sign/diagonal blindness and 2^nu sampler not found",
+  "C2": "partially anticipated (support bound; tensor-network emulation in arXiv:2611.18071); exact classical samplability, sign-blindness and scramble TV not found",
+  "C3": "partially anticipated as the Pauli twirling identity (arXiv:1512.01098, quant-ph/0408076); not stated for qDRIFT or excitation generators"
+ },
+ "sqdrift_v3": {
+  "source": "arXiv:2508.02578v3 (Piccinelli et al., IBM)",
+  "lam": "sum |c_i| over all terms (Eq. 7); rotation lambda t / N; rejection keeps the step",
+  "generator_norm": "largest |eigenvalue| of h_i is 1 (Eq. 6)",
+  "partition_text": "Eq. 25 strings, grouped by identical index support (Sec. III.A); direct/exchange merge and Hermitian pairing not stated",
+  "diagonal_text": "sampled (number operators 'can be disregarded' for layout only, Sec. III.B)",
+  "rule_text": "effective excitations (Sec. IV.B.2): each particle-hole rail (1 per single, 2 per double) has one endpoint creatable and the other annihilable; touched orbitals join both sets; sets start from HF; pairing, spectator and diagonal railing not stated",
+  "times": "t = 1, k in {1,2,3}",
+  "simulation": {
+   "circuits_per_k": 500,
+   "shots": 512,
+   "N_fig3a": [
+    10,
+    25,
+    50,
+    100,
+    200
+   ],
+   "N_fig6_7": [
+    5,
+    20,
+    50
+   ],
+   "mechanism_claim": "Fig. 7/App. C: flat band at N=5; at N=50 'the qDRIFT concentration effect re-weights the counts toward the true importance ordering'"
+  },
+  "naphthalene_hardware": {
+   "N": [
+    10,
+    15,
+    25
+   ],
+   "circuits_per_k": 1000,
+   "shots": 1024,
+   "rejection": "not stated; plain drawing inferred (2q depth 69 +- 69 at N=10)"
+  },
+  "coronene_r3": {
+   "backend": "ibm_boston (Heron r3)",
+   "qubits": 48,
+   "N_accepted": [
+    5,
+    10,
+    15,
+    20
+   ],
+   "circuits_per_k": 1000,
+   "shots": 1024,
+   "rejection": "effective excitations"
+  },
+  "coronene_r2": {
+   "backend": "ibm_aachen (Heron r2)",
+   "N": "5-25",
+   "circuits_per_k": 1000,
+   "rejection": "none (App. D: predates the refined protocol)"
+  },
+  "coronene_refs_Ha": {
+   "hf": -916.015,
+   "cisd": -916.227,
+   "cisd_dim": 29737,
+   "ccsd": -916.282,
+   "ccsd_t": -916.288,
+   "fciqmc": -916.29,
+   "hci_min": -916.287,
+   "hci_pt2_min": -916.286
+  },
+  "avas": "C pz reference AOs, cc-pVDZ, (24e,24o); threshold not stated",
+  "geometry": "Blunt, JCTC 17, 6092 (2021) SI (bohr)"
+ },
+ "public_code": {
+  "package": "qiskit-fermions 0.1.0 (pinned by the IBM SqDRIFT tutorial)",
+  "grouping": "normal_ordered().simplify(atol=0) then group_terms_by_electronic_structure(two_body_physicist_order=False): keys on unordered rail pairs; same-spin quadruples split into a 2-term and a 4-term group, the latter merging two pairings",
+  "weights": "group_weights(): mean |c| per group; sampled group evolved with coefficients reduced to signs for delta = lambda t / N (QDriftTrotterization)",
+  "rule": "filter_trivial (default False): accept if support intersects both the known-occupied and known-unoccupied sets; accepted support joins both",
+  "diagonal": "tutorial Python path removes diagonal terms (filter_diagonal_terms); FCIDUMP operators carry the core constant as a rank-0 group unless removed",
+  "naphthalene": {
+   "name": "naphthalene_cas1010_ibm_groups",
+   "source": "qchem/naphthalene_cas1010.json",
+   "source_sha256": "ead68ac98c510ccdbea856ec58ff9a8feda0f18a6d5f749f44f60afa9e80646b",
+   "qiskit_fermions": "0.1.0",
+   "two_body_physicist_order": false,
+   "dropped_constant": -369.7444419676029,
+   "n_groups": 4785,
+   "n_terms": 14250,
+   "lam": 108.98539909354709,
+   "mixed_magnitude_groups": 116,
+   "one_norm_Heff_minus_H": 2.0639790984541113,
+   "max_group_size": 4,
+   "sha256": "9cc4e3e758fe5dafae9527676ac738abe390d808520e785390d7b0bc98f1658f"
+  },
+  "coronene": {
+   "name": "coronene_cas2424_ibm_groups",
+   "source": "qchem/coronene_cas2424.json",
+   "source_sha256": "b74ca321227c31e0dd02e737a228a68d9ae3d5d50a09833b1cd41dea61aa4694",
+   "qiskit_fermions": "0.1.0",
+   "two_body_physicist_order": false,
+   "dropped_constant": -863.3296065475336,
+   "n_groups": 145800,
+   "n_terms": 485280,
+   "lam": 590.8286732318797,
+   "mixed_magnitude_groups": 8766,
+   "one_norm_Heff_minus_H": 27.414632876761985,
+   "max_group_size": 4,
+   "sha256": "379e470be49cf7ea55ad511981d81fcdd25d317bf78c467eef0146c3f4835bf3"
+  },
+  "consequence": "sum_g w_g h_g != H whenever a group mixes magnitudes; measured one-norm gap 2.06 Ha (naphthalene, lambda 108.99) and 27.41 Ha (coronene, lambda 590.83)"
+ },
+ "follow_ups": [
+  {
+   "paper": "arXiv:2611.18071 (Barison et al.)",
+   "system": "oxo-Mn(Salen), 3 spin states",
+   "qubits": 48,
+   "space": "(32e,24o)",
+   "backend": "ibm_boston",
+   "N": [
+    5,
+    10,
+    15
+   ],
+   "circuits_per_time": 500,
+   "shots": 1000,
+   "times": "k=3 (values not stated)",
+   "diagonal": "excluded",
+   "rejection": "discarded and resampled; evolution time adjusted (how not stated)",
+   "simulability": "emulated classically with a tensor-network simulator"
+  },
+  {
+   "paper": "arXiv:2611.35955 (Kardashin et al.)",
+   "system": "nuclear shell model 48Ca, 28Si, 60Zn",
+   "qubits": [
+    20,
+    24,
+    44
+   ],
+   "backend": "ibm_basquecountry",
+   "N": [
+    10,
+    20
+   ],
+   "circuits_per_time": 50,
+   "shots": 1000,
+   "times": "d=1..5, t=1",
+   "diagonal": "kept",
+   "rejection": "trivial terms removed, not redrawn",
+   "simulability": "'no more than BR2^K bit strings' bound"
+  },
+  {
+   "paper": "arXiv:2611.11084 (Khandelwal et al.)",
+   "system": "Zundel cation",
+   "qubits": [
+    40,
+    52
+   ],
+   "space": "(16e,20o), (16e,26o)",
+   "backend": "ibm_boston, ibm_pittsburgh",
+   "N": "2 (40q) and 3 (52q) excitation groups",
+   "circuits_per_time": 150,
+   "shots": 2000,
+   "times": "[1,5]",
+   "diagonal": "not stated",
+   "rejection": "not stated",
+   "simulability": "'beyond routine exact diagonalization, though not beyond exact configuration interaction'"
+  }
+ ],
+ "pins": {
+  "primary_partition": "V: naphthalene_floor.coefficients (exact Hermitian-pair decomposition; equals the public operator before its pairing merge); constant excluded",
+  "secondary_partition": "IBM groups export (mathgraph/discovery/ibm_groups.py); members evolved with sign-reduced coefficients, mean-|c| weights",
+  "naphthalene_primary_rules": [
+   "plain (paper-text hardware, inferred)",
+   "rails (paper text)"
+  ],
+  "coronene_primary_rule": "rails (paper text, Sec. IV.B.2), with plain as control and the public intersects-both rule with IBM groups as secondary",
+  "diagonal": "plain drawing samples diagonal terms; effective rules accept them only when their modes are touched",
+  "angle": "theta = k lambda t / N with the lambda of the partition in use; t = 1; k in {1,2,3}"
+ }
+}
