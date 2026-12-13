@@ -121,17 +121,62 @@ def export(unit):
         normal_order_shift=shift, seconds=time.time() - start)
 
 
-def dmrg(record, ladder=(250, 500, 1000, 1500, 2000), threads=6, stack_gb=8):
+def natural(h1, eri, core):
+    """Active-space CCSD natural orbitals, most occupied first."""
+    act = active_rhf(h1, eri, core)
+    ccsd = cc.CCSD(act).run(conv_tol=1e-10, conv_tol_normt=1e-8)
+    return act.mo_coeff @ np.linalg.eigh(ccsd.make_rdm1())[1][:, ::-1]
+
+
+def localized(h1, eri, core, sweeps=500):
+    """Edmiston-Ruedenberg orbitals (max sum_i (ii|ii)) by Jacobi rotations;
+    S(phi) = const + A cos 4phi + B sin 4phi for each pair."""
+    g, u = eri.copy(), np.eye(len(h1))
+    for _ in range(sweeps):
+        largest = 0.
+        for i in range(len(h1)):
+            for j in range(i):
+                a = (g[i, i, i, i] + g[j, j, j, j] - 2 * g[i, i, j, j] - 4 * g[i, j, i, j]) / 4
+                phi = np.arctan2(g[i, i, i, j] - g[j, j, j, i], a) / 4
+                c, s = np.cos(phi), np.sin(phi)
+                for v in [np.moveaxis(g, ax, 0) for ax in range(4)] + [u.T]:
+                    vi, vj = v[i].copy(), v[j].copy()
+                    v[i], v[j] = c * vi + s * vj, c * vj - s * vi
+                largest = max(largest, abs(phi))
+        if largest < 1e-10:
+            return u
+    raise ValueError("ER localization did not converge")
+
+
+BASES = dict(canonical=lambda h1, *_: np.eye(len(h1)), natural=natural, localized=localized)
+
+
+def hf_energy(h1, eri, core, dm):
+    """RHF energy of the spin-summed density dm."""
+    j = np.einsum("pqrs,rs->pq", eri, dm)
+    k = np.einsum("prqs,rs->pq", eri, dm)
+    return core + np.sum(dm * h1) + .5 * np.sum(dm * (j - .5 * k))
+
+
+def dmrg(record, ladder=(250, 500, 1000, 1500, 2000), threads=6, stack_gb=8, basis="canonical"):
     """SU(2) DMRG (block2): noisy sweeps up the ladder, then a noiseless descent
-    from the top for a linear energy-vs-discarded-weight extrapolation."""
+    from the top for a linear energy-vs-discarded-weight extrapolation. The
+    CASCI energy is invariant to the active-orbital basis; the HF energy of the
+    rotated integrals is checked against the record."""
     from pyblock2.driver.core import DMRGDriver, SymmetryTypes
-    h1, eri = np.array(record["h1"]), np.array(record["eri"])
+    h1, eri, core = np.array(record["h1"]), np.array(record["eri"]), record["energy_offset"]
+    u = BASES[basis](h1, eri, core)
+    h1, eri = u.T @ h1 @ u, np.einsum("pqrs,pi,qj,rk,sl->ijkl", eri, u, u, u, u, optimize=True)
+    dm = u.T @ np.diag([2.] * OCC + [0.] * (N_ORB - OCC)) @ u
+    hf = hf_energy(h1, eri, core, dm)
+    if abs(hf - record["active_hf_total_energy"]) > 1e-8:
+        raise ValueError(f"rotated HF energy {hf}")
     driver = DMRGDriver(stack_mem=stack_gb << 30, scratch=tempfile.mkdtemp(prefix="dmrg-"),
                         n_threads=threads, symm_type=SymmetryTypes.SU2)
     driver.initialize_system(n_sites=N_ORB, n_elec=2 * OCC, spin=0)
     order = driver.orbital_reordering(h1, eri)
     h1, eri = h1[np.ix_(order, order)], eri[np.ix_(order, order, order, order)]
-    mpo = driver.get_qc_mpo(h1e=h1, g2e=eri, ecore=record["energy_offset"], iprint=0)
+    mpo = driver.get_qc_mpo(h1e=h1, g2e=eri, ecore=core, iprint=0)
     ket = driver.get_random_mps(tag="GS", bond_dim=ladder[0], nroots=1)
     up = [m for m in ladder for _ in range(4)]
     noise = [1e-4] * 4 + [1e-5] * (len(up) - 8) + [0.] * 4
@@ -146,16 +191,27 @@ def dmrg(record, ladder=(250, 500, 1000, 1500, 2000), threads=6, stack_gb=8):
         print("dmrg", rows[-1], flush=True)
     slope, intercept = np.polyfit([r["discarded_weight"] for r in rows],
                                   [r["energy"] for r in rows], 1)
-    return dict(order=[int(o) for o in order], descent=rows, extrapolated=float(intercept),
-                slope=float(slope), threads=threads)
+    return dict(basis=basis, rotated_hf=float(hf), ladder=list(ladder),
+                order=[int(o) for o in order], descent=rows, extrapolated=float(intercept),
+                slope=float(slope), threads=threads, stack_gb=stack_gb)
 
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["dmrg"]:
-        out = cf.ROOT / "results/mathgraph-c1lh-dmrg.json"
+        # dmrg [basis=canonical|natural|localized] [ladder=250,500,...] [threads=6]
+        #      [stack_gb=8] [out=PATH] [rev=SHA]  (rev: source revision off-checkout)
+        opt = dict(a.split("=", 1) for a in sys.argv[2:])
+        out = cf.ROOT / opt.pop("out", "results/mathgraph-c1lh-dmrg.json")
+        rev = opt.pop("rev", None) or subprocess.check_output(
+            ["git", "-C", str(cf.ROOT), "rev-parse", "HEAD"], text=True).strip()
+        args = (tuple(int(m) for m in opt.pop("ladder", "250,500,1000,1500,2000").split(",")),
+                int(opt.pop("threads", 6)), int(opt.pop("stack_gb", 8)),
+                opt.pop("basis", "canonical"))
+        if opt:
+            raise SystemExit(f"unknown options {sorted(opt)}")
         start = time.time()
-        result = dmrg(json.loads(INPUT.read_text()))
-        result.update(seconds=time.time() - start, input_sha256=hashlib.sha256(
+        result = dmrg(json.loads(INPUT.read_text()), *args)
+        result.update(seconds=time.time() - start, revision=rev, input_sha256=hashlib.sha256(
             INPUT.read_bytes()).hexdigest())
         out.write_text(json.dumps(result, indent=1) + "\n")
         print(out)
