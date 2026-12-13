@@ -2,6 +2,7 @@ import SqDriftFormal.Algebra.Krylov
 import SqDriftFormal.Stochastic.QDrift
 import SqDriftFormal.Stochastic.CoherentFloor
 import SqDriftFormal.Stochastic.Tripotent
+import SqDriftFormal.Stochastic.Cascade
 import SqDriftFormal.Hybrid.ErrorBudget
 import SqDriftFormal.Norms.SchattenDiamond
 
@@ -16,6 +17,8 @@ Re-exports all formalization layers for `mathgraph` semantic extraction:
   Pauli first moment of the averaged step, and leakage out of a symmetry sector.
 - `SqDriftFormal.Stochastic.Tripotent`: Tripotent rotations, one-step transition probabilities
   and amplitudes, and the faithful signed partial permutation case.
+- `SqDriftFormal.Stochastic.Cascade`: Single-mask path expansion and cascade equality
+  for masks linearly independent over GF(2).
 - `SqDriftFormal.Hybrid.ErrorBudget`: One-time reference-state half-trace-distance bound and rational certificate.
 - `SqDriftFormal.Norms.SchattenDiamond`: Concrete Schatten-1 trace norm and stabilized diamond norm.
 -/

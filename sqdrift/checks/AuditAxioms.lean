@@ -25,3 +25,10 @@ elab "#audit_sqdrift" : command => do
 #print axioms SqDriftFormal.Stochastic.qdriftMean_offDiag_of_tripotent
 #print axioms SqDriftFormal.Stochastic.qdriftChannel_offDiag_of_tripotent
 #print axioms SqDriftFormal.Stochastic.qdriftChannel_offDiag_of_faithful
+
+-- Check the single-mask circuit results exported by the root module.
+#print axioms SqDriftFormal.Stochastic.Cascade.step_apply_basis
+#print axioms SqDriftFormal.Stochastic.Cascade.amplitude_eq_sum_paths
+#print axioms SqDriftFormal.Stochastic.Cascade.endpoint_eq_linearCombination
+#print axioms SqDriftFormal.Stochastic.Cascade.endpoint_injective
+#print axioms SqDriftFormal.Stochastic.Cascade.amplitude_norm_sq_eq_cascadeWeight
