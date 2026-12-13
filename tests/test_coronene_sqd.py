@@ -44,5 +44,24 @@ class ReplicateScoreTest(unittest.TestCase):
         self.assertEqual(out["verdict"], "consistent with shot noise")
 
 
+
+class CompareLawsTest(unittest.TestCase):
+    def test_equal_laws_are_equivalent_and_a_shift_is_different(self):
+        from mathgraph.discovery import coronene_replicates as r
+        import numpy as np
+        g = np.random.default_rng(0)
+        def rows(shift):
+            return [dict(arm=f"{pre}{b}", N=N, D_target=D, energy=-916.2 + 1e-4 * g.standard_normal() + (shift if pre == "S" else 0))
+                    for pre in "RCS" for b in range(10) for N in (5, 10) for D in (29737, 100000, 1000000)]
+        verdicts = []
+        for shift in (0., 2e-3):
+            with tempfile.TemporaryDirectory() as d:
+                t = Path(d)
+                (t / "a.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows(shift)))
+                r.compare([t / "a.jsonl"], t / "o.json")
+                verdicts.append(json.loads((t / "o.json").read_text())["verdict"])
+        self.assertEqual(verdicts, ["equivalent", "different"])
+
+
 if __name__ == "__main__":
     unittest.main()
