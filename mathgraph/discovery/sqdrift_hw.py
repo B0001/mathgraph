@@ -183,29 +183,41 @@ def submit():
     sampler.options.default_shots = SHOTS
     sampler.options.twirling.enable_gates = False
     sampler.options.twirling.enable_measure = False
+    # Schedule-only time; IBM's usage_estimation can stay None (open plan, 2026-12-13), so the cap
+    # is enforced here with a 2x margin for overheads and again on any estimate IBM does return.
+    rep = backend.configuration().default_rep_delay
+    schedule = SHOTS * sum(q.estimate_duration(backend.target, unit="s") + rep for q in isa)
+    if schedule > MAX_QPU_SECONDS / 2:
+        raise SystemExit(f"refused: schedule-only {schedule:.0f} s exceeds half the {MAX_QPU_SECONDS} s cap")
     record = dict(backend=backend.name, calibration=str(backend.properties().last_update_date),
-                  two_qubit_gates=two, versions={p: version(p) for p in PACKAGES})
+                  schedule_seconds=schedule, two_qubit_gates=two, versions={p: version(p) for p in PACKAGES})
     job = sampler.run(isa)
     record.update(job_id=job.job_id(), submitted=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     (OUT / "job.json").write_text(json.dumps(record, indent=1) + "\n")   # before anything can fail
-    estimate = None
-    for _ in range(60):
-        estimate = (job.usage_estimation or {}).get("quantum_seconds")
+    for _ in range(12):   # a fresh job object each time: the client caches the first answer
+        estimate = (service.job(job.job_id()).usage_estimation or {}).get("quantum_seconds")
+        if estimate is not None and estimate > MAX_QPU_SECONDS:
+            job.cancel()
+            raise SystemExit(f"cancelled: IBM estimates {estimate} quantum seconds")
         if estimate is not None:
             break
         time.sleep(5)
-    record.update(usage_estimation_seconds=estimate)
-    (OUT / "job.json").write_text(json.dumps(record, indent=1) + "\n")
-    if estimate is None or estimate > MAX_QPU_SECONDS:
-        job.cancel()
-        raise SystemExit(f"cancelled: estimated {estimate} quantum seconds exceeds {MAX_QPU_SECONDS}")
-    print(record["job_id"], record["backend"], estimate, flush=True)
+    fetch(service)
+
+
+def fetch(service=None):
+    """Wait for the recorded job and store its counts and usage (also resumes an interrupted submit)."""
+    from qiskit_ibm_runtime import QiskitRuntimeService
+    record = json.loads((OUT / "job.json").read_text())
+    service = service or QiskitRuntimeService(channel="ibm_quantum_platform", token=os.environ["IBM_CLOUD_API_KEY"])
+    job = service.job(record["job_id"])
     result = job.result()
     counts = [r.data.meas.get_counts() for r in result]
     (OUT / "counts.json").write_text(json.dumps(counts) + "\n")
-    record.update(usage=job.metrics().get("usage"), status=str(job.status()))
+    record.update(usage=job.metrics().get("usage"), status=str(job.status()),
+                  usage_estimation_seconds=job.usage_estimation.get("quantum_seconds"))
     (OUT / "job.json").write_text(json.dumps(record, indent=1) + "\n")
-    print(record["usage"])
+    print(record["job_id"], record["status"], record["usage"])
 
 
 # Scoring: every function below reads stored counts only.
@@ -389,4 +401,4 @@ def score():
 
 
 if __name__ == "__main__":
-    dict(build=build, submit=submit, score=score)[sys.argv[1]]()
+    dict(build=build, submit=submit, fetch=fetch, score=score)[sys.argv[1]]()
