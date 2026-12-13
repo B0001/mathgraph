@@ -1369,6 +1369,269 @@ def parity(out, seeded_count=10**5, replicates=1000):
     return rec, printed
 
 
+# Exact replay of SqDRIFT's coronene circuits (mathgraph-p7qx,
+# preregistered in sandbox-handoffs/mathgraph-p7qx-prereg.md).
+
+REPLAY_RULES = ("eff", "plain", "ibm")
+REPLAY_N = (5, 10, 15, 20, 25)
+KILL_SUPPORT = 5 * 10**7
+
+
+def intersects_both(term, creatable, annihilable):
+    """qiskit-fermions filter_trivial: the mode support meets the known-unoccupied and known-occupied sets."""
+    support = _touched_modes(term)
+    return bool(support & creatable) and bool(support & annihilable)
+
+
+def perm_sign(seq):
+    return (-1) ** sum(a > b for a, b in itertools.combinations(seq, 2))
+
+
+def ibm_op(actions):
+    """Normal-ordered [[dag, mode], ...] as (I, J, sign): the string is sign A_I^dag A_J with I, J sorted."""
+    if [dag for dag, _ in actions] != sorted((dag for dag, _ in actions), reverse=True):
+        raise ValueError(f"not normal ordered: {actions}")
+    I = tuple(m for dag, m in actions if dag)
+    J = tuple(m for dag, m in actions if not dag)[::-1]   # ladder() applies J[0] first
+    return tuple(sorted(I)), tuple(sorted(J)), perm_sign(I) * perm_sign(J)
+
+
+def ibm_generator(group, eps=None):
+    """Sum of a group's members with coefficients reduced to signs; eps flips each Hermitian pair.
+
+    A pair takes the eps of its member whose canonical (I, J) is the smaller.
+    """
+    ops, flip = {}, {}
+    for i, (actions, c) in enumerate(group["terms"]):
+        I, J, sign = ibm_op(actions)
+        ops[I, J] = sign * np.sign(c)
+        if (I, J) <= (J, I):
+            flip[I, J] = 1 if eps is None else int(eps[i])
+    if len(ops) != len(group["terms"]) or any(ops.get((J, I)) != s for (I, J), s in ops.items()):
+        raise ValueError(f"group is not a sum of Hermitian pairs: {group}")
+    # Each off-diagonal pair appears twice, and fermion() adds the adjoint, hence the 1/2.
+    return merge(*(fermion(I, J, s * flip[min((I, J), (J, I))] * (1 if I == J else .5))
+                   for (I, J), s in ops.items()))
+
+
+@lru_cache(maxsize=None)
+def replay_setup(rule, data):
+    """(rows, gen(j, scrambled), accept, lam, F) for a rule; rows are drawable (I, J, c, n, h) tuples."""
+    qchem = Path(data) / "qchem"
+    d = json.loads((qchem / "coronene_cas2424.json").read_text())
+    F = int(d["hf_index"])
+    if rule == "ibm":
+        groups = json.loads((qchem / "coronene_cas2424_ibm_groups.json").read_text())["groups"]
+        rows = [(tuple(sorted({m for a, _ in g["terms"] for _, m in a})), (), g["weight"], (), ()) for g in groups]
+        start = np.cumsum([0] + [len(g["terms"]) for g in groups])
+        eps = np.random.default_rng([SEED, 8, 1]).choice((-1, 1), size=start[-1])
+
+        def gen(j, scrambled):
+            return ibm_generator(groups[j], eps[start[j]:start[j + 1]] if scrambled else None)
+
+        accept = intersects_both
+    else:
+        rows = vacuum_partition(np.array(d["h1"]), np.array(d["eri"]))
+        eps = np.random.default_rng([SEED, 8]).choice((-1, 1), size=len(rows))
+
+        def gen(j, scrambled):
+            I, J, c, n, h = rows[j]
+            return fermion(I, J, np.sign(c) * (eps[j] if scrambled else 1), n, h)
+
+        accept = rails if rule == "eff" else None
+    return rows, gen, accept, float(sum(abs(r[2]) for r in rows)), F
+
+
+def closure_check(steps, F, x, amp, law, limit=24):
+    """Max |P| and |C| gaps between the sparse results and a dense run on F ^ span(masks).
+
+    The dense run exponentiates each 2x2 block with eigh, independently of block().
+    Returns None when the span exceeds 2^limit strings.
+    """
+    basis = sorted((v for v, _ in eliminate([t.mask for t, _ in steps])[0].values()), reverse=True)
+    if len(basis) > limit:
+        return None
+
+    def coord(m):
+        c = 0
+        for i, b in enumerate(basis):
+            if m >> (b.bit_length() - 1) & 1:
+                m, c = m ^ b, c | 1 << i
+        assert m == 0
+        return c
+
+    X = np.array([F], np.int64)
+    for b in basis:
+        X = np.r_[X, X ^ b]   # X[i] = F ^ (basis vectors at the set bits of i)
+    idx = np.arange(len(X))
+    psi, L = (idx == 0).astype(complex), (idx == 0).astype(float)
+    for t, theta in steps:
+        if not t.mask:
+            psi = psi * np.exp(-1j * theta * np.real(t.d(X)))
+            continue
+        lo = idx[idx < idx ^ coord(t.mask)]
+        hi = lo ^ coord(t.mask)
+        H = np.zeros((len(lo), 2, 2), complex)
+        H[:, 0, 0], H[:, 1, 1], H[:, 1, 0], H[:, 0, 1] = t.d(X[lo]), t.d(X[hi]), t.o(X[lo]), t.o(X[hi])
+        keys, inv = np.unique(H.reshape(len(lo), 4).view(float), axis=0, return_inverse=True)
+        w, V = np.linalg.eigh(np.ascontiguousarray(keys).view(complex).reshape(-1, 2, 2))
+        U = ((V * np.exp(-1j * theta * w)[:, None, :]) @ V.conj().swapaxes(1, 2))[inv.reshape(-1)]
+        Q = abs2(U)
+        for v, G in ((psi, U), (L, Q)):
+            a, b = v[lo], v[hi]
+            v[lo], v[hi] = G[:, 0, 0] * a + G[:, 0, 1] * b, G[:, 1, 0] * a + G[:, 1, 1] * b
+    order = np.argsort(X)
+    pos = order[np.searchsorted(X[order], x)]
+    assert np.array_equal(X[pos], x)
+    Ps, Cs = np.zeros(len(X)), np.zeros(len(X))
+    Ps[pos], Cs[pos] = abs2(amp), law
+    return float(np.abs(abs2(psi) - Ps).max()), float(np.abs(L - Cs).max()), len(X)
+
+
+def wilson(hits, n, z=1.959963984540054):
+    p, d = hits / n, 1 + z * z / n
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [(p + z * z / (2 * n)) / d - half, (p + z * z / (2 * n)) / d + half]
+
+
+def replay_cell(rule, N, k, data, circuits=1000, shots=1024, t=1., checks=10):
+    """Exact P_W, C_W and sign-scrambled P'_W for one (rule, N, k) cell, with shots and exact ensemble TVs."""
+    cpu = time.process_time()
+    rows, gen, accept, lam, F = replay_setup(rule, str(data))
+    theta = k * lam * t / N
+    picked = set(np.random.default_rng([SEED, 9, REPLAY_RULES.index(rule), N, k])
+                 .choice(circuits, min(checks, circuits), replace=False).tolist())
+    stats, ens = defaultdict(list), ([], [], [], [])
+    shot_rows = {name: [] for name in ("P", "C", "Pscr")}
+    dense = dict(n=0, skipped=0, max_P_error=0., max_C_error=0., max_strings=0)
+    for s in range(circuits):
+        rng = np.random.default_rng([SEED, 7, N, k, s])
+        draws = draw(rows, N, rng, F, accept)
+        steps = [(gen(j, False), theta) for j in draws]
+        x, a = evolve(steps, F)
+        xc, c = evolve(steps, F, law=True)
+        xs, a2 = evolve([(gen(j, True), theta) for j in draws], F)
+        if not (np.array_equal(x, xc) and np.array_equal(x, xs)):
+            raise RuntimeError(f"support mismatch in {rule} N={N} k={k} s={s}")
+        if len(x) > KILL_SUPPORT:
+            raise RuntimeError("kill criterion: support above 5e7 (unreachable for N <= 25)")
+        K, rank, nu = structure(steps, F)
+        P, P2 = abs2(a), abs2(a2)
+        for key, v in (("support", len(x)), ("K", len(K)), ("rank", rank), ("nu", nu),
+                       ("mass_error", max(abs(P.sum() - 1), abs(c.sum() - 1), abs(P2.sum() - 1)))):
+            stats[key].append(v)
+        for (name, out), law in zip(shot_rows.items(), (P, c, P2)):
+            b, n = np.unique(rng.choice(x, shots, p=law / law.sum()), return_counts=True)
+            out.append((np.full(len(b), s), b, n))
+        for acc, v in zip(ens, (x, P, c, P2)):
+            acc.append(v)
+        if s in picked:
+            gap = closure_check(steps, F, x, a, c)
+            if gap is None:
+                dense["skipped"] += 1
+            else:
+                dense["n"] += 1
+                dense["max_P_error"] = max(dense["max_P_error"], gap[0])
+                dense["max_C_error"] = max(dense["max_C_error"], gap[1])
+                dense["max_strings"] = max(dense["max_strings"], gap[2])
+    u, inv = np.unique(np.concatenate(ens[0]), return_inverse=True)
+    Pe, Ce, Se = (np.bincount(inv, weights=np.concatenate(v), minlength=len(u)) / circuits for v in ens[1:])
+    support, nu = np.array(stats["support"]), np.array(stats["nu"])
+    cell = dict(
+        rule=rule, N=N, k=k, theta=theta, lam=lam, circuits=circuits, shots=shots,
+        support_max=int(support.max()), support_median=float(np.median(support)),
+        support_mean=float(support.mean()), support_quantiles={q: float(np.quantile(support, q / 100))
+                                                             for q in (90, 99)},
+        rank_max=int(max(stats["rank"])), K_mean=float(np.mean(stats["K"])),
+        nu_histogram={int(v): int(n) for v, n in zip(*np.unique(nu, return_counts=True))},
+        pr_nu0=float((nu == 0).mean()), pr_nu0_wilson95=wilson(int((nu == 0).sum()), circuits),
+        pr_nu_positive=float((nu > 0).mean()), max_mass_error=float(max(stats["mass_error"])),
+        ensemble_support=len(u), tv_P_C=float(.5 * np.abs(Pe - Ce).sum()),
+        tv_P_Pscr=float(.5 * np.abs(Pe - Se).sum()), tv_C_Pscr=float(.5 * np.abs(Ce - Se).sum()),
+        dense_check=dense, cpu_seconds=time.process_time() - cpu, worker_max_rss_bytes=max_rss_bytes())
+    shots_out = {name: tuple(np.concatenate(z) for z in zip(*out)) for name, out in shot_rows.items()}
+    print(f"cell {rule} N={N} k={k} cpu={cell['cpu_seconds']:.1f}s pr_nu0={cell['pr_nu0']:.3f} "
+          f"tv_PC={cell['tv_P_C']:.4f} tv_PP'={cell['tv_P_Pscr']:.4f}", flush=True)
+    return cell, shots_out
+
+
+def _replay_job(args):
+    return replay_cell(*args)
+
+
+def replay_verdicts(cells):
+    """Preregistered P1-P3 per rule (eff is scored; plain and ibm are descriptive), plus consistency checks."""
+    out = {}
+    for rule in REPLAY_RULES:
+        rc = [c for c in cells if c["rule"] == rule]
+        if not rc:
+            continue
+        verdict = dict(
+            P1=all(c["support_max"] <= 2**c["N"] and c["support_median"] <= 2**(c["N"] / 2) for c in rc),
+            P2=all(c["pr_nu0"] >= .5 for c in rc if c["N"] <= 15),
+            P3=all(c["tv_P_C"] <= .05 and c["tv_P_Pscr"] <= .05 for c in rc if c["N"] <= 20))
+        out[rule] = {key: "confirmed" if ok else "falsified" for key, ok in verdict.items()} | dict(
+            tv_bounds_hold=all(c["tv_P_C"] <= c["pr_nu_positive"] + TOL
+                               and c["tv_P_Pscr"] <= c["pr_nu_positive"] + TOL for c in rc),
+            dense_checks_pass=all(c["dense_check"]["max_P_error"] <= TOL
+                                  and c["dense_check"]["max_C_error"] <= TOL for c in rc),
+            dense_checks=sum(c["dense_check"]["n"] for c in rc),
+            dense_skipped=sum(c["dense_check"]["skipped"] for c in rc),
+            max_mass_error=max(c["max_mass_error"] for c in rc))
+    return out
+
+
+def coronene(out, npz_dir, data, workers=4, circuits=1000, shots=1024, rules=REPLAY_RULES, Ns=REPLAY_N):
+    import multiprocessing as mp
+
+    start, cpu = time.monotonic(), time.process_time()
+    head, dirty = revision()
+    qchem = data / "qchem"
+    jobs = [(rule, N, k, str(data), circuits, shots) for N in sorted(Ns, reverse=True)
+            for rule in rules for k in (1, 2, 3)]
+    with mp.get_context("spawn").Pool(workers) as pool:
+        results = list(pool.imap_unordered(_replay_job, jobs))
+    cells = sorted((c for c, _ in results), key=lambda c: (REPLAY_RULES.index(c["rule"]), c["N"], c["k"]))
+    npz_dir = Path(npz_dir)
+    npz_dir.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for name in ("P", "C", "Pscr"):
+        for rule in rules:
+            for N in Ns:
+                parts = [(c["k"], sh[name]) for c, sh in results if c["rule"] == rule and c["N"] == N]
+                path = npz_dir / f"{name}-{rule}-N{N}.npz"
+                np.savez_compressed(path, k=np.concatenate([np.full(len(s), k, np.uint8) for k, (s, _, _) in parts]),
+                                    circuit=np.concatenate([s for _, (s, _, _) in parts]).astype(np.uint16),
+                                    det=np.concatenate([b for _, (_, b, _) in parts]).astype(np.uint64),
+                                    count=np.concatenate([n for _, (_, _, n) in parts]).astype(np.uint16))
+                files[path.name] = path.stat().st_size
+    children = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu_total = time.process_time() - cpu + children.ru_utime + children.ru_stime
+    child_rss = children.ru_maxrss * (1 if sys.platform == "darwin" else 1024)
+    inputs = {p: hashlib.sha256((qchem / p).read_bytes()).hexdigest()
+              for p in ("coronene_cas2424.json", "coronene_cas2424_ibm_groups.json")}
+    lams = {rule: next(c["lam"] for c in cells if c["rule"] == rule) for rule in rules}
+    rec = dict(
+        bead="mathgraph-p7qx", source_revision=head, dirty_worktree=dirty, numpy=np.__version__,
+        python=sys.version.split()[0], input_sha256=inputs,
+        script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), prereg="sandbox-handoffs/mathgraph-p7qx-prereg.md",
+        command=" ".join(["uv run python -m mathgraph.discovery.cascade", *sys.argv[1:]]),
+        rules=dict(eff="V + rails (primary)", plain="V, i.i.d. draws (control)",
+                   ibm="IBM qiskit-fermions groups + intersects-both (secondary)"),
+        lambda_by_rule=lams, t=1., k=[1, 2, 3], N=list(Ns), circuits_per_cell=circuits, shots=shots,
+        seeds=dict(circuit=[SEED, 7, "N", "k", "s"], scramble_V=[SEED, 8], scramble_ibm=[SEED, 8, 1],
+                   dense_pick=[SEED, 9, "rule_index", "N", "k"]),
+        cells=cells, verdicts=replay_verdicts(cells), npz_dir=str(npz_dir), npz_bytes=files,
+        npz_total_bytes=sum(files.values()), wall_seconds=time.monotonic() - start, cpu_seconds=cpu_total,
+        workers=workers, max_child_rss_bytes=child_rss, parent_max_rss_bytes=max_rss_bytes(),
+        budget=dict(cpu_seconds=4 * 3600, rss_bytes=8 * 10**9))
+    rec["budget"]["within"] = bool(cpu_total <= 4 * 3600 and max(child_rss * workers, max_rss_bytes()) <= 8 * 10**9
+                                   and circuits == 1000 and shots == 1024)
+    Path(out).write_text(json.dumps(rec, indent=1, allow_nan=False) + "\n")
+    print(json.dumps(rec["verdicts"], indent=1))
+    return rec
+
+
 def main():
     if sys.argv[1:2] == ["study"]:   # mathgraph-1qqh, see cascade_study.py
         from . import cascade_study
@@ -1383,10 +1646,23 @@ def main():
     p.add_argument("--out", default=str(cf.ROOT / "results/mathgraph-z8kj.json"))
     p.add_argument("--seeded", type=int, default=10**5)
     p.add_argument("--replicates", type=int, default=1000)
+    r = sub.add_parser("coronene")
+    r.add_argument("--out", default=str(cf.ROOT / "results/mathgraph-p7qx.json"))
+    r.add_argument("--data", default=str(DATA.parent), help="mathgraph-data root (default $MATHGRAPH_DATA)")
+    r.add_argument("--npz-dir", help="default DATA/coronene-replay")
+    r.add_argument("--workers", type=int, default=4)
+    r.add_argument("--circuits", type=int, default=1000)
+    r.add_argument("--shots", type=int, default=1024)
+    r.add_argument("--rules", nargs="+", default=list(REPLAY_RULES), choices=REPLAY_RULES)
+    r.add_argument("--N", nargs="+", type=int, default=list(REPLAY_N))
     args = ap.parse_args()
     if args.cmd == "parity":
         rec, printed = parity(args.out, args.seeded, args.replicates)
         sys.exit(2 if rec["finite_checks"] != "passed" else 1 if printed else 0)
+    if args.cmd == "coronene":
+        coronene(args.out, args.npz_dir or Path(args.data) / "coronene-replay", Path(args.data), args.workers,
+                 args.circuits, args.shots, args.rules, args.N)
+        return
     rec = verify(args.out, args.seeded, args.random)
     sys.exit(1 if rec["verdict"] == "falsified" else 2)
 

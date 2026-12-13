@@ -164,6 +164,48 @@ def test_printed_r1_witnesses_and_corrected_parity_formula():
     assert m["n_nu_positive_nue_zero"] > 0 and s["n_literal_formula_wrong"] > 0
 
 
+def string(actions, n):
+    a = c.annihilators(n)
+    return np.linalg.multi_dot([np.eye(1 << n)] + [a[m].T if dag else a[m] for dag, m in actions])
+
+
+def test_ibm_groups_match_dense_operator_strings():
+    groups = [
+        # two pairings on one mode set; the second adjoint is written unsorted
+        [([[1, 3], [1, 1], [0, 2], [0, 0]], .3), ([[1, 2], [1, 0], [0, 3], [0, 1]], .3),
+         ([[1, 3], [1, 0], [0, 2], [0, 1]], -.7), ([[1, 1], [1, 2], [0, 0], [0, 3]], -.7)],
+        [([[1, 1], [1, 0], [0, 1], [0, 0]], -.2)],
+        [([[1, 2], [0, 0]], .5), ([[1, 0], [0, 2]], .5)],
+        [([[1, 3], [1, 1], [0, 1], [0, 0]], .1), ([[1, 0], [1, 1], [0, 1], [0, 3]], .1)],
+    ]
+    for terms in groups:
+        group = dict(terms=terms)
+        expected = sum(np.sign(coeff) * string(actions, 4) for actions, coeff in terms)
+        np.testing.assert_allclose(c.matrix(c.ibm_generator(group), 4), expected, atol=c.TOL, rtol=0)
+    # Members 1 and 2 hold the smaller canonical (I, J) of their pairs, so both pairs flip.
+    group = dict(terms=groups[0])
+    expected = -sum(np.sign(coeff) * string(actions, 4) for actions, coeff in groups[0])
+    np.testing.assert_allclose(c.matrix(c.ibm_generator(group, [1, -1, -1, 1]), 4), expected, atol=c.TOL, rtol=0)
+    with pytest.raises(ValueError, match="Hermitian pairs"):
+        c.ibm_generator(dict(terms=groups[0][:3]))
+    assert c.intersects_both(((0, 2), (), 1., (), ()), ~0b0011, 0b0011)
+    assert not c.intersects_both(((0, 1), (), 1., (), ()), ~0b0011, 0b0011)
+
+
+def test_dense_closure_matches_sparse_evolution():
+    pool = c.fermion_pool(4, np.random.default_rng([c.SEED, 0]), full=False)
+    rng = np.random.default_rng([c.SEED, 11])
+    for _ in range(200):
+        steps = [(pool.items[i][2] if rng.random() < .5 else -pool.items[i][2], rng.uniform(0, 4 * pi))
+                 for i in rng.integers(len(pool.items), size=6)]
+        F = int(rng.integers(16))
+        x, a = c.evolve(steps, F)
+        law = c.evolve(steps, F, law=True)[1]
+        gap_P, gap_C, size = c.closure_check(steps, F, x, a, law)
+        assert gap_P <= c.TOL and gap_C <= c.TOL and len(x) <= size
+    assert c.closure_check(steps, F, x, a, law, limit=0) is None or size == 1
+
+
 def test_vacuum_partition_and_single_swap_coverage():
     h1, eri = c.small_integrals(2)
     part = c.vacuum_partition(h1, eri)
