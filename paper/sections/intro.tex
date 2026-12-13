@@ -1,0 +1,102 @@
+\section{Introduction}\label{sec:intro}
+
+Sample-based quantum diagonalization (SQD)~\cite{robledo2025sqd} and
+quantum-selected configuration interaction (QSCI)~\cite{kanno2023qsci} use a
+quantum processor only to propose Slater determinants. A classical computer
+diagonalizes the Hamiltonian in the proposed subspace. As the SqDRIFT paper
+puts it, ``since both approaches share the same classical diagonalization
+step, any quantum advantage over classical SCI can originate only from the
+determinant-selection step''~\cite{piccinelli2025sqdrift}. SqDRIFT samples
+from qDRIFT-compiled~\cite{campbell2019qdrift} time-evolution circuits at
+several Krylov times~\cite{yu2025skqd} and comes with a convergence
+guarantee. It has been run on IBM hardware for naphthalene (20 qubits) and
+coronene (48 qubits)~\cite{piccinelli2025sqdrift}, and follow-up work applies
+it to a manganese--salen complex~\cite{barison2026mnsalen}, the nuclear shell
+model~\cite{kardashin2026shell} and the Zundel cation~\cite{khandelwal2026zundel}.
+A recent review asks such hardware studies to state whether their sampling
+circuits can be simulated classically~\cite{review2026sqd}.
+
+We answer that question for SqDRIFT at the depths used on hardware, and the
+answer is stronger than classical simulability. Every qDRIFT generator in
+these protocols flips one bit mask: an excitation with its spectator
+projectors, a Pauli string, or a number operator. For products of such
+rotations acting on a determinant we prove a path-mask theorem
+(\cref{sec:theorem}):
+\begin{itemize}
+\item the output has at most $2^{\rk M}$ determinants, where $M$ collects
+  the flip masks;
+\item interference occurs only along linear dependencies of $M$ over
+  $\mathbb F_2$;
+\item when the masks are independent, the measurement law is a classical
+  cascade in which each rotation fires independently, whatever the
+  coefficient signs and diagonal energies;
+\item in general the law is dominated by $2^\nu$ times the cascade, where
+  $\nu$ is the nullity, which gives an exact rejection sampler.
+\end{itemize}
+The core identity is formalized in Lean.
+
+The published protocols draw circuits whose masks are almost always
+independent. In exact replays of naphthalene and of all four coronene
+hardware depths, at least 98\% of drawn circuits have $\nu=0$. The ensemble
+total variation (TV) between the quantum law and the cascade is at most
+0.005, and replaying 45{,}000 coronene circuits takes under one CPU-hour
+(\cref{sec:naphthalene,sec:coronene}). Scrambling the signs of all
+off-diagonal Hamiltonian coefficients changes the sampled ensemble by the same
+negligible amount. Exact time evolution under the same scrambles changes by
+TV 0.31--0.50. On an IBM Heron processor, the preregistered sign-scramble test
+cannot tell SqDRIFT samples for naphthalene under $H$ apart from those under a
+sign-scrambled $H'$. Depth-matched control circuits on the same device show
+the sign effect clearly, with $p=10^{-4}$ (\cref{sec:scramble}).
+
+Three consequences follow for how these experiments should be read.
+\begin{itemize}
+\item \textbf{The mechanisms are classical.} The mechanisms proposed for
+  SqDRIFT's sampling, a ``flat band'' at shallow depth and a ``concentration
+  effect'' that ``re-weights the counts toward the true importance
+  ordering''~\cite{piccinelli2025sqdrift}, are reproduced by the classical,
+  sign-blind cascade. They do not depend on the Hamiltonian's signs.
+\item \textbf{Brillouin violations are explained.} A sampler that cannot see
+  signs cannot respect Brillouin's theorem, whose content is a sign
+  cancellation. This explains the singles leakage and selection penalties of
+  plain fermionic qDRIFT sampling. Normal ordering repairs them by moving the
+  cancellation into the term magnitudes before sampling
+  (\cref{sec:blindness}).
+\item \textbf{The guarantee does not reach hardware depths.} SqDRIFT's
+  convergence guarantee becomes nontrivial only at depths far beyond those
+  used on hardware, where the circuits do begin to see signs
+  (\cref{sec:regime}).
+\end{itemize}
+\TBD{gfml: coronene energy comparison and the $D$-axis finding, one sentence.}
+
+These results do not rule out an advantage for deeper randomized circuits.
+They show that the hardware experiments to date sample a distribution that a
+laptop can produce exactly and that does not depend on the sign structure of
+the Hamiltonian. We propose the sign-scramble null test
+(\cref{sec:scramble}) as a cheap diagnostic for any Hamiltonian-simulation
+sampler. If a sampler's output does not change when the signs of $H$ are
+randomized, its selection cannot use the interference that distinguishes $H$
+from a stoquastic or classical problem.
+
+\paragraph*{Related work.}
+\begin{itemize}
+\item Liu and Clark show that Clifford-augmented MPS for Clifford$+T$
+  circuits have bond dimension exponential in the null space of a GF(2)
+  matrix of twisted Pauli strings~\cite{liu2026camps}. That matrix is our
+  mask matrix, used as a cost parameter.
+\item Kardashin \textit{et al.} note that each excitation at most doubles the
+  number of sampled bit strings~\cite{kardashin2026shell}. Our support bound
+  refines this to $2^{\rk M}$.
+\item Stahlke relates low interference to classical Markov-chain
+  simulation~\cite{stahlke2014interference}.
+\item Circuits of one-body Givens rotations are matchgate circuits and are
+  classically simulable at any depth~\cite{terhal2002matchgate,jozsa2008matchgate}.
+  Our results concern circuits that contain two-body excitations.
+\item Averaging over random rotation signs is the twirling identity behind
+  randomized compiling~\cite{wallman2016rc,virmani2005randomized}. Our
+  random-angle corollary (T6) is a remark in this tradition.
+\item Classical uniform or heuristic sampling has been shown to match SQD
+  benchmarks for other circuit families~\cite{reinholdt2025critical,vanrossum2026uniform}.
+\end{itemize}
+To our knowledge none of these gives the exact sign-blind measurement law,
+the $2^\nu$ sampler, or a sign-scramble comparison for SqDRIFT. The search
+and its queries are documented in the repository (\cref{app:reproduction}).

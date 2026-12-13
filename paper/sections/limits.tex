@@ -1,0 +1,47 @@
+\section{Limits}\label{sec:limits}
+
+\paragraph*{Noiseless replay against noisy hardware.}
+\begin{itemize}
+\item \textbf{The replays are noiseless.} Hardware noise adds determinants
+  that no ideal circuit produces, and configuration recovery maps
+  particle-number violations back into the sector. Both enlarge the
+  hardware subspaces, as the SqDRIFT authors note for coronene.
+\item \textbf{What a classical sampler must match.} Our claims concern the
+  ideal circuit law, which the hardware is meant to sample. A classical
+  sampler does not need hardware noise to match the selected energies
+  (\cref{sec:coronene}).
+\item \textbf{What the device test checks.} It checks only that noise does
+  not break sign blindness at $N=10$ on naphthalene.
+\end{itemize}
+
+\paragraph*{Partition and protocol ambiguities.}
+\begin{itemize}
+\item \textbf{The term partition is unspecified.} The SqDRIFT text maps each
+  string of its Eq.~(25) to a term, groups strings by ``identical support'',
+  and does not say how direct and exchange strings or Hermitian pairs are
+  combined.
+\item \textbf{What we used instead.} Our primary partition is the exact
+  Hermitian-pair decomposition. We also replayed the public reference
+  implementation's grouping. That grouping assigns each group its mean
+  coefficient magnitude and evolves sign-reduced members, so its terms do
+  not sum to $H$: the one-norms differ by 27.41~Ha on coronene.
+\item \textbf{The conclusions do not depend on this choice.} All partitions
+  give the same equivalence verdicts.
+\item \textbf{Inferred settings.} The naphthalene hardware drawing rule and
+  the rail pairing of the effective-excitation rule are inferred. We report
+  both readings where they differ.
+\end{itemize}
+
+\paragraph*{Scope of the verdicts.}
+\begin{itemize}
+\item \textbf{Kinds of evidence.} The path-mask theorem is a proof, and its
+  core is machine-checked. The equivalence results are exact for the drawn
+  circuits and empirical for the infinite qDRIFT ensembles, with fixed
+  seeds and 1000--2000 circuits per cell.
+\item \textbf{Deeper circuits.} At depths beyond $N_\pm$ the circuits are
+  sign-aware, and nothing here excludes an advantage there.
+  \Cref{sec:regime} places $N_\pm$ and the guarantee depths relative to
+  hardware.
+\item \textbf{Other follow-up systems.} For the systems we did not replay, we
+  report only the theorem's support bound at their published depths.
+\end{itemize}

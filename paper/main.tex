@@ -1,0 +1,37 @@
+\documentclass[aps,prxquantum,reprint,superscriptaddress,amsmath,amssymb,longbibliography]{revtex4-2}
+\usepackage{graphicx,bm,booktabs,amsthm,hyperref,xcolor}
+\usepackage[capitalise]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\rk}{\operatorname{rank}_{\mathbb F_2}}
+\newcommand{\TBD}[1]{\textcolor{red}{[#1]}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\begin{document}
+
+\title{Shallow randomized Krylov sampling is a sign-blind classical cascade}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/theorem}
+\input{sections/blindness}
+\input{sections/naphthalene}
+\input{sections/coronene}
+\input{sections/regime}
+\input{sections/scramble}
+\input{sections/limits}
+
+\appendix
+\input{sections/reproduction}
+
+\input{sections/refs}
+
+\end{document}

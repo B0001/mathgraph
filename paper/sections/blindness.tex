@@ -1,0 +1,88 @@
+\section{Sign blindness and Brillouin's theorem}\label{sec:blindness}
+
+In SqDRIFT, each drawn generator is a single Hamiltonian term with its
+coefficient reduced to a sign, applied at the common angle
+$\theta=\lambda t/N$, where $\lambda=\sum_j|c_j|$. Both the term index and the
+angle depend only on $|c_j|$, and the cascade hop probability $\sin^2\theta$
+does not depend on the sign. By T5, whenever $\nu=0$ the circuit's output law
+depends only on:
+\begin{itemize}
+\item which terms were drawn, and
+\item which of them can act on the determinants reached so far.
+\end{itemize}
+It does not depend on any coefficient sign or on any diagonal energy.
+
+\paragraph*{Brillouin's theorem is a sign cancellation.}
+For canonical Hartree--Fock, the matrix element between $F$ and a single
+excitation $F_i^a$ is the Fock element
+\begin{equation}
+f_{ai}=h_{ai}+\sum_{j\in\mathrm{occ}}\bigl[(ai|jj)-(aj|ji)\bigr]=0.
+\end{equation}
+In the exact Hermitian-pair partition, the terms that move an electron from
+$i$ to $a$ are $h_{ai}(a_a^\dagger a_i+\mathrm{h.c.})$ and the two-body terms
+with a spectator $n_j$. Their contributions cancel in $H$. A sampler that
+draws them separately fires each with probability $\sin^2\theta$, and their
+signs, which carry the cancellation, are invisible to it. The cascade
+therefore populates single excitations at a rate set by the term magnitudes.
+
+The same mechanism explains the shallow selection penalties found for plain
+fermionic qDRIFT sampling. At the shallowest normalized depth, selecting the
+same number of determinants as exact evolution raised the variational energy
+by 4.15--15.79~mHa on water, beryllium hydride, stretched H$_6$ and
+stretched N$_2$, with every term conserving both spin populations
+(\cref{app:reproduction}).
+
+\paragraph*{Normal ordering is classical sign injection.}
+Normal ordering with respect to $F$ merges every term that moves $F$ to a
+given determinant $D$ into one generator. Its coefficient is the matrix
+element $H_{DF}$. Each $D$ is then reached from $F$ by at most one term, with
+one-step probability $\sin^2\theta\,|H_{DF}|/\lambda$. For stationary
+canonical Hartree--Fock, this eliminates direct singles. The cancellation
+that the sign-blind sampler cannot perform is done classically, before
+sampling, and stored in the term magnitudes.
+
+At the same depth, normal ordering removed the penalty for BeH$_2$ and
+reduced it by 14.06~mHa for water. Stretched H$_6$ and N$_2$ kept penalties
+above 1.6~mHa. Later steps of a deeper walk can still populate singles,
+because only the first step is fixed.
+
+\section{Exact sampling and coverage transfer}\label{sec:sampler}
+
+T4 turns the theorem into an algorithm. Draw $b$ from the cascade by
+simulating its Markov chain, which takes one coin flip per active slot.
+Then accept $b$ with probability $P_W(b)/(2^\nu C_W(b))$, which requires
+the at most $2^\nu$ histories in the fiber of $b$. The output is an exact
+sample of $P_W$. At $\nu=0$ every proposal is accepted. Computing $K$ and
+enumerating a fiber are both worst-case exponential, but at hardware
+depths $\nu$ is 0 or 1 in essentially every drawn circuit
+(\cref{sec:naphthalene,sec:coronene}).
+
+\paragraph*{Coverage guarantees transfer to the cascade.}
+Single-swap certificates for determinant coverage bound the probability of
+observing a target $D$ through events on which the walk stays at $F$ except
+for one swap into $D$. On these events the cascade keeps all the mass that
+the swap moves into $D$. The cascade therefore satisfies the same lower
+bounds with the same constants, by a separate proof, and every such
+certificate holds verbatim for the classical sampler. For
+example, the water certificates that cover 14 of 20 targets, or all 20 with
+a refinement, at a 1\% joint miss allowance apply unchanged. A guarantee of
+this type therefore cannot separate the quantum sampler from its classical
+cascade.
+
+\section{The coherent floor}\label{sec:floor}
+
+Averaging over random circuits has a positive-semidefinite lower bound. With
+$\bar\psi=\mathbb E\,W\ket F$,
+\begin{equation}
+\mathbb E\,W\ket F\!\bra F W^\dagger\succeq\bar\psi\bar\psi^\dagger .
+\end{equation}
+This bounds individual outcome probabilities and sector leakage, and it
+gives a qDRIFT miss bound from the mean circuit alone, with an amplitude
+correction that scales as $1/N$. The bound is formalized in Lean. Neither
+it nor SqDRIFT's own Theorem~1 certifies the shallow circuits used on
+hardware. \Cref{sec:regime} quantifies the gap. The path-mask theorem
+explains why the floor is weak at shallow depth. There, a determinant
+$b\neq F$ is typically reached by a single history, and only in the draws
+that contain one specific term. The cascade probability of $b$ is linear in
+that draw probability. The mean amplitude $\bar\psi(b)$ is also linear in
+it, so the floor $|\bar\psi(b)|^2$ is quadratic in it.

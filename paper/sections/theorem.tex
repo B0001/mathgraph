@@ -1,0 +1,169 @@
+\section{The path-mask theorem}\label{sec:theorem}
+
+\paragraph*{Single-mask generators.}
+We work in the computational basis $\{\ket{x}:x\in\mathbb F_2^n\}$. Under
+the Jordan--Wigner map, this is the determinant basis of $n$ spin-orbitals.
+A Hermitian generator $G$ is \emph{single-mask} with mask $m\in\mathbb F_2^n$
+if $\bra{y}G\ket{x}=0$ unless $y\in\{x,x\oplus m\}$. Three families are
+single-mask:
+\begin{itemize}
+\item A Pauli string, whose mask is its set of $X$ and $Y$ positions.
+\item A fermionic excitation $A+A^\dagger$, with any product of spectator
+  number or hole projectors. Its mask is the symmetric difference of the
+  creation and annihilation mode sets.
+\item A number product, whose mask is $m=0$.
+\end{itemize}
+Sums of generators with the same mask stay single-mask; in particular, the
+three pairings of four distinct modes share their mask. Every term that a
+qDRIFT step of SqDRIFT draws is therefore single-mask. This holds for the
+exact Hermitian-pair decomposition, for the normal-ordered partition and for
+the grouping in the public reference implementation
+(\cref{app:reproduction}).
+
+For $m\neq0$, $G$ is block diagonal on the pairs $\{x,x\oplus m\}$. On a
+block, write it in the ordered basis $(x,x\oplus m)$ as
+$h=\left(\begin{smallmatrix}a&\bar o\\ o&b\end{smallmatrix}\right)$, and
+define
+\begin{equation}
+\mu=\tfrac{a+b}{2},\quad \delta=\tfrac{a-b}{2},\quad r=\sqrt{\delta^2+|o|^2}.
+\end{equation}
+Because $(h-\mu)^2=r^2$, the rotation $U=e^{-i\theta G}$ sends $\ket{x}$ to
+$d(x)\ket{x}+u(x)\ket{x\oplus m}$, with
+\begin{equation}\label{eq:block}
+\begin{aligned}
+d(x)&=e^{-i\theta\mu}\Bigl(\cos\theta r-i\delta\tfrac{\sin\theta r}{r}\Bigr),\\
+u(x)&=-ie^{-i\theta\mu}\,o\,\tfrac{\sin\theta r}{r}.
+\end{aligned}
+\end{equation}
+The hop probability is therefore $|u|^2=|o|^2\sin^2(\theta r)/r^2$. For a
+qDRIFT excitation term, normalized so that $|o|\in\{0,1\}$ with zero
+diagonal on active blocks, this is $\sin^2\theta$ where the excitation can
+act and $0$ elsewhere. A step with $m=0$ multiplies each basis state by a
+phase.
+
+\paragraph*{Paths.}
+Consider a circuit $W=U_N\cdots U_1$ of single-mask rotations with masks
+$m_1,\dots,m_N$, applied to a determinant $\ket F$. Insert a resolution of
+the identity between gates.
+\begin{itemize}
+\item A history is a pattern $s\in\{0,1\}^N$ of stays and hops. Its endpoint
+  is $F\oplus Ms$, where $M=[m_1\cdots m_N]$.
+\item Its amplitude $a(s)$ is the product of the transition amplitudes
+  \eqref{eq:block} along the way.
+\item The set $K$ collects the slots that can hop from the endpoint of some
+  valid prefix.
+\item Let $r_M=\rk M_K$, and let $\nu=|K|-r_M$ be the nullity of the hops
+  that can actually occur.
+\end{itemize}
+Replacing each amplitude by its squared modulus defines a Markov chain, the
+\emph{cascade}. At slot $j$ it hops from $x$ to $x\oplus m_j$ with
+probability $|u_j(x)|^2$. Let $C_W$ denote its endpoint law and
+$P_W(b)=|\bra bW\ket F|^2$ the quantum law.
+
+\begin{theorem}[Path-mask theorem]\label{thm:pathmask}
+For any circuit of single-mask rotations and any input determinant $F$:
+\begin{enumerate}
+\item[T1] (path expansion) $\bra bW\ket F=\sum_{s:\,F\oplus Ms=b}a(s)$.
+\item[T2] (support) $P_W$ is supported on $F\oplus\operatorname{span}M_K$,
+  which has $2^{r_M}$ strings. Each output has at most $2^\nu$ histories.
+\item[T3] (cascade) If $\nu=0$ then $P_W=C_W$.
+\item[T4] (domination) $P_W\le 2^\nu C_W$ pointwise. Proposing $b\sim C_W$ and
+  accepting it with probability $P_W(b)/(2^\nu C_W(b))$ samples $P_W$
+  exactly, with $2^\nu$ expected trials.
+\item[T5] (blindness) $C_W$ and $K$ are unchanged by the following:
+  \begin{itemize}
+  \item sign changes $c_j\mapsto\pm c_j$ of real coefficients;
+  \item conjugate rephasing of the off-diagonal entries;
+  \item a common diagonal offset of a block;
+  \item insertion or removal of diagonal ($m=0$) gates.
+  \end{itemize}
+  For qDRIFT ensembles $P_N$ drawn with magnitude-only weights, this gives
+  \begin{gather*}
+  \TV(P_N,C_N)\le\Pr(\nu>0),\\
+  \TV\bigl(P_N(H),P_N(H')\bigr)\le\Pr(\nu>0)
+  \end{gather*}
+  for every sign scramble $H'$ of $H$.
+\item[T6] (random angles) Suppose the angles are independent, every active
+  block has equal diagonal entries, and $\mathbb E\sin(\theta r)\cos(\theta r)=0$
+  at each active block's scale $r$. Then $\mathbb E P_W$ is the cascade with
+  hop probabilities $\mathbb E\sin^2(\theta r)$, at any depth.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+\begin{itemize}
+\item \textbf{T1--T2.} T1 is the inserted resolution of the identity. The
+  endpoint map $s\mapsto F\oplus Ms$ has image of size $2^{r_M}$. Its
+  nonempty fibers are cosets of $\ker M_K$, with $2^\nu$ elements each.
+\item \textbf{T3.} At $\nu=0$ each output has one history, so
+  $|\sum a|^2=\sum|a|^2$.
+\item \textbf{T4.} By Cauchy--Schwarz,
+  $P_W(b)\le n_b\sum_{s\to b}|a(s)|^2\le2^\nu C_W(b)$, where $n_b$ is the
+  number of histories reaching $b$. The accepted mass per trial is therefore
+  $2^{-\nu}P_W(b)$. The sampler finds the fiber of $b$ by Gaussian
+  elimination over $\mathbb F_2$ and sums its histories.
+\item \textbf{T5.} Each listed change leaves every $|u_j(x)|^2$ fixed. Couple
+  $P_N(H)$ and $P_N(H')$ by drawing the same term indices; their cascade
+  laws coincide. Convexity of TV and T3 on the draws with $\nu=0$ then give
+  both bounds.
+\item \textbf{T6.} Two histories with the same endpoint first differ at a
+  slot that starts both of them at the same $x$. Their cross term carries the
+  factor $d(x)\overline{u(x)}$. With equal diagonal entries, this factor is
+  proportional to $\sin(\theta r_x)\cos(\theta r_x)$, whose expectation
+  vanishes by assumption. Independence factorizes the expectation of each
+  product.
+\end{itemize}
+\end{proof}
+
+The theorem and its finite checks are in the repository
+(\cref{app:reproduction}).
+\begin{itemize}
+\item \textbf{Exhaustive checks.} They cover every circuit of length at most
+  three, at five angles and from every input, built from all one- and
+  two-body excitations (with spectators) on four modes or from all 63
+  three-qubit Pauli words.
+\item \textbf{Seeded checks.} $10^5$ seeded circuits of length four to eight
+  on six modes, plus $10^4$ circuits with uniformly random angles. These are
+  checked against independently assembled dense matrices to $10^{-12}$.
+\item \textbf{Lean.} T1 and the all-masks form of T3 are formalized in Lean 4
+  with mathlib (\texttt{SqDriftFormal.Stochastic.Cascade}). The proof treats
+  steps with arbitrary complex stay and hop coefficients and assumes the
+  masks are linearly independent over $\mathbb Z/2$. It uses only the
+  standard axioms.
+\end{itemize}
+
+\begin{remark}[Hypotheses are needed]\label{rem:necessity}
+Positive nullity permits interference, but does not force it. Take the
+one-particle hops $0\to1\to2\to3\to0$ with all angles $\pi/4$.
+\begin{itemize}
+\item The masks have rank three and nullity one.
+\item At mode zero, $C=5/16$ while $P=9/16$.
+\item Flipping the sign of the last generator gives $P=1/16$ with the same
+  $C$.
+\end{itemize}
+A printed generalization of T6 to blocks of nonunit scale under the moment
+$\mathbb E\sin\theta\cos\theta=0$ is false. Two deterministic
+$e^{-i\pi X/4}$ gates give the law $(0,1)$, while the cascade gives
+$(1/2,1/2)$. The correct condition is the moment at each block's own scale,
+as in T6.
+\end{remark}
+
+\begin{remark}[Parity refinement]\label{rem:parity}
+Suppose every block has zero diagonal and a real off-diagonal entry. Then
+each history's amplitude has the form $(-i)^{|s|}\rho(s)$ with $\rho$ real,
+so histories with hop counts of different parity never interfere. The
+nullity in T4 can then be replaced by
+$\nu_e=\dim(\ker M_K\cap\{\text{even weight}\})$, and the TV bounds of T5 by
+$\Pr(\nu_e>0)$. This applies to protocols that drop diagonal terms. Under
+SqDRIFT's timing almost every naphthalene circuit samples a diagonal step,
+so $\nu_e$ rarely improves on $\nu$ there.
+\end{remark}
+
+\begin{corollary}[Exact classical replay]\label{cor:replay}
+A SqDRIFT circuit with $N$ rotations from a determinant has at most
+$2^{\min(N,\,n)}$ nonzero amplitudes. A sparse state-vector simulation
+therefore computes $P_W$ exactly in $O(N\,2^{r_M})$ operations, and the
+cascade gives an exact sampler with $2^\nu$ expected trials. Both costs are
+small at the depths used on hardware ($N\le25$), whatever the number of
+qubits.
+\end{corollary}

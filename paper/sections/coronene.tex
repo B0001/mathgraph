@@ -1,0 +1,72 @@
+\section{Coronene at 48 qubits}\label{sec:coronene}
+
+\paragraph*{Hamiltonian.}
+We rebuilt the SqDRIFT coronene Hamiltonian:
+\begin{itemize}
+\item $\pi$-CAS(24,24)/cc-pVDZ on the geometry of Ref.~\cite{blunt2021coronene};
+\item 24 AVAS orbitals of carbon $2p_z$ character, with the other 66 doubly
+  occupied orbitals frozen.
+\end{itemize}
+Its Hartree--Fock, CISD, CCSD and CCSD(T) energies agree with the published
+values within 0.51~mHa. We read the reference lines of Fig.~5a from the
+figure's vector paths. Its CISD, CCSD and CCSD(T) lines sit within
+$0.2~\mu$Ha of our values, so this is the same Hamiltonian.
+
+A DMRG calculation (block2~\cite{zhai2023block2}) in Edmiston--Ruedenberg
+localized active orbitals~\cite{edmiston1963localized} gives a reference
+energy:
+\begin{itemize}
+\item bond dimension up to 2000, with discarded weight $9.2\times10^{-6}$;
+\item linear extrapolation in discarded weight gives $-916.29043$~Ha with
+  uncertainty $0.05$~mHa;
+\item this is 0.43~mHa below the paper's FCIQMC estimate and below its HCI
+  energies.
+\end{itemize}
+
+\paragraph*{Exact replay.}
+We replayed the coronene protocol exactly:
+\begin{itemize}
+\item effective-excitation rule, $t=1$, $k=1,2,3$, $N\in\{5,\dots,25\}$;
+\item 1000 circuits per $(N,k)$ and 1024 shots each;
+\item every circuit computed three ways: the exact law $P_W$, the cascade
+  law $C_W$, and the exact law $P'_W$ of a sign-scrambled Hamiltonian.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Exact replay of the coronene hardware protocol (48 qubits,
+effective-excitation rule, 1000 circuits per $k$). Supports are numbers of
+determinants per circuit. The last three columns are the worst over
+$k=1,2,3$; TVs compare exact ensemble mixtures under the same draws.}\label{tab:coronene}
+\begin{ruledtabular}
+\begin{tabular}{rrrrrr}
+ & \multicolumn{2}{c}{support} & & & \\
+$N$ & max & median & $\Pr(\nu{=}0)$ & $\TV(P,C)$ & $\TV(P,P')$ \\
+\hline
+5 & 32 & 3--4 & 0.997 & 0.00047 & 0.00000 \\
+10 & 104 & 6 & 0.994 & 0.00164 & 0.00095 \\
+15 & 234 & 9--10 & 0.986 & 0.00296 & 0.00095 \\
+20 & 576 & 14--15 & 0.981 & 0.00360 & 0.00219 \\
+25 & 1048 & 18--19.5 & 0.979 & 0.00363 & 0.00176 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The theorem's bound of $2^N$ allows up to $3.4\times10^7$ determinants per
+circuit. The largest circuit we drew reaches 1048. Three facts keep the
+supports small:
+\begin{itemize}
+\item The effective-excitation rule accepts many terms that cannot act on
+  the determinants reached so far.
+\item On average only 2.0 gates move amplitude at $N=5$, and 6.8 at $N=25$.
+\item Nullities are 0 in at least 97.9\% of circuits, and at most 2 in any.
+\end{itemize}
+The replay agrees with a dense simulation of each circuit's full mask closure
+(450 circuits, up to $2^{22}$ determinants) to $5\times10^{-14}$. The
+45{,}000 circuits, each computed three ways, took 0.83~CPU-hours on a laptop.
+Plain drawing and the public implementation's grouping give the same
+picture, with every TV at most 0.0013.
+
+\paragraph*{Energies.}
+\TBD{gfml: Cartesian SQD energies of the three arms at $D\in\{29{,}737;10^5;10^6;4\times10^6;10^7\}$;
+the primary equivalence verdict; the read-off construction; comparison with the digitized Fig.~5a; CIPSI;
+the D-axis observation.}

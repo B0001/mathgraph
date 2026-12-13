@@ -1,0 +1,95 @@
+\section{The sign-scramble null test}\label{sec:scramble}
+
+The comparisons above use one simple diagnostic that applies to any sampler
+built from Hamiltonian simulation:
+\begin{enumerate}
+\item Draw a random sign $\epsilon_j=\pm1$ for every off-diagonal term of
+  $H$, keeping the Hermitian pairs consistent.
+\item Run the sampler on $H'=\sum_j\epsilon_jc_jh_j$ with the same random
+  seeds.
+\item Compare the output ensembles, or the energies of the subspaces they
+  select.
+\end{enumerate}
+The scramble preserves every term magnitude, the qDRIFT draw law and the
+one-norm. It destroys the cancellations that make $H$ a particular molecule:
+Brillouin's theorem, exchange cancellations and nodal structure. A sampler
+whose output is invariant under the scramble cannot be using the
+interference that distinguishes $H$ from a sign-free problem. For an ideal
+SqDRIFT ensemble, T5 bounds the change by $\Pr(\nu>0)$.
+
+The test is only informative if the sampler could, in principle, have seen
+the signs. Each use therefore needs a positive control. In \cref{sec:naphthalene}
+the control was exact time evolution. On hardware the control must also show
+that the device and the statistic can resolve a sign effect at the circuit
+depths involved.
+
+\paragraph*{Hardware test.} We ran the test on the 156-qubit IBM Heron
+processor \texttt{ibm\_fez}. The design and decision rule were preregistered
+before submission.
+\begin{itemize}
+\item \textbf{Main arm.} 100 SqDRIFT circuits for naphthalene ($N=10$,
+  plain drawing, $k$ cycling through 1--3), each compiled for $H$ and for one
+  fixed sign scramble $H'$, giving 100 circuit pairs.
+\item \textbf{Compilation.} Gates that act as a global phase on the cascade
+  support were removed exactly, by a sign-blind rule. Every compiled
+  circuit was checked against the exact path-sum law to $4\times10^{-15}$.
+\item \textbf{What the main arm can show.} Every main pair has $\nu=0$, so
+  the ideal laws of $H$ and $H'$ coincide by T3 and T5, and 62 pairs keep no
+  gates at all. The main arm therefore tests whether the device's noise
+  separates the two sign variants.
+\item \textbf{Control.} 20 depth-matched pairs of two same-mask rotations that
+  act on the Hartree--Fock state ($\nu=1$). In $H'$ the second rotation's
+  sign is flipped. The ideal effects are 0.5 in excitation-level TV and 0.25
+  in spin-string TV.
+\item \textbf{Run.} All 240 circuits went in one job, at 1000 shots per
+  circuit with twirling off. It was charged 66~QPU-seconds.
+\end{itemize}
+
+The primary statistic is the mean over pairs of the per-pair TV. Its null
+distribution comes from exact within-pair permutations of shots. It is
+computed for two histograms, with a Holm correction at $\alpha=0.01$:
+\begin{itemize}
+\item the excitation level relative to Hartree--Fock, 0--10, plus a bin for
+  particle-number violations;
+\item the alpha- and beta-string marginals, averaged. Each marginal uses the
+  50 most frequent pooled strings plus an ``other'' bin.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Sign-scramble test on \texttt{ibm\_fez}. Effect = observed mean
+per-pair TV minus its permutation-null mean; $p$ from $10^4$ within-pair
+shot permutations. The main arm has 100 circuit pairs, the control 20.}\label{tab:hw}
+\begin{ruledtabular}
+\begin{tabular}{llrrrrr}
+arm & statistic & observed & null & effect & $p$ & ideal \\
+\hline
+main & level & 0.0184 & 0.0172 & $+0.0012$ & 0.13 & 0 \\
+main & strings & 0.0424 & 0.0422 & $+0.0003$ & 0.34 & 0 \\
+control & level & 0.196 & 0.025 & 0.172 & $10^{-4}$ & 0.5 \\
+control & strings & 0.188 & 0.058 & 0.130 & $10^{-4}$ & 0.25 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The preregistered verdict is \emph{device-confirmed sign blindness}
+(\cref{tab:hw}):
+\begin{itemize}
+\item The control is significant on both statistics.
+\item The main arm is significant on neither, and both of its effects are
+  below 0.05.
+\item The device keeps about a third of the control's ideal level effect
+  and half of its string effect.
+\end{itemize}
+Subspace energies from the two main-arm sample sets, with configuration
+recovery, differ by 0.11~mHa (both within 0.14~mHa of FCI). For naphthalene,
+the Cartesian closure of either noisy sample set spans 94\% of the
+63{,}504-determinant sector. This agreement shows that the two sample sets
+are interchangeable, not that either is selective.
+
+\paragraph*{A statistical pitfall.} The statistic first registered for this
+test compared pooled histograms. Simulations made before submission
+showed that it cancels the control's sign effects, which point in
+different directions in different pairs: its ideal pooled TV is only 0.10.
+On the device data it would have read ``noise-limited'' ($p=0.57$ and
+0.86). A sign-scramble test must compare matched circuits, not pooled
+samples.
