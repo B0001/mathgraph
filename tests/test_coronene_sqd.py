@@ -27,5 +27,22 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(r["hardware_verdict_equal_cost"], "replay worse than hardware somewhere")
 
 
+
+class ReplicateScoreTest(unittest.TestCase):
+    def test_z_uses_the_replicate_spread(self):
+        from mathgraph.discovery import coronene_replicates as r
+        main = [dict(arm=a, N=5, D_target=29737, energy=-916.2 + d) for a, d in (("P", 0), ("C", 3e-4), ("Pscr", -1e-4))]
+        reps = [dict(arm=f"R{b}", N=5, D_target=29737, energy=-916.2 + 1e-4 * x) for b, x in enumerate((1, -1, 2, -2, 0, 1))]
+        with tempfile.TemporaryDirectory() as d:
+            t = Path(d)
+            for name, rows in (("m.jsonl", main), ("r.jsonl", reps)):
+                (t / name).write_text("".join(json.dumps(x) + "\n" for x in rows))
+            r.score(t / "m.jsonl", t / "r.jsonl", out=t / "s.json")
+            out = json.loads((t / "s.json").read_text())
+        sd = float(__import__("numpy").std([1e-4 * x for x in (1, -1, 2, -2, 0, 1)], ddof=1))
+        self.assertAlmostEqual(out["cells"]["N5_D29737"]["z"]["C"], 3e-4 / (2 ** .5 * sd), places=6)
+        self.assertEqual(out["verdict"], "consistent with shot noise")
+
+
 if __name__ == "__main__":
     unittest.main()

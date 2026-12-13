@@ -220,3 +220,48 @@ done
 $ENV python -m mathgraph.discovery.coronene_sqd cipsi cutoffs=5e-3,2e-3,1e-3,5e-4,2e-4
 $ENV python -m mathgraph.discovery.coronene_sqd score
 ```
+
+## Addendum: shot-noise replicates (2026-12-13)
+
+Registered while the VM was solving D = 10⁶, before any energy at D ≥ 10⁶
+had been examined. It adds a measurement. The registered primary and
+hardware verdicts are scored exactly as above.
+
+- **Why.** The first 24 solves (D = 29,737 and 10⁵, all N and arms) were
+  inspected.
+  - They include arm gaps above the 0.5 mHa equivalence threshold. The
+    largest is at N = 10, D = 29,737: C − P = +0.564 mHa and
+    Pscr − P = +0.576 mHa.
+  - C − P and Pscr − P nearly coincide cell by cell. That suggests shot
+    noise in arm P's own string ranking near the top-m cut, which the
+    registered design has no replicate to measure.
+- **Replicates.** `mathgraph/discovery/coronene_replicates.py` (sha256
+  `d021ba094b0750594662bd55fedbc3e40f1565a4ed174997abecb87e3f3a6527`) does three things:
+  1. it regenerates every effective-excitation circuit of the p7qx replay;
+  2. it asserts that continuing each circuit's stream reproduces the stored
+     P sample exactly (verified for all 3,000 circuits at N = 5);
+  3. it draws B fresh 1,024-shot samples per circuit from the same exact law
+     P_W, with `default_rng([20261213, 12, N, k, s, b])`.
+
+  The circuits are the arms' own, so only the shot noise is new.
+- **Solves.** The registered, unchanged `coronene_sqd sqd` (sha256 above) runs
+  on the laptop with 8 threads, using the warm-started D-major loop:
+  1. replicates R5–R9 at D ∈ {29,737; 10⁵};
+  2. then R0–R4 at D ∈ {29,737; 10⁵; 10⁶};
+  3. both for N ∈ {5, 10, 15, 20}.
+
+  So D ≤ 10⁵ gets 10 replicates per (N, D), and D = 10⁶ gets 5.
+- **Statistic.** At each (N, D) with at least 5 replicates, σ_R is the sample
+  SD of the replicate energies. Each registered arm gap g ∈ {E_C − E_P,
+  E_Pscr − E_P} gives z = g / (√2 σ_R).
+- **Descriptive rule.**
+  - The manuscript may call the arm gaps "consistent with shot noise" only if
+    max |z| ≤ 3 over every such cell. Otherwise it names the cells that
+    exceed 3.
+  - Gaps at D = 4×10⁶ and 10⁷ have no replicates and are reported without a
+    noise reference.
+- **Output.**
+  - `results/mathgraph-gfml-replicates.json`, from
+    `coronene_replicates score main=<merged sqd jsonl> reps=<replicate jsonl>`.
+  - Replicate samples and solves live under `mathgraph-data/gfml/replicates/`
+    and are not committed.
