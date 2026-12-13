@@ -58,5 +58,43 @@ def fig_tv():
     fig.savefig(OUT / "fig_tv.png", dpi=200)
 
 
+def sci(x):
+    if x is None:
+        return "--"
+    if x < 1e4:
+        return f"{x:g}"
+    m, e = f"{x:.1e}".split("e")
+    return f"${m}{{\\times}}10^{{{int(e)}}}$"
+
+
+def tab_regime():
+    """Body of Table tab:regime from results/mathgraph-tggn.json. Missing coronene N_guar prints as a TBD."""
+    r = load("mathgraph-tggn.json")
+    names = {"h2o_cas44": r"H$_2$O CAS(4,4)$^a$", "h4_chain_r1.5": r"H$_4$ chain$^a$", "h2o": r"H$_2$O$^a$",
+             "beh2": r"BeH$_2$$^a$", "h6_chain_r2.0": r"H$_6$ chain$^a$", "n2_cas66_r1.6": r"N$_2$ CAS(6,6)$^a$",
+             "naphthalene hardware": "naphthalene", "coronene r3 (ibm_boston)": "coronene, Heron r3",
+             "coronene r2 (ibm_aachen)": "coronene, Heron r2", "Mn-salen": r"Mn-salen \cite{barison2026mnsalen}",
+             "nuclear shell model (48Ca, 28Si, 60Zn)": r"shell model \cite{kardashin2026shell}",
+             "Zundel 40q": r"Zundel$^b$ \cite{khandelwal2026zundel}", "Zundel 52q": r"Zundel$^b$"}
+    lines = []
+    for row in r["rows"]:
+        m, g = row["measured"] or {}, row["N_guar"]
+        pm = row["N_pm"]
+        pending = row["system"] == "coronene_cas2424" and g is None
+        cells = [names[row["row"]], str(row["qubits"]), str(row["N_hw"]), sci(row["support_bound"]),
+                 f"{m['pr_nu_positive']:.2g}" if m else "--", f"{m['tv_P_C']:.2g}" if m else "--",
+                 "n.r.$^c$" if pm == "not reached" else sci(pm),
+                 sci(row["N_cl"]["support"]) if row["system"] else "--"]
+        if pending:
+            cells += [r"\TBD{gfml}"] * 3
+        else:
+            cells += [sci(g and g["thm1prime"]), sci(g and g["thm1"]),
+                      sci(g and row["ratio_N_guar_over_N_hw"]["thm1prime"])]
+        lines.append(" & ".join(cells))
+    OUT.mkdir(exist_ok=True)
+    (OUT / "tab_regime.tex").write_text(" \\\\\n".join(lines) + "\n")   # no \\ after the last row
+
+
 if __name__ == "__main__":
     fig_tv()
+    tab_regime()

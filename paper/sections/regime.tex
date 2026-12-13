@@ -1,6 +1,103 @@
 \section{The guarantee gap}\label{sec:regime}
 
-\TBD{tggn: regime table for the six STO-3G systems, naphthalene and coronene, and for the published hardware
-configurations of the four SqDRIFT papers: $N_{\rm hw}$, the $2^{N_{\rm hw}}$ support bound, measured supports,
-$\mathbb E 2^\nu$, $\TV(P,C)$, $N_\pm$, and $N_{\rm guar}$ from Theorem~1$'$ and from SqDRIFT Theorem~1;
-the ratio $N_{\rm guar}/N_{\rm hw}$.}
+Coverage guarantees for qDRIFT Krylov sampling bound the probability that a
+target determinant $b$ is never observed. They are nonvacuous only above a
+minimum depth. Let $\gamma_0$ be the reference overlap with the ground state,
+$\beta=|\langle b|\phi_0\rangle|^2$ the target's ground-state weight, $d$ the
+number of Krylov states and $T$ the largest evolution time, and set
+$a=|\gamma_0|\sqrt\beta/d$. Two floors apply to the per-circuit hit
+probability of $b$:
+\begin{itemize}
+\item \textbf{Coherent floor.} The floor of \cref{sec:floor} gives
+  $[a-(\lambda T)^2/N]_+^2$. It is positive exactly when
+  $N>(\lambda T)^2/a$.
+\item \textbf{SqDRIFT's Theorem~1.} The theorem of
+  Ref.~\cite{piccinelli2025sqdrift}, with the positive part its proof
+  requires, also subtracts a single-circuit concentration term. Its floor is
+  $[a-(\lambda T)^2/N-\lambda T\sqrt{c/N}]_+^2$, with
+  $c=11\ln(2^{n+1}/\delta)$, so it needs roughly $N>c(\lambda T/a)^2$.
+\end{itemize}
+$N_{\rm guar}$ is the smallest integer $N$ at which a floor is positive.
+
+We evaluate both floors optimistically:
+\begin{itemize}
+\item $d=3$ and $T=3$, the hardware protocol's largest time ($t=1$,
+  $k\le3$). Counting the $k=0$ state, $d=4$, would raise the coherent-floor
+  $N_{\rm guar}$ by a factor $4/3$.
+\item $\delta=0.01$.
+\item $|\gamma_0|$ is the Hartree--Fock overlap, and $\beta$ is the
+  $M^\ast$-th largest exact ground-state weight. $M^\ast$ is the smallest
+  determinant count that reaches chemical accuracy.
+\end{itemize}
+These choices ignore the loss of concentration inside the Krylov
+construction and assume that the theorems' premise holds. Correcting either
+would only raise $N_{\rm guar}$.
+
+We also mark where exact replay itself becomes expensive. $N_{\rm cl}$ is the
+first depth at which replaying one circuit costs $10^{12}$ operations. The
+cost is taken as $N\,S(N)$, where $S(N)$ is the mean support from a
+log-linear fit to the coronene replays of \cref{sec:coronene}, capped by
+$2^N$ and by the dimension of the particle-number sector. $N_{\rm cl}$ is a
+descriptive scale, not a lower bound on classical cost.
+
+\begin{table*}[t]
+\caption{Depth scales of SqDRIFT configurations.
+$N_{\rm hw}$: rotations per circuit in the published runs.
+$2^{N_{\rm hw}}$: the path-mask support bound.
+$\Pr(\nu{>}0)$ and $\TV(P,C)$: measured at $N_{\rm hw}$ in the exact replays.
+For coronene, $\TV$ is the largest over $k$ and $\Pr(\nu{>}0)$ is the mean
+over $k$.
+$N_\pm$: onset of sign awareness on the Krylov grid of
+\cref{sec:naphthalene}.
+$N_{\rm cl}$: extrapolated depth at which exact replay of one circuit costs
+$10^{12}$ operations.
+$N_{\rm guar}$: first depth with a positive coverage floor, under the
+coherent floor (\cref{sec:floor}) and under SqDRIFT's
+Theorem~1~\cite{piccinelli2025sqdrift}.
+Last column: coherent-floor $N_{\rm guar}/N_{\rm hw}$.
+Notes:
+$^a$No hardware run; the SqDRIFT protocol at its largest hardware depth,
+with plain drawing.
+$^b$$N$ counts excitation groups; the bound assumes one flip mask per group.
+$^c$Not reached up to 200 rotations per Krylov step.}\label{tab:regime}
+\begin{ruledtabular}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrrrr}
+ & qubits & $N_{\rm hw}$ & $2^{N_{\rm hw}}$ & $\Pr(\nu{>}0)$ & $\TV(P,C)$ & $N_\pm$ & $N_{\rm cl}$
+ & \multicolumn{2}{c}{$N_{\rm guar}$: floor, Thm.~1} & ratio \\
+\hline
+\input{figures/tab_regime.tex}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\Cref{tab:regime} gives four results.
+\begin{itemize}
+\item \textbf{The guarantees need orders of magnitude more depth.} For every
+  system with a Hamiltonian, the coherent floor needs at least
+  $3.4\times10^4$ times the hardware depth. SqDRIFT's Theorem~1 needs at
+  least $2.9\times10^8$ times.
+\item \textbf{Naphthalene.} The hardware depth of 25 sits far below
+  $N_{\rm cl}=1.6\times10^7$, which the 63{,}504-determinant sector sets.
+  The coherent floor starts at $5.6\times10^8$, 35 times beyond
+  $N_{\rm cl}$. So the guarantee applies only where exact replay has already
+  become expensive. Theorem~1 needs $4.7\times10^{14}$.
+\item \textbf{Small systems.} For the six small systems, $N_{\rm cl}$
+  exceeds the coherent-floor $N_{\rm guar}$. Their sectors hold 36 to 1225
+  determinants, so replay stays cheap at every depth, and these systems say
+  nothing about a classical frontier.
+\item \textbf{Sign awareness comes first.} Where the scrambles reach
+  $N_\pm$, the coherent floor needs about $10^3$ to $10^6$ times more depth.
+  At $N_{\rm guar}$, the qDRIFT channel lies within
+  $O((\lambda T)^2/N)=O(a)$ of exact evolution in diamond
+  norm~\cite{campbell2019qdrift}, and exact evolution is sign-aware
+  (\cref{sec:naphthalene}). The guarantees therefore begin only where the
+  circuits see signs.
+\end{itemize}
+\TBD{gfml: coronene $\beta$ from the $D=10^7$ solution; $N_{\rm guar}$ and
+the ratio.} Both coronene runs lie an order of magnitude below their
+replay depth: 20 against $N_{\rm cl}=197$ on Heron r3, and 25 against 380 on
+Heron r2. For the follow-up studies without a staged Hamiltonian, only the
+support bound applies. It allows at most $3.3\times10^4$ strings per circuit
+for Mn-salen and $10^6$ for the shell model, as Kardashin
+et~al.\ note~\cite{kardashin2026shell}.
