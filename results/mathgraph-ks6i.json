@@ -1,0 +1,402 @@
+{
+  "angles": [
+    0.3,
+    1.1,
+    1.5707963267948966,
+    2.0,
+    12.373
+  ],
+  "bead": "mathgraph-ks6i",
+  "budget": {
+    "rss_bytes": 4000000000,
+    "seconds": 3600
+  },
+  "command": "uv run python -m mathgraph.discovery.cascade verify --out results/mathgraph-ks6i.json",
+  "counterexample": {
+    "angle_distributions": [
+      {
+        "pi/2": 1
+      },
+      {
+        "pi/2": 1
+      }
+    ],
+    "basis_order": [
+      0,
+      1
+    ],
+    "claim": "T6 with a nonunit off-diagonal block",
+    "confirmed": true,
+    "exact": {
+      "C_with_printed_q": [
+        1,
+        0
+      ],
+      "P": [
+        0,
+        1
+      ],
+      "actual_C": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "generators": [
+      {
+        "coefficient": "1/2",
+        "pauli": "X"
+      },
+      {
+        "coefficient": "1/2",
+        "pauli": "X"
+      }
+    ],
+    "input": 0,
+    "nu": 1,
+    "numerical": {
+      "C": {
+        "0": 0.5,
+        "1": 0.5
+      },
+      "P": {
+        "0": 4.930380657631324e-32,
+        "1": 1.0
+      },
+      "max_abs_P_minus_C": 0.5
+    }
+  },
+  "dirty_worktree": true,
+  "ensemble": {
+    "F": 5,
+    "lam": 101.37341037712454,
+    "rows": [
+      {
+        "N": 2,
+        "max_C_scramble": 0.0,
+        "max_tv_scramble": 0.0003186132253154665,
+        "passed": true,
+        "pr_nu_positive": 0.004964604188937625,
+        "rule": "plain",
+        "scrambles": 32,
+        "theta": 25.343352594281136,
+        "tv_P_C": 9.637824336996702e-05
+      },
+      {
+        "N": 3,
+        "max_C_scramble": 0.0,
+        "max_tv_scramble": 0.0,
+        "passed": true,
+        "pr_nu_positive": 0.01988069462919163,
+        "rule": "plain",
+        "scrambles": 0,
+        "theta": 16.895568396187425,
+        "tv_P_C": 0.0005253294103809147
+      },
+      {
+        "N": 2,
+        "max_C_scramble": 0.0,
+        "max_tv_scramble": 0.0,
+        "passed": true,
+        "pr_nu_positive": 0.04097215386923905,
+        "rule": "rails",
+        "scrambles": 32,
+        "theta": 25.343352594281136,
+        "tv_P_C": 0.0034248640299037875
+      },
+      {
+        "N": 3,
+        "max_C_scramble": 0.0,
+        "max_tv_scramble": 0.0,
+        "passed": true,
+        "pr_nu_positive": 0.14853935236809787,
+        "rule": "rails",
+        "scrambles": 0,
+        "theta": 16.895568396187425,
+        "tv_P_C": 0.007856930078435256
+      },
+      {
+        "N": 2,
+        "max_C_scramble": 0.0,
+        "max_tv_scramble": 0.0013263219585263972,
+        "passed": true,
+        "pr_nu_positive": 0.020415862402334332,
+        "rule": "oriented",
+        "scrambles": 32,
+        "theta": 25.343352594281136,
+        "tv_P_C": 0.00038024082077909357
+      },
+      {
+        "N": 3,
+        "max_C_scramble": 0.0,
+        "max_tv_scramble": 0.0,
+        "passed": true,
+        "pr_nu_positive": 0.06549718690825772,
+        "rule": "oriented",
+        "scrambles": 0,
+        "theta": 16.895568396187425,
+        "tv_P_C": 0.001235964851089344
+      }
+    ],
+    "t": 0.5,
+    "terms": 18
+  },
+  "exhaustive_A": {
+    "max_P_without_patterns": 4.327836048649717e-31,
+    "max_abs_P_minus_C_nu_positive": 0.5770251409552035,
+    "max_block_vs_eigh": 3.3009303617866924e-15,
+    "max_diagonal_kernel_minus_identity": 0.0,
+    "max_formula_vs_dense_h": 0.0,
+    "max_nu": 2,
+    "max_rejection_law_error": 2.9976021664879227e-15,
+    "max_rejection_rate_error": 1.887379141862766e-15,
+    "max_t1_path_sum_error": 9.922686215581823e-15,
+    "max_t2_patterns_minus_2nu": 0.0,
+    "max_t3_abs_P_minus_C": 1.887379141862766e-15,
+    "max_t4_P_minus_2nuC": 1.1102230246251565e-15,
+    "max_t4_P_minus_countC": 1.1102230246251565e-15,
+    "max_t5_phase": 2.55351295663786e-15,
+    "max_t5_sign_flip": 0.0,
+    "max_t6_error": 3.1086244689504383e-15,
+    "max_t6_error_unbalanced": 0.32315835037091145,
+    "n_cases": 51483120,
+    "n_generators": 86,
+    "n_nu_positive": 2007180,
+    "n_sequences": 3217695,
+    "n_t2_support_over_2rank": 0,
+    "n_t6_cases": 49714880
+  },
+  "exhaustive_B": {
+    "max_P_without_patterns": 0.0,
+    "max_abs_P_minus_C_nu_positive": 0.5770251409552035,
+    "max_block_vs_eigh": 2.220938539634611e-16,
+    "max_diagonal_kernel_minus_identity": 0.0,
+    "max_formula_vs_dense_h": 0.0,
+    "max_nu": 2,
+    "max_rejection_law_error": 1.3322676295501878e-15,
+    "max_rejection_rate_error": 1.3322676295501878e-15,
+    "max_t1_path_sum_error": 7.773380060756947e-16,
+    "max_t2_patterns_minus_2nu": 0.0,
+    "max_t3_abs_P_minus_C": 1.3322676295501878e-15,
+    "max_t4_P_minus_2nuC": 2.220446049250313e-16,
+    "max_t4_P_minus_countC": 2.220446049250313e-16,
+    "max_t5_phase": 1.3600232051658168e-15,
+    "max_t5_sign_flip": 0.0,
+    "max_t6_error": 1.5543122344752192e-15,
+    "max_t6_error_unbalanced": 0.0,
+    "n_cases": 10163200,
+    "n_generators": 63,
+    "n_nu_positive": 3978240,
+    "n_sequences": 1270400,
+    "n_t2_support_over_2rank": 0,
+    "n_t6_cases": 10163200
+  },
+  "finite_checks": "passed",
+  "generator_version": "ks6i-v1",
+  "max_rss_bytes": 931201024,
+  "n_checks": 68,
+  "necessity": {
+    "example": {
+      "C": {
+        "1": 0.31250000000000006,
+        "2": 0.25,
+        "4": 0.12499999999999997,
+        "8": 0.3125
+      },
+      "P": {
+        "1": 0.5625,
+        "2": 0.25,
+        "4": 0.12499999999999997,
+        "8": 0.06250000000000003
+      },
+      "input": 1,
+      "max_abs_P_minus_C": 0.24999999999999997,
+      "nu": 1,
+      "sign_flipped": {
+        "C": {
+          "1": 0.31250000000000006,
+          "2": 0.25,
+          "4": 0.12499999999999997,
+          "8": 0.3125
+        },
+        "P": {
+          "1": 0.06250000000000011,
+          "2": 0.25,
+          "4": 0.12499999999999997,
+          "8": 0.5625
+        },
+        "input": 1,
+        "max_abs_P_minus_C": 0.25,
+        "nu": 1,
+        "terms": [
+          {
+            "I": [
+              1
+            ],
+            "J": [
+              0
+            ],
+            "c": 1.0
+          },
+          {
+            "I": [
+              2
+            ],
+            "J": [
+              1
+            ],
+            "c": 1.0
+          },
+          {
+            "I": [
+              3
+            ],
+            "J": [
+              2
+            ],
+            "c": 1.0
+          },
+          {
+            "I": [
+              0
+            ],
+            "J": [
+              3
+            ],
+            "c": -1.0
+          }
+        ],
+        "theta": 0.7853981633974483
+      },
+      "terms": [
+        {
+          "I": [
+            1
+          ],
+          "J": [
+            0
+          ],
+          "c": 1.0
+        },
+        {
+          "I": [
+            2
+          ],
+          "J": [
+            1
+          ],
+          "c": 1.0
+        },
+        {
+          "I": [
+            3
+          ],
+          "J": [
+            2
+          ],
+          "c": 1.0
+        },
+        {
+          "I": [
+            0
+          ],
+          "J": [
+            3
+          ],
+          "c": 1.0
+        }
+      ],
+      "theta": 0.7853981633974483
+    },
+    "opposite_swaps": {
+      "C": {
+        "1": 0.5,
+        "2": 0.5
+      },
+      "P": {
+        "1": 1.0,
+        "2": 0.0
+      }
+    },
+    "passed": true,
+    "sampler": {
+      "draws": 20000,
+      "empirical_tv": 0.003599999999999985,
+      "mean_proposals": 2.00315,
+      "nu": 1,
+      "seed": [
+        20261213,
+        5
+      ]
+    },
+    "triangle_no_interference": [
+      5.551115123125783e-17,
+      5.551115123125783e-17
+    ]
+  },
+  "numpy": "2.5.1",
+  "protocol_sha256": "92468641c0bee94df666c41a3c79424791c1a5a19eab490b7adc76bf4244417d",
+  "python": "3.12.13",
+  "random_angles": {
+    "max_P_without_patterns": 1.6507268256911888e-31,
+    "max_abs_P_minus_C_nu_positive": 0.5325365443607369,
+    "max_nu": 2,
+    "max_rejection_law_error": 1.6653345369377348e-15,
+    "max_rejection_rate_error": 1.887379141862766e-15,
+    "max_t1_path_sum_error": 4.869818370658876e-15,
+    "max_t2_patterns_minus_2nu": 0.0,
+    "max_t3_abs_P_minus_C": 1.9984014443252818e-15,
+    "max_t4_P_minus_2nuC": 1.887379141862766e-15,
+    "max_t4_P_minus_countC": 1.887379141862766e-15,
+    "max_t6_error": 1.887379141862766e-15,
+    "max_t6_error_unbalanced": 1.9984014443252818e-15,
+    "n_cases": 120448,
+    "n_nu_positive": 7661,
+    "n_sequences": 10000,
+    "n_t2_support_over_2rank": 0,
+    "n_t6_cases": 119120
+  },
+  "requested_counts": {
+    "random_angles": 10000,
+    "seeded": 100000
+  },
+  "seconds": 1051.2118783340557,
+  "seed": 20261213,
+  "seeded": {
+    "generators_fermion": 1488,
+    "generators_pauli": 4095,
+    "max_P_without_patterns": 2.3405354898449244e-31,
+    "max_abs_P_minus_C_nu_positive": 0.5770251409552034,
+    "max_library_amplitude_error": 1.0747538059693897e-14,
+    "max_library_cascade_error": 1.1102230246251565e-16,
+    "max_library_coset_error": 6.0500151883336865e-15,
+    "max_library_pattern_amplitude_error": 1.0747538059693897e-14,
+    "max_library_pattern_cascade_error": 6.661338147750939e-16,
+    "max_library_patterns_minus_2nu": 0.0,
+    "max_nu": 5,
+    "max_rejection_law_error": 3.4416913763379853e-15,
+    "max_rejection_rate_error": 3.1086244689504383e-15,
+    "max_t1_path_sum_error": 1.0705451806749686e-14,
+    "max_t2_patterns_minus_2nu": 0.0,
+    "max_t3_abs_P_minus_C": 3.1086244689504383e-15,
+    "max_t4_P_minus_2nuC": 2.4424906541753444e-15,
+    "max_t4_P_minus_countC": 2.4424906541753444e-15,
+    "max_t5_sequence_flip_phase": 8.576472865229334e-15,
+    "max_t5_without_diagonal_steps": 3.3306690738754696e-16,
+    "max_t6_error": 3.552713678800501e-15,
+    "max_t6_error_unbalanced": 0.33554778150311765,
+    "n_cases": 100000,
+    "n_library_cases": 100000,
+    "n_library_coset_count_mismatch": 0,
+    "n_library_pattern_count_mismatch": 0,
+    "n_library_structure_mismatch": 0,
+    "n_nu_positive": 23145,
+    "n_sequences": 100000,
+    "n_t2_support_over_2rank": 0,
+    "n_t6_cases": 74686
+  },
+  "source_revision": "2a19880995e07779f16d8041df4630d49fb728e0",
+  "tol": 1e-12,
+  "tol_t1": 1e-10,
+  "verdict": "falsified",
+  "verifier_sha256": "e084b38fe6a6319be218141b5115128b8f679fec1a474a875eadd013e51b3e70"
+}
