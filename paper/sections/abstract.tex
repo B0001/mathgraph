@@ -11,14 +11,14 @@ independent it samples a classical cascade that is blind to every
 coefficient sign and diagonal energy. In general, $2^\nu$ times the cascade
 dominates its law, which gives an exact rejection sampler. The core identity is machine-checked in Lean.
 
-At the published hardware depths, at least 98\% of circuits have independent
-masks. Exact replays of naphthalene and of 45{,}000 coronene circuits, which
+At the published hardware depths, at least 98\% of the circuits drawn under
+the hardware protocols have independent masks. Exact replays of naphthalene and of 45{,}000 coronene circuits, which
 take under one CPU-hour, are within total variation 0.005 of the cascade.
 Sign-scrambling the Hamiltonian changes the sampled ensemble by as little,
 although exact time evolution changes by 0.31--0.50. On an IBM Heron
 processor, a preregistered sign-scramble test confirms on device that the
-naphthalene circuits are blind to signs, while depth-matched controls show
-sign effects ($p=10^{-4}$). The ``concentration'' that SqDRIFT attributes to
+naphthalene circuits are blind to signs, while control circuits of similar depth
+show sign effects ($p=10^{-4}$). The ``concentration'' that SqDRIFT attributes to
 deeper circuits is reproduced by the sign-blind cascade.
 \TBD{gfml and tggn: coronene energies and the guarantee gap.}
 We propose the sign-scramble test as a diagnostic for quantum samplers.

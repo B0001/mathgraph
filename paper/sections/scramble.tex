@@ -37,8 +37,9 @@ before submission.
   the ideal laws of $H$ and $H'$ coincide by T3 and T5, and 62 pairs keep no
   gates at all. The main arm therefore tests whether the device's noise
   separates the two sign variants.
-\item \textbf{Control.} 20 depth-matched pairs of two same-mask rotations that
-  act on the Hartree--Fock state ($\nu=1$). In $H'$ the second rotation's
+\item \textbf{Control.} 20 pairs of two same-mask rotations that act on the
+  Hartree--Fock state ($\nu=1$). After transpilation they have a mean of 55
+  two-qubit gates, against 83 for the main arm. In $H'$ the second rotation's
   sign is flipped. The ideal effects are 0.5 in excitation-level TV and 0.25
   in spin-string TV.
 \item \textbf{Run.} All 240 circuits went in one job, at 1000 shots per

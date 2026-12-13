@@ -36,8 +36,10 @@ rotations acting on a determinant we prove a path-mask theorem
 The core identity is formalized in Lean.
 
 The published protocols draw circuits whose masks are almost always
-independent. In exact replays of naphthalene and of all four coronene
-hardware depths, at least 98\% of drawn circuits have $\nu=0$. The ensemble
+independent. In exact replays of the hardware protocols for naphthalene
+(three depths) and coronene (four depths), at least 98\% of drawn circuits
+have $\nu=0$. Drawing naphthalene with coronene's
+effective-excitation rule lowers this to 89\%. The ensemble
 total variation (TV) between the quantum law and the cascade is at most
 0.005, and replaying 45{,}000 coronene circuits takes under one CPU-hour
 (\cref{sec:naphthalene,sec:coronene}). Scrambling the signs of all
@@ -45,7 +47,7 @@ off-diagonal Hamiltonian coefficients changes the sampled ensemble by the same
 negligible amount. Exact time evolution under the same scrambles changes by
 TV 0.31--0.50. On an IBM Heron processor, the preregistered sign-scramble test
 cannot tell SqDRIFT samples for naphthalene under $H$ apart from those under a
-sign-scrambled $H'$. Depth-matched control circuits on the same device show
+sign-scrambled $H'$. Control circuits of similar depth on the same device show
 the sign effect clearly, with $p=10^{-4}$ (\cref{sec:scramble}).
 
 Three consequences follow for how these experiments should be read.
