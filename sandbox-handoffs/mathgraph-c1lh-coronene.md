@@ -52,3 +52,66 @@ uv run --no-project --python 3.13 --with numpy==2.4.6 --with scipy==1.15.3 \
   python -m mathgraph.discovery.coronene_export Bohr     # refuses to overwrite
 MATHGRAPH_DATA=$PWD/mathgraph-data uv run python -m pytest tests/test_coronene_export.py
 ```
+
+## DMRG reference (mathgraph-b7b5)
+
+Verdict: **agrees with FCIQMC**. The extrapolated energy is
+E_DMRG = −916.29043 Ha ± 0.05 mHa. That is 0.43 mHa below SqDRIFT's
+FCIQMC estimate of −916.290, and below its HCI values of −916.287 and
+−916.286. The rule was preregistered in b7b5: the uncertainty is
+max(|E(2000) − E_extrap|/2, max fit residual), and the result agrees if it
+lands within 1 mHa of FCIQMC.
+
+**Method.**
+- block2 0.5.3, SU(2), with Fiedler ordering. The ladder ran four noisy
+  sweeps at each of M = 250, 500, 1000, 1500 and 2000, then a noiseless
+  descent through 2000, 1500, 1000 and 500, with energy fitted linearly
+  against discarded weight.
+- The basis was chosen by b7b5's lowest-energy rule from three bases, each
+  run at M ≤ 500. These are the noiseless M = 500 energies:
+
+  | Basis | Energy (Ha) | Discarded weight |
+  |---|---|---|
+  | Canonical (AVAS) | −916.26945 | 9.8e-4 |
+  | CCSD natural orbitals | −916.26936 | 9.0e-4 |
+  | Edmiston–Ruedenberg localized | −916.28747 | 2.1e-4 |
+
+  Localized π orbitals, roughly one 2pz per carbon, gain 18 mHa at equal M.
+  The CASCI energy is invariant under the rotation, and the HF energy of
+  the rotated integrals is checked to 1e-8.
+
+**Descent in the localized basis.**
+
+| M | Energy (Ha) | Discarded weight |
+|---|---|---|
+| 2000 | −916.290333 | 9.2e-6 |
+| 1500 | −916.290199 | 2.0e-5 |
+| 1000 | −916.289782 | 5.3e-5 |
+| 500 | −916.287527 | 2.5e-4 |
+
+The fitted slope is 11.66 Ha per unit discarded weight.
+
+**Run and cost.**
+- Hardware: a GCP spot VM, c2d-standard-32 with 128 GB, in tlsmbl-compute.
+  It ran from 12:28:50Z to 15:10:44Z on 2026-12-13 and was then deleted.
+  The DMRG itself took 2.35 h on 32 threads.
+- Cost: about $1.93 at catalog spot prices, out of the $15 allowed for
+  this bead and the $40 total.
+- The laptop attempt (16 GB) was stopped by memory pressure entering
+  M = 1500.
+
+**Linux wheel fix.** block2 0.5.3's manylinux wheel bundles a renamed copy
+of MKL (LP64 interface, GNU threads). MKL's dispatcher then loads
+`libmkl_def.so.1` from `block2.libs` and fails. The fix, from the job
+script:
+
+```bash
+E=<uv env prefix holding lib/libmkl_def.so.1>; B=$E/lib/python3.13/site-packages/block2.libs
+for f in $E/lib/libmkl_*.so*; do ln -sf "$f" "$B/"; done
+export LD_PRELOAD=$E/lib/libmkl_intel_lp64.so.1:$E/lib/libmkl_gnu_thread.so.1:$E/lib/libmkl_core.so.1:$(ls $B/libgomp-*.so*)
+python -m mathgraph.discovery.coronene_export dmrg basis=localized threads=32 stack_gb=100
+```
+
+Records: `results/mathgraph-c1lh-dmrg.json`, written by the module, and
+`results/mathgraph-b7b5.json`, which holds the verdict, the basis
+comparison and the cost.

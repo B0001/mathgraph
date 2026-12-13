@@ -1,0 +1,77 @@
+{
+ "bead": "mathgraph-b7b5",
+ "verdict": "agrees with FCIQMC",
+ "rule": "uncertainty = max(|E(2000) - E_extrap|/2, max fit residual); agrees if |E_DMRG - (-916.290)| <= 1 mHa (and uncertainty <= 1 mHa, else rerun to M = 4000)",
+ "e_dmrg": -916.2904252842684,
+ "uncertainty_ha": 4.639956432583858e-05,
+ "e_m2000": -916.2903324851397,
+ "max_fit_residual_ha": 2.676617941688164e-05,
+ "slope": 11.657673836316526,
+ "diff_from_fciqmc_mha": -0.4252842684309144,
+ "references": {
+  "fciqmc": -916.29,
+  "hci_min": -916.287,
+  "hci_pt2_min": -916.286,
+  "ccsd_t_export": -916.288233
+ },
+ "basis_comparison_m500": {
+  "canonical": {
+   "bond_dim": 500,
+   "energy": -916.2694542249286,
+   "discarded_weight": 0.0009761412494125126
+  },
+  "localized": {
+   "bond_dim": 500,
+   "energy": -916.2874680376774,
+   "discarded_weight": 0.00020820192142192276
+  },
+  "natural": {
+   "bond_dim": 500,
+   "energy": -916.26936074022,
+   "discarded_weight": 0.0009000987542596386
+  }
+ },
+ "chosen_basis": "localized",
+ "descent": [
+  {
+   "bond_dim": 2000,
+   "energy": -916.2903324851397,
+   "discarded_weight": 9.238366172101618e-06
+  },
+  {
+   "bond_dim": 1500,
+   "energy": -916.2901988766939,
+   "discarded_weight": 2.0049912457649132e-05
+  },
+  {
+   "bond_dim": 1000,
+   "energy": -916.2897821674054,
+   "discarded_weight": 5.287081215986002e-05
+  },
+  {
+   "bond_dim": 500,
+   "energy": -916.2875265300559,
+   "discarded_weight": 0.000249045730428987
+  }
+ ],
+ "dmrg_seconds": 8453.181039333344,
+ "input_sha256": "b74ca321227c31e0dd02e737a228a68d9ae3d5d50a09833b1cd41dea61aa4694",
+ "revision": "e0776db2465bdac8c89583bba5d5a28285d29bb5",
+ "vm": {
+  "name": "mathgraph-b7b5-dmrg",
+  "project": "tlsmbl-compute",
+  "zone": "us-central1-c",
+  "machine": "c2d-standard-32",
+  "provisioning": "SPOT",
+  "created": "2026-12-13T12:28:50Z",
+  "deleted": "2026-12-13T15:10:44Z",
+  "prices": "catalog 2026-12-12: C2D spot core $0.01415/h, RAM $0.001895/GiB-h, balanced PD $0.10/GiB-mo"
+ },
+ "cost": {
+  "hours": 2.694,
+  "compute_usd": 1.874,
+  "disk_usd": 0.037,
+  "total_usd_est": 1.93
+ },
+ "linux_wheel_fix": "block2 0.5.3 manylinux wheel: symlink env lib/libmkl_*.so* into site-packages/block2.libs and LD_PRELOAD env libmkl_intel_lp64.so.1:libmkl_gnu_thread.so.1:libmkl_core.so.1 plus the bundled libgomp"
+}
