@@ -159,6 +159,29 @@ SqDRIFT's timing almost every naphthalene circuit samples a diagonal step,
 so $\nu_e$ rarely improves on $\nu$ there.
 \end{remark}
 
+\begin{remark}[Noise]\label{rem:noise}
+The path argument needs only that each step maps a basis state to at most two
+basis states. Many noise channels have Kraus operators that are monomial in
+the computational basis, so each Kraus operator maps a basis state to at most
+one other. Examples are Pauli errors, dephasing and amplitude damping.
+\begin{itemize}
+\item \textbf{Trajectories.} Expand the noisy law as
+  $P(b)=\sum_\kappa|\bra bW_\kappa\ket F|^2$ over Kraus trajectories
+  $\kappa$. Each $W_\kappa$ interleaves the ideal rotations with
+  deterministic flips and phases. A coherent error that is itself a
+  single-mask rotation enters as an extra slot.
+\item \textbf{Consequence.} Each term with $\nu=0$ is a sum of squared path
+  moduli and is sign-blind. If the masks of all rotation slots, including
+  coherent-error slots, are linearly independent, every trajectory has
+  $\nu=0$, so the noisy law is sign-blind. Readout
+  errors act after measurement and change nothing.
+\item \textbf{Test.} A test applies depolarizing noise with $p=0.2$ and
+  amplitude damping with $\gamma=0.3$ after every gate. It confirms sign
+  blindness to $10^{-12}$ for independent masks. The nullity-one cycle of
+  \cref{rem:necessity} keeps a sign effect above 0.05 under the same noise.
+\end{itemize}
+\end{remark}
+
 \begin{corollary}[Exact classical replay]\label{cor:replay}
 A SqDRIFT circuit with $N$ rotations from a determinant has at most
 $2^{\min(N,\,n)}$ nonzero amplitudes. A sparse state-vector simulation

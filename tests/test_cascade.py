@@ -222,3 +222,35 @@ def test_vacuum_partition_and_single_swap_coverage():
     q0 = 0.5 * a * 3 * t**2
     q1 = 0.5 * a * (f**2 + f*g + g**2)
     assert q0 < q1 <= min(p[2], cascade[2]) + c.TOL
+
+
+def test_monomial_noise_keeps_independent_circuits_sign_blind():
+    """Kraus operators that are monomial in the computational basis (Pauli, amplitude damping) add no histories,
+    so with independent masks the noisy law is still sign-blind; a dependent mask makes it sign-aware."""
+    from functools import reduce
+    n, F = 6, 0b110100
+    one = dict(X=np.array([[0, 1], [1, 0]]), Y=np.array([[0, -1j], [1j, 0]]), Z=np.diag([1., -1.]))
+
+    def on(q, m):
+        return reduce(np.kron, [m if k == q else np.eye(2) for k in reversed(range(n))])
+
+    def law(terms, signs, F=F, thetas=(.9, 1.7, .6, 1.1)):
+        rho = np.zeros((1 << n,) * 2, complex)
+        rho[F, F] = 1
+        for j, (t, s, theta) in enumerate(zip(terms, signs, thetas)):
+            U = c.gate(t if s > 0 else -t, theta, n)[0]
+            rho = U @ rho @ U.conj().T
+            q, r = j % n, (j + 3) % n   # depolarizing p = 0.2 on q, amplitude damping 0.3 on r
+            for kraus in ([np.sqrt(.8) * np.eye(1 << n)] + [np.sqrt(.2 / 3) * on(q, m) for m in one.values()],
+                          [on(r, np.diag([1, np.sqrt(.7)])), on(r, np.sqrt(.3) * np.array([[0, 1], [0, 0]]))]):
+                rho = sum(K @ rho @ K.conj().T for K in kraus)
+        return np.real(np.diag(rho))
+
+    independent = [c.fermion((0,), (2,), .7, n=(5,), h=(1,)), c.fermion((1, 3), (4, 5), -1.3),
+                   c.fermion((2,), (3,), .4), c.pauli("IIIIIX", .9)]   # masks {0,2}, {1,3,4,5}, {2,3}, {5}
+    base = law(independent, (1,) * 4)
+    for signs in product((1, -1), repeat=4):
+        np.testing.assert_allclose(law(independent, signs), base, atol=1e-12, rtol=0)
+    cycle = [c.fermion((b,), (a,)) for a, b in ((0, 1), (1, 2), (2, 3), (3, 0))]   # rem:necessity, nullity 1
+    base = law(cycle, (1,) * 4, 1, (pi / 4,) * 4)
+    assert np.abs(law(cycle, (1, 1, 1, -1), 1, (pi / 4,) * 4) - base).max() > 0.05
