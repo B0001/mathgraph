@@ -12,6 +12,7 @@ import hashlib
 import itertools
 import json
 import math
+import os
 import resource
 import subprocess
 import sys
@@ -213,6 +214,17 @@ def structure(steps, F):
     return K, rank, len(K) - rank
 
 
+def even_nullity(steps, K):
+    """nu_e = dim{s in ker M : |s| even}: eliminate the K masks with an appended parity bit (mathgraph-z8kj)."""
+    return len(K) - len(eliminate([steps[k][0].mask << 1 | 1 for k in K])[0])
+
+
+def real_offdiagonal(t, n):
+    """R1' hypothesis on n bits: nonzero mask, zero diagonal on every block, real off-diagonal elements."""
+    x = np.arange(1 << n)
+    return bool(t.mask) and not np.any(t.d(x)) and not np.any(np.imag(t.o(x)))
+
+
 def coset(steps, F, b, K=None):
     """Amplitudes a(s) of the valid patterns reaching b, by walking the 2^nu solutions of M s = b ^ F."""
     if K is None:
@@ -242,20 +254,27 @@ def coset(steps, F, b, K=None):
     return np.array(amps, complex)
 
 
-def sample(steps, F, rng):
+def sample(steps, F, rng, parity=False):
     """Exact draw from P_W: propose b from the cascade chain, accept w.p. P(b) / (2^nu C(b)).
 
     Returns (b, proposals). After computing K, each proposal uses N block
-    evaluations and at most 2^nu pattern walks.
+    evaluations and at most 2^nu pattern walks. parity=True uses nu_e, which is
+    valid only under the R1' hypotheses (real_offdiagonal steps); a proposal
+    that exceeds the bound raises instead of returning a biased draw.
     """
     K, _, nu = structure(steps, F)
+    if parity:
+        nu = even_nullity(steps, K)
     for tries in itertools.count(1):
         b = int(F)
         for t, theta in steps:
             if rng.random() < abs2(block(t, theta, b)[1]):
                 b ^= t.mask
         a = coset(steps, F, b, K)
-        if rng.random() < acceptance_probability(abs2(a.sum()), abs2(a).sum(), nu):
+        P, C = abs2(a.sum()), abs2(a).sum()
+        if P > 2.0**nu * C + 1e-9:
+            raise ValueError(f"P(b) > 2^{nu} C(b) at b={b}: the steps violate the bound's hypotheses")
+        if rng.random() < acceptance_probability(P, C, nu):
             return b, tries
 
 
@@ -347,8 +366,9 @@ def circuit(part, draws, t, k=1):
     return [(fermion(I, J, np.sign(c), n, h), theta) for I, J, c, n, h in (part[j] for j in draws)]
 
 
-def ensemble(part, F, N, theta, accept=None):
-    """Exact P_N, C_N (dicts) and Pr(nu > 0) over every N-draw sequence of the drawing rule."""
+def ensemble(part, F, N, theta, accept=None, parity=False):
+    """Exact P_N, C_N (dicts) and Pr(nu > 0) over every N-draw sequence of the drawing rule; parity=True
+    also returns Pr(nu_e > 0) (mathgraph-z8kj)."""
     p = weights(part)
     layer = [((), 1., ~F, F)]
     for _ in range(N):
@@ -362,15 +382,17 @@ def ensemble(part, F, N, theta, accept=None):
                 touched = _touched_modes(part[j])
                 nxt.append((draws + (j,), w * p[j] / mass, cr | touched, an | touched))
         layer = nxt
-    P, C, bad = defaultdict(float), defaultdict(float), 0.
+    P, C, bad, bad_e = defaultdict(float), defaultdict(float), 0., 0.
     for draws, w, *_ in layer:
         steps = [(fermion(I, J, np.sign(c), n, h), theta) for I, J, c, n, h in (part[j] for j in draws)]
         for b, v in zip(*evolve(steps, F)):
             P[int(b)] += w * abs2(v)
         for b, v in zip(*evolve(steps, F, law=True)):
             C[int(b)] += w * v
-        bad += w * (structure(steps, F)[2] > 0)
-    return P, C, bad
+        K, _, nu = structure(steps, F)
+        bad += w * (nu > 0)
+        bad_e += w * (even_nullity(steps, K) > 0)
+    return (P, C, bad, bad_e) if parity else (P, C, bad)
 
 
 def tv(P, Q):
@@ -931,6 +953,422 @@ def verify(out, seeded_count=10**5, random_count=10**4):
     return rec
 
 
+# mathgraph-z8kj: parity refinement R1 for real, zero-diagonal single-mask steps.
+# Statements and proofs: sandbox-handoffs/mathgraph-z8kj-parity.md. Metric keys: max_* must be
+# <= TOL (TOL_T1 for *_vs_dense / *_vs_eigh), n_bad_* must be 0; max_desc_* and counts are descriptive.
+
+DATA = Path(os.environ.get("MATHGRAPH_DATA", cf.ROOT / "mathgraph-data")) / "qchem"
+
+
+def printed_r1(t, n):
+    """R1 as printed: nonzero mask, active blocks (o != 0) purely off-diagonal, real off-diagonal elements."""
+    x = np.arange(1 << n)
+    o = t.o(x)
+    return bool(t.mask) and not np.any(np.where(o != 0, t.d(x), 0)) and not np.any(np.imag(o))
+
+
+def r1_pool(pool):
+    return Pool(pool.n, [it for it in pool.items if real_offdiagonal(it[2], pool.n)])
+
+
+def parity_case(steps, F):
+    """Per-pattern R1 quantities on one input, with rho(s) = i^|s| a(s) and endpoint sums split by hop parity."""
+    K, _, nu = structure(steps, F)
+    x, a, s = patterns(steps, F)
+    hops = np.bitwise_count(s)
+    rho, odd = a * 1j**hops, (hops & 1).astype(bool)
+    b, inv = np.unique(x, return_inverse=True)
+
+    def by_b(v, sel):
+        out = np.zeros(len(b), complex)
+        np.add.at(out, inv[sel], v[sel])
+        return out
+
+    even_a, odd_a = by_b(a, ~odd), by_b(a, odd)
+    return dict(nu=nu, nu_e=even_nullity(steps, K), K=K, b=b, P=abs2(even_a + odd_a),
+                C=by_b(abs2(a), odd | ~odd).real, max_imag_rho=float(np.abs(rho.imag).max()),
+                corrected_P=abs2(even_a) + abs2(odd_a),
+                literal_P=by_b(rho, ~odd).real**2 + by_b(rho, odd).real**2,
+                max_parity_count=int(max(np.bincount(inv[~odd], minlength=len(b)).max(),
+                                         np.bincount(inv[odd], minlength=len(b)).max())))
+
+
+def case_record(steps, F):
+    r = parity_case(steps, F)
+    gap = np.abs(r["P"] - r["C"])
+    return dict(input=int(F), nu=r["nu"], nu_e=r["nu_e"], max_imag_rho=r["max_imag_rho"],
+                P={str(b): float(v) for b, v in zip(r["b"], r["P"])},
+                C={str(b): float(v) for b, v in zip(r["b"], r["C"])},
+                literal_P={str(b): float(v) for b, v in zip(r["b"], r["literal_P"])},
+                max_abs_P_minus_C=float(gap.max()),
+                max_P_minus_2nue_C=float((r["P"] - 2.0**r["nu_e"] * r["C"]).max()))
+
+
+ANGLE = {"pi/4": math.pi / 4, "pi/2": math.pi / 2}
+
+
+def build(spec):
+    """[(generator, angle name)]; a generator is a Pauli label or a list of fermion (I, J, c, n, h) summands."""
+    return [(pauli(g) if isinstance(g, str) else merge(*(fermion(*f) for f in g)), ANGLE[a]) for g, a in spec]
+
+
+def r1_witnesses():
+    """Exact instances: the printed (a) fails as worded, (d) necessity, and the ks6i cycle controls."""
+    def hop(i, j):
+        return [((i,), (j,), 1., (), ())]
+
+    triangle = [(hop(1, 0), "pi/4"), (hop(2, 1), "pi/4"), (hop(0, 2), "pi/4")]
+    cases = dict(
+        # a = (-i)^|s| rho makes the |s| = 0 and |s| = 2 patterns cancel; the printed sum adds them.
+        printed_formula=([("X", "pi/4"), ("X", "pi/4")], 0),
+        # Active blocks purely off-diagonal and real, but an inactive block carries w n_0 (1 - n_2).
+        inactive_block_diagonal=([(hop(2, 3), "pi/4"),
+                                  ([((1,), (0,), 1., (2,), ()), ((0,), (0,), 2., (), (2,))], "pi/4"),
+                                  ([((0, 3), (1, 2), 1., (), ())], "pi/4")], 0b1001),
+        standalone_diagonal=([triangle[0], ([((0,), (0,), 1., (), ())], "pi/2"), *triangle[1:]], 1),
+        active_block_diagonal=([(hop(1, 0) + [((0,), (0,), 1., (), ())], "pi/4"), *triangle[1:]], 1),
+        imaginary_generator=([("XI", "pi/4"), ("IX", "pi/4"), ("XY", "pi/4")], 0),
+        control_real_pauli_triangle=([("XI", "pi/4"), ("IX", "pi/4"), ("XX", "pi/4")], 0),
+        control_ks6i_triangle=(triangle, 1),
+        control_ks6i_triangle_flipped=(triangle[:2] + [([((0,), (2,), -1., (), ())], "pi/4")], 1),
+        control_ks6i_square=([(hop((k + 1) % 4, k), "pi/4") for k in range(4)], 1),
+    )
+    out = {}
+    for name, (spec, F) in cases.items():
+        steps = build(spec)
+        rec = case_record(steps, F)
+        rec.update(generators=[g if isinstance(g, str) else [list(map(list, f[:2])) + [f[2], list(f[3]), list(f[4])]
+                                                             for f in g] for g, _ in spec],
+                   angles=[a for _, a in spec], r1_hypotheses=all(real_offdiagonal(t, 4) for t, _ in steps),
+                   printed_hypotheses=all(printed_r1(t, 4) for t, _ in steps),
+                   fails_a=rec["max_imag_rho"] >= .1,
+                   fails_b=rec["nu_e"] == 0 and rec["max_abs_P_minus_C"] >= .1)
+        out[name] = rec
+    rng = np.random.default_rng([SEED, 5])
+    for name in ("control_ks6i_triangle", "control_ks6i_square"):
+        steps, F = build(cases[name][0]), cases[name][1]
+        draws = [sample(steps, F, rng, parity=True) for _ in range(20000)]
+        counts = defaultdict(int)
+        for b, _ in draws:
+            counts[b] += 1
+        out[name]["parity_sampler"] = dict(
+            draws=len(draws), seed=[SEED, 5], mean_proposals=float(np.mean([k for _, k in draws])),
+            expected_proposals=2**out[name]["nu_e"],
+            empirical_tv=tv({b: k / len(draws) for b, k in counts.items()},
+                            {int(b): v for b, v in out[name]["P"].items()}))
+    p = out["printed_formula"]
+    p["exact"] = dict(basis_order=[0, 1], P=[0, 1], literal_P=[1, 1], rho_stay_stay="1/2", rho_hop_hop="1/2")
+    out["printed_formula_confirmed"] = bool(
+        np.allclose([p["P"]["0"], p["P"]["1"], p["literal_P"]["0"], p["literal_P"]["1"]], [0, 1, 1, 1], atol=TOL))
+    w = out["inactive_block_diagonal"]
+    out["inactive_block_diagonal_confirmed"] = bool(w["printed_hypotheses"] and not w["r1_hypotheses"]
+                                                    and w["fails_a"] and w["fails_b"])
+    out["necessity_confirmed"] = all(out[k]["fails_a"] and out[k]["fails_b"] and not out[k]["r1_hypotheses"]
+                                     for k in ("standalone_diagonal", "active_block_diagonal", "imaginary_generator"))
+    out["controls_confirmed"] = bool(
+        all(out[k]["r1_hypotheses"] and out[k]["max_imag_rho"] <= TOL and out[k]["max_P_minus_2nue_C"] <= TOL
+            for k in cases if k.startswith("control"))
+        and all(out[k]["nu"] == 1 and out[k]["nu_e"] == 0 and out[k]["max_abs_P_minus_C"] <= TOL
+                for k in ("control_real_pauli_triangle", "control_ks6i_triangle", "control_ks6i_triangle_flipped"))
+        and out["control_ks6i_square"]["nu_e"] == 1 and out["control_ks6i_square"]["max_abs_P_minus_C"] >= .1)
+    return out
+
+
+def parity_generator_checks(pool, theta):
+    """Per-step factors behind (a): real stays and imaginary hops, from the block formula and from eigh."""
+    n, x = pool.n, np.arange(1 << pool.n)
+    m = defaultdict(float)
+    for i, (_, _, t, _) in enumerate(pool.items):
+        stay, hop = block(t, theta, x)
+        U, y = pool.U(i, theta), x ^ t.mask
+        rest = U.copy()
+        rest[x, x] = rest[y, x] = 0
+        for k, v in (("max_block_stay_imag", stay.imag), ("max_block_hop_real", hop.real),
+                     ("max_eigh_stay_imag", U[x, x].imag), ("max_eigh_hop_real", U[y, x].real),
+                     ("max_eigh_inactive_hop", np.where(t.o(x) == 0, U[y, x], 0)),
+                     ("max_eigh_off_structure", rest), ("max_block_vs_eigh", gate(t, theta, n)[0] - U)):
+            m[k] = max(m[k], float(np.abs(v).max()))
+        m["n_bad_not_r1"] += not real_offdiagonal(t, n)
+    return dict(m)
+
+
+def null_counts(masks):
+    """For masks (B, L): numbers of XOR-null subsets, all and even, inside each K bitset (B, 2^L)."""
+    B, L = masks.shape
+    S = np.arange(1 << L)
+    X = np.zeros((B, 1 << L), np.int64)
+    for k in range(L):
+        X ^= np.where(S >> k & 1, masks[:, k:k + 1], 0)
+    zero = (X == 0).astype(np.int64)
+    inside = ((S[:, None] & ~S[None, :]) == 0).astype(np.int64)   # [S, kb]: S subset of kb
+    return zero @ inside, (zero * (np.bitwise_count(S) % 2 == 0)) @ inside
+
+
+def parity_exhaustive(pool, lengths=(0, 1, 2, 3, 4), angles=ANGLES, guard=lambda: None):
+    """Every sequence of the pool's generators up to length 4 at each common angle, on every basis input.
+
+    States live on (input, string) pairs closed under the pool's active hops, plus one zero slot.
+    The block route carries the even- and odd-hop path sums, the eigh route the amplitude, and the
+    chain the cascade. nu and nu_e count XOR-null subsets of K, independently of eliminate().
+    Prefixes of length L - 2 loop in Python; the last two steps are vectorized.
+    """
+    n, G, D = pool.n, len(pool.items), 1 << pool.n
+    x = np.arange(D)
+    terms = [it[2] for it in pool.items]
+    m = np.array([t.mask for t in terms])
+    active = np.array([t.o(x) != 0 for t in terms])
+    pair = np.eye(D, dtype=bool)
+    while True:
+        grown = pair.copy()
+        for g in range(G):
+            grown[:, x ^ m[g]] |= pair & active[g]
+        if (grown == pair).all():
+            break
+        pair = grown
+    Fs, xs = np.nonzero(pair)
+    Pn = len(Fs)
+    pos = np.full((D, D), Pn)
+    pos[Fs, xs] = np.arange(Pn)
+    partner = np.c_[pos[Fs, xs ^ m[:, None]], np.full(G, Pn)]
+    v = np.arange(1 << D)
+    T = np.zeros((G, 1 << D), np.int64)   # T[g, reach bitset] = the bitset with every string XORed by m_g
+    for bit in range(D):
+        T |= (v >> bit & 1) << (bit ^ m)[:, None]
+    gi = np.arange(G)[:, None]
+    start = np.zeros((1, Pn + 1))
+    start[0, :Pn] = xs == Fs
+    total = {}
+    for theta in angles:
+        combine(total, parity_generator_checks(pool, theta))
+        st, hp = map(np.array, zip(*(block(t, theta, x) for t in terms)))
+        U = np.array([pool.U(i, theta) for i in range(G)])
+        sd, hd = U[gi, x, x], U[gi, x ^ m[:, None], x]
+        HC = np.where(hp != 0, 1 << x, 0).sum(1)
+
+        def tab(stay, hop):   # (G, Pn + 1): stay at the pair, hop into it from its partner
+            return np.c_[stay[:, xs], np.zeros(G)], np.c_[hop[gi, xs ^ m[:, None]], np.zeros(G)]
+
+        (S, H), (Sd, Hd) = tab(st, hp), tab(sd, hd)
+        S2, H2 = abs2(S), abs2(H)
+        for L in lengths:
+            for pre in itertools.product(range(G), repeat=max(L - 2, 0)):
+                guard()
+                Ae, Ao, Ad, C = start.astype(complex), np.zeros((1, Pn + 1), complex), start.astype(complex), start
+                reach, kb, seq = (1 << x)[None], np.zeros((1, D), np.int64), np.zeros((1, 0), np.int64)
+                for k in range(L):
+                    if k < len(pre):
+                        seq = np.c_[seq, [pre[k]]]
+                    else:
+                        B = len(seq)
+                        Ae, Ao, Ad, C, reach, kb = (np.repeat(a, G, 0) for a in (Ae, Ao, Ad, C, reach, kb))
+                        seq = np.c_[np.repeat(seq, G, 0), np.tile(np.arange(G), B)]
+                    g = seq[:, k]
+                    rows, p = np.arange(len(g))[:, None], partner[g]
+                    Ae, Ao = S[g] * Ae + H[g] * Ao[rows, p], S[g] * Ao + H[g] * Ae[rows, p]
+                    Ad = Sd[g] * Ad + Hd[g] * Ad[rows, p]
+                    C = S2[g] * C + H2[g] * C[rows, p]
+                    live = reach & HC[g][:, None]
+                    kb = kb | (live != 0).astype(np.int64) << k
+                    reach = reach | T[g[:, None], live]
+                combine(total, parity_metrics(m[seq], Ae[:, :Pn], Ao[:, :Pn], Ad[:, :Pn], C[:, :Pn], kb, Fs))
+            print(f"parity exhaustive n={n} theta={theta:.4g} L={L}", flush=True)
+    total["n_generators"], total["n_pairs"] = G, Pn
+    return total
+
+
+def parity_metrics(masks, Ae, Ao, Ad, C, kb, Fs):
+    rows = np.arange(len(masks))[:, None]
+    cnt, cnt_e = (c[rows, kb] for c in null_counts(masks))
+    nu, nu_e = np.log2(cnt).round().astype(int), np.log2(cnt_e).round().astype(int)
+    nup, nuep = nu[:, Fs], nu_e[:, Fs]
+    P, gap = abs2(Ad), np.abs(abs2(Ad) - C)
+    return dict(
+        n_sequences=len(masks), n_cases=kb.size, n_nu_positive=int((nu > 0).sum()),
+        n_nue_positive=int((nu_e > 0).sum()), n_nu_positive_nue_zero=int(((nu > 0) & (nu_e == 0)).sum()),
+        max_desc_nu=int(nu.max()), max_a_even_imag=float(np.abs(Ae.imag).max()),
+        max_a_odd_real=float(np.abs(Ao.real).max()), max_path_sum_vs_dense=float(np.abs(Ae + Ao - Ad).max()),
+        max_corrected_formula_error=float(np.abs(P - abs2(Ae) - abs2(Ao)).max()),
+        max_P_minus_2nue_C=float((P - 2.0**nuep * C).max()),
+        max_abs_P_minus_C_nue0=float(np.where(nuep == 0, gap, 0).max()),
+        max_desc_abs_P_minus_C_nu_positive_nue0=float(np.where((nuep == 0) & (nup > 0), gap, 0).max()),
+        max_desc_abs_P_minus_C_nue_positive=float(np.where(nuep > 0, gap, 0).max()),
+        n_bad_nue_identity=int((cnt != cnt_e * np.where(cnt != cnt_e, 2, 1)).sum()))
+
+
+def parity_seeded(count, guard=lambda: None):
+    """count R1' sequences of length 4-8 on 6 modes/qubits, class-balanced, one uniform input each."""
+    rng = np.random.default_rng([SEED, 2])
+    ferm, paul = r1_pool(fermion_pool(6, np.random.default_rng([SEED, 1]))), r1_pool(pauli_pool(6))
+    classes = defaultdict(list)
+    for pool in (ferm, paul):
+        for i, it in enumerate(pool.items):
+            classes[it[0]].append((pool, i))
+    names = sorted(classes)
+    total = {}
+    for j in range(count):
+        if j % 1000 == 0:
+            guard()
+        L = int(rng.integers(4, 9))
+        picks = [classes[names[rng.integers(len(names))]] for _ in range(L)]
+        picks = [p[rng.integers(len(p))] for p in picks]
+        signs = rng.choice((-1, 1), size=L)
+        thetas = [ANGLES[rng.integers(len(ANGLES))]] * L if rng.random() < .5 else rng.uniform(0, 4 * math.pi, L)
+        F = int(rng.integers(64))
+        steps = [(pool.items[i][2] if sg > 0 else -pool.items[i][2], float(th))
+                 for (pool, i), sg, th in zip(picks, signs, thetas)]
+        r = parity_case(steps, F)
+        amp = np.zeros(64, complex)
+        amp[F] = 1
+        for (pool, i), sg, th in zip(picks, signs, thetas):
+            amp = pool.U(i, sg * th) @ amp
+        Pd = abs2(amp)
+        P, C, nu_e = Pd[r["b"]], r["C"], r["nu_e"]
+        outside = Pd.copy()
+        outside[r["b"]] = 0
+        masks = np.array([[steps[k][0].mask for k in r["K"]]])
+        cnt, cnt_e = (int(c[0, -1]) for c in null_counts(masks))
+        mass = C * acceptance_probability(P, C, nu_e)
+        combine(total, dict(
+            n_sequences=1, n_nu_positive=int(r["nu"] > 0), n_nue_positive=int(nu_e > 0),
+            n_nu_positive_nue_zero=int(r["nu"] > 0 and nu_e == 0), max_desc_nu=r["nu"],
+            max_imag_rho=r["max_imag_rho"],
+            max_path_P_vs_dense=float(max(np.abs(r["P"] - P).max(), outside.max())),
+            max_corrected_formula_error=float(np.abs(r["corrected_P"] - P).max()),
+            max_P_minus_2nue_C=float((P - 2.0**nu_e * C).max()),
+            max_abs_P_minus_C_nue0=float(np.abs(P - C).max()) if nu_e == 0 else 0.,
+            max_parity_count_minus_2nue=r["max_parity_count"] - 2**nu_e,
+            max_rejection_law_error=float(np.abs(mass / mass.sum() - P).max()),
+            max_rejection_rate_error=float(abs(mass.sum() - 2.0**-nu_e)),
+            n_bad_nue_library=int((cnt, cnt_e) != (2**r["nu"], 2**nu_e)),
+            n_bad_nue_identity=int(cnt != cnt_e * (2 if cnt != cnt_e else 1)),
+            max_desc_literal_formula_error=float(np.abs(r["literal_P"] - P).max()),
+            n_literal_formula_wrong=int(np.abs(r["literal_P"] - P).max() > 1e-9)))
+    total["generators_fermion"], total["generators_pauli"] = len(ferm.items), len(paul.items)
+    return total
+
+
+def parity_ensemble_checks(N=(2, 3), scrambles=16, t=.5):
+    """(c) on the exact qDRIFT ensemble of the non-diagonal 4-spin-orbital vacuum partition, from F = 5."""
+    part = [term for term in vacuum_partition(*small_integrals([SEED, 3])) if term[0] != term[1]]
+    lam, F = sum(abs(term[2]) for term in part), 0b0101
+    rng = np.random.default_rng([SEED, 4])
+    rows = []
+    for rule, accept in (("plain", None), ("rails", rails), ("oriented", oriented)):
+        for n in N:
+            theta = lam * t / n
+            P, C, bad, bad_e = ensemble(part, F, n, theta, accept, parity=True)
+            row = dict(rule=rule, N=n, theta=theta, pr_nu_positive=bad, pr_nue_positive=bad_e, tv_P_C=tv(P, C),
+                       max_tv_scramble=0., scrambles=scrambles, nue_scramble_mismatch=0)
+            for _ in range(scrambles):
+                P2, _, _, bad_e2 = ensemble(scramble_signs(part, rng.choice((-1, 1), size=len(part))),
+                                            F, n, theta, accept, parity=True)
+                row["max_tv_scramble"] = max(row["max_tv_scramble"], tv(P, P2))
+                row["nue_scramble_mismatch"] += int(bad_e2 != bad_e)
+            row["passed"] = bool(row["tv_P_C"] <= bad_e + TOL and row["max_tv_scramble"] <= bad_e + TOL
+                                 and not row["nue_scramble_mismatch"])
+            rows.append(row)
+            print(f"parity ensemble {rule} N={n}", flush=True)
+    return dict(terms=len(part), lam=lam, F=F, t=t, scramble_seed=[SEED, 4], rows=rows)
+
+
+def naphthalene_parity(R=1000, Ns=(5, 10, 15, 20, 25), ks=(1, 2, 3), guard=lambda: None):
+    """Descriptive: diagonal-free circuits and Pr(nu = 0), Pr(nu_e = 0) under paper timing (t = 1)."""
+    path = DATA / "naphthalene_cas1010.json"
+    raw = path.read_bytes()
+    rec = json.loads(raw)
+    part = vacuum_partition(np.array(rec["h1"]), np.array(rec["eri"]))
+    F, lam = int(rec["hf_index"]), sum(abs(term[2]) for term in part)
+    rows = []
+    for rule, accept in (("rails", rails), ("oriented", oriented)):
+        for N in Ns:
+            for k in ks:
+                guard()
+                rng = np.random.default_rng([SEED, 3, N, k])
+                free = nu0 = nue0 = nu0_all = refined0 = 0
+                for _ in range(R):
+                    steps = circuit(part, draw(part, N, rng, F, accept), 1, k)
+                    K, _, nu = structure(steps, F)
+                    ok = all(t.mask for t, _ in steps)
+                    nu_e = even_nullity(steps, K) if ok else nu
+                    free, nu0_all, refined0 = free + ok, nu0_all + (nu == 0), refined0 + (nu_e == 0)
+                    nu0, nue0 = nu0 + (ok and nu == 0), nue0 + (ok and nu_e == 0)
+                rows.append(dict(rule=rule, N=N, k=k, theta=k * lam / N, R=R, n_no_diagonal=free,
+                                 frac_no_diagonal=free / R,
+                                 pr_nu0_given_no_diagonal=nu0 / free if free else None,
+                                 pr_nue0_given_no_diagonal=nue0 / free if free else None,
+                                 pr_nu0_all=nu0_all / R, pr_refined0_all=refined0 / R))
+                print(f"naphthalene {rule} N={N} k={k} free={free}", flush=True)
+    return dict(input=str(path), input_sha256=hashlib.sha256(raw).hexdigest(), terms=len(part),
+                diagonal_terms=sum(term[0] == term[1] for term in part), lam=lam, F=F, t=1,
+                seed="default_rng([20261213, 3, N, k]), fresh per rule", rows=rows,
+                refined_definition="nu_e on diagonal-free circuits, nu otherwise")
+
+
+def parity_verdict(rec):
+    checks = []
+    for name in ("exhaustive_A", "exhaustive_B", "seeded"):
+        for k, v in rec[name].items():
+            if k.startswith("max_") and not k.startswith("max_desc_"):
+                checks.append(v <= (TOL_T1 if k.endswith(("_vs_dense", "_vs_eigh")) else TOL))
+            elif k.startswith("n_bad_"):
+                checks.append(v == 0)
+    checks += [r["passed"] for r in rec["ensemble"]["rows"]]
+    w = rec["witnesses"]
+    checks += [w["necessity_confirmed"], w["controls_confirmed"]]
+    return all(checks), len(checks)
+
+
+def parity(out, seeded_count=10**5, replicates=1000):
+    if not 1 <= seeded_count <= 10**5 or not 1 <= replicates <= 1000:
+        raise ValueError("counts must be positive and within the registered bounds")
+    start = time.monotonic()
+    head, dirty = revision()
+    note = cf.ROOT / "sandbox-handoffs/mathgraph-z8kj-parity.md"
+    out = Path(out)
+    rec = dict(bead="mathgraph-z8kj", source_revision=head, dirty_worktree=dirty, numpy=np.__version__,
+               python=sys.version.split()[0], angles=list(ANGLES), seed=SEED, tol=TOL, tol_t1=TOL_T1,
+               generator_version="z8kj-v1", budget=dict(seconds=MAX_SECONDS, rss_bytes=MAX_RSS_BYTES),
+               requested_counts=dict(seeded=seeded_count, naphthalene_replicates=replicates),
+               verifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               protocol_sha256=hashlib.sha256(note.read_bytes()).hexdigest(),
+               command=" ".join(["uv run python -m mathgraph.discovery.cascade", *sys.argv[1:]]))
+
+    def guard():
+        if time.monotonic() - start >= MAX_SECONDS or max_rss_bytes() > MAX_RSS_BYTES:
+            raise BudgetExceeded("registered wall-time or peak-RSS limit reached")
+
+    def save():
+        rec.update(seconds=time.monotonic() - start, max_rss_bytes=max_rss_bytes())
+        tmp = out.with_suffix(out.suffix + ".tmp")
+        tmp.write_text(json.dumps(rec, indent=2, sort_keys=True, allow_nan=False) + "\n")
+        tmp.replace(out)
+
+    w = r1_witnesses()
+    printed = w["printed_formula_confirmed"] or w["inactive_block_diagonal_confirmed"]
+    rec.update(witnesses=w, finite_checks="in_progress",
+               verdict="falsified as printed; corrected R1' under test" if printed else "under test")
+    save()
+    pool_a = r1_pool(fermion_pool(4, np.random.default_rng([SEED, 0]), full=False))
+    pool_b = r1_pool(pauli_pool(3))
+    phases = (("exhaustive_B", lambda: parity_exhaustive(pool_b, guard=guard)),
+              ("exhaustive_A", lambda: parity_exhaustive(pool_a, guard=guard)),
+              ("seeded", lambda: parity_seeded(seeded_count, guard=guard)),
+              ("ensemble", parity_ensemble_checks),
+              ("naphthalene", lambda: naphthalene_parity(replicates, guard=guard)))
+    try:
+        for name, run in phases:
+            guard()
+            rec[name] = run()
+            save()
+        passed, n_checks = parity_verdict(rec)
+        rec.update(finite_checks="passed" if passed else "failed", n_checks=n_checks)
+    except BudgetExceeded as exc:
+        rec.update(finite_checks="inconclusive", reason=str(exc))
+    save()
+    print(f"verdict={rec['verdict']} finite_checks={rec['finite_checks']} seconds={rec['seconds']:.1f}")
+    return rec, printed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -938,7 +1376,14 @@ def main():
     v.add_argument("--out", default=str(cf.ROOT / "results/mathgraph-ks6i.json"))
     v.add_argument("--seeded", type=int, default=10**5)
     v.add_argument("--random", type=int, default=10**4)
+    p = sub.add_parser("parity")
+    p.add_argument("--out", default=str(cf.ROOT / "results/mathgraph-z8kj.json"))
+    p.add_argument("--seeded", type=int, default=10**5)
+    p.add_argument("--replicates", type=int, default=1000)
     args = ap.parse_args()
+    if args.cmd == "parity":
+        rec, printed = parity(args.out, args.seeded, args.replicates)
+        sys.exit(2 if rec["finite_checks"] != "passed" else 1 if printed else 0)
     rec = verify(args.out, args.seeded, args.random)
     sys.exit(1 if rec["verdict"] == "falsified" else 2)
 

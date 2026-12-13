@@ -123,6 +123,47 @@ def test_effective_draw_tracks_all_modes_and_keeps_full_partition_angle():
     assert not c.oriented(crossed, ~0b0110, 0b0110)
 
 
+def test_even_nullity_explains_the_triangle_and_drives_the_parity_sampler():
+    triangle = [(c.fermion((1,), (0,)), pi / 4), (c.fermion((2,), (1,)), pi / 4), (c.fermion((0,), (2,)), pi / 4)]
+    square = [(c.fermion(((k + 1) % 4,), (k,)), pi / 4) for k in range(4)]
+    for steps, nullities in ((triangle, (1, 0)), (square, (1, 1))):
+        K, _, nu = c.structure(steps, 1)
+        assert (nu, c.even_nullity(steps, K)) == nullities
+    np.testing.assert_allclose(c.abs2(dense_law(triangle, 1, 3)), dense_law(triangle, 1, 3, law=True),
+                               atol=c.TOL, rtol=0)
+    # At nu_e = 0 the parity sampler accepts every proposal.
+    assert c.sample(triangle, 1, FixedRng([0.9, 0.9, 0.9, 0.99]), parity=True) == (1, 1)
+    imaginary = c.build([("XI", "pi/4"), ("IX", "pi/4"), ("XY", "pi/4")])
+    with pytest.raises(ValueError, match="hypotheses"):
+        c.sample(imaginary, 0, FixedRng([0.9, 0.9, 0.9]), parity=True)
+    part = [((1,), (0,), 1., (), ()), ((2,), (1,), -2., (), ()), ((0,), (2,), 1.5, (), ())]
+    P, C, bad, bad_e = c.ensemble(part, 1, 3, 0.7, parity=True)
+    assert bad_e < bad and c.tv(P, C) <= bad_e + c.TOL
+
+
+def test_printed_r1_witnesses_and_corrected_parity_formula():
+    printed = c.case_record(c.build([("X", "pi/4"), ("X", "pi/4")]), 0)
+    np.testing.assert_allclose([printed["P"]["0"], printed["literal_P"]["0"]], [0, 1], atol=c.TOL)
+    gated = c.build([([((2,), (3,), 1., (), ())], "pi/4"),
+                     ([((1,), (0,), 1., (2,), ()), ((0,), (0,), 2., (), (2,))], "pi/4"),
+                     ([((0, 3), (1, 2), 1., (), ())], "pi/4")])
+    assert all(c.printed_r1(t, 4) for t, _ in gated) and not c.real_offdiagonal(gated[1][0], 4)
+    record = c.case_record(gated, 0b1001)
+    assert record["nu_e"] == 0 and record["max_abs_P_minus_C"] > 0.35 and record["max_imag_rho"] > 0.49
+
+    pool = c.r1_pool(c.pauli_pool(2))
+    assert len(pool.items) == 6
+    m = c.parity_exhaustive(pool, lengths=(0, 1, 2, 3), angles=(1.1, 12.373))
+    s = c.parity_seeded(25)
+    for metrics in (m, s):
+        for key, value in metrics.items():
+            if key.startswith("max_") and not key.startswith("max_desc_"):
+                assert value <= (c.TOL_T1 if key.endswith(("_vs_dense", "_vs_eigh")) else c.TOL), key
+            elif key.startswith("n_bad_"):
+                assert value == 0, key
+    assert m["n_nu_positive_nue_zero"] > 0 and s["n_literal_formula_wrong"] > 0
+
+
 def test_vacuum_partition_and_single_swap_coverage():
     h1, eri = c.small_integrals(2)
     part = c.vacuum_partition(h1, eri)
@@ -134,7 +175,7 @@ def test_vacuum_partition_and_single_swap_coverage():
     # fixes D, and 1<->2 fixes F. The number term fixes both.
     part = [((1,), (0,), -1., (), ()), ((2,), (0,), 2., (), ()),
             ((2,), (1,), 3., (), ()), ((0,), (0,), 4., (), ())]
-    p, cascade, _ = c.ensemble(part, 1, 3, pi / 4)
+    p, cascade, *_ = c.ensemble(part, 1, 3, pi / 4)
     a, t, f, g = 0.1, 0.4, 0.7, 0.6
     q0 = 0.5 * a * 3 * t**2
     q1 = 0.5 * a * (f**2 + f*g + g**2)
