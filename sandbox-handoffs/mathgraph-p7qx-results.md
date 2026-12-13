@@ -92,3 +92,25 @@ uv run python -m mathgraph.discovery.cascade coronene \
 - Pr(nu_e = 0) was not reported: mathgraph-z8kj was open.
 - The secondary IBM rule keeps diagonal groups in the draw, as in the pinned
   lambda of 590.83. The tutorial's Python path filters them out.
+
+## Host verification (2026-12-13)
+
+The replay was rerun on main at b5dc791. That revision merges this bead with
+the parity refinement: the permutation-sign helper is renamed `perm_sign`,
+and the data root reuses `DATA`.
+
+```bash
+MATHGRAPH_DATA=$PWD/mathgraph-data uv run python -m mathgraph.discovery.cascade coronene \
+  --out results/mathgraph-p7qx.json --npz-dir <dir> --workers 2
+```
+
+- **Record.** All 1,552 JSON fields match the worker's record, apart from
+  timings, revision, command and script hash. The comparison uses a relative
+  tolerance of 1e-12; no field needed it.
+- **Samples.** All 45 NPZ files have identical contents up to row order. The
+  pool returns cells in completion order, so rows are not ordered alike.
+- **Committed record.** `results/mathgraph-p7qx.json` is the host rerun:
+  2,974 CPU-s and 1,646 s wall, within budget. Its `dirty_worktree` flag is
+  set by uncommitted files that belong to other beads.
+- **Sample location.** The NPZ files are installed in
+  `mathgraph-data/coronene-replay/` for mathgraph-gfml.
