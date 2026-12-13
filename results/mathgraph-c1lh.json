@@ -1,0 +1,53 @@
+{
+ "bead": "mathgraph-c1lh",
+ "verdict": "matching Hamiltonian",
+ "rule": "|HF - paper| <= 1 mHa and CISD, CCSD, CCSD(T) each within 2 mHa of SqDRIFT v3",
+ "export": "mathgraph-data/qchem/coronene_cas2424.json",
+ "export_sha256": "b74ca321227c31e0dd02e737a228a68d9ae3d5d50a09833b1cd41dea61aa4694",
+ "revision": "2a19880995e07779f16d8041df4630d49fb728e0",
+ "geometry_source": "SqDRIFT (arXiv:2508.02578v3) Ref. [89]: N. S. Blunt, JCTC 17, 6092 (2021); arXiv:2105.09875v2 e-print supplement.tex, table 'Coronene'",
+ "geometry_unit": "Bohr",
+ "geometry_source_sha256": {
+  "eprint_tar": "0d4f97bde3ce30ac4dc37db8ed803e64a0951cfc746c8aa7ca511b5e83241906",
+  "supplement_tex": "02f11416b9cccbe5e5d1ba50c4df6375df1f383015cc431c09747dc5d949f6c2",
+  "url": "https://arxiv.org/e-print/2105.09875v2"
+ },
+ "energies_Ha": {
+  "hf": -916.0144898854401,
+  "cisd": -916.2270550778694,
+  "ccsd": -916.2815624682898,
+  "ccsd_t": -916.2882327003811,
+  "active_hf": -916.0144898854662,
+  "energy_offset": -863.3296065475336
+ },
+ "paper_Ha": {
+  "hf": -916.015,
+  "cisd": -916.227,
+  "ccsd": -916.282,
+  "ccsd_t": -916.288,
+  "fciqmc": -916.29
+ },
+ "diff_mHa": {
+  "hf": 0.5101145599155643,
+  "cisd": -0.055077869433262094,
+  "ccsd": 0.437531710190342,
+  "ccsd_t": -0.23270038104783453
+ },
+ "lambda_V": 749.4789885280904,
+ "terms_V": 106058,
+ "lambda_NO": 571.9348749995245,
+ "terms_NO": 106014,
+ "normal_order_shift": -52.6848833379326,
+ "pyscf": "2.13.1",
+ "numpy": "2.4.6",
+ "scipy": "1.15.3",
+ "avas": {
+  "labels": "C 2pz",
+  "threshold": 0.2,
+  "n_orb": 24,
+  "n_elec": 24
+ },
+ "seconds": 834.8447558879852,
+ "peak_rss_bytes": 4504387584,
+ "dmrg": "split to mathgraph-b7b5"
+}
