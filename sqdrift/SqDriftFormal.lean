@@ -1,10 +1,12 @@
-import SqDriftFormal.Algebra.Krylov
-import SqDriftFormal.Stochastic.QDrift
-import SqDriftFormal.Stochastic.CoherentFloor
-import SqDriftFormal.Stochastic.Tripotent
-import SqDriftFormal.Stochastic.Cascade
-import SqDriftFormal.Hybrid.ErrorBudget
-import SqDriftFormal.Norms.SchattenDiamond
+module
+
+public import SqDriftFormal.Algebra.Krylov
+public import SqDriftFormal.Stochastic.QDrift
+public import SqDriftFormal.Stochastic.CoherentFloor
+public import SqDriftFormal.Stochastic.Tripotent
+public import SqDriftFormal.Stochastic.Cascade
+public import SqDriftFormal.Hybrid.ErrorBudget
+public import SqDriftFormal.Norms.SchattenDiamond
 
 /-!
 # SqDriftFormal Root Module

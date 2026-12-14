@@ -1,9 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Krylov Subspace Exponential Error Bounds via Duhamel's Principle
@@ -13,9 +16,9 @@ Formalizes:
 2. Duhamel's variation-of-constants identity for `exp (-i t H) ψ₀ - Vₘ exp (-i t Hₘ) e₁`.
 3. The Saad / Lanczos a posteriori residual error bound in terms of the off-diagonal
    coupling `βₘ = ‖H vₘ - Vₘ Hₘ eₘ‖`.
-
-Compiles with zero `sorry`s against Mathlib 4.
 -/
+
+@[expose] public section
 
 noncomputable section
 

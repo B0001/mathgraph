@@ -1,4 +1,6 @@
-import SqDriftFormal.Stochastic.CoherentFloor
+module
+
+public import SqDriftFormal.Stochastic.CoherentFloor
 
 /-!
 # One qDRIFT step for tripotent generators
@@ -8,6 +10,8 @@ therefore acts as an involution's rotation on that subspace and fixes its comple
 For an orthogonal pair with zero transition under each square, the averaged channel
 uses the second moment of the transition amplitudes and the averaged step uses the first.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -85,10 +89,7 @@ theorem qdriftChannel_offDiag_of_tripotent :
       ((Real.sin (lam * τ) ^ 2 * ∑ j, (p j).toReal * ‖⟪b, Hs j ψ⟫_ℂ‖ ^ 2 : ℝ) : ℂ) := by
   have hU (U : Op d) : ⟪b, unitaryChannel U (pureDensity ψ) b⟫_ℂ =
       ((‖⟪b, U ψ⟫_ℂ‖ ^ 2 : ℝ) : ℂ) := by
-    change ⟪b, (U ∘L InnerProductSpace.rankOne ℂ ψ ψ ∘L U†) b⟫_ℂ = _
-    simp only [comp_apply, InnerProductSpace.rankOne_apply, map_smul, inner_smul_right,
-      adjoint_inner_right]
-    rw [← inner_conj_symm, Complex.conj_mul', Complex.ofReal_pow]
+    exact inner_conj_pureDensity U ψ b
   simp only [qdriftChannel, sum_apply, smul_apply, inner_sum, inner_smul_right, hU,
     inner_unitaryPropagator_of_tripotent _ (htri _) _ horth (hsq _), norm_mul, norm_neg,
     Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs,

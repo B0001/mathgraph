@@ -1,6 +1,8 @@
-import SqDriftFormal.Stochastic.Tripotent
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
+module
+
+public import SqDriftFormal.Stochastic.Tripotent
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 /-!
 # Single-mask circuits and the cascade
@@ -9,6 +11,8 @@ A step sends the basis state at `x` to a stay at `x` and a hop to `x + mask`.
 The coefficients are arbitrary complex numbers, so the path argument applies to
 both tripotent rotations and general single-mask blocks.
 -/
+
+@[expose] public section
 
 noncomputable section
 

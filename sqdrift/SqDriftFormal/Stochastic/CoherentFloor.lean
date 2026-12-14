@@ -1,6 +1,8 @@
-import SqDriftFormal.Hybrid.ErrorBudget
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.Trace
+module
+
+public import SqDriftFormal.Hybrid.ErrorBudget
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
 
 /-!
 # Coherent floor of averaged qDRIFT
@@ -24,6 +26,8 @@ trace at most `1 - ‖Ū^N ψ₀‖²` outside the range of `S` (`trace_leakage_
 `miss_prob_le` bounds the averaged miss probability after `S ≥ 1` independent tries by the
 one-try miss probability.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -131,22 +135,26 @@ theorem coherent_floor (p : PMF (Fin L)) (lam : ℝ) (Hs : Fin L → Op d) (τ :
     exact (qdriftChannel_isPositive p lam Hs τ ih).add
       (qdriftChannel_sub_conj_mean_isPositive p lam Hs τ (hX.conj_adjoint _))
 
+private theorem pureDensity_isPositive (ψ : Hilb d) : (pureDensity ψ).IsPositive :=
+  InnerProductSpace.isPositive_rankOne_self ψ
+
+/-- Conjugating a pure density gives the squared overlap with the evolved vector. -/
+theorem inner_conj_pureDensity (A : Op d) (ψ b : Hilb d) :
+    ⟪b, (A ∘L pureDensity ψ ∘L A†) b⟫_ℂ = ((‖⟪b, A ψ⟫_ℂ‖ ^ 2 : ℝ) : ℂ) := by
+  simp only [comp_apply, pureDensity, smulRight_apply, innerSL_apply_apply, map_smul,
+    inner_smul_right, adjoint_inner_right]
+  rw [← inner_conj_symm, Complex.conj_mul', Complex.ofReal_pow]
+
 /-- **Coverage floor.** The averaged weight on any vector `b` is at least the squared overlap of
 `b` with the coherently evolved reference `Ū^N ψ₀`. -/
 theorem coverage_floor (p : PMF (Fin L)) (lam : ℝ) (Hs : Fin L → Op d) (τ : ℝ)
     (ψ₀ b : Hilb d) (N : ℕ) :
     ‖⟪b, (qdriftMean p lam Hs τ ^ N) ψ₀⟫_ℂ‖ ^ 2 ≤
       (⟪b, ((qdriftChannel p lam Hs τ ^ N) (pureDensity ψ₀)) b⟫_ℂ).re := by
-  set A := qdriftMean p lam Hs τ ^ N
-  have h := (coherent_floor p lam Hs τ (InnerProductSpace.isPositive_rankOne_self ψ₀) N
+  have h := (coherent_floor p lam Hs τ (pureDensity_isPositive ψ₀) N
     ).re_inner_nonneg_right b
   rw [sub_apply, inner_sub_right, map_sub, sub_nonneg] at h
-  have hσ : ⟪b, (A ∘L InnerProductSpace.rankOne ℂ ψ₀ ψ₀ ∘L A†) b⟫_ℂ =
-      ((‖⟪b, A ψ₀⟫_ℂ‖ ^ 2 : ℝ) : ℂ) := by
-    simp only [comp_apply, InnerProductSpace.rankOne_apply, map_smul, inner_smul_right,
-      adjoint_inner_right]
-    rw [← inner_conj_symm, Complex.conj_mul', Complex.ofReal_pow]
-  rw [hσ, RCLike.re_to_complex, RCLike.re_to_complex, Complex.ofReal_re] at h
+  rw [inner_conj_pureDensity, RCLike.re_to_complex, RCLike.re_to_complex, Complex.ofReal_re] at h
   exact h
 
 /-- An involution generates a rotation between `1` and itself:
@@ -296,18 +304,21 @@ theorem trace_leakage_le (h : Fin L → ℝ) (Hs : Fin L → Op d) (p : PMF (Fin
       1 - ‖(qdriftMean p lam Hs τ ^ N) ψ₀‖ ^ 2 := by
   set A := qdriftMean p lam Hs τ ^ N
   set ρ := (qdriftChannel p lam Hs τ ^ N) (pureDensity ψ₀)
-  set σ := InnerProductSpace.rankOne ℂ (A ψ₀) (A ψ₀)
-  have hσ : A ∘L InnerProductSpace.rankOne ℂ ψ₀ ψ₀ ∘L A† = σ := by
-    simp only [σ, InnerProductSpace.rankOne_comp, InnerProductSpace.comp_rankOne, adjoint_adjoint]
+  set σ := pureDensity (A ψ₀)
+  have hσ : A ∘L pureDensity ψ₀ ∘L A† = σ := by
+    simp only [σ, pureDensity, ← InnerProductSpace.rankOne_def,
+      InnerProductSpace.rankOne_comp, InnerProductSpace.comp_rankOne, adjoint_adjoint]
   have hC : (ρ - σ).IsPositive := by
-    have := coherent_floor p lam Hs τ (InnerProductSpace.isPositive_rankOne_self ψ₀) N
+    have := coherent_floor p lam Hs τ (pureDensity_isPositive ψ₀) N
     rwa [hσ] at this
   have htr_ρ : LinearMap.trace ℂ (Hilb d) ρ = 1 := by
-    rw [trace_qdriftChannel_pow p lam Hs τ hsa, pureDensity, InnerProductSpace.trace_rankOne,
+    rw [trace_qdriftChannel_pow p lam Hs τ hsa, pureDensity, ← InnerProductSpace.rankOne_def,
+      InnerProductSpace.trace_rankOne,
       inner_self_eq_norm_sq_to_K, hψ1]
     simp
   have htr_σ : LinearMap.trace ℂ (Hilb d) (S ∘L σ) = ((‖A ψ₀‖ ^ 2 : ℝ) : ℂ) := by
-    rw [InnerProductSpace.comp_rankOne, qdriftMean_pow_apply_of_fixed h Hs p lam τ hinv hp hSH hψ N,
+    rw [show σ = pureDensity (A ψ₀) from rfl, pureDensity, ← InnerProductSpace.rankOne_def,
+      InnerProductSpace.comp_rankOne, qdriftMean_pow_apply_of_fixed h Hs p lam τ hinv hp hSH hψ N,
       InnerProductSpace.trace_rankOne, inner_self_eq_norm_sq_to_K]
     push_cast
     rfl

@@ -1,6 +1,8 @@
-import SqDriftFormal.Algebra.Krylov
-import SqDriftFormal.Norms.SchattenDiamond
-import SqDriftFormal.Stochastic.QDrift
+module
+
+public import SqDriftFormal.Algebra.Krylov
+public import SqDriftFormal.Norms.SchattenDiamond
+public import SqDriftFormal.Stochastic.QDrift
 
 /-!
 # Trace distance for averaged qDRIFT evolution
@@ -9,6 +11,8 @@ Cyclicity of the trace sends each forward channel to evolution under the negated
 Hamiltonian on observables. Telescoping those contractions in operator norm
 gives a dimension-independent trace-norm estimate by duality.
 -/
+
+@[expose] public section
 
 noncomputable section
 

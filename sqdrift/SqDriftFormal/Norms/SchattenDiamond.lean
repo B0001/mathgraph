@@ -1,17 +1,19 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.UnitaryGroup
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Concrete Trace (Schatten-1) and Diamond Norm Instantiations
 
-Complete, `sorry`-free instantiation of:
-1. `traceNorm A = Re (Tr (sqrt (A† A)))` on `Op d := EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)`.
+Formalizes:
+1. The sum of singular values and its equality to `Re (Tr (sqrt (A† A)))`.
 2. Polar decomposition (`exists_polar_unitary`) and unitary duality
    `traceNorm A = sSup { Re (Tr (U† A)) | U ∈ unitaryGroup (Fin d) ℂ }`.
 3. Subadditivity (`traceNorm_add_le`), rank-1 bound (`traceNorm_rankOne_le`),
@@ -20,9 +22,9 @@ Complete, `sorry`-free instantiation of:
 4. Stabilized diamond norm (`diamondNorm Φ`), entrywise coercivity (`abs_toMat_entry_le_traceNorm`),
    uniform boundedness (`diamondNorm_bddAbove`), and CPTP composition contractivity
    (`diamondNorm_comp_cptp_left`).
-
-Compiles with zero `sorry`s against Mathlib 4 (`-DwarningAsError=true`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,12 +66,21 @@ theorem toMat_comp (A B : Op d) : toMat (A.comp B) = toMat A * toMat B := by
 theorem toMat_adjoint (A : Op d) : toMat (ContinuousLinearMap.adjoint A) = (toMat A)ᴴ := by
   exact map_star (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℂ)).symm A
 
-/-- The Schatten 1-norm, computed as the real trace of the positive square root of A† A. -/
+/-- The Schatten 1-norm is the sum of singular values, including multiplicities. -/
 def traceNorm (A : Op d) : ℝ :=
-  (Matrix.trace (CFC.sqrt ((toMat A)ᴴ * toMat A))).re
+  ∑ i, Real.sqrt ((Matrix.posSemidef_conjTranspose_mul_self (toMat A)).isHermitian.eigenvalues i)
+
+/-- Diagonalize the Gram matrix to connect the spectral formula with polar decomposition. -/
+theorem traceNorm_eq_trace_sqrt (A : Op d) :
+    traceNorm A = (Matrix.trace (CFC.sqrt ((toMat A)ᴴ * toMat A))).re := by
+  have h := Matrix.posSemidef_conjTranspose_mul_self (toMat A)
+  rw [CFC.sqrt_eq_cfc, cfc_nnreal_eq_real _ _ h.nonneg, h.isHermitian.cfc_eq,
+    Matrix.IsHermitian.cfc, Unitary.conjStarAlgAut_apply, Matrix.trace_mul_cycle,
+    Unitary.coe_star_mul_self, one_mul, Matrix.trace_diagonal]
+  simp [traceNorm, Real.coe_sqrt, Real.coe_toNNReal', h.eigenvalues_nonneg]
 
 @[simp] theorem traceNorm_zero : traceNorm (0 : Op d) = 0 := by
-  simp [traceNorm, toMat]
+  simp [traceNorm_eq_trace_sqrt, toMat]
 
 theorem unitary_entry_norm_le_one (U : Matrix.unitaryGroup (Fin d) ℂ) (i j : Fin d) :
     ‖(U : Matrix (Fin d) (Fin d) ℂ) i j‖ ≤ 1 :=
@@ -136,6 +147,7 @@ theorem re_trace_mul_le_norm_mul_traceNorm (B : Matrix (Fin d) (Fin d) ℂ) (A :
     rw [hU, ← mul_assoc, hspec, ← mul_assoc, ← mul_assoc, Matrix.trace_mul_comm]
     simp only [K, mul_assoc, Unitary.coe_star]
   have htrace : traceNorm A = ∑ i, σ i := by
+    rw [traceNorm_eq_trace_sqrt]
     change P.trace.re = _
     rw [hP.isHermitian.trace_eq_sum_eigenvalues]
     simp [σ]
@@ -146,7 +158,7 @@ theorem re_trace_mul_le_norm_mul_traceNorm (B : Matrix (Fin d) (Fin d) ℂ) (A :
   exact (Complex.re_le_norm _).trans ((K.norm_apply_le_l2_opNorm i i).trans_eq hK)
 
 theorem traceNorm_nonneg (A : Op d) : 0 ≤ traceNorm A :=
-  (Complex.nonneg_iff.mp ((CFC.sqrt_nonneg _).posSemidef.trace_nonneg)).1
+  Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
 
 private theorem unitary_trace_le (U : Matrix.unitaryGroup (Fin d) ℂ) (A : Op d) :
     (Matrix.trace (star (U : Matrix (Fin d) (Fin d) ℂ) * toMat A)).re ≤ traceNorm A := by
@@ -173,7 +185,7 @@ theorem traceNorm_eq_sSup_unitary (A : Op d) :
   obtain ⟨U, hU⟩ := exists_polar_unitary (toMat A)
   have h_attain : traceNorm A = (Matrix.trace (star (U : Matrix (Fin d) (Fin d) ℂ) * toMat A)).re := by
     conv_rhs => rw [hU, ← mul_assoc, Unitary.coe_star_mul_self, one_mul]
-    rfl
+    exact traceNorm_eq_trace_sqrt A
   refine le_antisymm (le_csSup (traceNorm_bddAbove A) ⟨U, h_attain⟩)
     (csSup_le ⟨traceNorm A, U, h_attain⟩ ?_)
   rintro _ ⟨V, rfl⟩
@@ -196,16 +208,16 @@ theorem unitary_mulVec_norm (U : Matrix.unitaryGroup (Fin d) ℂ) (u : Hilb d) :
   exact Unitary.map_mem (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℂ)) U.prop
 
 theorem trace_unitary_rankOne (U : Matrix.unitaryGroup (Fin d) ℂ) (u v : Hilb d) :
-    Matrix.trace ((star (U : Matrix (Fin d) (Fin d) ℂ)) * toMat (InnerProductSpace.rankOne ℂ u v)) =
+    Matrix.trace ((star (U : Matrix (Fin d) (Fin d) ℂ)) * toMat (ContinuousLinearMap.smulRight (innerSL ℂ v) u)) =
       ⟪v, WithLp.toLp 2 ((star (U : Matrix (Fin d) (Fin d) ℂ)).mulVec u.ofLp)⟫_ℂ := by
-  have h : toMat (InnerProductSpace.rankOne ℂ u v) = Matrix.vecMulVec u.ofLp (star v.ofLp) :=
+  have h : toMat (ContinuousLinearMap.smulRight (innerSL ℂ v) u) = Matrix.vecMulVec u.ofLp (star v.ofLp) :=
     InnerProductSpace.symm_toEuclideanLin_rankOne u v
   rw [h, Matrix.mul_vecMulVec, Matrix.trace_vecMulVec]
   rfl
 
 /-- The trace norm of a rank-one operator is bounded by the product of the two vector norms. -/
 theorem traceNorm_rankOne_le (u v : Hilb d) :
-    traceNorm (InnerProductSpace.rankOne ℂ u v) ≤ ‖u‖ * ‖v‖ := by
+    traceNorm (ContinuousLinearMap.smulRight (innerSL ℂ v) u) ≤ ‖u‖ * ‖v‖ := by
   rw [traceNorm_eq_sSup_unitary]
   refine csSup_le ⟨_, 1, rfl⟩ ?_
   rintro _ ⟨U, rfl⟩
@@ -312,7 +324,8 @@ theorem opNorm_le_sum_entries {n : ℕ} (Y : Op n) :
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le v j) (norm_nonneg _)
 
-private def block (X : Op (d * d)) (j l : Fin d) : Op d :=
+/-- Operator block indexed by the two ancilla coordinates. -/
+def block (X : Op (d * d)) (j l : Fin d) : Op d :=
   ofMat (Matrix.of fun a b => toMat X (finProdFinEquiv (a, j)) (finProdFinEquiv (b, l)))
 
 private theorem toMat_add (X Y : Op d) : toMat (X + Y) = toMat X + toMat Y :=

@@ -1,13 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Probability.ProbabilityMassFunction.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Probability.ProbabilityMassFunction.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Stochastic Hamiltonian Simulation (qDRIFT)
@@ -20,9 +23,9 @@ Formalizes:
 3. Second-order exponential Taylor remainder bound via double Bochner interval integration.
 4. `PMF (Fin L)`-sampled random unitary channels (`qdriftChannel`), Campbell's second-order
    single-step full-norm bound `4 * λ^2 * τ^2 * exp (2 * λ * τ)`, and telescoping for contractive channel factors.
-
-Compiles with zero `sorry`s against Mathlib 4.
 -/
+
+@[expose] public section
 
 noncomputable section
 

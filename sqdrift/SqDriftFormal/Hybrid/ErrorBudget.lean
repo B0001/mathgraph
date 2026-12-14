@@ -1,6 +1,8 @@
-import SqDriftFormal.Stochastic.TraceDistance
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import SqDriftFormal.Stochastic.TraceDistance
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # SqDRIFT reference-state error budget
@@ -9,6 +11,8 @@ At each Krylov sampling time, compare the averaged qDRIFT output with exact
 evolution of the same normalized reference. The distance is half the Schatten
 trace norm. Classical Lanczos propagation is treated separately in `Algebra.Krylov`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +27,7 @@ variable {d : ℕ}
 
 /-- Rank-1 pure-state density operator `|ψ⟩⟨ψ|` as a bounded operator on `Hilb d`. -/
 def pureDensity (ψ : Hilb d) : Op d :=
-  InnerProductSpace.rankOne ℂ ψ ψ
+  ContinuousLinearMap.smulRight (innerSL ℂ ψ) ψ
 
 /-- **Lemma 1 (Pure-State Perturbation to Density Matrix Distance):**
 For normalized states `‖ψ‖ = 1` and `‖φ‖ = 1` under any submultiplicative density norm `rhoNorm`
@@ -32,18 +36,19 @@ where `rhoNorm (rankOne ℂ u v) ≤ ‖u‖ * ‖v‖`, the density operator pe
 theorem pureDensity_sub_norm_le
     (rhoNorm : Op d → ℝ)
     (h_tri : ∀ A B : Op d, rhoNorm (A + B) ≤ rhoNorm A + rhoNorm B)
-    (h_rankOne : ∀ u v : Hilb d, rhoNorm (InnerProductSpace.rankOne ℂ u v) ≤ ‖u‖ * ‖v‖)
+    (h_rankOne : ∀ u v : Hilb d, rhoNorm (ContinuousLinearMap.smulRight (innerSL ℂ v) u) ≤ ‖u‖ * ‖v‖)
     (ψ φ : Hilb d) (hψ : ‖ψ‖ = 1) (hφ : ‖φ‖ = 1) :
     rhoNorm (pureDensity ψ - pureDensity φ) ≤ 2 * ‖ψ - φ‖ := by
   have h_decomp : pureDensity ψ - pureDensity φ =
-      InnerProductSpace.rankOne ℂ (ψ - φ) ψ + InnerProductSpace.rankOne ℂ φ (ψ - φ) := by
+      (innerSL ℂ ψ).smulRight (ψ - φ) + (innerSL ℂ (ψ - φ)).smulRight φ := by
     unfold pureDensity
     ext x
-    simp [InnerProductSpace.rankOne_apply]
+    simp [ContinuousLinearMap.smulRight_apply]
+    ring
   rw [h_decomp]
-  calc rhoNorm (InnerProductSpace.rankOne ℂ (ψ - φ) ψ + InnerProductSpace.rankOne ℂ φ (ψ - φ))
-    _ ≤ rhoNorm (InnerProductSpace.rankOne ℂ (ψ - φ) ψ) +
-        rhoNorm (InnerProductSpace.rankOne ℂ φ (ψ - φ)) := h_tri _ _
+  calc rhoNorm ((innerSL ℂ ψ).smulRight (ψ - φ) + (innerSL ℂ (ψ - φ)).smulRight φ)
+    _ ≤ rhoNorm ((innerSL ℂ ψ).smulRight (ψ - φ)) +
+        rhoNorm ((innerSL ℂ (ψ - φ)).smulRight φ) := h_tri _ _
     _ ≤ ‖ψ - φ‖ * ‖ψ‖ + ‖φ‖ * ‖ψ - φ‖ :=
         add_le_add (h_rankOne (ψ - φ) ψ) (h_rankOne φ (ψ - φ))
     _ = 2 * ‖ψ - φ‖ := by rw [hψ, hφ]; ring
