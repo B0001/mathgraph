@@ -24,7 +24,7 @@ We answer that question for SqDRIFT at the depths used on hardware, and the answ
 
 The core identity is formalized in Lean.
 
-The masks of reachable hops are almost always independent in our replays. In exact replays of the hardware protocols for naphthalene (three depths) and coronene (four depths), at least 98% of drawn circuits have $`\nu=0`$. Drawing naphthalene with coronene’s effective-excitation rule lowers this to 89%. The ensemble total variation (TV) between the quantum law and the cascade is at most 0.005, and replaying 45,000 coronene circuits takes under one CPU-hour (Section VI, Section VII). Scrambling the signs of all off-diagonal Hamiltonian coefficients changes the sampled ensemble by the same negligible amount. On naphthalene, exact time evolution under the same scrambles changes by TV 0.31–0.50. On an IBM Heron processor, the preregistered sign-scramble test cannot tell SqDRIFT samples for naphthalene under $`H`$ apart from those under a sign-scrambled $`H'`$. Control circuits of similar depth on the same device show the sign effect clearly, with $`p=10^{-4}`$ (Section IX).
+The masks of reachable hops are almost always independent in our replays. In exact replays of the hardware protocols for naphthalene (three depths) and coronene (four depths), at least 98% of drawn circuits have $`\nu=0`$. Drawing naphthalene with coronene’s effective-excitation rule lowers this to 89%. The ensemble total variation (TV) between the quantum law and the cascade is at most 0.005, and replaying 45,000 coronene circuits takes under one CPU-hour (Section VI, Section VII). Scrambling the signs of all off-diagonal Hamiltonian coefficients changes the sampled ensemble by the same negligible amount. On naphthalene, exact time evolution under the same scrambles changes by TV 0.31–0.50. On an IBM Heron processor, the preregistered sign-scramble test cannot tell SqDRIFT samples for naphthalene under $`H`$ apart from those under a sign-scrambled $`H'`$. Two-rotation control circuits on the same device show the sign effect clearly, with $`p=10^{-4}`$ (Section IX).
 
 Three consequences follow for how these experiments should be read.
 
@@ -80,7 +80,7 @@ d(x)&=e^{-i\theta\mu}\Bigl(\cos\theta r-i\delta\tfrac{\sin\theta r}{r}\Bigr),\\
 u(x)&=-ie^{-i\theta\mu}\,o\,\tfrac{\sin\theta r}{r}.
 \end{aligned}
 ```
-At $`r=0`$ we use the continuous limit $`\sin(\theta r)/r=\theta`$. The hop probability is therefore $`|u|^2=|o|^2\sin^2(\theta r)/r^2`$. For a qDRIFT excitation term, normalized so that $`|o|\in\{0,1\}`$ with zero diagonal on active blocks, this is $`\sin^2\theta`$ where the excitation can act and $`0`$ elsewhere. A step with $`m=0`$ multiplies each basis state by a phase.
+At $`r=0`$ we use the continuous limit $`\sin(\theta r)/r=\theta`$. The hop probability is therefore $`|u|^2=|o|^2\sin^2(\theta r)/r^2`$. For a qDRIFT excitation term, normalized so that $`|o|\in\{0,1\}`$ with zero diagonal on active blocks, this is $`\sin^2\theta`$ where the excitation can act and $`0`$ elsewhere. A step with $`m=0`$ has $`d(x)=e^{-i\theta\langle x\rvert G\lvert x\rangle}`$ and $`u(x)=0`$.
 
 ### Paths.
 
@@ -88,9 +88,9 @@ Consider a circuit $`W=U_N\cdots U_1`$ of single-mask rotations with masks $`m_1
 
 - A history is a pattern $`s\in\{0,1\}^N`$ of stays and hops. Its endpoint is $`F\oplus Ms`$, where $`M=[m_1\cdots m_N]`$.
 
-- Its amplitude $`a(s)`$ is the product of the transition amplitudes (2) along the way.
+- Its amplitude $`a(s)`$ is the product of the transition amplitudes (2) along the way. A history (or prefix) is *valid* if every hop slot $`s_j=1`$ has $`u_j(x)\neq0`$ at the state $`x`$ reached before slot $`j`$.
 
-- The set $`K`$ collects the slots that can hop from the endpoint of some valid prefix.
+- The set $`K`$ collects the slots $`j`$ with $`u_j(x)\neq0`$ at the endpoint $`x`$ of some valid prefix.
 
 - Let $`r_M=\operatorname{rank}_{\mathbb F_2}M_K`$, and let $`\nu=|K|-r_M`$ be the nullity of the hops that can actually occur.
 
@@ -108,7 +108,7 @@ For any circuit of single-mask rotations and any input determinant $`F`$:
 
 4.  **T4.** (domination) $`P_W\le 2^\nu C_W`$ pointwise. Proposing $`b\sim C_W`$ and accepting it with probability $`P_W(b)/(2^\nu C_W(b))`$ samples $`P_W`$ exactly, with $`2^\nu`$ expected trials.
 
-5.  **T5.** (blindness) $`C_W`$ and $`K`$ are unchanged by the following:
+5.  **T5.** (blindness) $`C_W`$, $`M_K`$ and $`\nu`$ (and $`K`$, up to reindexing when diagonal gates are added or dropped) are unchanged by the following:
 
     - sign changes $`c_j\mapsto\pm c_j`$ of real coefficients;
 
@@ -118,7 +118,7 @@ For any circuit of single-mask rotations and any input determinant $`F`$:
 
     - insertion or removal of diagonal ($`m=0`$) gates.
 
-    For qDRIFT ensembles $`P_N`$ drawn with magnitude-only weights, this gives
+    For qDRIFT ensembles $`P_N`$ drawn with magnitude-only weights (including rejection rules with sign-independent acceptance), this gives
     ``` math
     \begin{gathered}
       \operatorname{TV}(P_N,C_N)\le\Pr(\nu>0),\\
@@ -127,7 +127,7 @@ For any circuit of single-mask rotations and any input determinant $`F`$:
     ```
     for every sign scramble $`H'`$ of $`H`$.
 
-6.  **T6.** (random angles) Suppose the angles are independent, every active block has equal diagonal entries, and $`\mathbb E\sin(\theta r)\cos(\theta r)=0`$ at each active block’s scale $`r`$. Then $`\mathbb E P_W`$ is the cascade with hop probabilities $`\mathbb E\sin^2(\theta r)`$, at any depth.
+6.  **T6.** (random angles) Suppose the angles are independent, every active block has equal diagonal entries, and $`\mathbb E\sin(\theta r)\cos(\theta r)=0`$ at each active block’s scale $`r`$. Then $`\mathbb E P_W`$ is the cascade with hop probabilities $`\mathbb E\sin^2(\theta r)`$ on active blocks and $`0`$ elsewhere, at any depth.
 
 ### Proof sketch
 
@@ -163,7 +163,7 @@ Our original T6 conjecture for nonunit blocks under the moment $`\mathbb E\sin\t
 
 ### Remark 3. Parity refinement
 
-Suppose every block has zero diagonal and a real off-diagonal entry. Then each history’s amplitude has the form $`(-i)^{|s|}\rho(s)`$ with $`\rho`$ real, so histories with hop counts of different parity never interfere. The nullity in T4 can then be replaced by $`\nu_e=\dim(\ker M_K\cap\{\text{even weight}\})`$, and the TV bounds of T5 by $`\Pr(\nu_e>0)`$. This applies to protocols that drop diagonal terms. Under SqDRIFT’s timing almost every naphthalene circuit samples a diagonal step, so $`\nu_e`$ rarely improves on $`\nu`$ there.
+Suppose every gate has $`m\neq0`$, zero diagonal and real off-diagonal entries. Then each history’s amplitude has the form $`(-i)^{|s|}\rho(s)`$ with $`\rho`$ real, so histories with hop counts of different parity never interfere. The nullity in T4 can then be replaced by $`\nu_e=\dim(\ker M_K\cap\{\text{even weight}\})`$, and the TV bounds of T5 by $`\Pr(\nu_e>0)`$. This applies to protocols that drop diagonal terms. Under SqDRIFT’s timing almost every naphthalene circuit samples a diagonal step, so $`\nu_e`$ rarely improves on $`\nu`$ there.
 
 ### Remark 4. Noise
 
@@ -173,7 +173,7 @@ A_\ell\lvert x\rangle=w_\ell(x)\lvert x\oplus f_\ell\rangle.
 ```
 The weight may vanish, but the flip $`f_\ell`$ is fixed for each operator. Pauli errors, dephasing and amplitude damping admit this representation. For instance, a damping jump kills the zero state and flips the one state.
 
-Fix a Kraus trajectory. Its endpoint is $`F\oplus Ms`$ translated by the XOR of the trajectory’s flips. If the masks of all non-diagonal rotations are independent, at most one history reaches each endpoint. Each probability is then a product of squared moduli, invariant under rotation sign changes. Summing over trajectories and applying any sign-independent readout channel preserves the equality. Independence must cover all potential rotations, since noise can enable previously inactive hops.
+Fix a Kraus trajectory. Its endpoint is $`F\oplus Ms`$ translated by the XOR of the trajectory’s flips. If the masks of all non-diagonal rotations in the circuit are independent, at most one history reaches each endpoint. Each trajectory’s computational-basis probabilities are then products of squared moduli, invariant under rotation sign changes. Summing over trajectories and applying any sign-independent classical readout assignment channel (or fixed-flip Kraus readout before computational-basis measurement) preserves sign invariance and equality with the corresponding noisy cascade; coherent readout rotations mix off-diagonal coherences and can restore sign dependence. Independence must cover all non-diagonal circuit gates (not only $`K`$), since noise can enable previously inactive hops.
 
 A general monomial operator can permute the masks. Starting in $`\lvert 00\rangle`$, rotate the first qubit by $`e^{-i\pi X/4}`$, swap the qubits, then rotate the second by $`e^{\mp i\pi X/4}`$. The bare masks are independent, yet the return probability is zero for equal signs and one for opposite signs. The swap brings both rotations onto the same qubit.
 
@@ -205,7 +205,7 @@ The same mechanism explains the shallow selection penalties found for plain ferm
 
 ### Normal ordering is classical sign injection.
 
-Normal ordering with respect to $`F`$ merges every term that moves $`F`$ to a given determinant $`D`$ into one generator. Its coefficient is the matrix element $`H_{DF}`$. Each $`D`$ is then reached from $`F`$ by at most one term, with one-step probability $`\sin^2\theta\,|H_{DF}|/\lambda`$. For stationary canonical Hartree–Fock, this eliminates direct singles. The cancellation that the sign-blind sampler cannot perform is done classically, before sampling, and stored in the term magnitudes.
+Normal ordering with respect to $`F`$ merges every term that moves $`F`$ to a given determinant $`D`$ into one generator. Its coefficient has magnitude $`|H_{DF}|`$. Each $`D`$ is then reached from $`F`$ by at most one term, with one-step probability $`\sin^2\theta\,|H_{DF}|/\lambda`$. For stationary canonical Hartree–Fock, this eliminates direct singles. The cancellation that the sign-blind sampler cannot perform is done classically, before sampling, and stored in the term magnitudes.
 
 At the same depth, normal ordering removed the penalty for BeH$`_2`$ and reduced it by 14.06 mHa for water. Stretched H$`_6`$ and N$`_2`$ kept penalties above 1.6 mHa. Later steps of a deeper walk can still populate singles, because only the first step is fixed.
 
@@ -233,13 +233,11 @@ This bounds individual outcome probabilities and sector leakage, and it gives a 
 
 ## VI. Naphthalene and small molecules
 
-We tested two preregistered hypotheses on naphthalene $`\pi`$-CAS(10,10) (20 qubits) at SqDRIFT’s hardware settings:
+We tested two preregistered hypotheses on naphthalene $`\pi`$-CAS(10,10) (20 qubits) at SqDRIFT’s hardware depths, using 2000 exact-law circuits per $`k`$ (versus 1000 circuits of 1024 shots on hardware \[3\]):
 
 - $`t=1`$, $`k=1,2,3`$ and $`\theta=k\lambda t/N`$;
 
 - $`N\in\{10,15,25\}`$;
-
-- 2000 circuits per $`k`$;
 
 - plain drawing, which the hardware runs appear to use, and the paper’s effective-excitation (“rails”) rule.
 
@@ -276,7 +274,7 @@ SqDRIFT attributes its sampling quality to depth. At five excitations “the sam
 
 - The classical cascade reproduces the rise: 0.164, 0.230, 0.408.
 
-- So does qDRIFT with scrambled signs: 0.164, 0.227, 0.403.
+- So does qDRIFT with scrambled signs: 0.164, 0.227–0.231, 0.403–0.406 across the three scrambles.
 
 - The log–log slopes agree within 1%.
 
@@ -286,7 +284,7 @@ The re-weighting is therefore a property of the classical hop process. It uses n
 
 - **Other partitions.** The normal-ordered partition and the public implementation’s term groups give the same picture on naphthalene: the largest $`\operatorname{TV}(P,C)`$ is 0.0019 and 0.0032, and the largest $`\operatorname{TV}(P,P')`$ is 0.0004 and 0.0033.
 
-- **Six STO-3G systems** (8–14 qubits) at the paper’s timing, with $`N/n`$ from 0.36 to 3.1. Here $`n`$ is the number of qubits, so the largest $`N`$ exceed every possible mask rank. Both TVs stay at or below 0.026. Occasional determinant-level shifts of 1–2 mHa occur where the selected sizes are 3–180 and near-ties swap. They are smaller than the fresh-draw energy noise, which reaches 22.5 mHa.
+- **Six STO-3G systems** (8–14 qubits) at the paper’s timing, with $`N/n`$ from 0.36 to 3.1. Here $`n`$ is the number of qubits, so the largest $`N`$ exceed every possible mask rank. Both TVs stay at or below 0.026. Occasional determinant-level shifts up to 2.33 mHa occur where the selected sizes are 3–180 and near-ties swap; fresh-draw energy shifts on the same grid reach 22.5 mHa.
 
 ### When do circuits see signs?
 
@@ -314,7 +312,7 @@ We rebuilt the SqDRIFT coronene Hamiltonian:
 
 Its Hartree–Fock, CISD, CCSD and CCSD(T) energies agree with the published values within 0.51 mHa. We read the reference lines of Fig. 5a from the figure’s vector paths. Its CISD, CCSD and CCSD(T) lines sit within $`0.2~\mu`$Ha of our values, meeting our Hamiltonian matching criterion.
 
-A DMRG calculation (block2 \[22\]) in Edmiston–Ruedenberg localized active orbitals \[23\] gives a reference energy:
+A DMRG calculation (block2 \[19\]) in Edmiston–Ruedenberg localized active orbitals \[20\] gives a reference energy:
 
 - bond dimension up to 2000, with discarded weight $`9.2\times10^{-6}`$;
 
@@ -374,7 +372,7 @@ Figure 5a of Ref. \[3\] describes a single full-space diagonalization per curv
 
 Both comparisons gave the registered verdict *replay worse than hardware somewhere*. The test allowed replay to exceed the digitized hardware energy by at most 1.6 mHa at each of 32 points. The read-off exceeded that margin at 31 points and the separate solves at all 32. At $`N=20`$ the read-off excess ranged from 1.58 to 9.46 mHa. At $`N=10`$ it reached 30.34 mHa at $`D=10^7`$. The registered digitization uncertainty of $`\pm1`$ mHa affects the count near the threshold but leaves the verdict unchanged. The hardware study used iterative configuration recovery with carry-over of high-weight configurations and reports strong hardware noise at $`N=20`$ \[3\]. The comparison cannot separate the effects of noise, recovery and proposal quality.
 
-As a descriptive baseline, PySCF selected CI starting from Hartree–Fock reached 18.10 mHa above DMRG at 75,742,209 determinants. This last cutoff crossed the stopping dimension. HCI \[20\] in the published figure reached 8.68 mHa at roughly $`9.54\times10^6`$ determinants. The best $`P`$ energy at the largest target remained 41.43 mHa above DMRG.
+As a descriptive baseline, PySCF selected CI starting from Hartree–Fock reached 18.10 mHa above DMRG at 75,742,209 determinants. This last cutoff crossed the stopping dimension. HCI \[22\] in the published figure reached 8.68 mHa near $`9.54\times10^6`$ determinants (and 3.50 mHa at $`1.32\times10^8`$). The best $`P`$ energy at the largest target remained 41.43 mHa above DMRG.
 
 ## VIII. The guarantee gap
 
@@ -382,7 +380,7 @@ Coverage guarantees for qDRIFT Krylov sampling bound the probability that a targ
 
 - **Coherent floor.** The floor of Section V gives $`[a-(\lambda T)^2/N]_+^2`$. It is positive exactly when $`N>(\lambda T)^2/a`$.
 
-- **SqDRIFT’s Theorem 1.** The theorem of Ref. \[3\], with the positive part its proof requires, also subtracts a single-circuit concentration term. With probability at least $`1-\delta`$ over circuits its floor is $`[a-(\lambda T)^2/N-\lambda T\sqrt{c/N}]_+^2`$, with $`c=11\ln(2^{n+1}/\delta)`$, so it needs roughly $`N>c(\lambda T/a)^2`$.
+- **SqDRIFT’s Theorem 1.** The theorem of Ref. \[3\], with the positive part its proof requires, also subtracts a single-circuit concentration term \[23\]. With probability at least $`1-\delta`$ over circuits its floor is $`[a-(\lambda T)^2/N-\lambda T\sqrt{c/N}]_+^2`$, with $`c=11\ln(2^{n+1}/\delta)`$, so it needs roughly $`N>c(\lambda T/a)^2`$.
 
 $`N_{\rm guar}`$ is the smallest integer $`N`$ at which a floor is positive.
 
@@ -456,7 +454,7 @@ We ran the test on the 156-qubit IBM Heron processor `ibm_fez`. The design and d
 
 - **What the main arm can show.** Every main pair has $`\nu=0`$, so the ideal laws of $`H`$ and $`H'`$ coincide by T3 and T5, and 62 pairs keep no gates at all. The main arm therefore tests whether the device’s noise separates the two sign variants.
 
-- **Control.** 20 pairs of two same-mask rotations that act on the Hartree–Fock state ($`\nu=1`$). After transpilation they have a mean of 55 two-qubit gates, against 83 for the main arm. In $`H'`$ the second rotation’s sign is flipped. The ideal effects are 0.5 in excitation-level TV and 0.25 in spin-string TV.
+- **Control.** 20 pairs of two same-mask rotations that act on the Hartree–Fock state ($`\nu=1`$). After transpilation they have a mean of 55 two-qubit gates (maximum 80), against 83 across all main circuits and 219 across the 38 non-empty pairs. In $`H'`$ the second rotation’s sign is flipped. The ideal effects are 0.5 in excitation-level TV and 0.25 in spin-string TV.
 
 - **Run.** All 240 circuits went in one job, at 1000 shots per circuit with twirling off. It was charged 66 QPU-seconds.
 
@@ -470,7 +468,7 @@ The preregistered verdict is *device-confirmed sign blindness* (Table IV):
 
 - The control is significant on both statistics.
 
-- The main arm is significant on neither, and both of its effects are below 0.05.
+- The main arm is significant on neither, and both of its effects are below 0.05 (restricting to the 38 non-empty pairs gives effects $`+0.0019`$ and $`+0.0005`$, with $`p=0.12`$ and 0.36).
 
 - The device keeps about a third of the control’s ideal level effect and half of its string effect.
 
@@ -487,7 +485,7 @@ Subspace energies from the two main-arm sample sets, with configuration recovery
 
 ### A statistical pitfall.
 
-The statistic first registered for this test compared pooled histograms. Simulations made before submission showed that it cancels the control’s sign effects, which point in different directions in different pairs: its ideal pooled TV is only 0.10. On the device data it would have read “noise-limited” ($`p=0.57`$ and 0.86). Comparing matched circuits preserves those effects.
+The statistic first registered for this test compared pooled histograms. Simulations made before submission showed that it cancels the control’s sign effects, which point in different directions in different pairs: its ideal pooled TVs are only 0.10 and 0.075. On the device data it would have read “noise-limited” ($`p=0.57`$ and 0.86). Comparing matched circuits preserves those effects.
 
 ## X. Limits
 
@@ -523,7 +521,7 @@ The circuit law and the final energy answer different questions. For coronene, t
 
 ## A. Data and reproduction
 
-All code, preregistrations, result records and verifiers are in the `mathgraph` repository. Each preregistration was committed, and its hash pinned, before its scored run. Table V maps every reported number to its record and producing command. The run records include the registered negative outcomes. In particular, the original T6 conjecture failed at nonunit block scale (Remark 2). The verifier returns a nonzero exit code for that counterexample even when all checks of the corrected statement pass.
+All code, preregistrations, result records and verifiers are in the `mathgraph` repository. Each scored study was preregistered with pinned input or protocol SHA-256 hashes (for `p7qx`, exported in the worker commit before host verification; for `gfml`, with a mid-run replicate addendum registered before inspecting $`D\ge10^6`$). Table V maps every reported number to its record and producing command. The run records include the registered negative outcomes. In particular, the original T6 conjecture failed at nonunit block scale (Remark 2). The verifier returns a nonzero exit code for that counterexample even when all checks of the corrected statement pass.
 
 - **Inputs.** The coronene and naphthalene Hamiltonians and the replay samples live under `mathgraph-data/`, with SHA-256 hashes recorded in the result files.
 
@@ -589,12 +587,12 @@ All code, preregistrations, result records and verifiers are in the `mathgraph` 
 
 \[18\] N. S. Blunt, Fixed and partial-node approximations in Slater determinant space for molecules, J. Chem. Theory Comput. **17**, 6092 (2021), arXiv:2105.09875.
 
-\[19\] C.-F. Chen, H.-Y. Huang, R. Kueng and J. A. Tropp, Concentration for random product formulas, PRX Quantum **2**, 040305 (2021).
+\[19\] H. Zhai *et al.*, Block2: a comprehensive open source framework to develop and apply state-of-the-art DMRG algorithms in electronic structure and beyond, J. Chem. Phys. **159**, 234801 (2023).
 
-\[20\] A. A. Holmes, N. M. Tubman and C. J. Umrigar, Heat-bath configuration interaction, J. Chem. Theory Comput. **12**, 3674 (2016).
+\[20\] C. Edmiston and K. Ruedenberg, Localized atomic and molecular orbitals, Rev. Mod. Phys. **35**, 457 (1963).
 
 \[21\] Q. Sun *et al.*, Recent developments in the PySCF program package, J. Chem. Phys. **153**, 024109 (2020).
 
-\[22\] H. Zhai *et al.*, Block2: a comprehensive open source framework to develop and apply state-of-the-art DMRG algorithms in electronic structure and beyond, J. Chem. Phys. **159**, 234801 (2023).
+\[22\] A. A. Holmes, N. M. Tubman and C. J. Umrigar, Heat-bath configuration interaction, J. Chem. Theory Comput. **12**, 3674 (2016).
 
-\[23\] C. Edmiston and K. Ruedenberg, Localized atomic and molecular orbitals, Rev. Mod. Phys. **35**, 457 (1963).
+\[23\] C.-F. Chen, H.-Y. Huang, R. Kueng and J. A. Tropp, Concentration for random product formulas, PRX Quantum **2**, 040305 (2021).

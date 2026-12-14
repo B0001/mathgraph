@@ -39,8 +39,8 @@ At $r=0$ we use the continuous limit $\sin(\theta r)/r=\theta$.
 The hop probability is therefore $|u|^2=|o|^2\sin^2(\theta r)/r^2$. For a
 qDRIFT excitation term, normalized so that $|o|\in\{0,1\}$ with zero
 diagonal on active blocks, this is $\sin^2\theta$ where the excitation can
-act and $0$ elsewhere. A step with $m=0$ multiplies each basis state by a
-phase.
+act and $0$ elsewhere. A step with $m=0$ has $d(x)=e^{-i\theta\bra xG\ket x}$
+and $u(x)=0$.
 
 \paragraph*{Paths.}
 Consider a circuit $W=U_N\cdots U_1$ of single-mask rotations with masks
@@ -50,9 +50,11 @@ the identity between gates.
 \item A history is a pattern $s\in\{0,1\}^N$ of stays and hops. Its endpoint
   is $F\oplus Ms$, where $M=[m_1\cdots m_N]$.
 \item Its amplitude $a(s)$ is the product of the transition amplitudes
-  \eqref{eq:block} along the way.
-\item The set $K$ collects the slots that can hop from the endpoint of some
-  valid prefix.
+  \eqref{eq:block} along the way. A history (or prefix) is \emph{valid} if
+  every hop slot $s_j=1$ has $u_j(x)\neq0$ at the state $x$ reached before
+  slot $j$.
+\item The set $K$ collects the slots $j$ with $u_j(x)\neq0$ at the endpoint
+  $x$ of some valid prefix.
 \item Let $r_M=\rk M_K$, and let $\nu=|K|-r_M$ be the nullity of the hops
   that can actually occur.
 \end{itemize}
@@ -71,14 +73,16 @@ For any circuit of single-mask rotations and any input determinant $F$:
 \item[T4] (domination) $P_W\le 2^\nu C_W$ pointwise. Proposing $b\sim C_W$ and
   accepting it with probability $P_W(b)/(2^\nu C_W(b))$ samples $P_W$
   exactly, with $2^\nu$ expected trials.
-\item[T5] (blindness) $C_W$ and $K$ are unchanged by the following:
+\item[T5] (blindness) $C_W$, $M_K$ and $\nu$ (and $K$, up to reindexing when
+  diagonal gates are added or dropped) are unchanged by the following:
   \begin{itemize}
   \item sign changes $c_j\mapsto\pm c_j$ of real coefficients;
   \item conjugate rephasing of the off-diagonal entries;
   \item a common diagonal offset of a block;
   \item insertion or removal of diagonal ($m=0$) gates.
   \end{itemize}
-  For qDRIFT ensembles $P_N$ drawn with magnitude-only weights, this gives
+  For qDRIFT ensembles $P_N$ drawn with magnitude-only weights (including
+  rejection rules with sign-independent acceptance), this gives
   \begin{gather*}
   \TV(P_N,C_N)\le\Pr(\nu>0),\\
   \TV\bigl(P_N(H),P_N(H')\bigr)\le\Pr(\nu>0)
@@ -87,7 +91,8 @@ For any circuit of single-mask rotations and any input determinant $F$:
 \item[T6] (random angles) Suppose the angles are independent, every active
   block has equal diagonal entries, and $\mathbb E\sin(\theta r)\cos(\theta r)=0$
   at each active block's scale $r$. Then $\mathbb E P_W$ is the cascade with
-  hop probabilities $\mathbb E\sin^2(\theta r)$, at any depth.
+  hop probabilities $\mathbb E\sin^2(\theta r)$ on active blocks and $0$
+  elsewhere, at any depth.
 \end{enumerate}
 \end{theorem}
 
@@ -152,7 +157,7 @@ as in T6.
 \end{remark}
 
 \begin{remark}[Parity refinement]\label[remark]{rem:parity}
-Suppose every block has zero diagonal and a real off-diagonal entry. Then
+Suppose every gate has $m\neq0$, zero diagonal and real off-diagonal entries. Then
 each history's amplitude has the form $(-i)^{|s|}\rho(s)$ with $\rho$ real,
 so histories with hop counts of different parity never interfere. The
 nullity in T4 can then be replaced by
@@ -174,11 +179,15 @@ For instance, a damping jump kills the zero state and flips the one state.
 
 Fix a Kraus trajectory. Its endpoint is $F\oplus Ms$ translated by the
 XOR of the trajectory's flips. If the masks of all non-diagonal rotations
-are independent, at most one history reaches each endpoint. Each
-probability is then a product of squared moduli, invariant under rotation
-sign changes. Summing over trajectories and applying any sign-independent
-readout channel preserves the equality. Independence must cover all
-potential rotations, since noise can enable previously inactive hops.
+in the circuit are independent, at most one history reaches each endpoint.
+Each trajectory's computational-basis probabilities are then products of
+squared moduli, invariant under rotation sign changes. Summing over
+trajectories and applying any sign-independent classical readout assignment
+channel (or fixed-flip Kraus readout before computational-basis measurement)
+preserves sign invariance and equality with the corresponding noisy cascade;
+coherent readout rotations mix off-diagonal coherences and can restore sign
+dependence. Independence must cover all non-diagonal circuit gates (not only
+$K$), since noise can enable previously inactive hops.
 
 A general monomial operator can permute the masks. Starting in
 $\ket{00}$, rotate the first qubit by $e^{-i\pi X/4}$, swap the qubits,

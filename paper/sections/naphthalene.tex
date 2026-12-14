@@ -1,11 +1,11 @@
 \section{Naphthalene and small molecules}\label{sec:naphthalene}
 
 We tested two preregistered hypotheses on naphthalene $\pi$-CAS(10,10)
-(20 qubits) at SqDRIFT's hardware settings:
+(20 qubits) at SqDRIFT's hardware depths, using 2000 exact-law circuits per
+$k$ (versus 1000 circuits of 1024 shots on hardware~\cite{piccinelli2025sqdrift}):
 \begin{itemize}
 \item $t=1$, $k=1,2,3$ and $\theta=k\lambda t/N$;
 \item $N\in\{10,15,25\}$;
-\item 2000 circuits per $k$;
 \item plain drawing, which the hardware runs appear to use, and the paper's
   effective-excitation (``rails'') rule.
 \end{itemize}
@@ -79,7 +79,8 @@ shots, at $N=5$, 20 and 50.
   magnitude, over the reachable component, rises with depth: 0.164, 0.229,
   then 0.405.
 \item The classical cascade reproduces the rise: 0.164, 0.230, 0.408.
-\item So does qDRIFT with scrambled signs: 0.164, 0.227, 0.403.
+\item So does qDRIFT with scrambled signs: 0.164, 0.227--0.231, 0.403--0.406
+  across the three scrambles.
 \item The log--log slopes agree within 1\%.
 \end{itemize}
 The re-weighting is therefore a property of the classical hop process. It
@@ -95,9 +96,9 @@ correlation does not improve with depth (0.50, 0.57, 0.49).
 \item \textbf{Six STO-3G systems} (8--14 qubits) at the paper's timing, with
   $N/n$ from 0.36 to 3.1. Here $n$ is the number of qubits, so the largest
   $N$ exceed every possible mask rank. Both TVs stay at or below 0.026.
-  Occasional determinant-level shifts of 1--2~mHa occur where the selected
-  sizes are 3--180 and near-ties swap. They are smaller than the fresh-draw
-  energy noise, which reaches 22.5~mHa.
+  Occasional determinant-level shifts up to 2.33~mHa occur where the selected
+  sizes are 3--180 and near-ties swap; fresh-draw energy shifts on the same
+  grid reach 22.5~mHa.
 \end{itemize}
 
 \paragraph*{When do circuits see signs?}

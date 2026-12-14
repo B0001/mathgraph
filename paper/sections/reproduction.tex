@@ -1,8 +1,11 @@
 \section{Data and reproduction}\label{app:reproduction}
 
 All code, preregistrations, result records and verifiers are in the
-\texttt{mathgraph} repository. Each preregistration was committed, and its
-hash pinned, before its scored run. \Cref{tab:repro} maps every reported
+\texttt{mathgraph} repository. Each scored study was preregistered with
+pinned input or protocol SHA-256 hashes (for \texttt{p7qx}, exported in the
+worker commit before host verification; for \texttt{gfml}, with a mid-run
+replicate addendum registered before inspecting $D\ge10^6$). \Cref{tab:repro}
+maps every reported
 number to its record and producing command. The run records include the registered negative outcomes.
 In particular, the original T6 conjecture failed at nonunit block scale
 (\cref{rem:necessity}). The verifier returns a nonzero exit code for that

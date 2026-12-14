@@ -263,3 +263,47 @@ def test_fixed_flip_noise_keeps_independent_circuits_sign_blind():
     cycle = [c.fermion((b,), (a,)) for a, b in ((0, 1), (1, 2), (2, 3), (3, 0))]   # rem:necessity, nullity 1
     base = law(cycle, (1,) * 4, 1, (pi / 4,) * 4)
     assert np.abs(law(cycle, (1, 1, 1, -1), 1, (pi / 4,) * 4) - base).max() > 0.05
+
+
+def test_readout_channel_classical_vs_coherent_sign_sensitivity():
+    """Classical readout assignment preserves sign blindness; coherent readout can restore sign sensitivity."""
+    # Classical asymmetric readout assignment matrix on 2 qubits after independent-mask rotations
+    terms = [c.pauli("IX", .7), c.pauli("XI", 1.1)]
+    F, thetas = 0b01, (pi / 5, pi / 7)
+    rng = np.random.default_rng(c.SEED)
+    M = rng.uniform(0.1, 1.0, size=(4, 4))
+    M /= M.sum(axis=0, keepdims=True)
+    probs = [M @ c.abs2(dense_law([(t if s > 0 else -t, th) for t, s, th in zip(terms, signs, thetas)], F, 2))
+             for signs in product((1, -1), repeat=2)]
+    for p in probs[1:]:
+        np.testing.assert_allclose(p, probs[0], atol=1e-12, rtol=0)
+
+    # Coherent readout rotation V = exp(i alpha X) before Z measurement breaks sign blindness on nu=0 circuit
+    alpha = 0.2
+    V = np.array([[np.cos(alpha), 1j * np.sin(alpha)], [1j * np.sin(alpha), np.cos(alpha)]])
+    p0 = {}
+    for sign in (1, -1):
+        U = c.gate(c.pauli("X", sign), pi / 4, 1)[0]
+        p0[sign] = abs((V @ U)[0, 0]) ** 2
+    assert p0[1] - p0[-1] == pytest.approx(np.sin(2 * alpha), abs=1e-12)
+    assert abs(p0[1] - p0[-1]) > 0.38
+
+
+def test_t6_inactive_block_with_unequal_diagonal():
+    """T6 hop probability is 0 on inactive blocks even when unequal diagonal entries make r > 0."""
+    t_inact = c.Term(
+        mask=1,
+        d=lambda x: np.where(x == 2, 1.0, np.where(x == 3, -1.0, 0.0)),
+        o=lambda x: np.where((x & 2) == 0, 1.0, 0.0),
+    )
+    # Starting on the inactive block (F=2 = 10_2), r = |delta| = 1 > 0 so E[sin^2(theta r)] = 0.5, yet hop prob is 0.
+    for th in (-pi / 4, pi / 4):
+        np.testing.assert_allclose(c.abs2(dense_law([(t_inact, th)], F=2, n=2)), [0.0, 0.0, 1.0, 0.0], atol=1e-12)
+
+    # 3-step circuit averaging exactly over all 8 angle triples in {-0.7, +0.7}^3 matches active-only cascade.
+    t_flip = c.pauli("IX")
+    P_avg = np.zeros(4)
+    for th1, th2, th3 in product((-0.7, 0.7), repeat=3):
+        P_avg += c.abs2(dense_law([(t_flip, th1), (t_inact, th2), (t_flip, th3)], F=0, n=2)) / 8.0
+    C_expected = dense_law([(t_flip, 0.7), (t_inact, 0.7), (t_flip, 0.7)], F=0, n=2, law=True)
+    np.testing.assert_allclose(P_avg, C_expected, atol=1e-12, rtol=0)

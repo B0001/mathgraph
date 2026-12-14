@@ -37,7 +37,8 @@ before submission.
   separates the two sign variants.
 \item \textbf{Control.} 20 pairs of two same-mask rotations that act on the
   Hartree--Fock state ($\nu=1$). After transpilation they have a mean of 55
-  two-qubit gates, against 83 for the main arm. In $H'$ the second rotation's
+  two-qubit gates (maximum 80), against 83 across all main circuits and 219
+  across the 38 non-empty pairs. In $H'$ the second rotation's
   sign is flipped. The ideal effects are 0.5 in excitation-level TV and 0.25
   in spin-string TV.
 \item \textbf{Run.} All 240 circuits went in one job, at 1000 shots per
@@ -59,7 +60,8 @@ The preregistered verdict is \emph{device-confirmed sign blindness}
 \begin{itemize}
 \item The control is significant on both statistics.
 \item The main arm is significant on neither, and both of its effects are
-  below 0.05.
+  below 0.05 (restricting to the 38 non-empty pairs gives effects $+0.0019$
+  and $+0.0005$, with $p=0.12$ and 0.36).
 \item The device keeps about a third of the control's ideal level effect
   and half of its string effect.
 \end{itemize}
@@ -89,6 +91,7 @@ to distinguish the two samplers.
 \paragraph*{A statistical pitfall.} The statistic first registered for this
 test compared pooled histograms. Simulations made before submission
 showed that it cancels the control's sign effects, which point in
-different directions in different pairs: its ideal pooled TV is only 0.10.
+different directions in different pairs: its ideal pooled TVs are only 0.10
+and 0.075.
 On the device data it would have read ``noise-limited'' ($p=0.57$ and
 0.86). Comparing matched circuits preserves those effects.
