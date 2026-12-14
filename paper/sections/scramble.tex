@@ -11,10 +11,8 @@ built from Hamiltonian simulation:
   select.
 \end{enumerate}
 The scramble preserves every term magnitude, the qDRIFT draw law and the
-one-norm. It destroys the cancellations that make $H$ a particular molecule:
-Brillouin's theorem, exchange cancellations and nodal structure. A sampler
-whose output is invariant under the scramble cannot be using the
-interference that distinguishes $H$ from a sign-free problem. For an ideal
+one-norm. It can disrupt cancellations such as the one in Brillouin's theorem.
+A null result for one scramble need not imply invariance under all sign changes. For an ideal
 SqDRIFT ensemble, T5 bounds the change by $\Pr(\nu>0)$.
 
 The test is only informative if the sampler could, in principle, have seen
@@ -47,7 +45,7 @@ before submission.
 \end{itemize}
 
 The primary statistic is the mean over pairs of the per-pair TV. Its null
-distribution comes from exact within-pair permutations of shots. It is
+distribution is estimated from $10^4$ within-pair permutations of shots. It is
 computed for two histograms, with a Holm correction at $\alpha=0.01$:
 \begin{itemize}
 \item the excitation level relative to Hartree--Fock, 0--10, plus a bin for
@@ -56,7 +54,17 @@ computed for two histograms, with a Holm correction at $\alpha=0.01$:
   50 most frequent pooled strings plus an ``other'' bin.
 \end{itemize}
 
-\begin{table}[t]
+The preregistered verdict is \emph{device-confirmed sign blindness}
+(\cref{tab:hw}):
+\begin{itemize}
+\item The control is significant on both statistics.
+\item The main arm is significant on neither, and both of its effects are
+  below 0.05.
+\item The device keeps about a third of the control's ideal level effect
+  and half of its string effect.
+\end{itemize}
+
+\begin{table}[!htbp]
 \caption{Sign-scramble test on \texttt{ibm\_fez}. Effect = observed mean
 per-pair TV minus its permutation-null mean; $p$ from $10^4$ within-pair
 shot permutations. The main arm has 100 circuit pairs, the control 20.}\label{tab:hw}
@@ -72,25 +80,15 @@ control & strings & 0.188 & 0.058 & 0.130 & $10^{-4}$ & 0.25 \\
 \end{ruledtabular}
 \end{table}
 
-The preregistered verdict is \emph{device-confirmed sign blindness}
-(\cref{tab:hw}):
-\begin{itemize}
-\item The control is significant on both statistics.
-\item The main arm is significant on neither, and both of its effects are
-  below 0.05.
-\item The device keeps about a third of the control's ideal level effect
-  and half of its string effect.
-\end{itemize}
 Subspace energies from the two main-arm sample sets, with configuration
 recovery, differ by 0.11~mHa (both within 0.14~mHa of FCI). For naphthalene,
 the Cartesian closure of either noisy sample set spans 94\% of the
-63{,}504-determinant sector. This agreement shows that the two sample sets
-are interchangeable, not that either is selective.
+63{,}504-determinant sector. Such extensive overlap leaves little room for this energy test
+to distinguish the two samplers.
 
 \paragraph*{A statistical pitfall.} The statistic first registered for this
 test compared pooled histograms. Simulations made before submission
 showed that it cancels the control's sign effects, which point in
 different directions in different pairs: its ideal pooled TV is only 0.10.
 On the device data it would have read ``noise-limited'' ($p=0.57$ and
-0.86). A sign-scramble test must compare matched circuits, not pooled
-samples.
+0.86). Comparing matched circuits preserves those effects.

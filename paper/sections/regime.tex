@@ -5,15 +5,17 @@ target determinant $b$ is never observed. They are nonvacuous only above a
 minimum depth. Let $\gamma_0$ be the reference overlap with the ground state,
 $\beta=|\langle b|\phi_0\rangle|^2$ the target's ground-state weight, $d$ the
 number of Krylov states and $T$ the largest evolution time, and set
-$a=|\gamma_0|\sqrt\beta/d$. Two floors apply to the per-circuit hit
-probability of $b$:
+$a=|\gamma_0|\sqrt\beta/d$. Assume some sampled time $t_b\le T$
+has $|\bra b e^{-iHt_b}\ket F|\ge a$. For independent qDRIFT draws
+we compare two bounds on the hit probability at that time.
 \begin{itemize}
 \item \textbf{Coherent floor.} The floor of \cref{sec:floor} gives
   $[a-(\lambda T)^2/N]_+^2$. It is positive exactly when
   $N>(\lambda T)^2/a$.
 \item \textbf{SqDRIFT's Theorem~1.} The theorem of
   Ref.~\cite{piccinelli2025sqdrift}, with the positive part its proof
-  requires, also subtracts a single-circuit concentration term. Its floor is
+  requires, also subtracts a single-circuit concentration term.
+  With probability at least $1-\delta$ over circuits its floor is
   $[a-(\lambda T)^2/N-\lambda T\sqrt{c/N}]_+^2$, with
   $c=11\ln(2^{n+1}/\delta)$, so it needs roughly $N>c(\lambda T/a)^2$.
 \end{itemize}
@@ -25,13 +27,15 @@ We evaluate both floors optimistically:
   $k\le3$). Counting the $k=0$ state, $d=4$, would raise the coherent-floor
   $N_{\rm guar}$ by a factor $4/3$.
 \item $\delta=0.01$.
-\item $|\gamma_0|$ is the Hartree--Fock overlap, and $\beta$ is the
-  $M^\ast$-th largest exact ground-state weight. $M^\ast$ is the smallest
-  determinant count that reaches chemical accuracy.
+\item For the small systems and naphthalene we use the Hartree--Fock
+  overlap and the $M^\ast$-th largest exact ground-state weight.
+  $M^\ast$ is the first size reaching chemical accuracy in the
+  exact-evolution ranking. For coronene we use the proxies described below.
 \end{itemize}
 These choices ignore the loss of concentration inside the Krylov
-construction and assume that the theorems' premise holds. Correcting either
-would only raise $N_{\rm guar}$.
+construction. We use the same independent-draw formulas as a reference
+scale for effective drawing. We have not established either the exact-time
+premise or these guarantees for the conditional draw law.
 
 We also mark where exact replay itself becomes expensive. $N_{\rm cl}$ is the
 first depth at which replaying one circuit costs $10^{12}$ operations. The
@@ -54,7 +58,7 @@ $10^{12}$ operations.
 $N_{\rm guar}$: first depth with a positive coverage floor, under the
 coherent floor (\cref{sec:floor}) and under SqDRIFT's
 Theorem~1~\cite{piccinelli2025sqdrift}.
-Last column: coherent-floor $N_{\rm guar}/N_{\rm hw}$.
+Coronene uses approximate-state proxies. Last column: coherent-floor $N_{\rm guar}/N_{\rm hw}$.
 Notes:
 $^a$No hardware run; the SqDRIFT protocol at its largest hardware depth,
 with plain drawing.
@@ -76,7 +80,7 @@ $^c$Not reached up to 200 rotations per Krylov step.}\label{tab:regime}
 \item \textbf{The guarantees need orders of magnitude more depth.} For every
   system with a Hamiltonian, the coherent floor needs at least
   $3.4\times10^4$ times the hardware depth. SqDRIFT's Theorem~1 needs at
-  least $2.9\times10^8$ times.
+  least $2.8\times10^8$ times.
 \item \textbf{Naphthalene.} The hardware depth of 25 sits far below
   $N_{\rm cl}=1.6\times10^7$, which the 63{,}504-determinant sector sets.
   The coherent floor starts at $5.6\times10^8$, 35 times beyond
@@ -88,16 +92,22 @@ $^c$Not reached up to 200 rotations per Krylov step.}\label{tab:regime}
   nothing about a classical frontier.
 \item \textbf{Sign awareness comes first.} Where the scrambles reach
   $N_\pm$, the coherent floor needs about $10^3$ to $10^6$ times more depth.
-  At $N_{\rm guar}$, the qDRIFT channel lies within
-  $O((\lambda T)^2/N)=O(a)$ of exact evolution in diamond
-  norm~\cite{campbell2019qdrift}, and exact evolution is sign-aware
-  (\cref{sec:naphthalene}). The guarantees therefore begin only where the
-  circuits see signs.
+  This ordering on the measured grid does not establish monotonicity
+  of sign sensitivity with depth.
 \end{itemize}
-\TBD{gfml: coronene $\beta$ from the $D=10^7$ solution; $N_{\rm guar}$ and
-the ratio.} Both coronene runs lie an order of magnitude below their
-replay depth: 20 against $N_{\rm cl}=197$ on Heron r3, and 25 against 380 on
-Heron r2. For the follow-up studies without a staged Hamiltonian, only the
+\paragraph*{Coronene estimates.}
+No truncation of the largest $N=20$ replay solution reached chemical
+accuracy. We used its millionth largest weight, $6.89\times10^{-10}$, for
+$\beta$ and the square root of its largest weight, 0.870, for
+$|\gamma_0|$. These bound later weights and the reference overlap
+within this approximate state. They give no rigorous bounds for the
+exact ground state. Under these proxies the two floors first become
+positive near $6.64\times10^{11}$ and $3.70\times10^{19}$ rotations.
+The coherent threshold is $3.32\times10^{10}$ times the Heron r3 depth
+of 20 and $2.66\times10^{10}$ times the r2 depth of 25. The corresponding
+replay estimates are 197 and 380 rotations.
+
+For the follow-up studies without a staged Hamiltonian, only the
 support bound applies. It allows at most $3.3\times10^4$ strings per circuit
-for Mn-salen and $10^6$ for the shell model, as Kardashin
+for Mn-salen and $2^{20}$ for the shell model, as Kardashin
 et~al.\ note~\cite{kardashin2026shell}.

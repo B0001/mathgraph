@@ -72,19 +72,20 @@ def fig_energy(gfml=ROOT / "results/mathgraph-gfml.json"):
         ax.plot([d for d, _ in hci], [mha(e) for _, e in hci], color=INK, lw=.8, ls=":", label="HCI")
         if r["cipsi"]:
             ax.plot([c["D"] for c in r["cipsi"]], [mha(c["energy"]) for c in r["cipsi"]], color=INK, lw=.8, ls="-.",
-                    label="CIPSI")
+                    marker=".", ms=3, label="PySCF SCI")
         big = E.get(("P", N, 10**7), {}).get("readoff")
         if big:
             ax.plot(list(map(int, big)), [mha(e) for e in big.values()], color=BLUE, lw=1.5, label="replay read-off")
         for arm, color, marker in (("P", BLUE, "o"), ("C", AQUA, "^"), ("Pscr", ORANGE, "s")):
-            pts = sorted((D, mha(x["energy"])) for (a, n, D), x in E.items() if a == arm and n == N)
+            pts = sorted((x["D"], mha(x["energy"])) for (a, n, _), x in E.items() if a == arm and n == N)
             ax.plot(*zip(*pts), ls="none", marker=marker, ms=4, mfc="none", mec=color, mew=1,
                     label={"P": "SQD, $P$", "C": "SQD, $C$", "Pscr": "SQD, $P'$"}[arm])
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ax.set_xlim(2e3, 2e7)
-        ax.set_ylim(2, 200)
-        ax.set_xticks([1e4, 1e5, 1e6, 1e7])
+        ax.set_xlim(2e3, 2e8)
+        ax.set_ylim(2, 240)
+        ax.set_xticks([1e4, 1e5, 1e6, 1e7, 1e8])
+        ax.tick_params(axis="x", labelsize=7)
         ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_yticks([2, 5, 10, 20, 50, 100, 200])
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
@@ -95,8 +96,9 @@ def fig_energy(gfml=ROOT / "results/mathgraph-gfml.json"):
         ax.spines[["top", "right"]].set_visible(False)
         ax.set_xlabel("subspace dimension $D$")
     axes[0].set_ylabel(r"$E-E_{\rm DMRG}$ (mHa)")
-    axes[0].legend(loc="lower left", fontsize=5.5, handlelength=1.8, borderaxespad=.2)
-    fig_.tight_layout(w_pad=.3)
+    fig_.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=7,
+                fontsize=7, handlelength=1.8, columnspacing=1.3)
+    fig_.tight_layout(w_pad=.3, rect=(0, 0, 1, .90))
     fig_.savefig(OUT / "fig_energy.pdf", metadata={"CreationDate": None})   # reproducible bytes
     fig_.savefig(OUT / "fig_energy.png", dpi=200)
 
@@ -137,7 +139,7 @@ def sci(x):
 
 
 def tab_regime():
-    """Body of Table tab:regime from results/mathgraph-tggn.json. Missing coronene N_guar prints as a TBD."""
+    """Body of Table tab:regime from results/mathgraph-tggn.json. Require the scored coronene inputs."""
     r = load("mathgraph-tggn.json")
     names = {"h2o_cas44": r"H$_2$O CAS(4,4)$^a$", "h4_chain_r1.5": r"H$_4$ chain$^a$", "h2o": r"H$_2$O$^a$",
              "beh2": r"BeH$_2$$^a$", "h6_chain_r2.0": r"H$_6$ chain$^a$", "n2_cas66_r1.6": r"N$_2$ CAS(6,6)$^a$",
@@ -155,7 +157,7 @@ def tab_regime():
                  "n.r.$^c$" if pm == "not reached" else sci(pm),
                  sci(row["N_cl"]["support"]) if row["system"] else "--"]
         if pending:
-            cells += [r"\TBD{gfml}"] * 3
+            raise ValueError("Regenerate the regime table with the coronene SQD weights and read-offs")
         else:
             cells += [sci(g and g["thm1prime"]), sci(g and g["thm1"]),
                       sci(g and row["ratio_N_guar_over_N_hw"]["thm1prime"])]

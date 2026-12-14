@@ -1,0 +1,55 @@
+{
+ "bead": "mathgraph-gfml",
+ "solver_revision": "979f48d2e5c0c4d9561c7e00590f58d5637e79d3",
+ "scoring_base": "9a04ce57af928c8bce56245c53e9ad31cde1547e",
+ "preregistration": "sandbox-handoffs/mathgraph-gfml-prereg.md",
+ "commands": [
+  "bash mathgraph/discovery/coronene_sqd_vm.sh",
+  "cat sqd-N{5,10,15,20}.jsonl > sqd.jsonl",
+  "python -m mathgraph.discovery.coronene_sqd score",
+  "python -m mathgraph.discovery.coronene_replicates score main=mathgraph-data/gfml/sqd.jsonl reps=mathgraph-data/gfml/replicates/sqd.jsonl"
+ ],
+ "vm": {
+  "name": "mathgraph-gfml-sci",
+  "machine": "c2d-standard-32",
+  "provisioning": "SPOT",
+  "project": "tlsmbl-compute",
+  "zone": "us-central1-c",
+  "disk": "50 GiB pd-balanced",
+  "insert_done": "2026-12-13T15:36:45.954+00:00",
+  "deferred_delete_done": "2026-12-14T15:36:57.908+00:00",
+  "run_log": [
+   "check exit 0 2026-12-13T15:59:48Z",
+   "sqd N=20 exit 0 0 2026-12-14T05:30:18Z",
+   "sqd N=15 exit 0 0 2026-12-14T07:09:49Z",
+   "sqd N=5 exit 0 0 2026-12-14T08:09:18Z",
+   "sqd N=10 exit 0 0 2026-12-14T08:58:36Z",
+   "cipsi exit 0 2026-12-14T15:09:02Z"
+  ]
+ },
+ "cost": {
+  "hours": 24.00332,
+  "prices_source": "results/mathgraph-b7b5.json vm.prices (2026-12-12), 730 hours per disk month",
+  "compute_usd_est": 16.6909,
+  "disk_usd_est": 0.1644,
+  "total_usd_est": 16.86,
+  "billed_usd": null
+ },
+ "checks": {
+  "converged_sqd": 84,
+  "cipsi_rungs": 5,
+  "max_process_rss_gib": 5.568622589111328,
+  "max_readoff_residual_ha": 6.821210263296962e-13
+ },
+ "sha256": {
+  "mathgraph/discovery/coronene_sqd_vm.sh": "949e8bd890aed366a441bfb9b5c8ff6ef239eedf6c819e03d94c5c9e0f31f2ec",
+  "mathgraph/discovery/coronene_sqd.py": "553cff4dcc30175072627aa209e0c8de68e3e122104704af7aa193c93f986eff",
+  "mathgraph-data/gfml/sqd.jsonl": "4b8af9e6e0d1d2f4525fcc0516b81284e03257b1742996df5988f8bb7c56c801",
+  "mathgraph-data/gfml/cipsi.jsonl": "d89227e93db67ecb8b2e314459a70cf543c6bf1c896fb54bdf47f2ee49f5ff4b",
+  "mathgraph-data/gfml/weights-P-N20.npy": "e6bf3e33dac52a610fd6a91295d2f70cc3aa0bbc2470c4496e80ec95a9e59c16",
+  "mathgraph-data/gfml/replicates/sqd.jsonl": "913792ad4362a124039a1cd76764fd78efe5f0c537e9c390736604e05d016bf9",
+  "results/mathgraph-gfml-fig5a.json": "077dfe83f59cc19686e7828bf0466aa01ca321cf4499a8133adac013ce882e70",
+  "results/mathgraph-gfml.json": "6ecf2b8e623c252083b0a22a8f67071897fcf338398cd6bb3366733ab4928215",
+  "results/mathgraph-gfml-replicates.json": "f5f6f7c6cb14d82431542c1552c8afcc5d534eede190c87c0a4198f710a6c746"
+ }
+}

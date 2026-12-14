@@ -1,0 +1,172 @@
+{
+ "bead": "mathgraph-1k1v",
+ "statement": "beta1(Delta(P)) <= beta1_GLMY(Hasse(P)) <= beta1(Delta(P)) + sum_{a<b,(a,b) nonempty} (c*(a,b) - 1), GF(2), every poset with n <= 7",
+ "verdict": "PASS (exhaustive through n=7)",
+ "counts": {
+  "posets_by_n": [
+   1,
+   1,
+   2,
+   7,
+   40,
+   357,
+   4824,
+   96428
+  ],
+  "expected_by_n": [
+   1,
+   1,
+   2,
+   7,
+   40,
+   357,
+   4824,
+   96428
+  ],
+  "equal_lower": 94624,
+  "tight_upper": 101627
+ },
+ "slack_histogram": {
+  "0": 101627,
+  "1": 33
+ },
+ "minimal_violation": null,
+ "minimal_strict_upper": {
+  "n": 7,
+  "relations": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "hasse_edges": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "glmy": 1,
+  "quotient": 1,
+  "order_beta1": 0,
+  "upper": 2
+ },
+ "settings": {
+  "n_max": 7,
+  "wall_seconds": 3600,
+  "memory_bytes": 4294967296,
+  "memory_cap": "not enforced: current limit exceeds maximum limit"
+ },
+ "provenance": {
+  "checkout": "6006939dce1fa3e727c992cc6768ef78c7633b59",
+  "protocol_sha256": "524bfb4584bd48f8c1139c4fe3ee3f76386873550d98135187214b2fc74bc480",
+  "run_py_sha256": "fdcd8ffed82da9f9b64c2b68b33e7cb461f5f4f84a247d9e51242ce9b4998f96",
+  "wkg29_law_run_py_sha256": "349c02d8261e89644c51249390213a33948bf47617db5706b6547a0d2b56a224",
+  "wkg29_run_py_sha256": "4d18e967832ed7ff6b6f5c85eb1b500726523b4d4a52057d685b1cfb36ec9628",
+  "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "packages": "stdlib only",
+  "reproduction": "uv run python experiments/cloud50/hasse-sandwich/run.py",
+  "elapsed_seconds": 7.3,
+  "peak_rss_bytes": 22904832
+ }
+}

@@ -28,15 +28,15 @@ rotations acting on a determinant we prove a path-mask theorem
 \item interference occurs only along linear dependencies of $M$ over
   $\mathbb F_2$;
 \item when the masks are independent, the measurement law is a classical
-  cascade in which each rotation fires independently, whatever the
-  coefficient signs and diagonal energies;
+  cascade in which each allowed hop uses a fresh coin, regardless of the
+  coefficient signs and intervening diagonal phases;
 \item in general the law is dominated by $2^\nu$ times the cascade, where
-  $\nu$ is the nullity, which gives an exact rejection sampler.
+  $\nu$ is the nullity of the reachable hop masks, which gives an exact rejection sampler.
 \end{itemize}
 The core identity is formalized in Lean.
 
-The published protocols draw circuits whose masks are almost always
-independent. In exact replays of the hardware protocols for naphthalene
+The masks of reachable hops are almost always independent in our
+replays. In exact replays of the hardware protocols for naphthalene
 (three depths) and coronene (four depths), at least 98\% of drawn circuits
 have $\nu=0$. Drawing naphthalene with coronene's
 effective-excitation rule lowers this to 89\%. The ensemble
@@ -44,7 +44,7 @@ total variation (TV) between the quantum law and the cascade is at most
 0.005, and replaying 45{,}000 coronene circuits takes under one CPU-hour
 (\cref{sec:naphthalene,sec:coronene}). Scrambling the signs of all
 off-diagonal Hamiltonian coefficients changes the sampled ensemble by the same
-negligible amount. Exact time evolution under the same scrambles changes by
+negligible amount. On naphthalene, exact time evolution under the same scrambles changes by
 TV 0.31--0.50. On an IBM Heron processor, the preregistered sign-scramble test
 cannot tell SqDRIFT samples for naphthalene under $H$ apart from those under a
 sign-scrambled $H'$. Control circuits of similar depth on the same device show
@@ -57,28 +57,29 @@ Three consequences follow for how these experiments should be read.
   effect'' that ``re-weights the counts toward the true importance
   ordering''~\cite{piccinelli2025sqdrift}, are reproduced by the classical,
   sign-blind cascade. They do not depend on the Hamiltonian's signs.
-\item \textbf{Brillouin violations are explained.} A sampler that cannot see
-  signs cannot respect Brillouin's theorem, whose content is a sign
-  cancellation. This explains the singles leakage and selection penalties of
-  plain fermionic qDRIFT sampling. Normal ordering repairs them by moving the
+\item \textbf{Brillouin violations are explained.} Drawing individual fermionic
+  terms separately loses the sign cancellation in Brillouin's theorem.
+  This explains direct singles leakage in plain fermionic qDRIFT. Normal ordering removes the direct singles channel by moving the
   cancellation into the term magnitudes before sampling
   (\cref{sec:blindness}).
 \item \textbf{The guarantee does not reach hardware depths.} SqDRIFT's
   convergence guarantee becomes nontrivial only at depths far beyond those
-  used on hardware, where the circuits do begin to see signs
+  used on hardware under our stated assumptions
   (\cref{sec:regime}).
 \end{itemize}
-\TBD{gfml: coronene energy comparison and the $D$-axis finding, one sentence.}
+For coronene the three proposal laws yield similar energies, yet plain
+replay can lie 30.34~mHa above the published hardware curve, whose
+horizontal axis records truncations of one large solution
+(\cref{sec:coronene}).
 
 These results do not rule out an advantage for deeper randomized circuits.
-They show that the circuits of the hardware experiments to date have ideal
-output laws that a laptop can produce exactly and that do not depend on the
-sign structure of the Hamiltonian. Noise of the common monomial kinds does not
-change this (\cref{rem:noise}). We propose the sign-scramble null test
+A laptop reproduced the ideal laws in the two protocols we studied.
+Individual circuits with independent masks are exactly sign-blind, and
+the ensemble shows little sensitivity to signs. The exact statement
+survives several common noise channels (\cref{rem:noise}). We propose the sign-scramble null test
 (\cref{sec:scramble}) as a cheap diagnostic for any Hamiltonian-simulation
-sampler. If a sampler's output does not change when the signs of $H$ are
-randomized, its selection cannot use the interference that distinguishes $H$
-from a stoquastic or classical problem.
+sampler. A detectable change under a scramble is evidence of sign sensitivity.
+A null result constrains only the tested observables and precision.
 
 \paragraph*{Related work.}
 \begin{itemize}

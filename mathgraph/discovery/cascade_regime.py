@@ -21,6 +21,7 @@ import math
 import re
 import subprocess
 from collections import Counter
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 import numpy as np
@@ -61,22 +62,34 @@ CONFIGS = [(s, s, "none (SqDRIFT protocol at its largest hardware depth)", None,
 ]
 
 
+def _floor_parameters(lam, g0, beta, n, d, T, delta):
+    a = Decimal(str(g0)) * Decimal(str(beta)).sqrt() / d
+    LT = Decimal(str(lam)) * Decimal(str(T))
+    c = 11 * ((n + 1) * Decimal(2).ln() - Decimal(str(delta)).ln())
+    return a, LT, c
+
+
 def n_guar(lam, g0, beta, n, d=D_VEC, T=T_MAX, delta=DELTA):
     """Smallest N with a nonzero coverage floor, with a = |g0| sqrt(beta)/d and x = lam T / sqrt(N).
     Theorem 1': pbar = [a - x^2]_+^2 > 0. SqDRIFT Theorem 1 (Eqs. 17-18, 52-58): p = [a - x^2 - x sqrt(c)]_+^2 > 0,
     c = 11 ln(2^(n+1)/delta). The fluctuation-only threshold c (lam T / a)^2 is f5t6 Table 3's column."""
-    a, LT = g0 * math.sqrt(beta) / d, lam * T
-    c = 11 * ((n + 1) * math.log(2) - math.log(delta))
-    x = 2 * a / (math.sqrt(c + 4 * a) + math.sqrt(c))   # positive root of x^2 + sqrt(c) x = a, no cancellation
-    return dict(a=a, c=c, thm1prime=math.floor(LT ** 2 / a) + 1, thm1=math.floor((LT / x) ** 2) + 1,
-                thm1_fluctuation_only=math.floor(c * (LT / a) ** 2) + 1)
+    # The coronene threshold exceeds 2^53. Resolve the strict integer
+    # boundary for the decimal inputs recorded in the result file.
+    with localcontext() as ctx:
+        ctx.prec = 60
+        a, LT, c = _floor_parameters(lam, g0, beta, n, d, T, delta)
+        x = 2 * a / ((c + 4 * a).sqrt() + c.sqrt())
+        return dict(a=float(a), c=float(c), thm1prime=int(LT ** 2 / a) + 1, thm1=int((LT / x) ** 2) + 1,
+                    thm1_fluctuation_only=int(c * (LT / a) ** 2) + 1)
 
 
 def floors(N, lam, g0, beta, n, d=D_VEC, T=T_MAX, delta=DELTA):
     """(pbar of Theorem 1', p of SqDRIFT Theorem 1) at depth N: the floors n_guar thresholds."""
-    a, x2 = g0 * math.sqrt(beta) / d, (lam * T) ** 2 / N
-    c = 11 * ((n + 1) * math.log(2) - math.log(delta))
-    return max(0., a - x2) ** 2, max(0., a - x2 - math.sqrt(x2 * c)) ** 2
+    with localcontext() as ctx:
+        ctx.prec = 60
+        a, LT, c = _floor_parameters(lam, g0, beta, n, d, T, delta)
+        x2 = LT ** 2 / N
+        return float(max(0, a - x2) ** 2), float(max(0, a - x2 - (x2 * c).sqrt()) ** 2)
 
 
 def first_n(log_cost, target=math.log(OPS)):
@@ -147,8 +160,10 @@ def coronene_beta(weights, sqd):
     M = min(passing) if passing else None
     prev = max([0] + [D for D in HW_D if M is None or D < M])
     i = min(prev, len(w) - 1)
-    case = (f"M* > {len(w)}: the {len(w)}-th weight is an upper bound on beta" if prev >= len(w)
+    case = (f"M* > {len(w)}: the {len(w)}-th weight bounds later ranks in this SQD state" if prev >= len(w)
             else f"M* in ({prev}, {M}]: the weight at rank {i + 1} is an upper bound on beta")
+    if M is None:
+        case += ". No grid point reaches chemical accuracy. The weight is a proxy, not an exact-state bound."
     return dict(status="computed", beta=float(w[i]), beta_rank=i + 1, g0=math.sqrt(float(w[0])), M_star_grid=M,
                 case=case, N=N, readoff=E, dmrg=DMRG, weights=str(weights), sqd=str(sqd))
 

@@ -1,6 +1,6 @@
 {
  "bead": "mathgraph-tggn",
- "source_revision": "552edd48f3f1672dd0efbbcfb57a0efc147e9c18",
+ "source_revision": "9a04ce57af928c8bce56245c53e9ad31cde1547e",
  "dirty_worktree": true,
  "numpy": "2.4.6",
  "command": "python -m mathgraph.discovery.cascade regime --out results/mathgraph-tggn.json",
@@ -16,8 +16,8 @@
   "results/mathgraph-1qqh.json": "bf8f60994acbe875bba90e9a3cb785651abb8f9e5e5233ba32090d01c7a75792",
   "results/mathgraph-p7qx.json": "833828579906cef2b5b4a60455b66a4d5dc86faac3082518439125af6586c265",
   "results/mathgraph-9bx0.json": "876409126492a9e9f7edbb55e4cab792db84dba5f3a016a0d17a40feff3b5361",
-  "coronene_weights": null,
-  "coronene_sqd": null
+  "coronene_weights": "e6bf3e33dac52a610fd6a91295d2f70cc3aa0bbc2470c4496e80ec95a9e59c16",
+  "coronene_sqd": "4b8af9e6e0d1d2f4525fcc0516b81284e03257b1742996df5988f8bb7c56c801"
  },
  "parameters": {
   "d": 3,
@@ -112,8 +112,8 @@
    "N_pm_grid": 0.25,
    "source": "exact sector ground state; M* = results/mathgraph-1qqh.json systems.NAME.S1.M_star",
    "N_guar": {
-    "a": 0.014148865183721895,
-    "c": 119.27844292130358,
+    "a": 0.014148865183721897,
+    "c": 119.2784429213036,
     "thm1prime": 851627,
     "thm1": 7181123086,
     "thm1_fluctuation_only": 7179419935
@@ -131,8 +131,8 @@
    "N_pm_grid": 0.0625,
    "source": "exact sector ground state; M* = results/mathgraph-1qqh.json systems.NAME.S1.M_star",
    "N_guar": {
-    "a": 0.004593534027524709,
-    "c": 119.27844292130358,
+    "a": 0.004593534027524708,
+    "c": 119.2784429213036,
     "thm1prime": 1169762,
     "thm1": 30377055178,
     "thm1_fluctuation_only": 30374715701
@@ -151,7 +151,7 @@
    "source": "exact sector ground state; M* = results/mathgraph-1qqh.json systems.NAME.S1.M_star",
    "N_guar": {
     "a": 0.004077803504145394,
-    "c": 165.02615683825996,
+    "c": 165.02615683826,
     "thm1prime": 132010270,
     "thm1": 5342637058127,
     "thm1_fluctuation_only": 5342373040849
@@ -169,8 +169,8 @@
    "N_pm_grid": 4,
    "source": "exact sector ground state; M* = results/mathgraph-1qqh.json systems.NAME.S1.M_star",
    "N_guar": {
-    "a": 0.0090367135121999,
-    "c": 165.02615683825996,
+    "a": 0.009036713512199899,
+    "c": 165.02615683826,
     "thm1prime": 8827193,
     "thm1": 161217586201,
     "thm1_fluctuation_only": 161199932300
@@ -189,7 +189,7 @@
    "source": "exact sector ground state; M* = results/mathgraph-1qqh.json systems.NAME.S1.M_star",
    "N_guar": {
     "a": 0.00044162390590008746,
-    "c": 149.77691886594116,
+    "c": 149.77691886594118,
     "thm1prime": 44887898,
     "thm1": 15223837657504,
     "thm1_fluctuation_only": 15223747881841
@@ -208,7 +208,7 @@
    "source": "exact sector ground state; M* = results/mathgraph-1qqh.json systems.NAME.S1.M_star",
    "N_guar": {
     "a": 0.0011433187840889504,
-    "c": 149.77691886594116,
+    "c": 149.77691886594118,
     "thm1prime": 46716281,
     "thm1": 6120014314689,
     "thm1_fluctuation_only": 6119920882485
@@ -229,7 +229,7 @@
     "a": 0.00024818229841542513,
     "c": 210.77387075521636,
     "thm1prime": 555129438,
-    "thm1": 471456089129758,
+    "thm1": 471456089129759,
     "thm1_fluctuation_only": 471454978871538
    }
   },
@@ -239,12 +239,35 @@
    "sector_dim": 7312459672336,
    "N_pm": null,
    "N_pm_grid": null,
-   "status": "pending mathgraph-gfml",
-   "beta": null,
-   "g0": null,
-   "weights": "/Users/benjaminhess/Downloads/mathgraph/mathgraph-data/gfml/weights-P-N20.npy",
+   "status": "computed",
+   "beta": 6.892174084476068e-10,
+   "beta_rank": 1000000,
+   "g0": 0.8701666770810964,
+   "M_star_grid": null,
+   "case": "M* > 1000000: the 1000000-th weight bounds later ranks in this SQD state. No grid point reaches chemical accuracy. The weight is a proxy, not an exact-state bound.",
+   "N": 20,
+   "readoff": {
+    "1000": -916.1572795634794,
+    "5000": -916.2244843727057,
+    "10000": -916.2293137502794,
+    "50000": -916.2362119894109,
+    "100000": -916.2395093080796,
+    "500000": -916.246800450851,
+    "1000000": -916.2486047379094,
+    "5000000": -916.2489912071052,
+    "10000000": -916.2489912071052
+   },
+   "dmrg": -916.2904252842688,
+   "weights": "mathgraph-data/gfml/weights-P-N20.npy",
+   "sqd": "mathgraph-data/gfml/sqd.jsonl",
    "source": "mathgraph-gfml weights; lam = results/mathgraph-p7qx.json lambda_by_rule.eff",
-   "N_guar": null
+   "N_guar": {
+    "a": 7.6148142250568035e-06,
+    "c": 424.2632023676795,
+    "thm1prime": 663899162710,
+    "thm1": 36989476907338828431,
+    "thm1_fluctuation_only": 36989475579540514927
+   }
   }
  },
  "rows": [
@@ -538,12 +561,12 @@
    },
    "N_guar": {
     "thm1prime": 555129438,
-    "thm1": 471456089129758
+    "thm1": 471456089129759
    },
    "status": "computed",
    "ratio_N_guar_over_N_hw": {
     "thm1prime": 22205177.52,
-    "thm1": 18858243565190.32
+    "thm1": 18858243565190.36
    },
    "claim": {
     "thm1prime/support": true,
@@ -590,8 +613,21 @@
     "timing": 154,
     "cap": 7312459672336
    },
-   "N_guar": null,
-   "status": "pending mathgraph-gfml"
+   "N_guar": {
+    "thm1prime": 663899162710,
+    "thm1": 36989476907338828431
+   },
+   "status": "computed",
+   "ratio_N_guar_over_N_hw": {
+    "thm1prime": 33194958135.5,
+    "thm1": 1.8494738453669414e+18
+   },
+   "claim": {
+    "thm1prime/support": true,
+    "thm1prime/timing": true,
+    "thm1/support": true,
+    "thm1/timing": true
+   }
   },
   {
    "row": "coronene r2 (ibm_aachen)",
@@ -629,8 +665,21 @@
     "timing": 235,
     "cap": 7312459672336
    },
-   "N_guar": null,
-   "status": "pending mathgraph-gfml"
+   "N_guar": {
+    "thm1prime": 663899162710,
+    "thm1": 36989476907338828431
+   },
+   "status": "computed",
+   "ratio_N_guar_over_N_hw": {
+    "thm1prime": 26555966508.4,
+    "thm1": 1.4795790762935532e+18
+   },
+   "claim": {
+    "thm1prime/support": true,
+    "thm1prime/timing": true,
+    "thm1/support": true,
+    "thm1/timing": true
+   }
   },
   {
    "row": "Mn-salen",
@@ -885,11 +934,11 @@
    "N_cl": 15747040,
    "N_guar": {
     "thm1prime": 555129438,
-    "thm1": 471456089129758
+    "thm1": 471456089129759
    },
    "ratio": {
     "thm1prime": 22205177.52,
-    "thm1": 18858243565190.32
+    "thm1": 18858243565190.36
    },
    "claim": {
     "thm1prime/support": true,
@@ -900,18 +949,40 @@
   "coronene r3 (ibm_boston)": {
    "N_hw": 20,
    "N_cl": 197,
-   "N_guar": null,
-   "ratio": null,
-   "claim": null,
-   "status": "pending mathgraph-gfml"
+   "N_guar": {
+    "thm1prime": 663899162710,
+    "thm1": 36989476907338828431
+   },
+   "ratio": {
+    "thm1prime": 33194958135.5,
+    "thm1": 1.8494738453669414e+18
+   },
+   "claim": {
+    "thm1prime/support": true,
+    "thm1prime/timing": true,
+    "thm1/support": true,
+    "thm1/timing": true
+   },
+   "status": "computed"
   },
   "coronene r2 (ibm_aachen)": {
    "N_hw": 25,
    "N_cl": 380,
-   "N_guar": null,
-   "ratio": null,
-   "claim": null,
-   "status": "pending mathgraph-gfml"
+   "N_guar": {
+    "thm1prime": 663899162710,
+    "thm1": 36989476907338828431
+   },
+   "ratio": {
+    "thm1prime": 26555966508.4,
+    "thm1": 1.4795790762935532e+18
+   },
+   "claim": {
+    "thm1prime/support": true,
+    "thm1prime/timing": true,
+    "thm1/support": true,
+    "thm1/timing": true
+   },
+   "status": "computed"
   },
   "Mn-salen": {
    "N_hw": 15,

@@ -1,0 +1,5355 @@
+{
+  "bead": "mathgraph-ehq",
+  "source_revision": "8a2363e7477f7d27b291638ad082be2767794924",
+  "protocol_sha256": "9024905429c8ac4306ed5f6107c7ed85a19687267f362efed2484f7730e13fab",
+  "dumper_sha256": "6c2f0e3ffe1f14aa693eec06e698c918240f77c265b89f5a9e31407dbc9cda02",
+  "verdict": "PASS",
+  "errors": {},
+  "data_snapshot": {
+    "digests": {
+      "results/mathgraph-juw.28.json": "d5ff2dc7194a0e7e81b18e4b67c3da45eb45c801d48b15683322ac9db7021851",
+      "results/juw6-rows.jsonl": "2bc1c4555a1b5fb3d472e4890775a0f401c7ce375325e79c5b9a3fd146095bcc",
+      "results/juw7-mentions.jsonl": "a47331739e1fe8043ddd9568cbcf40569a6ff8c2cd20a80fc7732aba9d73b0a5",
+      "emb/bge-small-statements.npz": "5eb466b402bb248e4d9160c4a39a43a07ce9b59fb57eb69899699985182476a1",
+      "r3/fresh-census.json": "8a855ed647be4ae16aa2c08a5ed018478dd40947735baa2b8debe57a6688fc34"
+    },
+    "tips": {
+      "pfr": "1ef23c3c5a83db690fe3b3b5c2e8299fae17b81a",
+      "FLT": "019805815d7da565ed1e9f427b6fbd0cbc9d00d3",
+      "RemyDegenne/brownian-motion": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f"
+    },
+    "horizon_days": 180,
+    "horizon_seconds": 15552000
+  },
+  "toolchains": {
+    "leanprover/lean4:v4.3.0-rc1": {
+      "eligible_parents": 13,
+      "juw28_ok_parents": 12,
+      "dump_uses_ok_parents": 12,
+      "projects": [
+        "pfr"
+      ]
+    },
+    "leanprover/lean4:v4.3.0-rc2": {
+      "eligible_parents": 7,
+      "juw28_ok_parents": 7,
+      "dump_uses_ok_parents": 7,
+      "projects": [
+        "pfr"
+      ]
+    },
+    "leanprover/lean4:v4.4.0-rc1": {
+      "eligible_parents": 3,
+      "juw28_ok_parents": 3,
+      "dump_uses_ok_parents": 3,
+      "projects": [
+        "pfr"
+      ]
+    },
+    "leanprover/lean4:v4.5.0-rc1": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "pfr"
+      ]
+    },
+    "leanprover/lean4:v4.7.0": {
+      "eligible_parents": 3,
+      "juw28_ok_parents": 3,
+      "dump_uses_ok_parents": 3,
+      "projects": [
+        "pfr",
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.8.0-rc1": {
+      "eligible_parents": 10,
+      "juw28_ok_parents": 10,
+      "dump_uses_ok_parents": 10,
+      "projects": [
+        "pfr",
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.11.0-rc2": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "pfr"
+      ]
+    },
+    "leanprover/lean4:v4.14.0-rc1": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 0,
+      "dump_uses_ok_parents": 0,
+      "projects": [
+        "pfr"
+      ]
+    },
+    "leanprover/lean4:v4.19.0": {
+      "eligible_parents": 2,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "pfr",
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.8.0-rc2": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 0,
+      "dump_uses_ok_parents": 0,
+      "projects": [
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.12.0-rc1": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 0,
+      "dump_uses_ok_parents": 0,
+      "projects": [
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.16.0-rc2": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.19.0-rc3": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.20.0-rc5": {
+      "eligible_parents": 3,
+      "juw28_ok_parents": 3,
+      "dump_uses_ok_parents": 3,
+      "projects": [
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.22.0-rc3": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "FLT"
+      ]
+    },
+    "leanprover/lean4:v4.21.0-rc3": {
+      "eligible_parents": 5,
+      "juw28_ok_parents": 5,
+      "dump_uses_ok_parents": 5,
+      "projects": [
+        "RemyDegenne/brownian-motion"
+      ]
+    },
+    "leanprover/lean4:v4.25.0-rc2": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "RemyDegenne/brownian-motion"
+      ]
+    },
+    "leanprover/lean4:v4.25.0": {
+      "eligible_parents": 5,
+      "juw28_ok_parents": 5,
+      "dump_uses_ok_parents": 5,
+      "projects": [
+        "RemyDegenne/brownian-motion"
+      ]
+    },
+    "leanprover/lean4:v4.26.0": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 0,
+      "dump_uses_ok_parents": 0,
+      "projects": [
+        "RemyDegenne/brownian-motion"
+      ]
+    },
+    "leanprover/lean4:v4.28.0-rc1": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "RemyDegenne/brownian-motion"
+      ]
+    },
+    "leanprover/lean4:v4.29.0-rc6": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "RemyDegenne/brownian-motion"
+      ]
+    },
+    "leanprover/lean4:v4.30.0-rc1": {
+      "eligible_parents": 1,
+      "juw28_ok_parents": 1,
+      "dump_uses_ok_parents": 1,
+      "projects": [
+        "RemyDegenne/brownian-motion"
+      ]
+    }
+  },
+  "coverage": {
+    "eligible_lean4_parents_180d": 64,
+    "juw28_ok_parents_180d": 58,
+    "dump_uses_ok_parents_180d": 58,
+    "parent_build_fraction": 0.90625,
+    "resolved_statement_endpoints": 7681,
+    "mapped_statement_endpoints": 6902,
+    "endpoint_coverage": 0.8985809139434969,
+    "per_project": {
+      "pfr": {
+        "eligible_parents_180d": 35,
+        "juw28_ok_parents_180d": 32,
+        "dump_uses_ok_parents_180d": 32,
+        "resolved_endpoints": 3614,
+        "mapped_endpoints": 3213,
+        "horizon_resolved_positive_endpoints": 790,
+        "horizon_mapped_positive_endpoints": 775,
+        "endpoint_coverage": 0.8890426120641948
+      },
+      "FLT": {
+        "eligible_parents_180d": 14,
+        "juw28_ok_parents_180d": 12,
+        "dump_uses_ok_parents_180d": 12,
+        "resolved_endpoints": 1075,
+        "mapped_endpoints": 946,
+        "horizon_resolved_positive_endpoints": 176,
+        "horizon_mapped_positive_endpoints": 148,
+        "endpoint_coverage": 0.88
+      },
+      "RemyDegenne/brownian-motion": {
+        "eligible_parents_180d": 15,
+        "juw28_ok_parents_180d": 14,
+        "dump_uses_ok_parents_180d": 14,
+        "resolved_endpoints": 2992,
+        "mapped_endpoints": 2743,
+        "horizon_resolved_positive_endpoints": 262,
+        "horizon_mapped_positive_endpoints": 252,
+        "endpoint_coverage": 0.9167780748663101
+      }
+    },
+    "horizon_positive_endpoint_coverage": 0.9568403908794788,
+    "fallback_causes": {
+      "absent": 11
+    },
+    "excluded_parents": [
+      {
+        "project": "pfr",
+        "parent": "055b5f830b0003db6503cb6df5e8594bd384a9f2",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "stage": "juw28",
+        "status": "FAILED",
+        "error": "CalledProcessError: Command '['lake', 'build']' returned non-zero exit status 1.",
+        "resolved_endpoints": 3
+      },
+      {
+        "project": "pfr",
+        "parent": "fc915be6eee5c1874a118760033e0dd92b9fe72a",
+        "toolchain": "leanprover/lean4:v4.14.0-rc1",
+        "stage": "juw28",
+        "status": "FAILED",
+        "error": "CalledProcessError: Command '['lake', 'exe', 'cache', 'get']' returned non-zero exit status 1.",
+        "resolved_endpoints": 191
+      },
+      {
+        "project": "pfr",
+        "parent": "5223844f9b5abe58376e07a42587cbbf325700c2",
+        "toolchain": "leanprover/lean4:v4.19.0",
+        "stage": "juw28",
+        "status": "FAILED",
+        "error": "CalledProcessError: Command '['lake', 'build']' returned non-zero exit status 1.",
+        "resolved_endpoints": 196
+      },
+      {
+        "project": "FLT",
+        "parent": "a8c8a84d2d275c0bbeb6c3baf1a1b5b57642e1af",
+        "toolchain": "leanprover/lean4:v4.8.0-rc2",
+        "stage": "juw28",
+        "status": "FAILED",
+        "error": "CalledProcessError: Command '['lake', 'build']' returned non-zero exit status 1.",
+        "resolved_endpoints": 55
+      },
+      {
+        "project": "FLT",
+        "parent": "7c470bcf3ee37ef505ffc7a9fe422c3aae706445",
+        "toolchain": "leanprover/lean4:v4.12.0-rc1",
+        "stage": "juw28",
+        "status": "FAILED",
+        "error": "CalledProcessError: Command '['lake', 'env', 'lean', 'DumpDecls_juw12.lean']' returned non-zero exit status 1.",
+        "resolved_endpoints": 74
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "331382e7c9da07fe8adecdda23ab614ebf2ffbc7",
+        "toolchain": "leanprover/lean4:v4.26.0",
+        "stage": "juw28",
+        "status": "FAILED",
+        "error": "CalledProcessError: Command '['lake', 'build']' returned non-zero exit status 1.",
+        "resolved_endpoints": 249
+      }
+    ],
+    "parent_builds": {
+      "pfr@42aa575eedd6a807f40d706cf97bd037b5ac365c": {
+        "project": "pfr",
+        "parent": "42aa575eedd6a807f40d706cf97bd037b5ac365c",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 8,
+        "built_modules": 8,
+        "declarations": 535,
+        "sha256": "4da0527a294a5d2c8d1f18870855da3212a0ed766b3533b1059164524249f140",
+        "peak_disk_bytes": 5558300672,
+        "reused_packages": false,
+        "wall_seconds": 51,
+        "resolved_statements": 24,
+        "mapped_statements": 24,
+        "candidates": 514,
+        "referenced_total": 2,
+        "unmatched_referenced": 0,
+        "matched_referenced": 2,
+        "matched_controls": 3,
+        "referenced_positives": 1,
+        "control_positives": 0
+      },
+      "pfr@ab757c1077e01bb24ff09343c0f7775b88174d12": {
+        "project": "pfr",
+        "parent": "ab757c1077e01bb24ff09343c0f7775b88174d12",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 14,
+        "built_modules": 14,
+        "declarations": 921,
+        "sha256": "962dd8e4b3b18b394e18af489c61a04ecd3e77ac964e426e13e52402183586bf",
+        "peak_disk_bytes": 5559844864,
+        "wall_seconds": 17,
+        "reused_packages": true,
+        "resolved_statements": 50,
+        "mapped_statements": 50,
+        "candidates": 2361,
+        "referenced_total": 9,
+        "unmatched_referenced": 2,
+        "matched_referenced": 7,
+        "matched_controls": 17,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "pfr@c5aeafc01bfaec31af1799461fc59765e8b9686d": {
+        "project": "pfr",
+        "parent": "c5aeafc01bfaec31af1799461fc59765e8b9686d",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 14,
+        "built_modules": 14,
+        "declarations": 950,
+        "sha256": "71fd4f3e03f63e599310a9b4f28362cc4fb1c8b69feaefbacaf96c963b50ab06",
+        "peak_disk_bytes": 5559996416,
+        "wall_seconds": 18,
+        "reused_packages": true,
+        "resolved_statements": 57,
+        "mapped_statements": 57,
+        "candidates": 3071,
+        "referenced_total": 10,
+        "unmatched_referenced": 2,
+        "matched_referenced": 8,
+        "matched_controls": 13,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "pfr@534153d5cc1c5d2abc8e93363a4213eca582f32a": {
+        "project": "pfr",
+        "parent": "534153d5cc1c5d2abc8e93363a4213eca582f32a",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 15,
+        "built_modules": 15,
+        "declarations": 1348,
+        "sha256": "0a08196041de5922c48ffce49f09be37b2e12860861837d088fc4a1e3c0adb2f",
+        "peak_disk_bytes": 5562089472,
+        "wall_seconds": 22,
+        "reused_packages": true,
+        "resolved_statements": 65,
+        "mapped_statements": 65,
+        "candidates": 3988,
+        "referenced_total": 17,
+        "unmatched_referenced": 3,
+        "matched_referenced": 14,
+        "matched_controls": 24,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "pfr@c08ccc99ace7aa925b606bbe0c059f6e288f6a4c": {
+        "project": "pfr",
+        "parent": "c08ccc99ace7aa925b606bbe0c059f6e288f6a4c",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 15,
+        "built_modules": 15,
+        "declarations": 1473,
+        "sha256": "9b3f59d5dc03ad432e9b07bd12dfff7ed677ea5f8bee5399b1c2af9194dc12fe",
+        "peak_disk_bytes": 5562785792,
+        "wall_seconds": 22,
+        "reused_packages": true,
+        "resolved_statements": 67,
+        "mapped_statements": 67,
+        "candidates": 4248,
+        "referenced_total": 19,
+        "unmatched_referenced": 5,
+        "matched_referenced": 14,
+        "matched_controls": 27,
+        "referenced_positives": 1,
+        "control_positives": 0
+      },
+      "pfr@46d4a2866331a3b0cb559fd4aacea91d799331b8": {
+        "project": "pfr",
+        "parent": "46d4a2866331a3b0cb559fd4aacea91d799331b8",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 15,
+        "built_modules": 15,
+        "declarations": 1473,
+        "sha256": "7acce016b9df2a70b67ffc63d04ed7df5a0d92766f4ea92e9e66006d3abceaf1",
+        "peak_disk_bytes": 5562785792,
+        "wall_seconds": 22,
+        "reused_packages": true,
+        "resolved_statements": 67,
+        "mapped_statements": 67,
+        "candidates": 4264,
+        "referenced_total": 35,
+        "unmatched_referenced": 5,
+        "matched_referenced": 30,
+        "matched_controls": 63,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "pfr@9bb897d7c873714917bc2e587297dc703e61fa38": {
+        "project": "pfr",
+        "parent": "9bb897d7c873714917bc2e587297dc703e61fa38",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 15,
+        "built_modules": 15,
+        "declarations": 1477,
+        "sha256": "68ad6873439e3694cd714d62c12d498e82537b67eff7c631c991d00099a90f3e",
+        "peak_disk_bytes": 5562826752,
+        "wall_seconds": 23,
+        "reused_packages": true,
+        "resolved_statements": 72,
+        "mapped_statements": 72,
+        "candidates": 4944,
+        "referenced_total": 37,
+        "unmatched_referenced": 5,
+        "matched_referenced": 32,
+        "matched_controls": 76,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "pfr@09ab5afbc7551c1920e1ce890a1e487f3e2e0270": {
+        "project": "pfr",
+        "parent": "09ab5afbc7551c1920e1ce890a1e487f3e2e0270",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 15,
+        "built_modules": 15,
+        "declarations": 1476,
+        "sha256": "67e8ba0f1fc0ace3a27b4275c40f9188e6398defe48a8ff8590f2dc07d2f851f",
+        "peak_disk_bytes": 5562834944,
+        "wall_seconds": 22,
+        "reused_packages": true,
+        "resolved_statements": 73,
+        "mapped_statements": 73,
+        "candidates": 5084,
+        "referenced_total": 36,
+        "unmatched_referenced": 6,
+        "matched_referenced": 30,
+        "matched_controls": 79,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "pfr@786512fe69cd99050dcd92e0724c56e22039775d": {
+        "project": "pfr",
+        "parent": "786512fe69cd99050dcd92e0724c56e22039775d",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 18,
+        "built_modules": 18,
+        "declarations": 1720,
+        "sha256": "ad36a5f9716af6e00578ec8f4e487ef14e648ce760eab9560be83ff6da0bb343",
+        "peak_disk_bytes": 5564186624,
+        "wall_seconds": 24,
+        "reused_packages": true,
+        "resolved_statements": 73,
+        "mapped_statements": 73,
+        "candidates": 5080,
+        "referenced_total": 37,
+        "unmatched_referenced": 5,
+        "matched_referenced": 32,
+        "matched_controls": 81,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "pfr@61fbca1a5afcf0aede80c8e0f215fe0488b6c455": {
+        "project": "pfr",
+        "parent": "61fbca1a5afcf0aede80c8e0f215fe0488b6c455",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 18,
+        "built_modules": 18,
+        "declarations": 1721,
+        "sha256": "baf09bc2b8cabc893283a2ef38890e04c4b12ae10a2bd92f3424e399aac4bc02",
+        "peak_disk_bytes": 5564198912,
+        "wall_seconds": 24,
+        "reused_packages": true,
+        "resolved_statements": 73,
+        "mapped_statements": 73,
+        "candidates": 5082,
+        "referenced_total": 37,
+        "unmatched_referenced": 5,
+        "matched_referenced": 32,
+        "matched_controls": 81,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "pfr@9391b1b636ee20a828ee90221251b82293d41e9a": {
+        "project": "pfr",
+        "parent": "9391b1b636ee20a828ee90221251b82293d41e9a",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 18,
+        "built_modules": 18,
+        "declarations": 1722,
+        "sha256": "3ca8f8d2cb4550e280511f6e5a0720e940e21bb66cf3a362304979a80ab389ce",
+        "peak_disk_bytes": 5564239872,
+        "wall_seconds": 25,
+        "reused_packages": true,
+        "resolved_statements": 73,
+        "mapped_statements": 73,
+        "candidates": 5084,
+        "referenced_total": 40,
+        "unmatched_referenced": 4,
+        "matched_referenced": 36,
+        "matched_controls": 95,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "pfr@9b718cd2e18298f4c227a58a439c743a04d317f4": {
+        "project": "pfr",
+        "parent": "9b718cd2e18298f4c227a58a439c743a04d317f4",
+        "toolchain": "leanprover/lean4:v4.3.0-rc1",
+        "status": "OK",
+        "source_modules": 18,
+        "built_modules": 18,
+        "declarations": 1978,
+        "sha256": "2438aa2539082e692ec9f40b578893e79c0faf2062e7cb8fcd4a0d1ecce325bc",
+        "peak_disk_bytes": 5565157376,
+        "wall_seconds": 26,
+        "reused_packages": true,
+        "resolved_statements": 73,
+        "mapped_statements": 73,
+        "candidates": 5093,
+        "referenced_total": 51,
+        "unmatched_referenced": 4,
+        "matched_referenced": 47,
+        "matched_controls": 128,
+        "referenced_positives": 4,
+        "control_positives": 0
+      },
+      "pfr@fd8101c40fe27e770d0de3f7aa660557c449835e": {
+        "project": "pfr",
+        "parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+        "toolchain": "leanprover/lean4:v4.3.0-rc2",
+        "status": "OK",
+        "source_modules": 27,
+        "built_modules": 24,
+        "declarations": 3401,
+        "sha256": "eb2420d56164cac87795fab31142f292aa3d6c73120b9ded1643737c5bbb9c21",
+        "peak_disk_bytes": 5528694784,
+        "reused_packages": false,
+        "wall_seconds": 74,
+        "resolved_statements": 72,
+        "mapped_statements": 72,
+        "candidates": 4953,
+        "referenced_total": 60,
+        "unmatched_referenced": 10,
+        "matched_referenced": 50,
+        "matched_controls": 99,
+        "referenced_positives": 5,
+        "control_positives": 1
+      },
+      "pfr@90b337d69627b918c08b792e801176105dcf1d48": {
+        "project": "pfr",
+        "parent": "90b337d69627b918c08b792e801176105dcf1d48",
+        "toolchain": "leanprover/lean4:v4.3.0-rc2",
+        "status": "OK",
+        "source_modules": 27,
+        "built_modules": 26,
+        "declarations": 3575,
+        "sha256": "ced2b1b48a396f1ebebb14fac09c3ad4b946802ead46f0598722540b5ca3d302",
+        "peak_disk_bytes": 5530402816,
+        "wall_seconds": 52,
+        "reused_packages": true,
+        "resolved_statements": 72,
+        "mapped_statements": 72,
+        "candidates": 4954,
+        "referenced_total": 63,
+        "unmatched_referenced": 15,
+        "matched_referenced": 48,
+        "matched_controls": 100,
+        "referenced_positives": 4,
+        "control_positives": 1
+      },
+      "pfr@e5222fb6458c0d7809b14ea2a8273ec40740dad2": {
+        "project": "pfr",
+        "parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+        "toolchain": "leanprover/lean4:v4.3.0-rc2",
+        "status": "OK",
+        "source_modules": 28,
+        "built_modules": 27,
+        "declarations": 3632,
+        "sha256": "7175bd1ac2ff4973ef571938276dd1597cb4d6f2abd0e4e8d45e12dddbba36a7",
+        "peak_disk_bytes": 5532520448,
+        "wall_seconds": 58,
+        "reused_packages": true,
+        "resolved_statements": 76,
+        "mapped_statements": 76,
+        "candidates": 5538,
+        "referenced_total": 89,
+        "unmatched_referenced": 27,
+        "matched_referenced": 62,
+        "matched_controls": 115,
+        "referenced_positives": 4,
+        "control_positives": 1
+      },
+      "pfr@97283e5a278930ee68a8afe4b2ea4311d0eb843a": {
+        "project": "pfr",
+        "parent": "97283e5a278930ee68a8afe4b2ea4311d0eb843a",
+        "toolchain": "leanprover/lean4:v4.3.0-rc2",
+        "status": "OK",
+        "source_modules": 29,
+        "built_modules": 28,
+        "declarations": 3870,
+        "sha256": "c4c13b5ec65ec4cf3e5bb13d8f6bc17ae0b80dad60ad56d2d2c137edafc88991",
+        "peak_disk_bytes": 5535916032,
+        "wall_seconds": 66,
+        "reused_packages": true,
+        "resolved_statements": 80,
+        "mapped_statements": 80,
+        "candidates": 6151,
+        "referenced_total": 97,
+        "unmatched_referenced": 34,
+        "matched_referenced": 63,
+        "matched_controls": 125,
+        "referenced_positives": 4,
+        "control_positives": 0
+      },
+      "pfr@c4cdeac4f5ae80298fb95039715ee6e68b734a99": {
+        "project": "pfr",
+        "parent": "c4cdeac4f5ae80298fb95039715ee6e68b734a99",
+        "toolchain": "leanprover/lean4:v4.3.0-rc2",
+        "status": "OK",
+        "source_modules": 33,
+        "built_modules": 30,
+        "declarations": 3900,
+        "sha256": "d45da197bb85095052ea54ac40730308f26bf4e0a41d22c5d651f3b70a125a7b",
+        "peak_disk_bytes": 5537312768,
+        "wall_seconds": 67,
+        "reused_packages": true,
+        "resolved_statements": 79,
+        "mapped_statements": 78,
+        "candidates": 5843,
+        "referenced_total": 106,
+        "unmatched_referenced": 37,
+        "matched_referenced": 69,
+        "matched_controls": 141,
+        "referenced_positives": 3,
+        "control_positives": 0
+      },
+      "pfr@b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0": {
+        "project": "pfr",
+        "parent": "b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0",
+        "toolchain": "leanprover/lean4:v4.3.0-rc2",
+        "status": "OK",
+        "source_modules": 33,
+        "built_modules": 30,
+        "declarations": 3900,
+        "sha256": "d45da197bb85095052ea54ac40730308f26bf4e0a41d22c5d651f3b70a125a7b",
+        "peak_disk_bytes": 5537312768,
+        "wall_seconds": 67,
+        "reused_packages": true,
+        "resolved_statements": 79,
+        "mapped_statements": 78,
+        "candidates": 5844,
+        "referenced_total": 107,
+        "unmatched_referenced": 36,
+        "matched_referenced": 71,
+        "matched_controls": 147,
+        "referenced_positives": 3,
+        "control_positives": 0
+      },
+      "pfr@8f3cbc35247e22a9c5e183a3a92c4ab0215fc776": {
+        "project": "pfr",
+        "parent": "8f3cbc35247e22a9c5e183a3a92c4ab0215fc776",
+        "toolchain": "leanprover/lean4:v4.3.0-rc2",
+        "status": "OK",
+        "source_modules": 33,
+        "built_modules": 32,
+        "declarations": 3948,
+        "sha256": "67eb2262c46d573ecf9097a02cf09f6b508362b85b1d88861c486ddc0da261b1",
+        "peak_disk_bytes": 5538140160,
+        "wall_seconds": 71,
+        "reused_packages": true,
+        "resolved_statements": 80,
+        "mapped_statements": 79,
+        "candidates": 5997,
+        "referenced_total": 110,
+        "unmatched_referenced": 36,
+        "matched_referenced": 74,
+        "matched_controls": 151,
+        "referenced_positives": 3,
+        "control_positives": 0
+      },
+      "pfr@a2fbfc7b7711e49dfdc95c0d38392061daac750e": {
+        "project": "pfr",
+        "parent": "a2fbfc7b7711e49dfdc95c0d38392061daac750e",
+        "toolchain": "leanprover/lean4:v4.4.0-rc1",
+        "status": "OK",
+        "source_modules": 75,
+        "built_modules": 75,
+        "declarations": 7380,
+        "sha256": "f54c3a4cdb51c025df6ef22d724a4f47580cf3a5d98bbc1e6b4e34aee3fd28ad",
+        "peak_disk_bytes": 5678915584,
+        "reused_packages": false,
+        "wall_seconds": 254,
+        "resolved_statements": 102,
+        "mapped_statements": 102,
+        "candidates": 10093,
+        "referenced_total": 191,
+        "unmatched_referenced": 60,
+        "matched_referenced": 131,
+        "matched_controls": 325,
+        "referenced_positives": 5,
+        "control_positives": 1
+      },
+      "pfr@a2554afdb08d2eda30e6b5cab54d8ebb6863450b": {
+        "project": "pfr",
+        "parent": "a2554afdb08d2eda30e6b5cab54d8ebb6863450b",
+        "toolchain": "leanprover/lean4:v4.4.0-rc1",
+        "status": "OK",
+        "source_modules": 75,
+        "built_modules": 75,
+        "declarations": 7481,
+        "sha256": "b81cb79584b2a9720e05f900a0d875ddbc56ef064b950754a1f78169afdd4afd",
+        "peak_disk_bytes": 5679702016,
+        "wall_seconds": 217,
+        "reused_packages": true,
+        "resolved_statements": 105,
+        "mapped_statements": 105,
+        "candidates": 10714,
+        "referenced_total": 205,
+        "unmatched_referenced": 66,
+        "matched_referenced": 139,
+        "matched_controls": 352,
+        "referenced_positives": 7,
+        "control_positives": 1
+      },
+      "pfr@698800add7446195be9f42d5d7db5d52cb508a90": {
+        "project": "pfr",
+        "parent": "698800add7446195be9f42d5d7db5d52cb508a90",
+        "toolchain": "leanprover/lean4:v4.4.0-rc1",
+        "status": "OK",
+        "source_modules": 75,
+        "built_modules": 75,
+        "declarations": 7480,
+        "sha256": "e5163c358d72033edda64d120e1858bdbe5c8c97e47c67243d4d623a58c3f924",
+        "peak_disk_bytes": 5679382528,
+        "wall_seconds": 212,
+        "reused_packages": true,
+        "resolved_statements": 105,
+        "mapped_statements": 105,
+        "candidates": 10710,
+        "referenced_total": 202,
+        "unmatched_referenced": 69,
+        "matched_referenced": 133,
+        "matched_controls": 333,
+        "referenced_positives": 4,
+        "control_positives": 1
+      },
+      "pfr@c6ba7568d35fb4f3f78f93fd8770eacdc73b4b1a": {
+        "project": "pfr",
+        "parent": "c6ba7568d35fb4f3f78f93fd8770eacdc73b4b1a",
+        "toolchain": "leanprover/lean4:v4.5.0-rc1",
+        "status": "OK",
+        "source_modules": 68,
+        "built_modules": 68,
+        "declarations": 7655,
+        "sha256": "a2839a8fc5b6547951749840fd3c67d4b820e854dfe317d686369098137ee08e",
+        "peak_disk_bytes": 5469208576,
+        "reused_packages": false,
+        "wall_seconds": 271,
+        "resolved_statements": 110,
+        "mapped_statements": 110,
+        "candidates": 11757,
+        "referenced_total": 216,
+        "unmatched_referenced": 58,
+        "matched_referenced": 158,
+        "matched_controls": 392,
+        "referenced_positives": 1,
+        "control_positives": 2
+      },
+      "pfr@33e6772bd05702e0514c3305e466fdf61c306f46": {
+        "project": "pfr",
+        "parent": "33e6772bd05702e0514c3305e466fdf61c306f46",
+        "toolchain": "leanprover/lean4:v4.7.0",
+        "status": "OK",
+        "source_modules": 63,
+        "built_modules": 62,
+        "declarations": 7379,
+        "sha256": "f9f17aa743bae4d3dc201721b2cbc52d19c29eab4af69a205af0c6930a8d25a9",
+        "peak_disk_bytes": 5681909760,
+        "reused_packages": false,
+        "wall_seconds": 242,
+        "resolved_statements": 136,
+        "mapped_statements": 128,
+        "candidates": 15978,
+        "referenced_total": 231,
+        "unmatched_referenced": 63,
+        "matched_referenced": 168,
+        "matched_controls": 432,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "pfr@8d2c65ff7fb5ae9b2bf51d98c8da5f3e513b77bc": {
+        "project": "pfr",
+        "parent": "8d2c65ff7fb5ae9b2bf51d98c8da5f3e513b77bc",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 63,
+        "built_modules": 63,
+        "declarations": 6793,
+        "sha256": "bc63cb0c8d151135509cc9dfb285881f571c9f2ca18d03f7e694067ddea10e2a",
+        "peak_disk_bytes": 5760835584,
+        "reused_packages": false,
+        "wall_seconds": 212,
+        "resolved_statements": 140,
+        "mapped_statements": 140,
+        "candidates": 19150,
+        "referenced_total": 241,
+        "unmatched_referenced": 43,
+        "matched_referenced": 198,
+        "matched_controls": 616,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "pfr@57e7927568e7d9b394b93e02183d4c1e80d20db4": {
+        "project": "pfr",
+        "parent": "57e7927568e7d9b394b93e02183d4c1e80d20db4",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 63,
+        "built_modules": 63,
+        "declarations": 6796,
+        "sha256": "09fab71fed828de96c092f032672acaf3c230a4bf2bca788dad6006ae9be10b2",
+        "peak_disk_bytes": 5761208320,
+        "wall_seconds": 166,
+        "reused_packages": true,
+        "resolved_statements": 142,
+        "mapped_statements": 142,
+        "candidates": 19707,
+        "referenced_total": 246,
+        "unmatched_referenced": 45,
+        "matched_referenced": 201,
+        "matched_controls": 516,
+        "referenced_positives": 1,
+        "control_positives": 0
+      },
+      "pfr@b4ddd57d70ddecaf09b90a9bba664e714feae987": {
+        "project": "pfr",
+        "parent": "b4ddd57d70ddecaf09b90a9bba664e714feae987",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 78,
+        "built_modules": 65,
+        "declarations": 6940,
+        "sha256": "40b41c87234b503be1cbf4f04a73f13200850f64f4a9579a7049c25906985329",
+        "peak_disk_bytes": 5763063808,
+        "wall_seconds": 170,
+        "reused_packages": true,
+        "resolved_statements": 153,
+        "mapped_statements": 153,
+        "candidates": 22927,
+        "referenced_total": 251,
+        "unmatched_referenced": 39,
+        "matched_referenced": 212,
+        "matched_controls": 620,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "pfr@399573eba9798b4f7568418fc9ab7f3de8cae170": {
+        "project": "pfr",
+        "parent": "399573eba9798b4f7568418fc9ab7f3de8cae170",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 81,
+        "built_modules": 68,
+        "declarations": 7022,
+        "sha256": "439500495bea74ce0b814a03cb26b2e43dd15638768ece87d52e974693a25dea",
+        "peak_disk_bytes": 5763436544,
+        "wall_seconds": 171,
+        "reused_packages": true,
+        "resolved_statements": 172,
+        "mapped_statements": 172,
+        "candidates": 29048,
+        "referenced_total": 260,
+        "unmatched_referenced": 40,
+        "matched_referenced": 220,
+        "matched_controls": 666,
+        "referenced_positives": 3,
+        "control_positives": 0
+      },
+      "pfr@5be33d365f8caba8efb778ab41be4eb05a1dbf5b": {
+        "project": "pfr",
+        "parent": "5be33d365f8caba8efb778ab41be4eb05a1dbf5b",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 81,
+        "built_modules": 68,
+        "declarations": 7024,
+        "sha256": "eb3352585202ca0784b5cc494583025cd28499747e46a96ae652df758eb74aab",
+        "peak_disk_bytes": 5763452928,
+        "wall_seconds": 173,
+        "reused_packages": true,
+        "resolved_statements": 172,
+        "mapped_statements": 172,
+        "candidates": 29044,
+        "referenced_total": 259,
+        "unmatched_referenced": 40,
+        "matched_referenced": 219,
+        "matched_controls": 664,
+        "referenced_positives": 1,
+        "control_positives": 0
+      },
+      "pfr@9b8563b8b0933113be4be3e218aba262023bb892": {
+        "project": "pfr",
+        "parent": "9b8563b8b0933113be4be3e218aba262023bb892",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 81,
+        "built_modules": 68,
+        "declarations": 7850,
+        "sha256": "3c087b7f017ad5bb42001091300c14785c99e496b50e5560ed268635b538b38f",
+        "peak_disk_bytes": 5765951488,
+        "wall_seconds": 167,
+        "reused_packages": true,
+        "resolved_statements": 194,
+        "mapped_statements": 194,
+        "candidates": 37030,
+        "referenced_total": 334,
+        "unmatched_referenced": 42,
+        "matched_referenced": 292,
+        "matched_controls": 930,
+        "referenced_positives": 0,
+        "control_positives": 1
+      },
+      "pfr@0036ea0ccee301c873bbcc9ce26a29e8e8f381f7": {
+        "project": "pfr",
+        "parent": "0036ea0ccee301c873bbcc9ce26a29e8e8f381f7",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 81,
+        "built_modules": 68,
+        "declarations": 7853,
+        "sha256": "4c278e1e64f921052c3a13e302f283e96af7a71462b35d1feab9898139b16045",
+        "peak_disk_bytes": 5766402048,
+        "wall_seconds": 178,
+        "reused_packages": true,
+        "resolved_statements": 194,
+        "mapped_statements": 194,
+        "candidates": 37027,
+        "referenced_total": 334,
+        "unmatched_referenced": 42,
+        "matched_referenced": 292,
+        "matched_controls": 928,
+        "referenced_positives": 0,
+        "control_positives": 1
+      },
+      "pfr@f6ad480e5a7e773d1560f0b0a958910f14054e30": {
+        "project": "pfr",
+        "parent": "f6ad480e5a7e773d1560f0b0a958910f14054e30",
+        "toolchain": "leanprover/lean4:v4.11.0-rc2",
+        "status": "OK",
+        "source_modules": 67,
+        "built_modules": 67,
+        "declarations": 7840,
+        "sha256": "e053941776323a36d12106df1081804b0bb9db0dc9a035181f995c4f1a469295",
+        "peak_disk_bytes": 6065389568,
+        "reused_packages": false,
+        "wall_seconds": 228,
+        "resolved_statements": 194,
+        "mapped_statements": 194,
+        "candidates": 37026,
+        "referenced_total": 352,
+        "unmatched_referenced": 48,
+        "matched_referenced": 304,
+        "matched_controls": 980,
+        "referenced_positives": 0,
+        "control_positives": 1
+      },
+      "FLT@73f83802ba02d3a08aaa97c8e452285d0a3e585d": {
+        "project": "FLT",
+        "parent": "73f83802ba02d3a08aaa97c8e452285d0a3e585d",
+        "toolchain": "leanprover/lean4:v4.7.0",
+        "status": "OK",
+        "source_modules": 11,
+        "built_modules": 11,
+        "declarations": 241,
+        "sha256": "8a1c49fcc205c871f371c1b2b0e923754c8c1078670dcc1cdf5aefcf7204f96f",
+        "peak_disk_bytes": 5639372800,
+        "reused_packages": false,
+        "wall_seconds": 55,
+        "resolved_statements": 12,
+        "mapped_statements": 12,
+        "candidates": 127,
+        "referenced_total": 11,
+        "unmatched_referenced": 7,
+        "matched_referenced": 4,
+        "matched_controls": 6,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "FLT@70b4fccf18c8cdd7d40c72320c2cd2153c928d5b": {
+        "project": "FLT",
+        "parent": "70b4fccf18c8cdd7d40c72320c2cd2153c928d5b",
+        "toolchain": "leanprover/lean4:v4.7.0",
+        "status": "OK",
+        "source_modules": 11,
+        "built_modules": 11,
+        "declarations": 241,
+        "sha256": "8a1c49fcc205c871f371c1b2b0e923754c8c1078670dcc1cdf5aefcf7204f96f",
+        "peak_disk_bytes": 5639376896,
+        "wall_seconds": 21,
+        "reused_packages": true,
+        "resolved_statements": 12,
+        "mapped_statements": 12,
+        "candidates": 126,
+        "referenced_total": 10,
+        "unmatched_referenced": 7,
+        "matched_referenced": 3,
+        "matched_controls": 5,
+        "referenced_positives": 1,
+        "control_positives": 0
+      },
+      "FLT@4288e93382d8133b73d9253581b9e95991ebf869": {
+        "project": "FLT",
+        "parent": "4288e93382d8133b73d9253581b9e95991ebf869",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 15,
+        "built_modules": 15,
+        "declarations": 787,
+        "sha256": "531eb941f3030099b73eb13a3a4c94911b2b421754a452d8283ac0ca989ab8d1",
+        "peak_disk_bytes": 5629784064,
+        "reused_packages": false,
+        "wall_seconds": 62,
+        "resolved_statements": 40,
+        "mapped_statements": 40,
+        "candidates": 1516,
+        "referenced_total": 32,
+        "unmatched_referenced": 11,
+        "matched_referenced": 21,
+        "matched_controls": 55,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "FLT@b4729f5473b319182812563c9258b24187af98b4": {
+        "project": "FLT",
+        "parent": "b4729f5473b319182812563c9258b24187af98b4",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 15,
+        "built_modules": 15,
+        "declarations": 791,
+        "sha256": "49d4f712b6c126a0e41f346e6a8cd85ee36f8cac9647ecd066e81e2f6d5f1c1e",
+        "peak_disk_bytes": 5629882368,
+        "wall_seconds": 35,
+        "reused_packages": true,
+        "resolved_statements": 40,
+        "mapped_statements": 40,
+        "candidates": 1514,
+        "referenced_total": 30,
+        "unmatched_referenced": 9,
+        "matched_referenced": 21,
+        "matched_controls": 51,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "FLT@5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c": {
+        "project": "FLT",
+        "parent": "5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c",
+        "toolchain": "leanprover/lean4:v4.8.0-rc1",
+        "status": "OK",
+        "source_modules": 16,
+        "built_modules": 16,
+        "declarations": 1085,
+        "sha256": "34f0cbef8a093f222297fd411d20fef6d28fba59e786c4ee3c5e7272e7f8058b",
+        "peak_disk_bytes": 5632274432,
+        "wall_seconds": 31,
+        "reused_packages": true,
+        "resolved_statements": 54,
+        "mapped_statements": 54,
+        "candidates": 2803,
+        "referenced_total": 48,
+        "unmatched_referenced": 2,
+        "matched_referenced": 46,
+        "matched_controls": 131,
+        "referenced_positives": 3,
+        "control_positives": 0
+      },
+      "FLT@463dc90535f39bcb4f3ec8ed7937fe2585c306ac": {
+        "project": "FLT",
+        "parent": "463dc90535f39bcb4f3ec8ed7937fe2585c306ac",
+        "toolchain": "leanprover/lean4:v4.16.0-rc2",
+        "status": "OK",
+        "source_modules": 58,
+        "built_modules": 58,
+        "declarations": 1885,
+        "sha256": "2a6ceea0c58f8cee92bf704f7b8a1e335e856825228728550c95b5a59d9552a0",
+        "peak_disk_bytes": 6799556608,
+        "reused_packages": false,
+        "wall_seconds": 168,
+        "resolved_statements": 81,
+        "mapped_statements": 81,
+        "candidates": 6400,
+        "referenced_total": 55,
+        "unmatched_referenced": 5,
+        "matched_referenced": 50,
+        "matched_controls": 181,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "FLT@0ccc92ab7ca9bf4c673908e7c589d7647648da2a": {
+        "project": "FLT",
+        "parent": "0ccc92ab7ca9bf4c673908e7c589d7647648da2a",
+        "toolchain": "leanprover/lean4:v4.19.0-rc3",
+        "status": "OK",
+        "source_modules": 100,
+        "built_modules": 100,
+        "declarations": 7624,
+        "sha256": "5f96ada680d0307a82be29e4fe271f33590b084ceeb4e7e52bfd7c7ddb8aa969",
+        "peak_disk_bytes": 7099158528,
+        "reused_packages": false,
+        "wall_seconds": 308,
+        "resolved_statements": 85,
+        "mapped_statements": 85,
+        "candidates": 7055,
+        "referenced_total": 64,
+        "unmatched_referenced": 6,
+        "matched_referenced": 58,
+        "matched_controls": 227,
+        "referenced_positives": 9,
+        "control_positives": 0
+      },
+      "FLT@439f19cb905e71934e3a1ab0ea724821cfb4c06e": {
+        "project": "FLT",
+        "parent": "439f19cb905e71934e3a1ab0ea724821cfb4c06e",
+        "toolchain": "leanprover/lean4:v4.19.0",
+        "status": "OK",
+        "source_modules": 112,
+        "built_modules": 112,
+        "declarations": 8184,
+        "sha256": "3d4c257d6fd7f0b62161f0fb177cd4566faaa3a27c19a3c8acecf725cadc9041",
+        "peak_disk_bytes": 7104770048,
+        "reused_packages": false,
+        "wall_seconds": 319,
+        "resolved_statements": 107,
+        "mapped_statements": 107,
+        "candidates": 11228,
+        "referenced_total": 67,
+        "unmatched_referenced": 8,
+        "matched_referenced": 59,
+        "matched_controls": 224,
+        "referenced_positives": 5,
+        "control_positives": 0
+      },
+      "FLT@4e191a6995a24f78472cb938a7aa2c6a92c3d459": {
+        "project": "FLT",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "toolchain": "leanprover/lean4:v4.20.0-rc5",
+        "status": "OK",
+        "source_modules": 116,
+        "built_modules": 116,
+        "declarations": 8559,
+        "sha256": "7951de95a615502f999e1a47d43aa898076f7d147146a7568cd7d121cf5330de",
+        "peak_disk_bytes": 7152320512,
+        "reused_packages": false,
+        "wall_seconds": 338,
+        "resolved_statements": 122,
+        "mapped_statements": 122,
+        "candidates": 14623,
+        "referenced_total": 78,
+        "unmatched_referenced": 8,
+        "matched_referenced": 70,
+        "matched_controls": 269,
+        "referenced_positives": 8,
+        "control_positives": 0
+      },
+      "FLT@26999f5ea05944613e3d0bb6baaae2b655d89e2d": {
+        "project": "FLT",
+        "parent": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+        "toolchain": "leanprover/lean4:v4.20.0-rc5",
+        "status": "OK",
+        "source_modules": 116,
+        "built_modules": 116,
+        "declarations": 8559,
+        "sha256": "28c22baf97ca74abbb78f8a7c311d090649aab7b0713f017e95f06f00ef46f20",
+        "peak_disk_bytes": 7152320512,
+        "wall_seconds": 258,
+        "reused_packages": true,
+        "resolved_statements": 122,
+        "mapped_statements": 122,
+        "candidates": 14616,
+        "referenced_total": 73,
+        "unmatched_referenced": 7,
+        "matched_referenced": 66,
+        "matched_controls": 250,
+        "referenced_positives": 4,
+        "control_positives": 0
+      },
+      "FLT@2c5f6576c0a681aeac63edd8ad3e8deea234f274": {
+        "project": "FLT",
+        "parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "toolchain": "leanprover/lean4:v4.20.0-rc5",
+        "status": "OK",
+        "source_modules": 116,
+        "built_modules": 116,
+        "declarations": 8557,
+        "sha256": "26b813c0dba128711e3f5880de45bd0a363cafbb765afd03b88689a24e1cf0fb",
+        "peak_disk_bytes": 7167582208,
+        "reused_packages": false,
+        "wall_seconds": 308,
+        "resolved_statements": 122,
+        "mapped_statements": 122,
+        "candidates": 14614,
+        "referenced_total": 73,
+        "unmatched_referenced": 7,
+        "matched_referenced": 66,
+        "matched_controls": 250,
+        "referenced_positives": 4,
+        "control_positives": 0
+      },
+      "FLT@656d5ca3b8127872342256d38c62f2dfc9723205": {
+        "project": "FLT",
+        "parent": "656d5ca3b8127872342256d38c62f2dfc9723205",
+        "toolchain": "leanprover/lean4:v4.22.0-rc3",
+        "status": "OK",
+        "source_modules": 134,
+        "built_modules": 134,
+        "declarations": 4399,
+        "sha256": "7c75beda63bfd210f7470ae801af2ecaf95d2c9134248ac1326496a060a8251b",
+        "peak_disk_bytes": 6223208448,
+        "reused_packages": false,
+        "wall_seconds": 379,
+        "resolved_statements": 149,
+        "mapped_statements": 149,
+        "candidates": 21882,
+        "referenced_total": 94,
+        "unmatched_referenced": 5,
+        "matched_referenced": 89,
+        "matched_controls": 343,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@bbf7d818db18ce1086f97be49cbf3c9ea8ac8649": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "bbf7d818db18ce1086f97be49cbf3c9ea8ac8649",
+        "toolchain": "leanprover/lean4:v4.21.0-rc3",
+        "status": "OK",
+        "source_modules": 16,
+        "built_modules": 16,
+        "declarations": 456,
+        "sha256": "53ab8e588b0dde58c92de60e5c84ae2980a8d47bd0c4253e925ef35271598e2b",
+        "peak_disk_bytes": 7239593984,
+        "reused_packages": false,
+        "wall_seconds": 121,
+        "resolved_statements": 77,
+        "mapped_statements": 77,
+        "candidates": 5735,
+        "referenced_total": 36,
+        "unmatched_referenced": 6,
+        "matched_referenced": 30,
+        "matched_controls": 86,
+        "referenced_positives": 0,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@87ae1d2c0eb74af9270cf9b8b878bdd192273d92": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "87ae1d2c0eb74af9270cf9b8b878bdd192273d92",
+        "toolchain": "leanprover/lean4:v4.21.0-rc3",
+        "status": "OK",
+        "source_modules": 22,
+        "built_modules": 22,
+        "declarations": 613,
+        "sha256": "df02abb1c59eec13f806e98a46a51aeff11c669d957b0053e0a158d16138336c",
+        "peak_disk_bytes": 7243464704,
+        "wall_seconds": 61,
+        "reused_packages": true,
+        "resolved_statements": 97,
+        "mapped_statements": 97,
+        "candidates": 9145,
+        "referenced_total": 61,
+        "unmatched_referenced": 9,
+        "matched_referenced": 52,
+        "matched_controls": 156,
+        "referenced_positives": 1,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@dfb38db7d114c2132a3c79009cb8d6720046a529": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "dfb38db7d114c2132a3c79009cb8d6720046a529",
+        "toolchain": "leanprover/lean4:v4.21.0-rc3",
+        "status": "OK",
+        "source_modules": 23,
+        "built_modules": 23,
+        "declarations": 683,
+        "sha256": "88aec76254b09a70bacc4651cfcc25761916850bbfbaed7ab39afd22de0ad694",
+        "peak_disk_bytes": 7244574720,
+        "wall_seconds": 71,
+        "reused_packages": true,
+        "resolved_statements": 99,
+        "mapped_statements": 99,
+        "candidates": 9529,
+        "referenced_total": 62,
+        "unmatched_referenced": 10,
+        "matched_referenced": 52,
+        "matched_controls": 150,
+        "referenced_positives": 1,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@32ce3c37b1ca7de361553f418e8a56e6dfd44138": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "32ce3c37b1ca7de361553f418e8a56e6dfd44138",
+        "toolchain": "leanprover/lean4:v4.21.0-rc3",
+        "status": "OK",
+        "source_modules": 28,
+        "built_modules": 28,
+        "declarations": 931,
+        "sha256": "c7d7d88c5a14b574e69b3e2e23a418a9d5fb396367dc3e7e3c3307b36b665141",
+        "peak_disk_bytes": 7278133248,
+        "reused_packages": false,
+        "wall_seconds": 152,
+        "resolved_statements": 131,
+        "mapped_statements": 131,
+        "candidates": 16793,
+        "referenced_total": 106,
+        "unmatched_referenced": 16,
+        "matched_referenced": 90,
+        "matched_controls": 294,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@05f98dd92170d2ce7a38e758eacb45f59e4b18dd": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "05f98dd92170d2ce7a38e758eacb45f59e4b18dd",
+        "toolchain": "leanprover/lean4:v4.21.0-rc3",
+        "status": "OK",
+        "source_modules": 28,
+        "built_modules": 28,
+        "declarations": 1067,
+        "sha256": "6a61cdbca66e40eee14d8d0afb7691b2af59596eb571a6fbbe620fc23d07ab6d",
+        "peak_disk_bytes": 7279603712,
+        "wall_seconds": 48,
+        "reused_packages": true,
+        "resolved_statements": 131,
+        "mapped_statements": 131,
+        "candidates": 16793,
+        "referenced_total": 105,
+        "unmatched_referenced": 16,
+        "matched_referenced": 89,
+        "matched_controls": 292,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@d26c8dbf41cc3136d294473cb9dd89570f2b3969": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "d26c8dbf41cc3136d294473cb9dd89570f2b3969",
+        "toolchain": "leanprover/lean4:v4.25.0-rc2",
+        "status": "OK",
+        "source_modules": 55,
+        "built_modules": 55,
+        "declarations": 1597,
+        "sha256": "d8f4faca0a5adf97e2632c56fbdb0cce6dc245e9d30bbd15fb5f4e365b2e4976",
+        "peak_disk_bytes": 8058675200,
+        "reused_packages": false,
+        "wall_seconds": 270,
+        "resolved_statements": 195,
+        "mapped_statements": 195,
+        "candidates": 37506,
+        "referenced_total": 143,
+        "unmatched_referenced": 27,
+        "matched_referenced": 116,
+        "matched_controls": 420,
+        "referenced_positives": 1,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "toolchain": "leanprover/lean4:v4.25.0",
+        "status": "OK",
+        "source_modules": 56,
+        "built_modules": 56,
+        "declarations": 1846,
+        "sha256": "1a0ded8bbbb91c2ae689f48c1921448db6a5c7a3a44d800b6ae842a72682228b",
+        "peak_disk_bytes": 8086736896,
+        "reused_packages": false,
+        "wall_seconds": 412,
+        "resolved_statements": 234,
+        "mapped_statements": 234,
+        "candidates": 54107,
+        "referenced_total": 166,
+        "unmatched_referenced": 22,
+        "matched_referenced": 144,
+        "matched_controls": 567,
+        "referenced_positives": 11,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@6bbd7dd98a975b4dab60115312b09897bd94bb94": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "toolchain": "leanprover/lean4:v4.25.0",
+        "status": "OK",
+        "source_modules": 56,
+        "built_modules": 56,
+        "declarations": 1950,
+        "sha256": "c81fd9ed441b3e8016cb18c7e518d5c1ed95923ce12ef2c21b1e7bb1d27ce235",
+        "peak_disk_bytes": 8090214400,
+        "wall_seconds": 170,
+        "reused_packages": true,
+        "resolved_statements": 234,
+        "mapped_statements": 234,
+        "candidates": 54107,
+        "referenced_total": 173,
+        "unmatched_referenced": 25,
+        "matched_referenced": 148,
+        "matched_controls": 578,
+        "referenced_positives": 11,
+        "control_positives": 1
+      },
+      "RemyDegenne/brownian-motion@337813d43755b585d38f604386f7bcc759a404df": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "toolchain": "leanprover/lean4:v4.25.0",
+        "status": "OK",
+        "source_modules": 56,
+        "built_modules": 56,
+        "declarations": 1974,
+        "sha256": "86016118a7a2a4cc27fd4d77412bd281a0cc93125831ae4ea457823005cba722",
+        "peak_disk_bytes": 8090644480,
+        "wall_seconds": 166,
+        "reused_packages": true,
+        "resolved_statements": 235,
+        "mapped_statements": 235,
+        "candidates": 54575,
+        "referenced_total": 176,
+        "unmatched_referenced": 25,
+        "matched_referenced": 151,
+        "matched_controls": 589,
+        "referenced_positives": 11,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@736565226dc666ad01b2b5de15c890f7e389dc06": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "toolchain": "leanprover/lean4:v4.25.0",
+        "status": "OK",
+        "source_modules": 57,
+        "built_modules": 57,
+        "declarations": 1999,
+        "sha256": "83e30b874620c7ce2396b2ff61c041cc187324052ed79fb0fb66eda21a049293",
+        "peak_disk_bytes": 8091635712,
+        "wall_seconds": 166,
+        "reused_packages": true,
+        "resolved_statements": 238,
+        "mapped_statements": 238,
+        "candidates": 55983,
+        "referenced_total": 175,
+        "unmatched_referenced": 28,
+        "matched_referenced": 147,
+        "matched_controls": 578,
+        "referenced_positives": 9,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@f21dca2040c4e20f7e38f8a5fc051fda1a6216dd": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "toolchain": "leanprover/lean4:v4.25.0",
+        "status": "OK",
+        "source_modules": 58,
+        "built_modules": 58,
+        "declarations": 2013,
+        "sha256": "e4239ec8f0b9bc5c88e58d9a9fae87eb471bfb877cc1ae9028e0ddb822e95999",
+        "peak_disk_bytes": 8092495872,
+        "wall_seconds": 176,
+        "reused_packages": true,
+        "resolved_statements": 242,
+        "mapped_statements": 242,
+        "candidates": 57893,
+        "referenced_total": 173,
+        "unmatched_referenced": 27,
+        "matched_referenced": 146,
+        "matched_controls": 577,
+        "referenced_positives": 8,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@75a129d35e5a2e77091d3b4edc3ac1c735d980ee": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "75a129d35e5a2e77091d3b4edc3ac1c735d980ee",
+        "toolchain": "leanprover/lean4:v4.28.0-rc1",
+        "status": "OK",
+        "source_modules": 65,
+        "built_modules": 65,
+        "declarations": 2296,
+        "sha256": "021ac5262645a7bcb56170cb66981e993a9e6ca8a66b033307ca4f330a91dc5e",
+        "peak_disk_bytes": 8606244864,
+        "reused_packages": false,
+        "wall_seconds": 311,
+        "resolved_statements": 282,
+        "mapped_statements": 282,
+        "candidates": 78710,
+        "referenced_total": 162,
+        "unmatched_referenced": 24,
+        "matched_referenced": 138,
+        "matched_controls": 536,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@e153b85d737050465ab12319ef08383e1a7adfc2": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "e153b85d737050465ab12319ef08383e1a7adfc2",
+        "toolchain": "leanprover/lean4:v4.29.0-rc6",
+        "status": "OK",
+        "source_modules": 65,
+        "built_modules": 65,
+        "declarations": 2387,
+        "sha256": "27910f6643bf1c487fcf18df3dc5e5a86aead04b11e52f7682e8c57bb1cfd849",
+        "peak_disk_bytes": 8617459712,
+        "reused_packages": false,
+        "wall_seconds": 266,
+        "resolved_statements": 270,
+        "mapped_statements": 270,
+        "candidates": 72120,
+        "referenced_total": 168,
+        "unmatched_referenced": 34,
+        "matched_referenced": 134,
+        "matched_controls": 520,
+        "referenced_positives": 2,
+        "control_positives": 0
+      },
+      "RemyDegenne/brownian-motion@51807683c5130238fd4013b2fbee314135e3d8d9": {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "51807683c5130238fd4013b2fbee314135e3d8d9",
+        "toolchain": "leanprover/lean4:v4.30.0-rc1",
+        "status": "OK",
+        "source_modules": 70,
+        "built_modules": 70,
+        "declarations": 2705,
+        "sha256": "1ed2541ebf3c7d8d9aeb3603563bbf7147afdfe35ddfeda84c6d5ecf3ebef900",
+        "peak_disk_bytes": 8665542656,
+        "reused_packages": false,
+        "wall_seconds": 220,
+        "resolved_statements": 278,
+        "mapped_statements": 278,
+        "candidates": 76520,
+        "referenced_total": 156,
+        "unmatched_referenced": 34,
+        "matched_referenced": 122,
+        "matched_controls": 475,
+        "referenced_positives": 1,
+        "control_positives": 0
+      }
+    }
+  },
+  "pooled": {
+    "referenced_total": 6781,
+    "unmatched_referenced": 1281,
+    "clusters": 58,
+    "matched_referenced": 5500,
+    "matched_controls": 17129,
+    "referenced_positives": 168,
+    "control_positives": 12,
+    "p_referenced": 0.030545454545454546,
+    "p_control": 0.0007005662910852939,
+    "enrichment_ratio": 43.601090909090914,
+    "ci95": [
+      25.287773480835376,
+      92.75461906432753
+    ],
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 0,
+    "nan_draws": 0,
+    "inf_draws": 1
+  },
+  "per_project": {
+    "pfr": {
+      "referenced_total": 4284,
+      "unmatched_referenced": 896,
+      "matched_referenced": 3388,
+      "matched_controls": 9319,
+      "referenced_positives": 68,
+      "control_positives": 11,
+      "skipped_shared_declaration": 90,
+      "skipped_existing_edge": 6890,
+      "clusters": 32,
+      "p_referenced": 0.020070838252656435,
+      "p_control": 0.0011803841613907073,
+      "enrichment_ratio": 17.003649243318662,
+      "ci95": [
+        10.309062179881588,
+        32.72579172669979
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 0,
+      "nan_draws": 0,
+      "inf_draws": 0,
+      "lower_exceeds_1_5": true
+    },
+    "FLT": {
+      "referenced_total": 635,
+      "unmatched_referenced": 82,
+      "matched_referenced": 553,
+      "matched_controls": 1992,
+      "referenced_positives": 38,
+      "control_positives": 0,
+      "skipped_shared_declaration": 0,
+      "skipped_existing_edge": 1042,
+      "clusters": 12,
+      "p_referenced": 0.06871609403254973,
+      "p_control": 0.0,
+      "enrichment_ratio": "inf",
+      "ci95": [
+        "inf",
+        "inf"
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 0,
+      "nan_draws": 0,
+      "inf_draws": 10000,
+      "lower_exceeds_1_5": true
+    },
+    "RemyDegenne/brownian-motion": {
+      "referenced_total": 1862,
+      "unmatched_referenced": 303,
+      "matched_referenced": 1559,
+      "matched_controls": 5818,
+      "referenced_positives": 62,
+      "control_positives": 1,
+      "skipped_shared_declaration": 72,
+      "skipped_existing_edge": 4808,
+      "clusters": 14,
+      "p_referenced": 0.039769082745349585,
+      "p_control": 0.00017188037126160193,
+      "enrichment_ratio": 231.37652341244387,
+      "ci95": [
+        80.05397260056891,
+        "inf"
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 0,
+      "nan_draws": 0,
+      "inf_draws": 3575,
+      "lower_exceeds_1_5": true
+    }
+  },
+  "projects_passing_lower_1_5": [
+    "pfr",
+    "FLT",
+    "RemyDegenne/brownian-motion"
+  ],
+  "sorry_audit": {
+    "pooled": {
+      "all_referenced": {
+        "standard_axioms_only": 5168,
+        "uses_sorry": 1613
+      },
+      "matched_referenced": {
+        "standard_axioms_only": 4166,
+        "uses_sorry": 1334
+      },
+      "referenced_positives": {
+        "standard_axioms_only": 64,
+        "uses_sorry": 136
+      },
+      "matched_referenced_positives": {
+        "standard_axioms_only": 57,
+        "uses_sorry": 111
+      },
+      "positives_with_direct_sorry": 92,
+      "positives_with_sorry_free_alt": 0
+    },
+    "per_project": {
+      "pfr": {
+        "all_referenced": {
+          "standard_axioms_only": 3534,
+          "uses_sorry": 750
+        },
+        "matched_referenced": {
+          "standard_axioms_only": 2775,
+          "uses_sorry": 613
+        },
+        "referenced_positives": {
+          "standard_axioms_only": 42,
+          "uses_sorry": 45
+        },
+        "matched_referenced_positives": {
+          "standard_axioms_only": 37,
+          "uses_sorry": 31
+        },
+        "positives_with_direct_sorry": 45,
+        "positives_with_sorry_free_alt": 0
+      },
+      "FLT": {
+        "all_referenced": {
+          "uses_sorry": 296,
+          "standard_axioms_only": 339
+        },
+        "matched_referenced": {
+          "uses_sorry": 264,
+          "standard_axioms_only": 289
+        },
+        "referenced_positives": {
+          "uses_sorry": 32,
+          "standard_axioms_only": 13
+        },
+        "matched_referenced_positives": {
+          "uses_sorry": 27,
+          "standard_axioms_only": 11
+        },
+        "positives_with_direct_sorry": 16,
+        "positives_with_sorry_free_alt": 0
+      },
+      "RemyDegenne/brownian-motion": {
+        "all_referenced": {
+          "standard_axioms_only": 1295,
+          "uses_sorry": 567
+        },
+        "matched_referenced": {
+          "standard_axioms_only": 1102,
+          "uses_sorry": 457
+        },
+        "referenced_positives": {
+          "uses_sorry": 59,
+          "standard_axioms_only": 9
+        },
+        "matched_referenced_positives": {
+          "uses_sorry": 53,
+          "standard_axioms_only": 9
+        },
+        "positives_with_direct_sorry": 31,
+        "positives_with_sorry_free_alt": 0
+      }
+    },
+    "sorry_positive_witnesses": [
+      {
+        "project": "pfr",
+        "parent": "534153d5cc1c5d2abc8e93363a4213eca582f32a",
+        "a": "cond-dist-def",
+        "b": "cond-dist-fact",
+        "using_decl": "condDist_le",
+        "used_decl": "cond_rdist",
+        "lean_path": [
+          "condDist_le",
+          "cond_rdist"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "condDist_le",
+          "cond_rdist"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "534153d5cc1c5d2abc8e93363a4213eca582f32a",
+        "a": "tau-min-def",
+        "b": "tau-min",
+        "using_decl": "tau_min_exists",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "tau_min_exists",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "tau_min_exists"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "c08ccc99ace7aa925b606bbe0c059f6e288f6a4c",
+        "a": "tau-min-def",
+        "b": "tau-min",
+        "using_decl": "tau_min_exists",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "tau_min_exists",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "tau_min_exists"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "46d4a2866331a3b0cb559fd4aacea91d799331b8",
+        "a": "entropy-def",
+        "b": "add-entropy",
+        "using_decl": "ProbabilityTheory.entropy_pair_eq_add",
+        "used_decl": "ProbabilityTheory.entropy",
+        "lean_path": [
+          "ProbabilityTheory.entropy_pair_eq_add",
+          "ProbabilityTheory.entropy"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.entropy_pair_eq_add"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "46d4a2866331a3b0cb559fd4aacea91d799331b8",
+        "a": "tau-min-def",
+        "b": "tau-min",
+        "using_decl": "tau_min_exists",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "tau_min_exists",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "tau_min_exists"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "9bb897d7c873714917bc2e587297dc703e61fa38",
+        "a": "entropy-def",
+        "b": "add-entropy",
+        "using_decl": "ProbabilityTheory.entropy_pair_eq_add",
+        "used_decl": "ProbabilityTheory.entropy",
+        "lean_path": [
+          "ProbabilityTheory.entropy_pair_eq_add",
+          "ProbabilityTheory.entropy"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.entropy_pair_eq_add"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "9bb897d7c873714917bc2e587297dc703e61fa38",
+        "a": "tau-min-def",
+        "b": "tau-min",
+        "using_decl": "tau_min_exists",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "tau_min_exists",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "tau_min_exists"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "09ab5afbc7551c1920e1ce890a1e487f3e2e0270",
+        "a": "entropy-def",
+        "b": "add-entropy",
+        "using_decl": "ProbabilityTheory.entropy_pair_eq_add",
+        "used_decl": "ProbabilityTheory.entropy",
+        "lean_path": [
+          "ProbabilityTheory.entropy_pair_eq_add",
+          "ProbabilityTheory.entropy"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.entropy_pair_eq_add"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "786512fe69cd99050dcd92e0724c56e22039775d",
+        "a": "entropy-def",
+        "b": "add-entropy",
+        "using_decl": "ProbabilityTheory.entropy_pair_eq_add",
+        "used_decl": "ProbabilityTheory.entropy",
+        "lean_path": [
+          "ProbabilityTheory.entropy_pair_eq_add",
+          "ProbabilityTheory.entropy"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.entropy_pair_eq_add"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "61fbca1a5afcf0aede80c8e0f215fe0488b6c455",
+        "a": "entropy-def",
+        "b": "add-entropy",
+        "using_decl": "ProbabilityTheory.entropy_pair_eq_add",
+        "used_decl": "ProbabilityTheory.entropy",
+        "lean_path": [
+          "ProbabilityTheory.entropy_pair_eq_add",
+          "ProbabilityTheory.entropy"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.entropy_pair_eq_add"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "9391b1b636ee20a828ee90221251b82293d41e9a",
+        "a": "entropy-def",
+        "b": "add-entropy",
+        "using_decl": "ProbabilityTheory.entropy_pair_eq_add",
+        "used_decl": "ProbabilityTheory.entropy",
+        "lean_path": [
+          "ProbabilityTheory.entropy_pair_eq_add",
+          "ProbabilityTheory.entropy"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.entropy_pair_eq_add"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "9b718cd2e18298f4c227a58a439c743a04d317f4",
+        "a": "entropy-def",
+        "b": "add-entropy",
+        "using_decl": "ProbabilityTheory.entropy_pair_eq_add",
+        "used_decl": "ProbabilityTheory.entropy",
+        "lean_path": [
+          "ProbabilityTheory.entropy_pair_eq_add",
+          "ProbabilityTheory.entropy"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.entropy_pair_eq_add"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "9b718cd2e18298f4c227a58a439c743a04d317f4",
+        "a": "conditional-independent-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condIndepFun",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "9b718cd2e18298f4c227a58a439c743a04d317f4",
+        "a": "conditional-mutual-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+        "a": "entropy-def",
+        "b": "add-entropy",
+        "using_decl": "ProbabilityTheory.entropy_pair_eq_add",
+        "used_decl": "ProbabilityTheory.entropy",
+        "lean_path": [
+          "ProbabilityTheory.entropy_pair_eq_add",
+          "ProbabilityTheory.entropy"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.entropy_pair_eq_add"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+        "a": "tau-min-def",
+        "b": "cond-distance-lower",
+        "using_decl": "condDistance_ge_of_min",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "condDistance_ge_of_min",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "condDistance_ge_of_min"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+        "a": "conditional-independent-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condIndepFun",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+        "a": "conditional-mutual-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "fd8101c40fe27e770d0de3f7aa660557c449835e",
+        "a": "conditional-mutual-def",
+        "b": "uvw-s",
+        "using_decl": "sum_condMutual_le",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "sum_condMutual_le",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "sum_condMutual_le"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "90b337d69627b918c08b792e801176105dcf1d48",
+        "a": "tau-min-def",
+        "b": "cond-distance-lower",
+        "using_decl": "condDistance_ge_of_min",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "condDistance_ge_of_min",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "condDistance_ge_of_min"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "90b337d69627b918c08b792e801176105dcf1d48",
+        "a": "conditional-independent-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condIndepFun",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "90b337d69627b918c08b792e801176105dcf1d48",
+        "a": "conditional-mutual-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "90b337d69627b918c08b792e801176105dcf1d48",
+        "a": "conditional-mutual-def",
+        "b": "uvw-s",
+        "using_decl": "sum_condMutual_le",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "sum_condMutual_le",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "sum_condMutual_le"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+        "a": "tau-min-def",
+        "b": "cond-distance-lower",
+        "using_decl": "condDistance_ge_of_min",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "condDistance_ge_of_min",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "condDistance_ge_of_min"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+        "a": "conditional-vanish",
+        "b": "cond-trial-ent",
+        "using_decl": "ProbabilityTheory.ent_of_cond_indep",
+        "used_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "lean_path": [
+          "ProbabilityTheory.ent_of_cond_indep",
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+        "a": "conditional-independent-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condIndepFun",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+        "a": "conditional-mutual-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "e5222fb6458c0d7809b14ea2a8273ec40740dad2",
+        "a": "conditional-mutual-def",
+        "b": "uvw-s",
+        "using_decl": "sum_condMutual_le",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "sum_condMutual_le",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "sum_condMutual_le"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "97283e5a278930ee68a8afe4b2ea4311d0eb843a",
+        "a": "tau-min-def",
+        "b": "cond-distance-lower",
+        "using_decl": "condDistance_ge_of_min",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "condDistance_ge_of_min",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "condDistance_ge_of_min"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "97283e5a278930ee68a8afe4b2ea4311d0eb843a",
+        "a": "conditional-vanish",
+        "b": "cond-trial-ent",
+        "using_decl": "ProbabilityTheory.ent_of_cond_indep",
+        "used_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "lean_path": [
+          "ProbabilityTheory.ent_of_cond_indep",
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "97283e5a278930ee68a8afe4b2ea4311d0eb843a",
+        "a": "conditional-independent-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condIndepFun",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condIndepFun"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "97283e5a278930ee68a8afe4b2ea4311d0eb843a",
+        "a": "conditional-mutual-def",
+        "b": "conditional-vanish",
+        "using_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "ProbabilityTheory.condMutualInformation_eq_zero",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "97283e5a278930ee68a8afe4b2ea4311d0eb843a",
+        "a": "conditional-mutual-def",
+        "b": "uvw-s",
+        "using_decl": "sum_condMutual_le",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "sum_condMutual_le",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "sum_condMutual_le"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "c4cdeac4f5ae80298fb95039715ee6e68b734a99",
+        "a": "tau-min-def",
+        "b": "cond-distance-lower",
+        "using_decl": "condDistance_ge_of_min",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "condDistance_ge_of_min",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "condDistance_ge_of_min"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "c4cdeac4f5ae80298fb95039715ee6e68b734a99",
+        "a": "conditional-vanish",
+        "b": "cond-trial-ent",
+        "using_decl": "ProbabilityTheory.ent_of_cond_indep",
+        "used_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "lean_path": [
+          "ProbabilityTheory.ent_of_cond_indep",
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "c4cdeac4f5ae80298fb95039715ee6e68b734a99",
+        "a": "conditional-mutual-def",
+        "b": "uvw-s",
+        "using_decl": "I\u2083_eq",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "I\u2083_eq",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "I\u2083_eq"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0",
+        "a": "tau-min-def",
+        "b": "cond-distance-lower",
+        "using_decl": "condDistance_ge_of_min",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "condDistance_ge_of_min",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "condDistance_ge_of_min"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0",
+        "a": "conditional-vanish",
+        "b": "cond-trial-ent",
+        "using_decl": "ProbabilityTheory.ent_of_cond_indep",
+        "used_decl": "ProbabilityTheory.condMutualInformation_eq_zero",
+        "lean_path": [
+          "ProbabilityTheory.ent_of_cond_indep",
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.condMutualInformation_eq_zero"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "b57987fc6fe6a8bc6e1ba7fde4dd78998e9f5bd0",
+        "a": "conditional-mutual-def",
+        "b": "uvw-s",
+        "using_decl": "I\u2083_eq",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "I\u2083_eq",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "I\u2083_eq"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "8f3cbc35247e22a9c5e183a3a92c4ab0215fc776",
+        "a": "tau-min-def",
+        "b": "cond-distance-lower",
+        "using_decl": "condDistance_ge_of_min",
+        "used_decl": "tau_minimizes",
+        "lean_path": [
+          "condDistance_ge_of_min",
+          "tau_minimizes"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "condDistance_ge_of_min"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "8f3cbc35247e22a9c5e183a3a92c4ab0215fc776",
+        "a": "conditional-mutual-def",
+        "b": "uvw-s",
+        "using_decl": "I\u2083_eq",
+        "used_decl": "ProbabilityTheory.condMutualInformation",
+        "lean_path": [
+          "I\u2083_eq",
+          "ProbabilityTheory.condMutualInformation"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "I\u2083_eq"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "57e7927568e7d9b394b93e02183d4c1e80d20db4",
+        "a": "multidist-def",
+        "b": "multidist-indep",
+        "using_decl": "multiDist_indep",
+        "used_decl": "multiDist",
+        "lean_path": [
+          "multiDist_indep",
+          "multiDist"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "multiDist_indep",
+          "multiDist"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "399573eba9798b4f7568418fc9ab7f3de8cae170",
+        "a": "rhominus-def",
+        "b": "rhominus-subgroup",
+        "using_decl": "rho_minus_of_subgroup",
+        "used_decl": "rho_minus",
+        "lean_path": [
+          "rho_minus_of_subgroup",
+          "rho_minus"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "rho_minus_of_subgroup"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "9b8563b8b0933113be4be3e218aba262023bb892",
+        "a": "rho-def",
+        "b": "rho-cts",
+        "using_decl": "rho_continuous",
+        "used_decl": "rho",
+        "lean_path": [
+          "rho_continuous",
+          "rho"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "rho_continuous"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "pfr",
+        "parent": "9b8563b8b0933113be4be3e218aba262023bb892",
+        "a": "rho-def",
+        "b": "rho-invariant",
+        "using_decl": "rho_of_translate",
+        "used_decl": "rho",
+        "lean_path": [
+          "rho_of_translate",
+          "rho"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "rho_of_translate"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "73f83802ba02d3a08aaa97c8e452285d0a3e585d",
+        "a": "FLT.FreyPackage.of_not_FermatLastTheorem",
+        "b": "FLT",
+        "using_decl": "FLT.Wiles_Taylor_Wiles",
+        "used_decl": "FLT.FreyPackage.of_not_FermatLastTheorem",
+        "lean_path": [
+          "FLT.Wiles_Taylor_Wiles",
+          "FLT.FreyPackage.of_not_FermatLastTheorem"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "73f83802ba02d3a08aaa97c8e452285d0a3e585d",
+        "a": "FLT.Frey_package",
+        "b": "FLT.FreyPackage.of_not_FermatLastTheorem",
+        "using_decl": "FLT.FreyPackage.of_not_FermatLastTheorem",
+        "used_decl": "FLT.FreyPackage",
+        "lean_path": [
+          "FLT.FreyPackage.of_not_FermatLastTheorem",
+          "FLT.FreyPackage"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "70b4fccf18c8cdd7d40c72320c2cd2153c928d5b",
+        "a": "FLT.FreyPackage.of_not_FermatLastTheorem",
+        "b": "FLT",
+        "using_decl": "FLT.Wiles_Taylor_Wiles",
+        "used_decl": "FLT.FreyPackage.of_not_FermatLastTheorem",
+        "lean_path": [
+          "FLT.Wiles_Taylor_Wiles",
+          "FLT.FreyPackage.of_not_FermatLastTheorem"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4288e93382d8133b73d9253581b9e95991ebf869",
+        "a": "FLT.FreyPackage.of_not_FermatLastTheorem_p_ge_5",
+        "b": "FLT",
+        "using_decl": "FLT.Wiles_Taylor_Wiles",
+        "used_decl": "FLT.FreyPackage.of_not_FermatLastTheorem_p_ge_5",
+        "lean_path": [
+          "FLT.Wiles_Taylor_Wiles",
+          "FLT.FreyPackage.of_not_FermatLastTheorem_p_ge_5"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4288e93382d8133b73d9253581b9e95991ebf869",
+        "a": "FLT.of_p_ge_5",
+        "b": "FLT",
+        "using_decl": "FLT.Wiles_Taylor_Wiles",
+        "used_decl": "FLT.of_p_ge_5",
+        "lean_path": [
+          "FLT.Wiles_Taylor_Wiles",
+          "FLT.of_p_ge_5"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "463dc90535f39bcb4f3ec8ed7937fe2585c306ac",
+        "a": "QHat.lowestTerms",
+        "b": "Qhat.rat_meet_zHat",
+        "using_decl": "QHat.rat_meet_zHat",
+        "used_decl": "QHat.lowestTerms",
+        "lean_path": [
+          "QHat.rat_meet_zHat",
+          "QHat.lowestTerms"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "QHat.lowestTerms"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "0ccc92ab7ca9bf4c673908e7c589d7647648da2a",
+        "a": "Rat.AdeleRing.cocompact",
+        "b": "NumberField.AdeleRing.cocompact",
+        "using_decl": "NumberField.AdeleRing.cocompact",
+        "used_decl": "Rat.AdeleRing.cocompact",
+        "lean_path": [
+          "NumberField.AdeleRing.cocompact",
+          "Rat.AdeleRing.cocompact"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "Rat.AdeleRing.cocompact"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "0ccc92ab7ca9bf4c673908e7c589d7647648da2a",
+        "a": "NumberField.AdeleRing.zero_discrete",
+        "b": "NumberField.AdeleRing.discrete",
+        "using_decl": "NumberField.AdeleRing.discrete",
+        "used_decl": "NumberField.AdeleRing.zero_discrete",
+        "lean_path": [
+          "NumberField.AdeleRing.discrete",
+          "NumberField.AdeleRing.zero_discrete"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "0ccc92ab7ca9bf4c673908e7c589d7647648da2a",
+        "a": "Rat.AdeleRing.zero_discrete",
+        "b": "NumberField.AdeleRing.zero_discrete",
+        "using_decl": "NumberField.AdeleRing.zero_discrete",
+        "used_decl": "Rat.AdeleRing.zero_discrete",
+        "lean_path": [
+          "NumberField.AdeleRing.zero_discrete",
+          "Rat.AdeleRing.zero_discrete"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "0ccc92ab7ca9bf4c673908e7c589d7647648da2a",
+        "a": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "b": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+        "using_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+        "used_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "lean_path": [
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "0ccc92ab7ca9bf4c673908e7c589d7647648da2a",
+        "a": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "b": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+        "using_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+        "used_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "lean_path": [
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "439f19cb905e71934e3a1ab0ea724821cfb4c06e",
+        "a": "NumberField.AdeleRing.DivisionAlgebra.Aux.X",
+        "b": "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel",
+        "using_decl": "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel",
+        "used_decl": "NumberField.AdeleRing.DivisionAlgebra.Aux.X",
+        "lean_path": [
+          "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel",
+          "NumberField.AdeleRing.DivisionAlgebra.Aux.X"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "439f19cb905e71934e3a1ab0ea724821cfb4c06e",
+        "a": "NumberField.AdeleRing.DivisionAlgebra.Aux.X",
+        "b": "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel'",
+        "using_decl": "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel'",
+        "used_decl": "NumberField.AdeleRing.DivisionAlgebra.Aux.X",
+        "lean_path": [
+          "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel'",
+          "NumberField.AdeleRing.DivisionAlgebra.Aux.X"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "NumberField.AdeleRing.DivisionAlgebra.Aux.X_meets_kernel'"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "439f19cb905e71934e3a1ab0ea724821cfb4c06e",
+        "a": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "b": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+        "using_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+        "used_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "lean_path": [
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "439f19cb905e71934e3a1ab0ea724821cfb4c06e",
+        "a": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "b": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+        "using_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+        "used_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "lean_path": [
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.addEquivAddHaarChar_mul_integral",
+        "using_decl": "MeasureTheory.addEquivAddHaarChar_mul_integral",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.addEquivAddHaarChar_mul_integral",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.addEquivAddHaarChar_mul_integral"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.addEquivAddHaarChar_mul_volume",
+        "using_decl": "MeasureTheory.addEquivAddHaarChar_mul_volume",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.addEquivAddHaarChar_mul_volume",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.addEquivAddHaarChar_mul_volume"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.ringHaarChar",
+        "using_decl": "MeasureTheory.ringHaarChar",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "a": "MeasureTheory.ringHaarChar",
+        "b": "MeasureTheory.ringHaarChar_mul_integral",
+        "using_decl": "MeasureTheory.ringHaarChar_mul_integral",
+        "used_decl": "MeasureTheory.ringHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar_mul_integral",
+          "MeasureTheory.ringHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.ringHaarChar_mul_integral"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "a": "MeasureTheory.ringHaarChar",
+        "b": "MeasureTheory.ringHaarChar_mul_volume",
+        "using_decl": "MeasureTheory.ringHaarChar_mul_volume",
+        "used_decl": "MeasureTheory.ringHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar_mul_volume",
+          "MeasureTheory.ringHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.ringHaarChar_mul_volume"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "a": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "b": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+        "using_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+        "used_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "lean_path": [
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm.distribMulAction",
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "4e191a6995a24f78472cb938a7aa2c6a92c3d459",
+        "a": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "b": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+        "using_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+        "used_decl": "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm",
+        "lean_path": [
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicFormOfLevel",
+          "TotallyDefiniteQuaternionAlgebra.WeightTwoAutomorphicForm"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.addEquivAddHaarChar_mul_integral",
+        "using_decl": "MeasureTheory.addEquivAddHaarChar_mul_integral",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.addEquivAddHaarChar_mul_integral",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.addEquivAddHaarChar_mul_integral"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.addEquivAddHaarChar_mul_volume",
+        "using_decl": "MeasureTheory.addEquivAddHaarChar_mul_volume",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.addEquivAddHaarChar_mul_volume",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.addEquivAddHaarChar_mul_volume"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.ringHaarChar",
+        "using_decl": "MeasureTheory.ringHaarChar",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+        "a": "MeasureTheory.ringHaarChar",
+        "b": "MeasureTheory.ringHaarChar_mul_integral",
+        "using_decl": "MeasureTheory.ringHaarChar_mul_integral",
+        "used_decl": "MeasureTheory.ringHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar_mul_integral",
+          "MeasureTheory.ringHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.ringHaarChar_mul_integral"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "26999f5ea05944613e3d0bb6baaae2b655d89e2d",
+        "a": "MeasureTheory.ringHaarChar",
+        "b": "MeasureTheory.ringHaarChar_mul_volume",
+        "using_decl": "MeasureTheory.ringHaarChar_mul_volume",
+        "used_decl": "MeasureTheory.ringHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar_mul_volume",
+          "MeasureTheory.ringHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.ringHaarChar_mul_volume"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.addEquivAddHaarChar_mul_integral",
+        "using_decl": "MeasureTheory.addEquivAddHaarChar_mul_integral",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.addEquivAddHaarChar_mul_integral",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.addEquivAddHaarChar_mul_integral"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.addEquivAddHaarChar_mul_volume",
+        "using_decl": "MeasureTheory.addEquivAddHaarChar_mul_volume",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.addEquivAddHaarChar_mul_volume",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.addEquivAddHaarChar_mul_volume"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "a": "MeasureTheory.addEquivAddHaarChar",
+        "b": "MeasureTheory.ringHaarChar",
+        "using_decl": "MeasureTheory.ringHaarChar",
+        "used_decl": "MeasureTheory.addEquivAddHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar",
+          "MeasureTheory.addEquivAddHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "a": "MeasureTheory.ringHaarChar",
+        "b": "MeasureTheory.ringHaarChar_mul_integral",
+        "using_decl": "MeasureTheory.ringHaarChar_mul_integral",
+        "used_decl": "MeasureTheory.ringHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar_mul_integral",
+          "MeasureTheory.ringHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.ringHaarChar_mul_integral"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "FLT",
+        "parent": "2c5f6576c0a681aeac63edd8ad3e8deea234f274",
+        "a": "MeasureTheory.ringHaarChar",
+        "b": "MeasureTheory.ringHaarChar_mul_volume",
+        "using_decl": "MeasureTheory.ringHaarChar_mul_volume",
+        "used_decl": "MeasureTheory.ringHaarChar",
+        "lean_path": [
+          "MeasureTheory.ringHaarChar_mul_volume",
+          "MeasureTheory.ringHaarChar"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.ringHaarChar_mul_volume"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "87ae1d2c0eb74af9270cf9b8b878bdd192273d92",
+        "a": "def:IsCover",
+        "b": "lem:cover_eq_of_lt_iInf_dist",
+        "using_decl": "ProbabilityTheory.cover_eq_of_lt_iInf_edist",
+        "used_decl": "IsCover",
+        "lean_path": [
+          "ProbabilityTheory.cover_eq_of_lt_iInf_edist",
+          "IsCover"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.cover_eq_of_lt_iInf_edist"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "dfb38db7d114c2132a3c79009cb8d6720046a529",
+        "a": "def:IsCover",
+        "b": "lem:cover_eq_of_lt_iInf_dist",
+        "using_decl": "ProbabilityTheory.cover_eq_of_lt_iInf_edist",
+        "used_decl": "IsCover",
+        "lean_path": [
+          "ProbabilityTheory.cover_eq_of_lt_iInf_edist",
+          "IsCover"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.cover_eq_of_lt_iInf_edist"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "32ce3c37b1ca7de361553f418e8a56e6dfd44138",
+        "a": "lem:hasBoundedCoveringNumberCover_nnreal",
+        "b": "lem:isHolderWith_brownian",
+        "using_decl": "ProbabilityTheory.isHolderWith_brownian",
+        "used_decl": "isCoverWithBoundedCoveringNumber_Ico_nnreal",
+        "lean_path": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "isCoverWithBoundedCoveringNumber_Ico_nnreal"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "isCoverWithBoundedCoveringNumber_Ico_nnreal"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "32ce3c37b1ca7de361553f418e8a56e6dfd44138",
+        "a": "lem:isKolmogorovProcess_preBrownian",
+        "b": "lem:isHolderWith_brownian",
+        "using_decl": "ProbabilityTheory.isHolderWith_brownian",
+        "used_decl": "ProbabilityTheory.isKolmogorovProcess_preBrownian",
+        "lean_path": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "ProbabilityTheory.isKolmogorovProcess_preBrownian"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "ProbabilityTheory.isKolmogorovProcess_preBrownian"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "32ce3c37b1ca7de361553f418e8a56e6dfd44138",
+        "a": "thm:localized_holder_modification_sup",
+        "b": "lem:isHolderWith_brownian",
+        "using_decl": "ProbabilityTheory.isHolderWith_brownian",
+        "used_decl": "ProbabilityTheory.exists_modification_holder_iSup",
+        "lean_path": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "ProbabilityTheory.exists_modification_holder_iSup"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "ProbabilityTheory.exists_modification_holder_iSup"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "05f98dd92170d2ce7a38e758eacb45f59e4b18dd",
+        "a": "lem:hasBoundedCoveringNumberCover_nnreal",
+        "b": "lem:isHolderWith_brownian",
+        "using_decl": "ProbabilityTheory.isHolderWith_brownian",
+        "used_decl": "isCoverWithBoundedCoveringNumber_Ico_nnreal",
+        "lean_path": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "isCoverWithBoundedCoveringNumber_Ico_nnreal"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "isCoverWithBoundedCoveringNumber_Ico_nnreal"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "05f98dd92170d2ce7a38e758eacb45f59e4b18dd",
+        "a": "lem:isKolmogorovProcess_preBrownian",
+        "b": "lem:isHolderWith_brownian",
+        "using_decl": "ProbabilityTheory.isHolderWith_brownian",
+        "used_decl": "ProbabilityTheory.isMeasurableKolmogorovProcess_preBrownian",
+        "lean_path": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "ProbabilityTheory.isMeasurableKolmogorovProcess_preBrownian"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "ProbabilityTheory.isMeasurableKolmogorovProcess_preBrownian"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "05f98dd92170d2ce7a38e758eacb45f59e4b18dd",
+        "a": "thm:localized_holder_modification_sup",
+        "b": "lem:isHolderWith_brownian",
+        "using_decl": "ProbabilityTheory.isHolderWith_brownian",
+        "used_decl": "ProbabilityTheory.exists_modification_holder_iSup",
+        "lean_path": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "ProbabilityTheory.exists_modification_holder_iSup"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isHolderWith_brownian",
+          "ProbabilityTheory.exists_modification_holder_iSup"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "d26c8dbf41cc3136d294473cb9dd89570f2b3969",
+        "a": "def:approxSeq",
+        "b": "lem:tendsto_eLpNorm_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "d26c8dbf41cc3136d294473cb9dd89570f2b3969",
+        "a": "def:approxSeq",
+        "b": "lem:uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:rightContinuous",
+        "b": "lem:ClassDL.hasLocallyIntegrableSup",
+        "using_decl": "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:rightContinuous",
+        "b": "lem:HasLocallyIntegrableSup.locally_classDL",
+        "using_decl": "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "lem:uniformIntegrableDominated",
+        "b": "lem:Submartingale.classDL",
+        "using_decl": "MeasureTheory.Submartingale.classDL",
+        "used_decl": "MeasureTheory.uniformIntegrable_of_dominated",
+        "lean_path": [
+          "MeasureTheory.Submartingale.classDL",
+          "MeasureTheory.uniformIntegrable_of_dominated"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.uniformIntegrable_of_dominated"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:classDL",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.ClassDL",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.ClassDL"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:locally",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.Locally",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.Locally"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:rightContinuous",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:rightContinuous",
+        "b": "lem:isLocalizingSequence_hittingAfter_Ici",
+        "using_decl": "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:approximableTimeIndex",
+        "b": "lem:optionalSampling",
+        "using_decl": "MeasureTheory.Martingale.stoppedValue_min_ae_eq_condExp'",
+        "used_decl": "MeasureTheory.Approximable",
+        "lean_path": [
+          "MeasureTheory.Martingale.stoppedValue_min_ae_eq_condExp'",
+          "MeasureTheory.Approximable"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:approxSeq",
+        "b": "lem:tendsto_eLpNorm_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+        "a": "def:approxSeq",
+        "b": "lem:uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "def:rightContinuous",
+        "b": "lem:ClassDL.hasLocallyIntegrableSup",
+        "using_decl": "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "def:rightContinuous",
+        "b": "lem:HasLocallyIntegrableSup.locally_classDL",
+        "using_decl": "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "lem:uniformIntegrableDominated",
+        "b": "lem:Submartingale.classDL",
+        "using_decl": "MeasureTheory.Submartingale.classDL",
+        "used_decl": "MeasureTheory.uniformIntegrable_of_dominated",
+        "lean_path": [
+          "MeasureTheory.Submartingale.classDL",
+          "MeasureTheory.uniformIntegrable_of_dominated"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.uniformIntegrable_of_dominated"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "def:classDL",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.ClassDL",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.ClassDL"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "def:locally",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.Locally",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.Locally"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "def:rightContinuous",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "def:rightContinuous",
+        "b": "lem:isLocalizingSequence_hittingAfter_Ici",
+        "using_decl": "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "def:approxSeq",
+        "b": "lem:tendsto_eLpNorm_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+        "a": "def:approxSeq",
+        "b": "lem:uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "def:rightContinuous",
+        "b": "lem:ClassDL.hasLocallyIntegrableSup",
+        "using_decl": "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "def:rightContinuous",
+        "b": "lem:HasLocallyIntegrableSup.locally_classDL",
+        "using_decl": "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "lem:uniformIntegrableDominated",
+        "b": "lem:Submartingale.classDL",
+        "using_decl": "MeasureTheory.Submartingale.classDL",
+        "used_decl": "MeasureTheory.uniformIntegrable_of_dominated",
+        "lean_path": [
+          "MeasureTheory.Submartingale.classDL",
+          "MeasureTheory.uniformIntegrable_of_dominated"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.uniformIntegrable_of_dominated"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "def:classDL",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.ClassDL",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.ClassDL"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "def:locally",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.Locally",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.Locally"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "def:rightContinuous",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "def:rightContinuous",
+        "b": "lem:isLocalizingSequence_hittingAfter_Ici",
+        "using_decl": "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "def:approxSeq",
+        "b": "lem:tendsto_eLpNorm_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "337813d43755b585d38f604386f7bcc759a404df",
+        "a": "def:approxSeq",
+        "b": "lem:uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "a": "def:rightContinuous",
+        "b": "lem:ClassDL.hasLocallyIntegrableSup",
+        "using_decl": "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "a": "def:rightContinuous",
+        "b": "lem:HasLocallyIntegrableSup.locally_classDL",
+        "using_decl": "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "a": "def:classDL",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.ClassDL",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.ClassDL"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "a": "def:locally",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.Locally",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.Locally"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "a": "def:rightContinuous",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "a": "def:rightContinuous",
+        "b": "lem:isLocalizingSequence_hittingAfter_Ici",
+        "using_decl": "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "a": "def:approxSeq",
+        "b": "lem:tendsto_eLpNorm_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "736565226dc666ad01b2b5de15c890f7e389dc06",
+        "a": "def:approxSeq",
+        "b": "lem:uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "a": "def:rightContinuous",
+        "b": "lem:ClassDL.hasLocallyIntegrableSup",
+        "using_decl": "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.ClassDL.hasLocallyIntegrableSup"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "a": "def:rightContinuous",
+        "b": "lem:HasLocallyIntegrableSup.locally_classDL",
+        "using_decl": "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.HasLocallyIntegrableSup.locally_classDL"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "a": "def:classDL",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.ClassDL",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.ClassDL"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "a": "def:locally",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "ProbabilityTheory.Locally",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "ProbabilityTheory.Locally"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "a": "def:rightContinuous",
+        "b": "lem:hasLocallyIntegrableSup_of_locally_classDL",
+        "using_decl": "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.hasLocallyIntegrableSup_of_locally_classDL",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "a": "def:rightContinuous",
+        "b": "lem:isLocalizingSequence_hittingAfter_Ici",
+        "using_decl": "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+        "used_decl": "MeasureTheory.Filtration.IsRightContinuous",
+        "lean_path": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici",
+          "MeasureTheory.Filtration.IsRightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.isLocalizingSequence_hittingAfter_Ici"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "a": "def:approxSeq",
+        "b": "lem:tendsto_eLpNorm_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.tendsto_eLpNorm_stoppedValue_of_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "f21dca2040c4e20f7e38f8a5fc051fda1a6216dd",
+        "a": "def:approxSeq",
+        "b": "lem:uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "using_decl": "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+        "used_decl": "MeasureTheory.DiscreteApproxSequence",
+        "lean_path": [
+          "MeasureTheory.uniformIntegrable_stoppedValue_discreteApproxSequence",
+          "MeasureTheory.DiscreteApproxSequence"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "75a129d35e5a2e77091d3b4edc3ac1c735d980ee",
+        "a": "def:IsCadlag",
+        "b": "def:quadraticVariation",
+        "using_decl": "ProbabilityTheory.quadraticVariation",
+        "used_decl": "IsCadlag",
+        "lean_path": [
+          "ProbabilityTheory.quadraticVariation",
+          "IsCadlag"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "75a129d35e5a2e77091d3b4edc3ac1c735d980ee",
+        "a": "def:RightContinuous",
+        "b": "lem:Martingale.classD_iff_uniformIntegrable",
+        "using_decl": "MeasureTheory.Martingale.classD_iff_uniformIntegrable",
+        "used_decl": "Function.RightContinuous",
+        "lean_path": [
+          "MeasureTheory.Martingale.classD_iff_uniformIntegrable",
+          "Function.RightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "MeasureTheory.Martingale.classD_iff_uniformIntegrable"
+        ],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "e153b85d737050465ab12319ef08383e1a7adfc2",
+        "a": "def:IsCadlag",
+        "b": "def:quadraticVariation",
+        "using_decl": "ProbabilityTheory.quadraticVariation",
+        "used_decl": "IsCadlag",
+        "lean_path": [
+          "ProbabilityTheory.quadraticVariation",
+          "IsCadlag"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "e153b85d737050465ab12319ef08383e1a7adfc2",
+        "a": "def:RightContinuous",
+        "b": "lem:Martingale.classD_iff_uniformIntegrable",
+        "using_decl": "MeasureTheory.Martingale.classD_iff_uniformIntegrable",
+        "used_decl": "Function.RightContinuous",
+        "lean_path": [
+          "MeasureTheory.Martingale.classD_iff_uniformIntegrable",
+          "Function.RightContinuous"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [],
+        "has_sorry_free_witness": false
+      },
+      {
+        "project": "RemyDegenne/brownian-motion",
+        "parent": "51807683c5130238fd4013b2fbee314135e3d8d9",
+        "a": "def:IsCadlag",
+        "b": "def:quadraticVariation",
+        "using_decl": "ProbabilityTheory.quadraticVariation",
+        "used_decl": "IsCadlag",
+        "lean_path": [
+          "ProbabilityTheory.quadraticVariation",
+          "IsCadlag"
+        ],
+        "status": "uses_sorry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "sorryAx"
+        ],
+        "direct_sorry": [
+          "ProbabilityTheory.quadraticVariation"
+        ],
+        "has_sorry_free_witness": false
+      }
+    ],
+    "sorry_free_enrichment": {
+      "pooled": {
+        "clusters": 56,
+        "matched_referenced": 4166,
+        "matched_controls": 12987,
+        "referenced_positives": 57,
+        "control_positives": 3,
+        "p_referenced": 0.013682189150264042,
+        "p_control": 0.000231000231000231,
+        "enrichment_ratio": 59.23019683149304,
+        "ci95": [
+          20.17402885820769,
+          "inf"
+        ],
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 0,
+        "nan_draws": 0,
+        "inf_draws": 1276
+      },
+      "per_project": {
+        "pfr": {
+          "clusters": 32,
+          "matched_referenced": 2775,
+          "matched_controls": 7689,
+          "referenced_positives": 37,
+          "control_positives": 3,
+          "p_referenced": 0.013333333333333334,
+          "p_control": 0.0003901677721420211,
+          "enrichment_ratio": 34.17333333333333,
+          "ci95": [
+            11.136602401364778,
+            "inf"
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 0,
+          "inf_draws": 1285
+        },
+        "FLT": {
+          "clusters": 10,
+          "matched_referenced": 289,
+          "matched_controls": 947,
+          "referenced_positives": 11,
+          "control_positives": 0,
+          "p_referenced": 0.03806228373702422,
+          "p_control": 0.0,
+          "enrichment_ratio": "inf",
+          "ci95": [
+            "inf",
+            "inf"
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 3,
+          "inf_draws": 9997
+        },
+        "RemyDegenne/brownian-motion": {
+          "clusters": 14,
+          "matched_referenced": 1102,
+          "matched_controls": 4351,
+          "referenced_positives": 9,
+          "control_positives": 0,
+          "p_referenced": 0.008166969147005444,
+          "p_control": 0.0,
+          "enrichment_ratio": "inf",
+          "ci95": [
+            "inf",
+            "inf"
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 3,
+          "inf_draws": 9997
+        }
+      }
+    }
+  },
+  "sensitivities": {
+    "equal_case_weighted": {
+      "pfr": {
+        "matched_sets": 3388,
+        "ref_positives": 68,
+        "expected_control_positives": 3.4833333333333334,
+        "ratio": 19.52153110047847
+      },
+      "FLT": {
+        "matched_sets": 553,
+        "ref_positives": 38,
+        "expected_control_positives": 0.0,
+        "ratio": "inf"
+      },
+      "RemyDegenne/brownian-motion": {
+        "matched_sets": 1559,
+        "ref_positives": 62,
+        "expected_control_positives": 0.2,
+        "ratio": 310.0
+      },
+      "pooled": {
+        "matched_sets": 5500,
+        "ref_positives": 168,
+        "expected_control_positives": 3.6833333333333336,
+        "ratio": 45.61085972850678
+      }
+    },
+    "all_referenced_numerator": {
+      "pfr": {
+        "all_ref": 4284,
+        "all_ref_pos": 87,
+        "ctrl": 9319,
+        "ctrl_pos": 11,
+        "enrichment_ratio": 17.204672778202188
+      },
+      "FLT": {
+        "all_ref": 635,
+        "all_ref_pos": 45,
+        "ctrl": 1992,
+        "ctrl_pos": 0,
+        "enrichment_ratio": "inf"
+      },
+      "RemyDegenne/brownian-motion": {
+        "all_ref": 1862,
+        "all_ref_pos": 68,
+        "ctrl": 5818,
+        "ctrl_pos": 1,
+        "enrichment_ratio": 212.47261009667025
+      },
+      "pooled": {
+        "all_ref": 6781,
+        "all_ref_pos": 200,
+        "ctrl": 17129,
+        "ctrl_pos": 12,
+        "enrichment_ratio": 42.10047682249422
+      }
+    },
+    "out_degree_tercile_matching": {
+      "pooled": {
+        "clusters": 58,
+        "matched_referenced": 4813,
+        "matched_controls": 11961,
+        "referenced_positives": 128,
+        "control_positives": 15,
+        "p_referenced": 0.026594639517972158,
+        "p_control": 0.001254075746175069,
+        "enrichment_ratio": 21.206565551631,
+        "ci95": [
+          13.42598895907235,
+          42.251309603671906
+        ],
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 0,
+        "nan_draws": 0,
+        "inf_draws": 0
+      },
+      "per_project": {
+        "pfr": {
+          "clusters": 32,
+          "matched_referenced": 3046,
+          "matched_controls": 6966,
+          "referenced_positives": 64,
+          "control_positives": 15,
+          "p_referenced": 0.021011162179908074,
+          "p_control": 0.002153316106804479,
+          "enrichment_ratio": 9.757583716349309,
+          "ci95": [
+            7.00256118759482,
+            15.786183977729461
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 0,
+          "inf_draws": 0
+        },
+        "FLT": {
+          "clusters": 12,
+          "matched_referenced": 446,
+          "matched_controls": 1318,
+          "referenced_positives": 31,
+          "control_positives": 0,
+          "p_referenced": 0.06950672645739911,
+          "p_control": 0.0,
+          "enrichment_ratio": "inf",
+          "ci95": [
+            "inf",
+            "inf"
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 0,
+          "inf_draws": 10000
+        },
+        "RemyDegenne/brownian-motion": {
+          "clusters": 14,
+          "matched_referenced": 1321,
+          "matched_controls": 3677,
+          "referenced_positives": 33,
+          "control_positives": 0,
+          "p_referenced": 0.02498107494322483,
+          "p_control": 0.0,
+          "enrichment_ratio": "inf",
+          "ci95": [
+            "inf",
+            "inf"
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 0,
+          "inf_draws": 10000
+        }
+      }
+    },
+    "strict_novel_mention_free": {
+      "pooled": {
+        "clusters": 58,
+        "matched_referenced": 4828,
+        "matched_controls": 15307,
+        "referenced_positives": 130,
+        "control_positives": 6,
+        "p_referenced": 0.026926263463131733,
+        "p_control": 0.00039197752662180704,
+        "enrichment_ratio": 68.69338580502624,
+        "ci95": [
+          30.731238624203797,
+          375.39604615326726
+        ],
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 0,
+        "nan_draws": 0,
+        "inf_draws": 55
+      },
+      "per_project": {
+        "pfr": {
+          "clusters": 32,
+          "matched_referenced": 2763,
+          "matched_controls": 7656,
+          "referenced_positives": 42,
+          "control_positives": 6,
+          "p_referenced": 0.01520086862106406,
+          "p_control": 0.0007836990595611285,
+          "enrichment_ratio": 19.396308360477743,
+          "ci95": [
+            10.041617684266296,
+            75.38342259138483
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 0,
+          "inf_draws": 51
+        },
+        "FLT": {
+          "clusters": 12,
+          "matched_referenced": 543,
+          "matched_controls": 1944,
+          "referenced_positives": 35,
+          "control_positives": 0,
+          "p_referenced": 0.06445672191528545,
+          "p_control": 0.0,
+          "enrichment_ratio": "inf",
+          "ci95": [
+            "inf",
+            "inf"
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 0,
+          "inf_draws": 10000
+        },
+        "RemyDegenne/brownian-motion": {
+          "clusters": 14,
+          "matched_referenced": 1522,
+          "matched_controls": 5707,
+          "referenced_positives": 53,
+          "control_positives": 0,
+          "p_referenced": 0.03482260183968462,
+          "p_control": 0.0,
+          "enrichment_ratio": "inf",
+          "ci95": [
+            "inf",
+            "inf"
+          ],
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 0,
+          "nan_draws": 0,
+          "inf_draws": 10000
+        }
+      }
+    },
+    "unique_pairs_deduplicated": {
+      "pfr": {
+        "unique_referenced_pairs": 393,
+        "unique_referenced_positives": 23,
+        "unique_referenced_rate": 0.058524173027989825,
+        "unique_control_pairs": 1947,
+        "unique_control_positives": 5,
+        "unique_control_rate": 0.0025680534155110425
+      },
+      "FLT": {
+        "unique_referenced_pairs": 142,
+        "unique_referenced_positives": 27,
+        "unique_referenced_rate": 0.19014084507042253,
+        "unique_control_pairs": 982,
+        "unique_control_positives": 0,
+        "unique_control_rate": 0.0
+      },
+      "RemyDegenne/brownian-motion": {
+        "unique_referenced_pairs": 343,
+        "unique_referenced_positives": 18,
+        "unique_referenced_rate": 0.052478134110787174,
+        "unique_control_pairs": 2289,
+        "unique_control_positives": 1,
+        "unique_control_rate": 0.00043687199650502403
+      }
+    }
+  },
+  "sample_anticipated_positives": [
+    {
+      "project": "pfr",
+      "parent": "42aa575eedd6a807f40d706cf97bd037b5ac365c",
+      "a": "entropy-def",
+      "b": "information-def",
+      "first_authored_commit": "0a4b141ca334c16e17a6ca547295886415d54340",
+      "lag_days": 0.03,
+      "using_decl": "ProbabilityTheory.mutualInformation",
+      "used_decl": "ProbabilityTheory.entropy",
+      "lean_path": [
+        "ProbabilityTheory.mutualInformation",
+        "ProbabilityTheory.entropy"
+      ]
+    },
+    {
+      "project": "pfr",
+      "parent": "534153d5cc1c5d2abc8e93363a4213eca582f32a",
+      "a": "tau-min-def",
+      "b": "distance-lower",
+      "first_authored_commit": "d1784156e9df996ef7f624e9f432bc0179f5e1e8",
+      "lag_days": 35.52,
+      "using_decl": "distance_ge_of_min",
+      "used_decl": "tau_minimizes",
+      "lean_path": [
+        "distance_ge_of_min",
+        "tau_minimizes"
+      ]
+    },
+    {
+      "project": "pfr",
+      "parent": "c08ccc99ace7aa925b606bbe0c059f6e288f6a4c",
+      "a": "tau-min-def",
+      "b": "distance-lower",
+      "first_authored_commit": "d1784156e9df996ef7f624e9f432bc0179f5e1e8",
+      "lag_days": 35.49,
+      "using_decl": "distance_ge_of_min",
+      "used_decl": "tau_minimizes",
+      "lean_path": [
+        "distance_ge_of_min",
+        "tau_minimizes"
+      ]
+    },
+    {
+      "project": "pfr",
+      "parent": "46d4a2866331a3b0cb559fd4aacea91d799331b8",
+      "a": "tau-min-def",
+      "b": "distance-lower",
+      "first_authored_commit": "d1784156e9df996ef7f624e9f432bc0179f5e1e8",
+      "lag_days": 35.47,
+      "using_decl": "distance_ge_of_min",
+      "used_decl": "tau_minimizes",
+      "lean_path": [
+        "distance_ge_of_min",
+        "tau_minimizes"
+      ]
+    },
+    {
+      "project": "pfr",
+      "parent": "9bb897d7c873714917bc2e587297dc703e61fa38",
+      "a": "tau-min-def",
+      "b": "distance-lower",
+      "first_authored_commit": "d1784156e9df996ef7f624e9f432bc0179f5e1e8",
+      "lag_days": 35.36,
+      "using_decl": "distance_ge_of_min",
+      "used_decl": "tau_minimizes",
+      "lean_path": [
+        "distance_ge_of_min",
+        "tau_minimizes"
+      ]
+    },
+    {
+      "project": "FLT",
+      "parent": "5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c",
+      "a": "Hurwitz",
+      "b": "Hurwitz.norm",
+      "first_authored_commit": "9c44ebb3ac9c726b8f38b03bcd7d92198b7b6efe",
+      "lag_days": 9.71,
+      "using_decl": "Hurwitz.norm",
+      "used_decl": "Hurwitz",
+      "lean_path": [
+        "Hurwitz.norm",
+        "Hurwitz"
+      ]
+    },
+    {
+      "project": "FLT",
+      "parent": "5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c",
+      "a": "Hurwitz.norm",
+      "b": "Hurwitz.norm_eq_mul_conj",
+      "first_authored_commit": "9c44ebb3ac9c726b8f38b03bcd7d92198b7b6efe",
+      "lag_days": 9.71,
+      "using_decl": "Hurwitz.norm_eq_mul_conj",
+      "used_decl": "Hurwitz.norm",
+      "lean_path": [
+        "Hurwitz.norm_eq_mul_conj",
+        "Hurwitz.norm"
+      ]
+    },
+    {
+      "project": "FLT",
+      "parent": "5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c",
+      "a": "Hurwitz.starRing",
+      "b": "Hurwitz.norm_eq_mul_conj",
+      "first_authored_commit": "9c44ebb3ac9c726b8f38b03bcd7d92198b7b6efe",
+      "lag_days": 9.71,
+      "using_decl": "Hurwitz.norm_eq_mul_conj",
+      "used_decl": "Hurwitz.starRing",
+      "lean_path": [
+        "Hurwitz.norm_eq_mul_conj",
+        "Hurwitz.starRing"
+      ]
+    },
+    {
+      "project": "FLT",
+      "parent": "5a3d44fa0019d6f1bd4f88a2b613f1f5a1747d2c",
+      "a": "Hurwitz.ring",
+      "b": "Hurwitz.starRing",
+      "first_authored_commit": "9c44ebb3ac9c726b8f38b03bcd7d92198b7b6efe",
+      "lag_days": 9.71,
+      "using_decl": "Hurwitz.starRing",
+      "used_decl": "Hurwitz.ring",
+      "lean_path": [
+        "Hurwitz.starRing",
+        "Hurwitz.ring"
+      ]
+    },
+    {
+      "project": "FLT",
+      "parent": "463dc90535f39bcb4f3ec8ed7937fe2585c306ac",
+      "a": "QHat.canonicalForm",
+      "b": "QHat.rat_join_zHat",
+      "first_authored_commit": "25f5509ab17154e6f89708762f09d5a4b9f60d1a",
+      "lag_days": 5.69,
+      "using_decl": "QHat.rat_join_zHat",
+      "used_decl": "QHat.canonicalForm",
+      "lean_path": [
+        "QHat.rat_join_zHat",
+        "QHat.canonicalForm"
+      ]
+    },
+    {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "d26c8dbf41cc3136d294473cb9dd89570f2b3969",
+      "a": "def:locally",
+      "b": "def:IsLocalSubmartingale",
+      "first_authored_commit": "75186edef90fed70ebe34d4a6d158fe8e91bb465",
+      "lag_days": 22.98,
+      "using_decl": "ProbabilityTheory.IsLocalSubmartingale",
+      "used_decl": "ProbabilityTheory.Locally",
+      "lean_path": [
+        "ProbabilityTheory.IsLocalSubmartingale",
+        "ProbabilityTheory.Locally"
+      ]
+    },
+    {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "7a0e1e5f8d0a33e75e5a5db033f3a37098b483ca",
+      "a": "def:locally",
+      "b": "def:IsLocalSubmartingale",
+      "first_authored_commit": "75186edef90fed70ebe34d4a6d158fe8e91bb465",
+      "lag_days": 13.11,
+      "using_decl": "ProbabilityTheory.IsLocalSubmartingale",
+      "used_decl": "ProbabilityTheory.Locally",
+      "lean_path": [
+        "ProbabilityTheory.IsLocalSubmartingale",
+        "ProbabilityTheory.Locally"
+      ]
+    },
+    {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+      "a": "def:locally",
+      "b": "def:IsLocalSubmartingale",
+      "first_authored_commit": "75186edef90fed70ebe34d4a6d158fe8e91bb465",
+      "lag_days": 11.03,
+      "using_decl": "ProbabilityTheory.IsLocalSubmartingale",
+      "used_decl": "ProbabilityTheory.Locally",
+      "lean_path": [
+        "ProbabilityTheory.IsLocalSubmartingale",
+        "ProbabilityTheory.Locally"
+      ]
+    },
+    {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "6bbd7dd98a975b4dab60115312b09897bd94bb94",
+      "a": "lem:isStable_locally",
+      "b": "lem:isStable_hasLocallyIntegrableSup",
+      "first_authored_commit": "b465d51b73585bc3794bcab10a27b5e5a71cf0ac",
+      "lag_days": 5.18,
+      "using_decl": "ProbabilityTheory.isStable_hasLocallyIntegrableSup",
+      "used_decl": "ProbabilityTheory.IsStable.isStable_locally",
+      "lean_path": [
+        "ProbabilityTheory.isStable_hasLocallyIntegrableSup",
+        "ProbabilityTheory.IsStable.isStable_locally"
+      ]
+    },
+    {
+      "project": "RemyDegenne/brownian-motion",
+      "parent": "337813d43755b585d38f604386f7bcc759a404df",
+      "a": "def:locally",
+      "b": "def:IsLocalSubmartingale",
+      "first_authored_commit": "75186edef90fed70ebe34d4a6d158fe8e91bb465",
+      "lag_days": 8.96,
+      "using_decl": "ProbabilityTheory.IsLocalSubmartingale",
+      "used_decl": "ProbabilityTheory.Locally",
+      "lean_path": [
+        "ProbabilityTheory.IsLocalSubmartingale",
+        "ProbabilityTheory.Locally"
+      ]
+    }
+  ],
+  "bounds": {
+    "total_build_seconds": 8304,
+    "scoring_wall_seconds": 54.638,
+    "peak_rss_bytes": 166838272,
+    "within_budgets": true
+  },
+  "gates": {
+    "digests_ok": true,
+    "endpoint_coverage_ge_80pct": true,
+    "pooled_referenced_positives_ge_20": true,
+    "within_budgets": true
+  }
+}

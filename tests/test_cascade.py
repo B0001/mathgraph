@@ -224,9 +224,18 @@ def test_vacuum_partition_and_single_swap_coverage():
     assert q0 < q1 <= min(p[2], cascade[2]) + c.TOL
 
 
-def test_monomial_noise_keeps_independent_circuits_sign_blind():
-    """Kraus operators that are monomial in the computational basis (Pauli, amplitude damping) add no histories,
-    so with independent masks the noisy law is still sign-blind; a dependent mask makes it sign-aware."""
+def test_monomial_permutation_can_destroy_sign_blindness():
+    # SWAP transports the first X mask onto the second. Equal signs add, opposite signs cancel.
+    swap = np.eye(4)[[0, 2, 1, 3]]
+    first = c.gate(c.pauli("XI"), pi / 4, 2)[0]
+    for sign in (1, -1):
+        last = c.gate(c.pauli("IX", sign), pi / 4, 2)[0]
+        p00 = abs((last @ swap @ first)[0, 0]) ** 2
+        assert p00 == pytest.approx(0 if sign == 1 else 1, abs=1e-12)
+
+
+def test_fixed_flip_noise_keeps_independent_circuits_sign_blind():
+    """Each Pauli or damping Kraus operator translates surviving strings by a fixed XOR mask."""
     from functools import reduce
     n, F = 6, 0b110100
     one = dict(X=np.array([[0, 1], [1, 0]]), Y=np.array([[0, -1j], [1j, 0]]), Z=np.diag([1., -1.]))

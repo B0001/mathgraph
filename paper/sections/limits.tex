@@ -4,15 +4,16 @@
 \begin{itemize}
 \item \textbf{The replays are noiseless.} Hardware noise adds determinants
   that no ideal circuit produces, and configuration recovery maps
-  particle-number violations back into the sector. Both enlarge the
+  particle-number violations back into the sector. Both can change the
   hardware subspaces, as the SqDRIFT authors note for coronene.
 \item \textbf{What a classical sampler must match.} Our claims concern the
   ideal circuit law, which the hardware is meant to sample.
-  \TBD{gfml: revise after the final hardware comparison; the noiseless replay
-  with plain SQD lies above the hardware read-off at $N=20$.}
-\item \textbf{What the device test checks.} It checks only that noise does
-  not break sign blindness at $N=10$ on naphthalene, as \cref{rem:noise}
-  predicts for monomial noise.
+  The energy comparison in \cref{fig:energy} combines sampling, noise and
+  post-processing. Isolating the effect of the sampler would require
+  applying the same recovery and selection procedure to both inputs.
+\item \textbf{What the device test checks.} At $N=10$ on naphthalene,
+  neither measured statistic detected sign sensitivity. This does not
+  identify the noise channel or exclude effects below the test's resolution.
 \end{itemize}
 
 \paragraph*{Partition and protocol ambiguities.}
@@ -25,9 +26,9 @@
   Hermitian-pair decomposition. We also replayed the public reference
   implementation's grouping. That grouping assigns each group its mean
   coefficient magnitude and evolves sign-reduced members, so its terms do
-  not sum to $H$: the one-norms differ by 27.41~Ha on coronene.
-\item \textbf{The conclusions do not depend on this choice.} All partitions
-  give the same equivalence verdicts.
+  not sum to $H$. On coronene $\|H_{\rm eff}-H\|_1=27.41$~Ha in the term basis.
+\item \textbf{Sensitivity to grouping.} The alternative partitions we tested also
+  give small ensemble TVs. The energy study used the primary partition.
 \item \textbf{Inferred settings.} The naphthalene hardware drawing rule and
   the rail pairing of the effective-excitation rule are inferred. We report
   both readings where they differ.
@@ -36,13 +37,24 @@
 \paragraph*{Scope of the verdicts.}
 \begin{itemize}
 \item \textbf{Kinds of evidence.} The path-mask theorem is a proof, and its
-  core is machine-checked. The equivalence results are exact for the drawn
-  circuits and empirical for the infinite qDRIFT ensembles, with fixed
-  seeds and 1000--2000 circuits per cell.
-\item \textbf{Deeper circuits.} At depths beyond $N_\pm$ the circuits are
-  sign-aware, and nothing here excludes an advantage there.
+  core is machine-checked. We computed the ideal laws for the drawn
+  circuits up to roundoff. The primary TV comparisons used fixed seeds
+  and 1000--2000 circuits per cell. They provide empirical evidence
+  for the full ensembles. The energy comparisons also depend on finite shots.
+\item \textbf{Deeper circuits.} A detected sign response at $N_\pm$ leaves
+  open whether deeper circuits can improve selection.
   \Cref{sec:regime} places $N_\pm$ and the guarantee depths relative to
   hardware.
 \item \textbf{Other follow-up systems.} For the systems we did not replay, we
   report only the theorem's support bound at their published depths.
 \end{itemize}
+
+\paragraph*{Implications for sampling benchmarks.}
+The circuit law and the final energy answer different questions. For
+coronene, the cascade tracks the ideal proposal distribution closely,
+yet none of the three proposal laws with plain SQD reproduces the best
+published energies. A direct comparison would pass hardware, replay and
+cascade samples through the same recovery loop, then compare energies
+at matched solver budgets. Reporting a sign-scramble control alongside
+those energies would show whether a change in selection is sensitive
+to the Hamiltonian signs.

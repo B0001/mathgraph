@@ -50,7 +50,9 @@ written. N_guar and N_cl had not been computed.
 
 ```bash
 uv run --no-project --python 3.13 --with numpy==2.4.6 --with scipy==1.15.3 --with pyscf==2.13.1 \
-  --with networkx==3.7 python -m mathgraph.discovery.cascade regime --out results/mathgraph-tggn.json
+  --with networkx==3.7 python -m mathgraph.discovery.cascade regime \
+  --coronene-sqd mathgraph-data/gfml/sqd.jsonl --coronene-weights mathgraph-data/gfml/weights-P-N20.npy \
+  --out results/mathgraph-tggn.json
 uv run python -m pytest tests/test_cascade_regime.py
 ```
 
@@ -63,13 +65,13 @@ uv run python -m pytest tests/test_cascade_regime.py
   energies of the same arm-P N = 20 solve.
 - **Idempotent.** Two runs in the same tree gave byte-identical output.
 - **Run.** Worker run at 6a156ff with a dirty tree (this diff). Coronene
-  weights were absent, so the coronene rows are pending.
+  weights were absent at that stage. The final host run is described below.
 
-## Results (worker run)
+## Results including the 2026-12-14 host run
 
 Every entry is a field of `results/mathgraph-tggn.json`.
 
-**Systems** (`systems.*`). β and |γ₀| come from the exact sector ground state.
+**Systems** (`systems.*`). Except for coronene, β and |γ₀| come from the exact sector ground state.
 M\* is 1qqh `S1.M_star`. N_pm is 1qqh `decisions.N_pm`, given as L, the
 rotations per Krylov step on the D1 grid, with the grid r in brackets.
 
@@ -82,7 +84,7 @@ rotations per Krylov step on the D1 grid, with the grid r in brackets.
 | h6_chain_r2.0 | 12 | 46.93 | 180 | 5.49e-6 | 0.565 | 205 (1/16) | 4.49e7 | 1.52e13 | 1.52e13 |
 | n2_cas66_r1.6 | 12 | 77.04 | 137 | 5.38e-5 | 0.468 | 615 (1/4) | 4.67e7 | 6.12e12 | 6.12e12 |
 | naphthalene | 20 | 123.73 | 2324 | 6.69e-7 | 0.910 | not reached (L ≤ 200) | 5.55e8 | 4.71e14 | 4.71e14 |
-| coronene | 48 | 749.48 | pending | pending | pending | not run | pending | pending | pending |
+| coronene (SQD proxies) | 48 | 749.48 | unreached | 6.89e-10 | 0.870 | not run | 6.64e11 | 3.70e19 | 3.70e19 |
 
 **Rows** (`rows[*]`). N_hw citations are in `rows[*].citations`. The measured
 columns are taken at N_hw.
@@ -102,8 +104,8 @@ columns are taken at N_hw.
 | h6_chain_r2.0 (protocol) | 25 | 3.4e7 | n/r | n/r | 0.192 | 3.5e-3 | 2.50e9 (cap 400) | 1.8e6 / 6.1e11 | false / true |
 | n2_cas66_r1.6 (protocol) | 25 | 3.4e7 | n/r | n/r | 0.082 | 2.8e-4 | 2.50e9 (cap 400) | 1.9e6 / 2.4e11 | false / true |
 | naphthalene hardware | 25 | 3.4e7 | n/r | n/r | 0.019 | 1.5e-3 | 1.57e7 (cap 63504) | 2.2e7 / 1.9e13 | **true / true** |
-| coronene r3 (ibm_boston, eff) | 20 | 1.0e6 | 23.4 / 576 | 1.016 | 0.016 | 3.6e-3 | 197 | pending | pending |
-| coronene r2 (ibm_aachen, plain) | 25 | 3.4e7 | 4.04 / 108 | 1.002 | 0.002 | 4.8e-4 | 380 | pending | pending |
+| coronene r3 (ibm_boston, eff) | 20 | 1.0e6 | 23.4 / 576 | 1.016 | 0.016 | 3.6e-3 | 197 | 3.32e10 / 1.85e18 | **true / true** |
+| coronene r2 (ibm_aachen, plain) | 25 | 3.4e7 | 4.04 / 108 | 1.002 | 0.002 | 4.8e-4 | 380 | 2.66e10 / 1.48e18 | **true / true** |
 | Mn-salen (2611.18071) | 15 | 3.3e4 | – | – | – | – | 197 | no Hamiltonian | – |
 | NSM (2611.35955) | 20 | 1.0e6 | – | – | – | – | 197 | no Hamiltonian | – |
 | Zundel 40q (2611.11084) | 2 | 4 | – | – | – | – | 380 | no Hamiltonian | – |
@@ -120,8 +122,7 @@ Fit of ln(CPU s per circuit) on N:
 - plain: −5.078 + 0.0511 N.
 
 For the coronene rows, the timing variant gives N_cl = 154 (eff) and
-235 (plain). Both claim variants are reported for those rows once N_guar
-exists. Coronene's sector cap of 7.3e12 does not bind. The
+235 (plain). Both claims also pass under this timing variant. Coronene's sector cap of 7.3e12 does not bind. The
 follow-up rows use the coronene fit of the matching drawing rule and a
 2^qubits cap. That makes their N_cl a coronene-calibrated proxy only.
 
@@ -144,12 +145,15 @@ follow-up rows use the coronene fit of the matching drawing rule and a
   - The failure says these systems are classically trivial at every depth.
     It is not a guarantee at hardware depth.
   - N_hw < N_cl holds everywhere, and N_guar/N_hw ≥ 3.4e4 everywhere.
-- **Coronene: pending mathgraph-gfml.** N_hw < N_cl holds for both runs:
-  20 < 197 (r3, eff) and 25 < 380 (r2, plain). The gap part needs β. The
-  host should rerun the same command once
-  `mathgraph-data/gfml/{weights-P-N20.npy,sqd.jsonl}` exist. The `case`
-  field then records whether M\* > 10⁶, which makes the 10⁶-th weight an
-  upper bound.
+- **Coronene passes under the registered proxies.** N_hw < N_cl holds for
+  both runs, with 20 < 197 (r3, eff) and 25 < 380 (r2, plain). The two
+  thresholds exceed ten times either replay depth. The largest solution
+  is 41.43 mHa above DMRG. By the variational principle no truncation
+  within this space can reach chemical accuracy. The millionth stored
+  weight bounds later ranks of this approximate state only. Its value and
+  the square root of the largest weight are proxies for the exact-state
+  parameters. The result is conditional, with no certified lower bound
+  on the exact-state guarantee depth.
 - **Follow-up papers (Mn-salen, nuclear shell model, Zundel).** N_hw and
   2^N_hw are complete. There is no Hamiltonian or ground state here, so
   N_guar and the claim are undetermined. Zundel's N_hw = 2 to 3 gives at
@@ -171,13 +175,13 @@ Theorem 1′ and by about 16/9 under Theorem 1. That would only widen the gap.
   M\* = 180, against 171 in f0ri. As a result, β (5.5e-6) is smaller than in
   f5t6 Table 3 (8.5e-6).
 - **Coronene M\*** uses the Fig. 5a read-off construction on a coarse D grid.
-  The bound on β assumes that the truncated-vector energy decreases with D.
+  No grid point passed, and M_star_grid is null by design.
 
 ## Host verification (2026-12-13)
 
 - **Rerun.** The worker's diff was applied to main at 552edd4, and the
   reproduce command above was rerun on the host.
-- **Output.** `results/mathgraph-tggn.json` is the host output. Compared
+- **Output.** The initial host output is preserved at 9303dc3. Compared
   field by field with the worker's file, the only difference is
   `source_revision` (552edd4 vs 6a156ff). `dirty_worktree` is true on the
   host as well, because the tggn files were uncommitted at run time.
@@ -189,6 +193,16 @@ Theorem 1′ and by about 16/9 under Theorem 1. That would only widen the gap.
   | Corpus run with `MATHGRAPH_DATA=$PWD/mathgraph-data` | 303 | OK (expected failures=3) | 0 |
   | `uv run python -m pytest tests` | 444 collected | 441 passed, 3 xfailed | — |
 
-- **Coronene.** The rows stay pending until mathgraph-gfml's
-  `weights-P-N20.npy` and its read-off energies are in `mathgraph-data/gfml/`.
-  Then the same command is rerun.
+## Host completion (2026-12-14)
+
+The reproduction command above used the N = 20 weights and the 84-row
+file from [mathgraph-gfml](mathgraph-gfml-results.md), merged in increasing
+order of N. Input hashes appear in the result. The source base was 9a04ce5
+with the local changes to cascade_regime.py. In particular, the full
+Theorem 1 depth exceeds the largest consecutive integer representable by
+a double. We evaluated the same inequalities with 60 decimal digits for
+the recorded decimal inputs and checked adjacent integers. This changes
+the last digits of the coronene threshold and raises the earlier
+naphthalene Theorem 1 integer by one to 471456089129759. No decision
+or displayed rounded depth changed. These integers resolve a numerical
+boundary for the stated inputs, not the precision of the physical parameters.

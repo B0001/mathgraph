@@ -1,12 +1,13 @@
-\documentclass[aps,prxquantum,reprint,superscriptaddress,amsmath,amssymb,longbibliography]{revtex4-2}
+\documentclass[aps,prx,floatfix,reprint,superscriptaddress,amsmath,amssymb,longbibliography]{revtex4-2}
 \usepackage{graphicx,bm,booktabs,amsthm,hyperref,xcolor}
+\hypersetup{hidelinks}
 \usepackage[capitalise]{cleveref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\TV}{\operatorname{TV}}
 \newcommand{\rk}{\operatorname{rank}_{\mathbb F_2}}
-\newcommand{\TBD}[1]{\textcolor{red}{[#1]}}
+\crefname{remark}{Remark}{Remarks}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
 
@@ -29,9 +30,12 @@
 \input{sections/scramble}
 \input{sections/limits}
 
+\onecolumngrid
 \appendix
 \input{sections/reproduction}
 
+\clearpage
+\twocolumngrid
 \input{sections/refs}
 
 \end{document}

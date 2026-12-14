@@ -1,6 +1,7 @@
 """mathgraph-tggn regime table: thresholds, coronene beta rule and citations (numpy only, synthetic weights)."""
 import json
 import math
+from decimal import Decimal, localcontext
 
 import numpy as np
 
@@ -15,6 +16,19 @@ def test_n_guar_is_the_first_depth_with_a_positive_floor():
             assert rg.floors(g[key], lam, g0, beta, n)[i] > 0
             assert rg.floors(g[key] - 1, lam, g0, beta, n)[i] == 0
         assert g["thm1prime"] < g["thm1"] and g["thm1_fluctuation_only"] <= g["thm1"]
+
+
+def test_large_threshold_straddles_the_strict_inequality():
+    # Check the original inequality directly at adjacent integers beyond float resolution.
+    N = rg.n_guar(750., 0.87, 7e-10, 48)["thm1"]
+    assert N > 2**53
+    with localcontext() as ctx:
+        ctx.prec = 50
+        a = Decimal("0.87") * Decimal("7e-10").sqrt() / 3
+        c = 11 * Decimal(100 * 2**49).ln()
+        for j in (N - 1, N):
+            bias = Decimal(2250**2) / j
+            assert (bias + (bias * c).sqrt() < a) == (j == N)
 
 
 def test_first_n_and_sector_cap():
