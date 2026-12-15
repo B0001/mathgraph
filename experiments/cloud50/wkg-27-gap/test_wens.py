@@ -37,3 +37,24 @@ def test_fano_packing():
     assert not wens.dual_hit(p, 3, 3)
     assert wens.score(p, 3)['status'] == 'miss'
     assert wens.score([1, 2, 4], 3)['status'] == 'unfillable'
+
+
+def test_evidence_and_corruptions():
+    import json
+    import pytest
+
+    spec = importlib.util.spec_from_file_location('replay', Path(__file__).with_name('replay_wens.py'))
+    replay = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(replay)
+    replay.main()
+    cyclic, cap, *_ = json.loads(replay.RESULT.read_text())['cases']
+    # Still individually valid, but no longer disjoint.
+    certs = cyclic['witness']['certificates']
+    certs[1] = certs[0]
+    cyclic['hs'][1] = cyclic['hs'][0]
+    with pytest.raises(AssertionError):
+        replay.witness(cyclic)
+    # Enough functionals numerically, but the all-zero functional overloads every cone.
+    cap['hs'] = [0] * len(cap['hs'])
+    with pytest.raises(AssertionError):
+        replay.exclusion(cap, next(replay.samples()))

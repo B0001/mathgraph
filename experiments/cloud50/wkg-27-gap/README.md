@@ -23,3 +23,10 @@ uv run --offline --with scipy==1.18.1 python experiments/cloud50/wkg-27-gap/run.
 python3 experiments/cloud50/wkg-27-gap/posthoc.py
 uv run --offline --with scipy==1.18.1 --with pytest python -m pytest -q experiments/cloud50/wkg-27-gap/test_gap.py
 ```
+
+## Follow-up (mathgraph-wens)
+
+The separate [cyclic book](../../../sandbox-handoffs/mathgraph-wens.md)
+attains 154/72 on 56 vertices. Run
+`uv run python experiments/cloud50/wkg-27-gap/replay_wens.py` from the
+repository root to verify the graph, packing and sampled exclusions.
