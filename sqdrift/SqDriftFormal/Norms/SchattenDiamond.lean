@@ -8,6 +8,7 @@ public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Concrete Trace (Schatten-1) and Diamond Norm Instantiations
@@ -433,5 +434,219 @@ theorem diamondNorm_comp_cptp_left
   rintro r ⟨X, hX, rfl⟩
   rw [tensorId_comp]
   exact (hΦ_cptp _).trans (le_csSup (diamondNorm_bddAbove _) ⟨X, hX, rfl⟩)
+
+/-! ### Schatten-1 algebra, Bochner integral, and diagonal total-variation helpers -/
+
+private theorem traceNorm_smul_le (c : ℂ) (A : Op d) :
+    traceNorm (c • A) ≤ ‖c‖ * traceNorm A := by
+  rw [traceNorm_eq_sSup_unitary]
+  refine csSup_le ⟨_, 1, rfl⟩ ?_
+  rintro _ ⟨U, rfl⟩
+  have htr :
+      Matrix.trace ((star (U : Matrix (Fin d) (Fin d) ℂ)) * toMat (c • A)) =
+        Matrix.trace ((c • star (U : Matrix (Fin d) (Fin d) ℂ)) * toMat A) := by
+    rw [toMat_smul, Matrix.mul_smul, Matrix.smul_mul]
+  rw [htr]
+  refine (re_trace_mul_le_norm_mul_traceNorm _ A).trans ?_
+  apply mul_le_mul_of_nonneg_right _ (traceNorm_nonneg A)
+  rw [norm_smul]
+  have hn : ‖star (U : Matrix (Fin d) (Fin d) ℂ)‖ ≤ 1 := by
+    rcases subsingleton_or_nontrivial (Matrix (Fin d) (Fin d) ℂ) with h | h
+    · rw [Subsingleton.elim (star (U : Matrix (Fin d) (Fin d) ℂ)) 0, norm_zero]
+      exact zero_le_one
+    · rw [norm_star, CStarRing.norm_coe_unitary]
+  exact mul_le_of_le_one_right (norm_nonneg c) hn
+
+/-- Absolute homogeneity of the Schatten 1-norm. -/
+theorem traceNorm_smul (c : ℂ) (A : Op d) :
+    traceNorm (c • A) = ‖c‖ * traceNorm A := by
+  by_cases hc : c = 0
+  · have hz : (0 : ℂ) • A = 0 := by ext1 v; simp
+    simp [hc, hz]
+  refine le_antisymm (traceNorm_smul_le c A) ?_
+  have h_inv := traceNorm_smul_le c⁻¹ (c • A)
+  rw [inv_smul_smul₀ hc, norm_inv] at h_inv
+  have hc_pos : 0 < ‖c‖ := norm_pos_iff.mpr hc
+  calc ‖c‖ * traceNorm A
+    _ ≤ ‖c‖ * (‖c‖⁻¹ * traceNorm (c • A)) := mul_le_mul_of_nonneg_left h_inv hc_pos.le
+    _ = traceNorm (c • A) := by field_simp
+
+@[simp]
+theorem traceNorm_neg (A : Op d) : traceNorm (-A) = traceNorm A := by
+  have h : (-A) = (-1 : ℂ) • A := by ext1 v; simp
+  rw [h, traceNorm_smul, norm_neg, norm_one, one_mul]
+
+theorem traceNorm_sub_le (A B : Op d) :
+    traceNorm (A - B) ≤ traceNorm A + traceNorm B := by
+  rw [sub_eq_add_neg, ← traceNorm_neg B]
+  exact traceNorm_add_le A (-B)
+
+theorem traceNorm_sum_le {ι : Type*} (s : Finset ι) (F : ι → Op d) :
+    traceNorm (∑ i ∈ s, F i) ≤ ∑ i ∈ s, traceNorm (F i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simp
+  | @insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.sum_insert ha]
+      exact (traceNorm_add_le _ _).trans (add_le_add le_rfl ih)
+
+/-- Left operator-norm ideal inequality for the Schatten 1-norm. -/
+theorem traceNorm_comp_le_left (B A : Op d) :
+    traceNorm (B.comp A) ≤ ‖B‖ * traceNorm A := by
+  rw [traceNorm_eq_sSup_unitary]
+  refine csSup_le ⟨_, 1, rfl⟩ ?_
+  rintro _ ⟨U, rfl⟩
+  rw [toMat_comp, ← mul_assoc]
+  refine (re_trace_mul_le_norm_mul_traceNorm _ A).trans ?_
+  apply mul_le_mul_of_nonneg_right _ (traceNorm_nonneg A)
+  exact ((CStarRing.norm_coe_unitary_mul (star U) (toMat B)).trans (by
+    change ‖ofMat (toMat B)‖ = ‖B‖
+    rw [ofMat_toMat])).le
+
+/-- Right operator-norm ideal inequality for the Schatten 1-norm. -/
+theorem traceNorm_comp_le_right (A B : Op d) :
+    traceNorm (A.comp B) ≤ traceNorm A * ‖B‖ := by
+  rw [traceNorm_eq_sSup_unitary]
+  refine csSup_le ⟨_, 1, rfl⟩ ?_
+  rintro _ ⟨U, rfl⟩
+  have htr :
+      Matrix.trace ((star (U : Matrix (Fin d) (Fin d) ℂ)) * toMat (A.comp B)) =
+        Matrix.trace ((toMat B * (star U).val) * toMat A) := by
+    rw [toMat_comp, ← mul_assoc, Matrix.trace_mul_comm]
+    simp [mul_assoc, Unitary.coe_star]
+  rw [htr, mul_comm (traceNorm A) ‖B‖]
+  refine (re_trace_mul_le_norm_mul_traceNorm _ A).trans ?_
+  apply mul_le_mul_of_nonneg_right _ (traceNorm_nonneg A)
+  exact ((CStarRing.norm_mul_coe_unitary (toMat B) (star U)).trans (by
+    change ‖ofMat (toMat B)‖ = ‖B‖
+    rw [ofMat_toMat])).le
+
+/-- Conjugation by any contraction contracts the Schatten 1-norm. -/
+theorem traceNorm_conj_le (U A : Op d) (hU : ‖U‖ ≤ 1) :
+    traceNorm (U.comp (A.comp (ContinuousLinearMap.adjoint U))) ≤ traceNorm A := by
+  have hadj : ‖ContinuousLinearMap.adjoint U‖ ≤ 1 := by
+    simpa only [LinearIsometryEquiv.norm_map] using hU
+  calc traceNorm (U.comp (A.comp (ContinuousLinearMap.adjoint U)))
+    _ ≤ ‖U‖ * traceNorm (A.comp (ContinuousLinearMap.adjoint U)) := traceNorm_comp_le_left _ _
+    _ ≤ 1 * (traceNorm A * ‖ContinuousLinearMap.adjoint U‖) :=
+        mul_le_mul hU (traceNorm_comp_le_right _ _) (traceNorm_nonneg _) zero_le_one
+    _ ≤ 1 * (traceNorm A * 1) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hadj (traceNorm_nonneg A)) zero_le_one
+    _ = traceNorm A := by ring
+
+theorem abs_traceNorm_sub_le (X Y : Op d) :
+    |traceNorm X - traceNorm Y| ≤ (d : ℝ) * ‖X - Y‖ := by
+  have h1 : traceNorm X - traceNorm Y ≤ traceNorm (X - Y) := by
+    have := traceNorm_add_le (X - Y) Y
+    rw [sub_add_cancel] at this
+    linarith
+  have h2 : traceNorm Y - traceNorm X ≤ traceNorm (X - Y) := by
+    have := traceNorm_add_le (Y - X) X
+    rw [sub_add_cancel, show Y - X = -(X - Y) by abel, traceNorm_neg] at this
+    linarith
+  exact (abs_sub_le_iff.mpr ⟨h1, h2⟩).trans (traceNorm_le_card_mul (X - Y))
+
+/-- Continuity of `traceNorm` on `Op d`. -/
+theorem traceNorm_continuous : Continuous (@traceNorm d) := by
+  rw [Metric.continuous_iff]
+  intro X ε hε
+  refine ⟨ε / ((d : ℝ) + 1), div_pos hε (by positivity), ?_⟩
+  intro Y hYX
+  rw [Real.dist_eq]
+  rw [dist_eq_norm] at hYX
+  have hd : (d : ℝ) ≤ (d : ℝ) + 1 := by linarith
+  calc |traceNorm Y - traceNorm X|
+    _ ≤ (d : ℝ) * ‖Y - X‖ := abs_traceNorm_sub_le Y X
+    _ ≤ ((d : ℝ) + 1) * ‖Y - X‖ :=
+        mul_le_mul_of_nonneg_right hd (norm_nonneg _)
+    _ < ((d : ℝ) + 1) * (ε / ((d : ℝ) + 1)) :=
+        mul_lt_mul_of_pos_left hYX (by positivity)
+    _ = ε := mul_div_cancel₀ ε (by positivity)
+
+/-- Triangle inequality for `traceNorm` over a Bochner `intervalIntegral` via unitary duality. -/
+theorem traceNorm_intervalIntegral_le
+    (F : ℝ → Op d) {a b : ℝ} (hab : a ≤ b)
+    (hF : ContinuousOn F (Set.Icc a b)) :
+    traceNorm (∫ s in a..b, F s) ≤ ∫ s in a..b, traceNorm (F s) := by
+  have hF_int : IntervalIntegrable F MeasureTheory.volume a b :=
+    hF.intervalIntegrable_of_Icc hab
+  have htn_int : IntervalIntegrable (fun s => traceNorm (F s)) MeasureTheory.volume a b :=
+    (traceNorm_continuous.comp_continuousOn hF).intervalIntegrable_of_Icc hab
+  rw [traceNorm_eq_sSup_unitary]
+  refine csSup_le ⟨_, 1, rfl⟩ ?_
+  rintro _ ⟨U, rfl⟩
+  let ℓ_lin : Op d →ₗ[ℝ] ℝ :=
+    { toFun := fun X => (Matrix.trace ((star (U : Matrix (Fin d) (Fin d) ℂ)) * toMat X)).re
+      map_add' := fun X Y => by simp [toMat_add, mul_add, Matrix.trace_add]
+      map_smul' := fun r X => by
+        have hr : (r : ℝ) • X = ((r : ℂ) • X) := by ext1 v; simp
+        simp [hr, toMat_smul, Matrix.trace_smul] }
+  have hℓ_bound : ∀ X : Op d, ‖ℓ_lin X‖ ≤ (d : ℝ) * ‖X‖ := by
+    intro X
+    rw [Real.norm_eq_abs]
+    have h_pos : ℓ_lin X ≤ traceNorm X := unitary_trace_le U X
+    have h_neg : -ℓ_lin X ≤ traceNorm X := by
+      have : -ℓ_lin X = ℓ_lin (-X) := by rw [map_neg]
+      rw [this]
+      exact (unitary_trace_le U (-X)).trans_eq (traceNorm_neg X)
+    exact (abs_le.mpr ⟨by linarith, h_pos⟩).trans (traceNorm_le_card_mul X)
+  let ℓ : Op d →L[ℝ] ℝ := ℓ_lin.mkContinuous (d : ℝ) hℓ_bound
+  change ℓ (∫ s in a..b, F s) ≤ _
+  rw [← ℓ.intervalIntegral_comp_comm hF_int]
+  exact intervalIntegral.integral_mono_on hab
+    ((ℓ.continuous.comp_continuousOn hF).intervalIntegrable_of_Icc hab)
+    htn_int fun s _ => unitary_trace_le U (F s)
+
+/-- The `ℓ₁` sum of computational-basis diagonal entries is bounded by the Schatten 1-norm
+(Born-rule measurement total-variation contractivity). -/
+theorem sum_norm_diag_le_traceNorm (X : Op d) :
+    ∑ i : Fin d, ‖toMat X i i‖ ≤ traceNorm X := by
+  let u : Fin d → ℂ := fun i =>
+    if toMat X i i = 0 then 1 else toMat X i i / (‖toMat X i i‖ : ℂ)
+  have hu_star_mul : ∀ i : Fin d, star (u i) * u i = 1 := by
+    intro i
+    dsimp only [u]
+    split_ifs with hz
+    · simp
+    · have hnorm : (‖toMat X i i‖ : ℂ) ≠ 0 :=
+        Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hz)
+      rw [Complex.star_def, map_div₀, Complex.conj_ofReal]
+      rw [show conj (toMat X i i) / ↑‖toMat X i i‖ * (toMat X i i / ↑‖toMat X i i‖) =
+          (conj (toMat X i i) * toMat X i i) / (↑‖toMat X i i‖ * ↑‖toMat X i i‖) by ring]
+      rw [Complex.conj_mul', sq]
+      exact div_self (mul_ne_zero hnorm hnorm)
+  have hU_mem : Matrix.diagonal u ∈ Matrix.unitaryGroup (Fin d) ℂ := by
+    rw [Matrix.mem_unitaryGroup_iff']
+    rw [Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+    convert Matrix.diagonal_one using 1
+    ext i j
+    by_cases hij : i = j
+    · subst hij
+      simp only [Matrix.diagonal_apply_eq, Pi.star_apply]
+      have h_eq := hu_star_mul i
+      rw [Complex.star_def] at h_eq
+      exact h_eq
+    · simp [Matrix.diagonal, hij]
+  let U : Matrix.unitaryGroup (Fin d) ℂ := ⟨Matrix.diagonal u, hU_mem⟩
+  have h_eq : ∑ i : Fin d, ‖toMat X i i‖ =
+      (Matrix.trace ((star (U : Matrix (Fin d) (Fin d) ℂ)) * toMat X)).re := by
+    change _ = (Matrix.trace (star (Matrix.diagonal u) * toMat X)).re
+    rw [Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose]
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.diagonal_mul, Complex.re_sum,
+      Pi.star_apply, Complex.star_def]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    dsimp only [u]
+    split_ifs with hz
+    · simp [hz]
+    · have hcz : conj (toMat X i i / ↑‖toMat X i i‖) * toMat X i i = (‖toMat X i i‖ : ℂ) := by
+        rw [map_div₀, Complex.conj_ofReal,
+          show conj (toMat X i i) / ↑‖toMat X i i‖ * toMat X i i =
+            (conj (toMat X i i) * toMat X i i) / ↑‖toMat X i i‖ by ring,
+          Complex.conj_mul']
+        field_simp [norm_ne_zero_iff.mpr hz]
+      rw [hcz, Complex.ofReal_re]
+  rw [h_eq]
+  exact unitary_trace_le U X
 
 end SqDriftFormal.Norms

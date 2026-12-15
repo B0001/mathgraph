@@ -22,3 +22,53 @@ example (M : Matrix (Fin d) (Fin d) ℂ) :
     traceNorm (ofMat M) =
       ∑ i, Real.sqrt ((Matrix.posSemidef_conjTranspose_mul_self M).isHermitian.eigenvalues i) := by
   simp [traceNorm]
+
+set_option synthInstance.maxSize 256
+set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency false
+
+noncomputable section Witness
+
+open SqDriftFormal.Stochastic (qdriftChannel exactChannel unitaryChannel commutatorVariance liouvillian)
+
+local instance : NormedRing (SqDriftFormal.Stochastic.Op d) := inferInstance
+local instance : NormedAlgebra ℂ (SqDriftFormal.Stochastic.Op d) := inferInstance
+local instance : NormedRing (SqDriftFormal.Stochastic.SuperOp d) := inferInstance
+local instance : NormedAlgebra ℂ (SqDriftFormal.Stochastic.SuperOp d) := inferInstance
+
+/-- Satisfiability / non-vacuity witness for `sqdrift_trajectory_variance_master_bound`
+for arbitrary Hilbert-space dimension `d` and circuit depth `N > 0`
+(`L = 1`, `Hs 0 = 0`, `h 0 = 1`, `t = 1`, `ρ₀ = 0`). -/
+example (N : ℕ) (hN : 0 < N) :
+    let p : PMF (Fin 1) := ⟨fun _ => 1, by simp⟩
+    let Hs : Fin 1 → SqDriftFormal.Stochastic.Op d := fun _ => 0
+    let h : Fin 1 → ℝ := fun _ => 1
+    let H : SqDriftFormal.Stochastic.Op d := ∑ j : Fin 1, (h j : ℂ) • Hs j
+    let Q : SqDriftFormal.Stochastic.SuperOp d := qdriftChannel p 1 Hs (1 / (N : ℝ))
+    traceNorm ((Q ^ N) (0 : SqDriftFormal.Stochastic.Op d) -
+      exactChannel H 1 (0 : SqDriftFormal.Stochastic.Op d)) / 2 ≤ 0 := by
+  intro p Hs h H Q
+  have h_bound :
+      traceNorm ((Q ^ N) (0 : SqDriftFormal.Stochastic.Op d) -
+          exactChannel H 1 (0 : SqDriftFormal.Stochastic.Op d)) / 2 ≤
+        ((1 / (N : ℝ)) ^ 2 / 4) * ∑ r ∈ Finset.range N,
+          traceNorm (commutatorVariance p 1 Hs H
+            (exactChannel H ((r : ℝ) * (1 / (N : ℝ))) (0 : SqDriftFormal.Stochastic.Op d))) +
+        ((1 / (N : ℝ)) ^ 3 / 12) * ∑ r ∈ Finset.range N,
+          (traceNorm (liouvillian H (liouvillian H (liouvillian H
+              (exactChannel H ((r : ℝ) * (1 / (N : ℝ))) (0 : SqDriftFormal.Stochastic.Op d))))) +
+            ∑ j : Fin 1, (p j).toReal *
+              traceNorm (liouvillian ((1 : ℂ) • Hs j)
+                (liouvillian ((1 : ℂ) • Hs j)
+                  (liouvillian ((1 : ℂ) • Hs j)
+                    (exactChannel H ((r : ℝ) * (1 / (N : ℝ))) (0 : SqDriftFormal.Stochastic.Op d)))))) :=
+    SqDriftFormal.Hybrid.sqdrift_trajectory_variance_master_bound
+      h Hs p (fun _ => ContinuousLinearMap.adjoint.map_zero) 1 1 N (0 : SqDriftFormal.Stochastic.Op d)
+      zero_lt_one zero_le_one hN (fun _ => by change (1 : ENNReal).toReal = 1 / 1; simp)
+  refine h_bound.trans_eq ?_
+  have h0 : ∀ s : ℝ, exactChannel H s (0 : SqDriftFormal.Stochastic.Op d) = 0 := fun s => by
+    simp [exactChannel, unitaryChannel]
+  simp [h0, commutatorVariance, liouvillian]
+
+end Witness

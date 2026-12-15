@@ -39,6 +39,7 @@ variable {d L : ℕ}
 set_option synthInstance.maxSize 256
 set_option synthInstance.maxHeartbeats 100000
 set_option maxHeartbeats 800000
+set_option backward.isDefEq.respectTransparency false
 
 abbrev Hilb (d : ℕ) := EuclideanSpace ℂ (Fin d)
 abbrev Op (d : ℕ) := Hilb d →L[ℂ] Hilb d
@@ -454,5 +455,265 @@ theorem qdrift_n_step_telescoping
         _ ≤ ε_step + (N : ℝ) * ε_step :=
             add_le_add h_step (qdrift_n_step_telescoping dNorm h_zero h_tri ℰ 𝒰 h_comp_left h_comp_right ε_step h_step N)
         _ = ((N + 1 : ℕ) : ℝ) * ε_step := by push_cast; ring
+
+/-! ### State-dependent commutator variance and exact third-order Taylor decomposition -/
+
+/-- Centered commutator-variance superoperator
+`V(ρ) = 𝓛_H²(ρ) - ∑ j, p_j 𝓛_{λ H_j}²(ρ) = ∑ j, p_j [λ H_j - H, [λ H_j - H, ρ]]`. -/
+def commutatorVariance (p : PMF (Fin L)) (lam : ℝ) (Hs : Fin L → Op d) (H : Op d) : SuperOp d :=
+  liouvillian H * liouvillian H -
+    ∑ j : Fin L, ((p j).toReal : ℂ) •
+      (liouvillian ((lam : ℂ) • Hs j) * liouvillian ((lam : ℂ) • Hs j))
+
+theorem liouvillian_add (A B : Op d) :
+    liouvillian (A + B) = liouvillian A + liouvillian B := by
+  ext1 ρ
+  change -I • ((A + B) * ρ - ρ * (A + B)) = -I • (A * ρ - ρ * A) + -I • (B * ρ - ρ * B)
+  ext1 x
+  simp [sub_eq_add_neg]
+  abel
+
+theorem liouvillian_sub (A B : Op d) :
+    liouvillian (A - B) = liouvillian A - liouvillian B := by
+  ext1 ρ
+  change -I • ((A - B) * ρ - ρ * (A - B)) = -I • (A * ρ - ρ * A) - -I • (B * ρ - ρ * B)
+  ext1 x
+  simp [sub_eq_add_neg]
+  abel
+
+/-- Centered variance identity: when `∑ j, p_j (λ H_j) = H` and `∑ j, p_j = 1`,
+`commutatorVariance p lam Hs H` equals `- ∑ j, p_j 𝓛_{λ H_j - H}²`, which evaluates on `ρ` to
+`∑ j, p_j [Δ_j, [Δ_j, ρ]]` with `Δ_j = λ H_j - H`. -/
+theorem commutatorVariance_eq_neg_sum_centered_sq
+    (h : Fin L → ℝ) (Hs : Fin L → Op d) (p : PMF (Fin L)) (lam : ℝ)
+    (hlam : lam ≠ 0)
+    (hp_sum : ∑ j : Fin L, (p j).toReal = 1)
+    (hp : ∀ j : Fin L, (p j).toReal = h j / lam) :
+    let H : Op d := ∑ j : Fin L, (h j : ℂ) • Hs j
+    commutatorVariance p lam Hs H =
+      - ∑ j : Fin L, ((p j).toReal : ℂ) •
+          (liouvillian ((lam : ℂ) • Hs j - H) * liouvillian ((lam : ℂ) • Hs j - H)) := by
+  intro H
+  have hL_mean : ∑ j : Fin L, ((p j).toReal : ℂ) • liouvillian ((lam : ℂ) • Hs j) = liouvillian H :=
+    (liouvillian_eq_qdrift_expectation h Hs p lam hlam hp).symm
+  have hw1 : ∑ j : Fin L, ((p j).toReal : ℂ) = 1 := by exact_mod_cast hp_sum
+  set LH := liouvillian H
+  let L_term : Fin L → SuperOp d := fun j => liouvillian ((lam : ℂ) • Hs j)
+  have h_sub : ∀ j : Fin L,
+      liouvillian ((lam : ℂ) • Hs j - H) * liouvillian ((lam : ℂ) • Hs j - H) =
+        L_term j * L_term j - L_term j * LH - LH * L_term j + LH * LH := by
+    intro j
+    rw [liouvillian_sub]
+    dsimp [L_term, LH]
+    rw [mul_sub, sub_mul, sub_mul]
+    abel
+  simp_rw [h_sub, smul_add, smul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  have h1 : ∑ j : Fin L, ((p j).toReal : ℂ) • (L_term j * LH) = LH * LH := by
+    have : ∑ j : Fin L, ((p j).toReal : ℂ) • (L_term j * LH) =
+        (∑ j : Fin L, ((p j).toReal : ℂ) • L_term j) * LH := by
+      simp only [Finset.sum_mul, smul_mul_assoc]
+    rw [this, hL_mean]
+  have h2 : ∑ j : Fin L, ((p j).toReal : ℂ) • (LH * L_term j) = LH * LH := by
+    have : ∑ j : Fin L, ((p j).toReal : ℂ) • (LH * L_term j) =
+        LH * (∑ j : Fin L, ((p j).toReal : ℂ) • L_term j) := by
+      simp only [Finset.mul_sum, mul_smul_comm]
+    rw [this, hL_mean]
+  have h3 : ∑ j : Fin L, ((p j).toReal : ℂ) • (LH * LH) = LH * LH := by
+    rw [← Finset.sum_smul, hw1, one_smul]
+  rw [h1, h2, h3]
+  unfold commutatorVariance
+  dsimp [L_term, LH]
+  abel
+
+/-- For self-adjoint `A`, `exactChannel A s` commutes with `liouvillian A`. -/
+theorem exactChannel_liouvillian_comm
+    (A : Op d) (hA : IsSelfAdjoint A) (s : ℝ) (X : Op d) :
+    exactChannel A s (liouvillian A X) = liouvillian A (exactChannel A s X) := by
+  have hcomm (t : ℝ) : Commute A (unitaryPropagator A t) := by
+    unfold unitaryPropagator
+    apply Commute.exp_right
+    show A * (_ • A) = (_ • A) * A
+    ext1 v
+    simp
+  have hu : ∀ z : Hilb d, unitaryPropagator A s (A z) = A (unitaryPropagator A s z) :=
+    fun z => DFunLike.congr_fun (hcomm s).eq.symm z
+  have hadj : ∀ z : Hilb d,
+      A (ContinuousLinearMap.adjoint (unitaryPropagator A s) z) =
+        ContinuousLinearMap.adjoint (unitaryPropagator A s) (A z) := by
+    intro z
+    rw [adjoint_unitaryPropagator A hA s]
+    exact DFunLike.congr_fun (hcomm (-s)).eq z
+  ext1 v
+  change unitaryPropagator A s
+      (((-I : ℂ) • (A.comp X - X.comp A))
+        (ContinuousLinearMap.adjoint (unitaryPropagator A s) v)) =
+    ((-I : ℂ) • (A.comp (exactChannel A s X) - (exactChannel A s X).comp A)) v
+  simp only [exactChannel, unitaryChannel, ContinuousLinearMap.coe_mk', LinearMap.coe_mk,
+    AddHom.coe_mk, smul_apply, sub_apply, comp_apply, map_smul, map_sub, hu, hadj]
+
+/-- Continuity of `s ↦ exactChannel A s Y` for self-adjoint `A`. -/
+theorem continuous_exactChannel_apply
+    (A : Op d) (hA : IsSelfAdjoint A) (Y : Op d) :
+    Continuous (fun s : ℝ => exactChannel A s Y) :=
+  continuous_iff_continuousAt.mpr fun s =>
+    (hasDerivAt_exactChannel_apply A hA Y s).continuousAt
+
+/-- **Exact Third-Order Integral Taylor Remainder Identity for Unitary Channels:**
+For self-adjoint `A`, subtracting `ρ + τ 𝓛_A(ρ) + (τ²/2) 𝓛_A²(ρ)` from `exactChannel A τ ρ`
+leaves the single Bochner integral `∫ s in 0..τ, ((τ - s)²/2) • exactChannel A s (𝓛_A³(ρ))`. -/
+theorem exactChannel_sub_quadratic_eq_integral
+    (A : Op d) (hA : IsSelfAdjoint A) (τ : ℝ) (ρ : Op d) :
+    exactChannel A τ ρ -
+        (ρ + (τ : ℂ) • liouvillian A ρ +
+          (((τ ^ 2 / 2 : ℝ) : ℂ)) • liouvillian A (liouvillian A ρ)) =
+      ∫ s in (0 : ℝ)..τ,
+        ((((τ - s) ^ 2 / 2 : ℝ) : ℂ)) •
+          exactChannel A s (liouvillian A (liouvillian A (liouvillian A ρ))) := by
+  let ρ₁ := liouvillian A ρ
+  let ρ₂ := liouvillian A ρ₁
+  let ρ₃ := liouvillian A ρ₂
+  let Φ : ℝ → Op d := fun s =>
+    exactChannel A s ρ +
+      ((τ : ℂ) - (s : ℂ)) • exactChannel A s ρ₁ +
+      (((τ : ℂ) - (s : ℂ)) ^ 2 / (2 : ℂ)) • exactChannel A s ρ₂
+  have h_ec_deriv : ∀ (Y : Op d) (s : ℝ),
+      HasDerivAt (fun u : ℝ => exactChannel A u Y)
+        (exactChannel A s (liouvillian A Y)) s := by
+    intro Y s
+    simpa only [exactChannel_liouvillian_comm A hA s Y] using
+      hasDerivAt_exactChannel_apply A hA Y s
+  have h_deriv : ∀ s ∈ Set.uIcc (0 : ℝ) τ,
+      HasDerivAt Φ (((((τ - s) ^ 2 / 2 : ℝ) : ℂ)) • exactChannel A s ρ₃) s := by
+    intro s _
+    have hc1 : HasDerivAt (fun u : ℝ => (τ : ℂ) - (u : ℂ)) (-1 : ℂ) s := by
+      simpa using (Complex.ofRealCLM.hasDerivAt (x := s)).const_sub (τ : ℂ)
+    have hc2 : HasDerivAt (fun u : ℝ => ((τ : ℂ) - (u : ℂ)) ^ 2 / (2 : ℂ))
+        (-((τ : ℂ) - (s : ℂ))) s := by
+      convert (hc1.pow 2).div_const (2 : ℂ) using 1
+      ring
+    have hd0 := h_ec_deriv ρ s
+    have hd1 := hc1.smul (h_ec_deriv ρ₁ s)
+    have hd2 := hc2.smul (h_ec_deriv ρ₂ s)
+    convert (hd0.add hd1).add hd2 using 1
+    have h_cast : ((((τ - s) ^ 2 / 2 : ℝ) : ℂ)) = ((τ : ℂ) - (s : ℂ)) ^ 2 / (2 : ℂ) := by
+      push_cast; rfl
+    rw [h_cast]
+    dsimp [ρ₁, ρ₂, ρ₃]
+    simp only [neg_smul, one_smul]
+    abel
+  have h_int : IntervalIntegrable
+      (fun s : ℝ => ((((τ - s) ^ 2 / 2 : ℝ) : ℂ)) • exactChannel A s ρ₃)
+      volume 0 τ := by
+    apply Continuous.intervalIntegrable
+    exact (by fun_prop : Continuous fun s : ℝ => ((((τ - s) ^ 2 / 2 : ℝ) : ℂ))).smul
+      (continuous_exactChannel_apply A hA ρ₃)
+  have h_ftc := integral_eq_sub_of_hasDerivAt h_deriv h_int
+  have hz : unitaryPropagator A 0 = 1 := by
+    unfold unitaryPropagator
+    rw [Complex.ofReal_zero, mul_zero, zero_smul, NormedSpace.exp_zero]
+  have hec0 (Y : Op d) : exactChannel A 0 Y = Y := by
+    unfold exactChannel unitaryChannel
+    ext1 x
+    simp [hz]
+  have h_phi_tau : Φ τ = exactChannel A τ ρ := by
+    dsimp [Φ]
+    simp
+  have h_phi_zero : Φ 0 = ρ + (τ : ℂ) • ρ₁ + (((τ ^ 2 / 2 : ℝ) : ℂ)) • ρ₂ := by
+    have hc0 : (τ : ℂ) ^ 2 / (2 : ℂ) = (((τ ^ 2 / 2 : ℝ) : ℂ)) := by
+      push_cast; ring
+    dsimp [Φ]
+    rw [hec0, hec0, hec0, sub_zero, hc0, Complex.coe_smul, Complex.coe_smul]
+  rw [← h_phi_tau, ← h_phi_zero]
+  exact h_ftc.symm
+
+/-- **Single-Step Second-Order Variance + Third-Order Integral Decomposition:**
+Cancels the zeroth- and first-order Liouvillian terms between `exactChannel H τ σ` and
+`qdriftChannel p lam Hs τ σ`, isolating `(τ²/2) • commutatorVariance p lam Hs H σ`
+plus the difference of the exact third-order Bochner Taylor integrals. -/
+theorem qdrift_single_step_quadratic_decomp
+    (h : Fin L → ℝ) (Hs : Fin L → Op d) (p : PMF (Fin L))
+    (hHs_sa : ∀ j : Fin L, IsSelfAdjoint (Hs j))
+    (lam τ : ℝ) (hlam : lam ≠ 0)
+    (hp_sum : ∑ j : Fin L, (p j).toReal = 1)
+    (hp : ∀ j : Fin L, (p j).toReal = h j / lam)
+    (σ : Op d) :
+    let H : Op d := ∑ j : Fin L, (h j : ℂ) • Hs j
+    exactChannel H τ σ - qdriftChannel p lam Hs τ σ =
+      (((τ ^ 2 / 2 : ℝ) : ℂ)) • commutatorVariance p lam Hs H σ +
+        (∫ s in (0 : ℝ)..τ,
+          ((((τ - s) ^ 2 / 2 : ℝ) : ℂ)) •
+            exactChannel H s (liouvillian H (liouvillian H (liouvillian H σ)))) -
+        ∑ j : Fin L, ((p j).toReal : ℂ) •
+          (∫ s in (0 : ℝ)..τ,
+            ((((τ - s) ^ 2 / 2 : ℝ) : ℂ)) •
+              exactChannel ((lam : ℂ) • Hs j) s
+                (liouvillian ((lam : ℂ) • Hs j)
+                  (liouvillian ((lam : ℂ) • Hs j) (liouvillian ((lam : ℂ) • Hs j) σ)))) := by
+  intro H
+  have hH_sa : IsSelfAdjoint H := by
+    change star (∑ j, (h j : ℂ) • Hs j) = _
+    rw [star_sum]
+    exact Finset.sum_congr rfl fun j _ => by simp [star_smul, (hHs_sa j).star_eq]
+  have h_sa_j : ∀ j : Fin L, IsSelfAdjoint ((lam : ℂ) • Hs j) := fun j => by
+    rw [IsSelfAdjoint, star_smul, Complex.star_def, Complex.conj_ofReal, (hHs_sa j).star_eq]
+  have h_ex := exactChannel_sub_quadratic_eq_integral H hH_sa τ σ
+  have h_eq_ex : exactChannel H τ σ =
+      (σ + (τ : ℂ) • liouvillian H σ +
+        (((τ ^ 2 / 2 : ℝ) : ℂ)) • liouvillian H (liouvillian H σ)) +
+      ∫ s in (0 : ℝ)..τ,
+        ((((τ - s) ^ 2 / 2 : ℝ) : ℂ)) •
+          exactChannel H s (liouvillian H (liouvillian H (liouvillian H σ))) :=
+    eq_add_of_sub_eq' h_ex
+  have h_qd_each : ∀ j : Fin L,
+      unitaryChannel (unitaryPropagator (Hs j) (lam * τ)) σ =
+        (σ + (τ : ℂ) • liouvillian ((lam : ℂ) • Hs j) σ +
+          (((τ ^ 2 / 2 : ℝ) : ℂ)) •
+            liouvillian ((lam : ℂ) • Hs j) (liouvillian ((lam : ℂ) • Hs j) σ)) +
+        ∫ s in (0 : ℝ)..τ,
+          ((((τ - s) ^ 2 / 2 : ℝ) : ℂ)) •
+            exactChannel ((lam : ℂ) • Hs j) s
+              (liouvillian ((lam : ℂ) • Hs j)
+                (liouvillian ((lam : ℂ) • Hs j) (liouvillian ((lam : ℂ) • Hs j) σ))) := by
+    intro j
+    have h_prop : unitaryChannel (unitaryPropagator (Hs j) (lam * τ)) =
+        exactChannel ((lam : ℂ) • Hs j) τ := by
+      unfold exactChannel unitaryPropagator
+      congr 2
+      push_cast
+      rw [smul_smul]
+      ring_nf
+    rw [h_prop]
+    exact eq_add_of_sub_eq'
+      (exactChannel_sub_quadratic_eq_integral ((lam : ℂ) • Hs j) (h_sa_j j) τ σ)
+  have hw1 : ∑ j : Fin L, ((p j).toReal : ℂ) = 1 := by exact_mod_cast hp_sum
+  have hL_mean :
+      ∑ j : Fin L, ((p j).toReal : ℂ) • ((τ : ℂ) • liouvillian ((lam : ℂ) • Hs j) σ) =
+        (τ : ℂ) • liouvillian H σ := by
+    have h1 : liouvillian H σ =
+        (∑ j : Fin L, ((p j).toReal : ℂ) • liouvillian ((lam : ℂ) • Hs j)) σ :=
+      DFunLike.congr_fun (liouvillian_eq_qdrift_expectation h Hs p lam hlam hp) σ
+    rw [h1, sum_apply, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp only [smul_apply, smul_comm ((τ : ℂ))]
+  have hQ_apply : qdriftChannel p lam Hs τ σ =
+      ∑ j : Fin L, ((p j).toReal : ℂ) •
+        unitaryChannel (unitaryPropagator (Hs j) (lam * τ)) σ := by
+    simp [qdriftChannel, sum_apply, smul_apply]
+  rw [h_eq_ex, hQ_apply]
+  simp_rw [h_qd_each, smul_add, Finset.sum_add_distrib]
+  have h0_sum : ∑ j : Fin L, ((p j).toReal : ℂ) • σ = σ := by
+    rw [← Finset.sum_smul, hw1, one_smul]
+  have h2_sum :
+      ∑ j : Fin L, ((p j).toReal : ℂ) •
+          ((((τ ^ 2 / 2 : ℝ) : ℂ)) •
+            liouvillian ((lam : ℂ) • Hs j) (liouvillian ((lam : ℂ) • Hs j) σ)) =
+        (((τ ^ 2 / 2 : ℝ) : ℂ)) • liouvillian H (liouvillian H σ) -
+          (((τ ^ 2 / 2 : ℝ) : ℂ)) • commutatorVariance p lam Hs H σ := by
+    unfold commutatorVariance
+    simp only [sub_apply, mul_apply_eq_comp, sum_apply, smul_apply, smul_sub,
+      Finset.smul_sum, sub_sub_cancel]
+    exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
+  rw [h0_sum, hL_mean, h2_sum]
+  abel
 
 end SqDriftFormal.Stochastic

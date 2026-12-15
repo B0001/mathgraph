@@ -201,4 +201,218 @@ theorem lanczos_krylov_exp_error_bound
     exact mul_le_mul_of_nonneg_left (h_tail_bound s hs_icc) (hβ ▸ norm_nonneg rₘ)
   · simp [abs_of_nonneg ht, mul_comm]
 
+/-! ### Reduced propagator norm and Rayleigh-Ritz subspace perturbation helpers -/
+
+/-- For self-adjoint `Hm`, the reduced Krylov propagator preserves Euclidean norms. -/
+theorem reducedPropagator_norm_apply
+    (Hm : KrylovSpace m →L[ℂ] KrylovSpace m) (hHm : IsSelfAdjoint Hm)
+    (t : ℝ) (y : KrylovSpace m) :
+    ‖reducedPropagator Hm t y‖ = ‖y‖ :=
+  unitaryPropagator_norm_apply Hm hHm t y
+
+/-- An isometric Krylov basis embedding `Vm` preserves unit norm along `reducedPropagator`. -/
+theorem isometry_reducedPropagator_norm
+    (Hm : KrylovSpace m →L[ℂ] KrylovSpace m) (hHm : IsSelfAdjoint Hm)
+    (Vm : KrylovSpace m →L[ℂ] Hilb d) (hVm : ∀ y, ‖Vm y‖ = ‖y‖)
+    (e₁ : KrylovSpace m) (he₁ : ‖e₁‖ = 1) (t : ℝ) :
+    ‖Vm (reducedPropagator Hm t e₁)‖ = 1 :=
+  (hVm _).trans ((reducedPropagator_norm_apply Hm hHm t e₁).trans he₁)
+
+/-- Polarization bound: the operator norm of a self-adjoint operator on `Hilb d`
+is bounded by its quadratic-form supremum over unit vectors. -/
+theorem isSelfAdjoint_opNorm_le_of_abs_re_inner_le
+    (T : Hilb d →L[ℂ] Hilb d) (hT : IsSelfAdjoint T) {C : ℝ} (hC : 0 ≤ C)
+    (h_quad : ∀ x : Hilb d, ‖x‖ = 1 → |(⟪x, T x⟫_ℂ).re| ≤ C) :
+    ‖T‖ ≤ C := by
+  have hT_adj : ContinuousLinearMap.adjoint T = T := by
+    rw [← star_eq_adjoint]
+    exact hT.star_eq
+  have h_all : ∀ z : Hilb d, |(⟪z, T z⟫_ℂ).re| ≤ C * ‖z‖ ^ 2 := by
+    intro z
+    by_cases hz : z = 0
+    · simp [hz]
+    have hzn : 0 < ‖z‖ := norm_pos_iff.mpr hz
+    let u : Hilb d := ((‖z‖⁻¹ : ℝ) : ℂ) • z
+    have hu : ‖u‖ = 1 := by
+      simp [u, norm_smul, inv_mul_cancel₀ hzn.ne']
+    have hq := h_quad u hu
+    have h_inner : (⟪u, T u⟫_ℂ).re = (‖z‖⁻¹) ^ 2 * (⟪z, T z⟫_ℂ).re := by
+      simp only [u, map_smul, inner_smul_left, inner_smul_right, Complex.conj_ofReal]
+      rw [← mul_assoc]
+      have : ((‖z‖⁻¹ : ℝ) : ℂ) * ((‖z‖⁻¹ : ℝ) : ℂ) = (((‖z‖⁻¹) ^ 2 : ℝ) : ℂ) := by
+        push_cast; ring
+      rw [this, Complex.re_ofReal_mul]
+    rw [h_inner, abs_mul, abs_of_nonneg (sq_nonneg _)] at hq
+    calc |(⟪z, T z⟫_ℂ).re|
+      _ = ‖z‖ ^ 2 * ((‖z‖⁻¹) ^ 2 * |(⟪z, T z⟫_ℂ).re|) := by
+          field_simp [hzn.ne']
+      _ ≤ ‖z‖ ^ 2 * C := mul_le_mul_of_nonneg_left hq (sq_nonneg _)
+      _ = C * ‖z‖ ^ 2 := mul_comm _ _
+  apply ContinuousLinearMap.opNorm_le_of_re_inner_le hC
+  intro x y hx hy
+  have h_pol : (⟪x + y, T (x + y)⟫_ℂ).re - (⟪x - y, T (x - y)⟫_ℂ).re =
+      4 * (⟪T x, y⟫_ℂ).re := by
+    have hyx : (⟪y, T x⟫_ℂ).re = (⟪T x, y⟫_ℂ).re := by
+      rw [← inner_conj_symm (T x) y, Complex.conj_re]
+    have hxy : (⟪x, T y⟫_ℂ).re = (⟪T x, y⟫_ℂ).re := by
+      have : ⟪x, T y⟫_ℂ = ⟪T x, y⟫_ℂ := by
+        conv_lhs => rw [← ContinuousLinearMap.adjoint_inner_left, hT_adj]
+      rw [this]
+    simp only [map_add, map_sub, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
+      Complex.add_re, Complex.sub_re, hxy, hyx]
+    ring
+  have h_para : ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 4 := by
+    have hp := parallelogram_law_with_norm (𝕜 := ℂ) x y
+    nlinarith [hp, hx, hy]
+  have h_plus := (le_abs_self _).trans (h_all (x + y))
+  have h_minus := (neg_le_abs _).trans (h_all (x - y))
+  have h_csum : C * ‖x + y‖ ^ 2 + C * ‖x - y‖ ^ 2 = 4 * C := by
+    rw [← mul_add, h_para]; ring
+  rw [RCLike.re_to_complex]
+  linarith
+
+/-- **Rayleigh-Ritz Subspace Projector Perturbation Bound:**
+For self-adjoint `H` with numerical range in `[E0, Emax]` (`W = Emax - E0`), any orthogonal
+projection `P` onto a noisy trial subspace whose lowest Ritz value is `E_noisy ≤ Emax`,
+and any unit vector `v_star` in the ideal subspace `P_id v_star = v_star`,
+`E_noisy - E0 ≤ (Re ⟪v_star, H v_star⟫ - E0) + (Emax - E0) * ‖P - P_id‖`. -/
+theorem rayleigh_sub_le_width_mul_proj_dist
+    (H P P_id : Hilb d →L[ℂ] Hilb d) (hH : IsSelfAdjoint H)
+    (hP_sa : IsSelfAdjoint P) (hP_idem : P.comp P = P)
+    (E0 Emax E_noisy : ℝ)
+    (h_spec : ∀ x : Hilb d, ‖x‖ = 1 → E0 ≤ (⟪x, H x⟫_ℂ).re ∧ (⟪x, H x⟫_ℂ).re ≤ Emax)
+    (h_noisy_ub : E_noisy ≤ Emax)
+    (h_ritz : ∀ u : Hilb d, P u = u → ‖u‖ = 1 → E_noisy ≤ (⟪u, H u⟫_ℂ).re)
+    (v_star : Hilb d) (hv_norm : ‖v_star‖ = 1) (hv_mem : P_id v_star = v_star) :
+    E_noisy - E0 ≤ ((⟪v_star, H v_star⟫_ℂ).re - E0) + (Emax - E0) * ‖P - P_id‖ := by
+  have hv_spec := h_spec v_star hv_norm
+  have hW_nonneg : 0 ≤ Emax - E0 := by linarith [hv_spec.1, hv_spec.2]
+  by_cases h_big : 1 ≤ ‖P - P_id‖
+  · nlinarith [hv_spec.1, h_noisy_ub, mul_le_mul_of_nonneg_left h_big hW_nonneg]
+  push Not at h_big
+  let w : Hilb d := P v_star
+  have hw_diff : w - v_star = (P - P_id) v_star := by
+    simp [w, hv_mem]
+  have hw_err : ‖w - v_star‖ ≤ ‖P - P_id‖ := by
+    simpa [hw_diff, hv_norm] using (P - P_id).le_opNorm v_star
+  have hw_pos : 0 < ‖w‖ := by
+    have h_tri : ‖v_star‖ ≤ ‖w‖ + ‖v_star - w‖ := by
+      simpa using norm_add_le w (v_star - w)
+    rw [norm_sub_rev] at hw_err
+    linarith [hv_norm, hw_err, h_big]
+  have hP_adj : ContinuousLinearMap.adjoint P = P := by
+    rw [← star_eq_adjoint]; exact hP_sa.star_eq
+  have hPw : P w = w := DFunLike.congr_fun hP_idem v_star
+  have h_inner_wv : ⟪w, v_star⟫_ℂ = ((‖w‖ ^ 2 : ℝ) : ℂ) := by
+    calc ⟪w, v_star⟫_ℂ = ⟪P w, v_star⟫_ℂ := by rw [hPw]
+      _ = ⟪w, ContinuousLinearMap.adjoint P v_star⟫_ℂ :=
+          (ContinuousLinearMap.adjoint_inner_right P w v_star).symm
+      _ = ⟪w, w⟫_ℂ := by rw [hP_adj]
+      _ = ((‖w‖ ^ 2 : ℝ) : ℂ) :=
+          (inner_self_eq_norm_sq_to_K (𝕜 := ℂ) w).trans (Complex.ofReal_pow ‖w‖ 2).symm
+  have h_pyth : ‖w‖ ^ 2 + ‖w - v_star‖ ^ 2 = 1 := by
+    have hns := norm_sub_sq (𝕜 := ℂ) w v_star
+    rw [RCLike.re_to_complex, h_inner_wv, Complex.ofReal_re, hv_norm] at hns
+    linarith
+  let u : Hilb d := ((‖w‖⁻¹ : ℝ) : ℂ) • w
+  have hu_mem : P u = u := by
+    simp [u, hPw]
+  have hu_norm : ‖u‖ = 1 := by
+    simp [u, norm_smul, inv_mul_cancel₀ hw_pos.ne']
+  have h_inner_uv : (⟪u, v_star⟫_ℂ).re = ‖w‖ := by
+    simp only [u, inner_smul_left, Complex.conj_ofReal, h_inner_wv]
+    have : ((‖w‖⁻¹ : ℝ) : ℂ) * ((‖w‖ ^ 2 : ℝ) : ℂ) = (‖w‖ : ℂ) := by
+      push_cast; field_simp [hw_pos.ne']
+    rw [this, Complex.ofReal_re]
+  have h_prod_sq : (‖u - v_star‖ * ‖u + v_star‖) ^ 2 = (2 * ‖w - v_star‖) ^ 2 := by
+    have hm := norm_sub_sq (𝕜 := ℂ) u v_star
+    have hp := norm_add_sq (𝕜 := ℂ) u v_star
+    rw [RCLike.re_to_complex, hu_norm, hv_norm, h_inner_uv] at hm hp
+    calc (‖u - v_star‖ * ‖u + v_star‖) ^ 2
+      _ = ‖u - v_star‖ ^ 2 * ‖u + v_star‖ ^ 2 := mul_pow _ _ 2
+      _ = (2 - 2 * ‖w‖) * (2 + 2 * ‖w‖) := by
+          have e1 : ‖u - v_star‖ ^ 2 = 2 - 2 * ‖w‖ := by linarith
+          have e2 : ‖u + v_star‖ ^ 2 = 2 + 2 * ‖w‖ := by linarith
+          rw [e1, e2]
+      _ = 4 * (1 - ‖w‖ ^ 2) := by ring
+      _ = (2 * ‖w - v_star‖) ^ 2 := by nlinarith [h_pyth]
+  have h_prod : ‖u - v_star‖ * ‖u + v_star‖ ≤ 2 * ‖P - P_id‖ := by
+    have h_eq : ‖u - v_star‖ * ‖u + v_star‖ = 2 * ‖w - v_star‖ := by
+      have ha : 0 ≤ ‖u - v_star‖ * ‖u + v_star‖ := by positivity
+      have hb : 0 ≤ 2 * ‖w - v_star‖ := by positivity
+      nlinarith [h_prod_sq]
+    linarith [hw_err]
+  let μ : ℝ := (Emax + E0) / 2
+  let H₀ : Hilb d →L[ℂ] Hilb d := H - (μ : ℂ) • (1 : Hilb d →L[ℂ] Hilb d)
+  have h_shift : ∀ z : Hilb d, ‖z‖ = 1 → (⟪z, H₀ z⟫_ℂ).re = (⟪z, H z⟫_ℂ).re - μ := by
+    intro z hz
+    change (⟪z, H z - (μ : ℂ) • z⟫_ℂ).re = _
+    rw [inner_sub_right, inner_smul_right, inner_self_eq_norm_sq_to_K (𝕜 := ℂ), hz]
+    simp
+  have hH₀_sa : IsSelfAdjoint H₀ := by
+    rw [IsSelfAdjoint]
+    dsimp only [H₀]
+    have hadj_h : ContinuousLinearMap.adjoint H = H := by
+      rw [← star_eq_adjoint]; exact hH.star_eq
+    have hadj_one : ContinuousLinearMap.adjoint (1 : Hilb d →L[ℂ] Hilb d) = 1 := by
+      ext1 x
+      apply ext_inner_right ℂ
+      intro y
+      rw [ContinuousLinearMap.adjoint_inner_left]
+      rfl
+    rw [star_eq_adjoint, map_sub, hadj_h, map_smulₛₗ, Complex.conj_ofReal, hadj_one]
+  have hH₀_norm : ‖H₀‖ ≤ (Emax - E0) / 2 := by
+    refine isSelfAdjoint_opNorm_le_of_abs_re_inner_le H₀ hH₀_sa (by linarith) fun x hx => ?_
+    have hxs := h_spec x hx
+    rw [h_shift x hx, abs_le]
+    constructor <;> dsimp [μ] <;> linarith [hxs.1, hxs.2]
+  have hH_adj : ContinuousLinearMap.adjoint H₀ = H₀ := by
+    rw [← star_eq_adjoint]; exact hH₀_sa.star_eq
+  have h_quad_diff :
+      (⟪u, H u⟫_ℂ).re - (⟪v_star, H v_star⟫_ℂ).re = (⟪u - v_star, H₀ (u + v_star)⟫_ℂ).re := by
+    have h1 := h_shift u hu_norm
+    have h2 := h_shift v_star hv_norm
+    have h_cross : (⟪u, H₀ v_star⟫_ℂ).re = (⟪v_star, H₀ u⟫_ℂ).re := by
+      have : ⟪u, H₀ v_star⟫_ℂ = ⟪H₀ u, v_star⟫_ℂ := by
+        conv_lhs => rw [← ContinuousLinearMap.adjoint_inner_left, hH_adj]
+      rw [this, ← inner_conj_symm (H₀ u) v_star, Complex.conj_re]
+    simp only [map_add, inner_sub_left, inner_add_right, Complex.sub_re, Complex.add_re]
+    linarith
+  have h_step : (⟪u, H u⟫_ℂ).re - (⟪v_star, H v_star⟫_ℂ).re ≤ (Emax - E0) * ‖P - P_id‖ := by
+    rw [h_quad_diff]
+    have h_cs : (⟪u - v_star, H₀ (u + v_star)⟫_ℂ).re ≤ ‖u - v_star‖ * ‖H₀ (u + v_star)‖ := by
+      simpa only [RCLike.re_to_complex] using
+        re_inner_le_norm (𝕜 := ℂ) (u - v_star) (H₀ (u + v_star))
+    calc (⟪u - v_star, H₀ (u + v_star)⟫_ℂ).re
+      _ ≤ ‖u - v_star‖ * ‖H₀ (u + v_star)‖ := h_cs
+      _ ≤ ‖u - v_star‖ * (‖H₀‖ * ‖u + v_star‖) :=
+          mul_le_mul_of_nonneg_left (H₀.le_opNorm _) (norm_nonneg _)
+      _ = ‖H₀‖ * (‖u - v_star‖ * ‖u + v_star‖) := by ring
+      _ ≤ ((Emax - E0) / 2) * (2 * ‖P - P_id‖) :=
+          mul_le_mul hH₀_norm h_prod (by positivity) (by linarith)
+      _ = (Emax - E0) * ‖P - P_id‖ := by ring
+  linarith [h_ritz u hu_mem hu_norm, h_step]
+
+/-- **Nested Rayleigh-Ritz Noise-Limited Prefix Envelope (`m*(N)` stopping horizon):**
+When trial subspaces nest so the top Ritz energy `E_noisy_top` is at most the Rayleigh quotient
+on every intermediate subspace `P k` (`k : Fin (M + 1)`), the error `E_noisy_top - E0` is bounded
+by the minimum over all prefix dimensions `k` of the exact Krylov error plus `W * ‖P k - P_id k‖`. -/
+theorem rayleigh_nested_optimal_prefix_bound
+    {M : ℕ} (H : Hilb d →L[ℂ] Hilb d) (hH : IsSelfAdjoint H)
+    (P P_id : Fin (M + 1) → (Hilb d →L[ℂ] Hilb d))
+    (hP_sa : ∀ k, IsSelfAdjoint (P k)) (hP_idem : ∀ k, (P k).comp (P k) = P k)
+    (E0 Emax E_noisy_top : ℝ)
+    (h_spec : ∀ x : Hilb d, ‖x‖ = 1 → E0 ≤ (⟪x, H x⟫_ℂ).re ∧ (⟪x, H x⟫_ℂ).re ≤ Emax)
+    (h_floor : E0 ≤ E_noisy_top) (h_top_ub : E_noisy_top ≤ Emax)
+    (h_nested_ritz : ∀ (k : Fin (M + 1)) (u : Hilb d), P k u = u → ‖u‖ = 1 →
+      E_noisy_top ≤ (⟪u, H u⟫_ℂ).re)
+    (v_star : Fin (M + 1) → Hilb d)
+    (hv_norm : ∀ k, ‖v_star k‖ = 1) (hv_mem : ∀ k, P_id k (v_star k) = v_star k) :
+    0 ≤ E_noisy_top - E0 ∧
+      E_noisy_top - E0 ≤ Finset.univ.inf' Finset.univ_nonempty (fun k =>
+        ((⟪v_star k, H (v_star k)⟫_ℂ).re - E0) + (Emax - E0) * ‖P k - P_id k‖) := by
+  refine ⟨sub_nonneg.mpr h_floor, Finset.le_inf' Finset.univ_nonempty _ fun k _ => ?_⟩
+  exact rayleigh_sub_le_width_mul_proj_dist H (P k) (P_id k) hH (hP_sa k) (hP_idem k)
+    E0 Emax E_noisy_top h_spec h_top_ub (h_nested_ritz k) (v_star k) (hv_norm k) (hv_mem k)
+
 end SqDriftFormal.Algebra

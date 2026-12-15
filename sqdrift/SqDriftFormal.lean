@@ -6,6 +6,7 @@ public import SqDriftFormal.Stochastic.CoherentFloor
 public import SqDriftFormal.Stochastic.Tripotent
 public import SqDriftFormal.Stochastic.Cascade
 public import SqDriftFormal.Hybrid.ErrorBudget
+public import SqDriftFormal.Hybrid.SqDriftKrylov
 public import SqDriftFormal.Norms.SchattenDiamond
 
 /-!
@@ -41,5 +42,16 @@ Re-exports all formalization layers for `mathgraph` semantic extraction:
 #print axioms SqDriftFormal.Stochastic.miss_prob_le
 #print axioms SqDriftFormal.Hybrid.sqdrift_reference_state_bound
 #print axioms SqDriftFormal.Hybrid.sqdrift_certified_bound_rat
+#print axioms SqDriftFormal.Hybrid.sqdrift_trajectory_variance_master_bound
+#print axioms SqDriftFormal.Hybrid.sqdrift_trajectory_asymmetric_cubic_bound
+#print axioms SqDriftFormal.Hybrid.sqdrift_trajectory_preregistered_bound
+#print axioms SqDriftFormal.Hybrid.commutatorVariance_skewed_le
+#print axioms SqDriftFormal.Hybrid.sqdrift_effective_variance_sample_complexity
+#print axioms SqDriftFormal.Hybrid.sqdrift_sampling_tv_bound
+#print axioms SqDriftFormal.Hybrid.sqdrift_krylov_hybrid_bound
+#print axioms SqDriftFormal.Hybrid.sqdrift_krylov_aposteriori_variance_bound
+#print axioms SqDriftFormal.Algebra.rayleigh_nested_optimal_prefix_bound
 #print axioms SqDriftFormal.Norms.cptp_traceNorm_contractive
 #print axioms SqDriftFormal.Norms.diamondNorm_comp_cptp_left
+#print axioms SqDriftFormal.Norms.traceNorm_intervalIntegral_le
+#print axioms SqDriftFormal.Norms.sum_norm_diag_le_traceNorm

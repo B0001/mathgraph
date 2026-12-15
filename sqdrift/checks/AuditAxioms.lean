@@ -32,3 +32,14 @@ elab "#audit_sqdrift" : command => do
 #print axioms SqDriftFormal.Stochastic.Cascade.endpoint_eq_linearCombination
 #print axioms SqDriftFormal.Stochastic.Cascade.endpoint_injective
 #print axioms SqDriftFormal.Stochastic.Cascade.amplitude_norm_sq_eq_cascadeWeight
+
+-- Check the PRX trajectory commutator-variance and hybrid Krylov theorems.
+#print axioms SqDriftFormal.Hybrid.sqdrift_trajectory_variance_master_bound
+#print axioms SqDriftFormal.Hybrid.sqdrift_trajectory_asymmetric_cubic_bound
+#print axioms SqDriftFormal.Hybrid.sqdrift_trajectory_preregistered_bound
+#print axioms SqDriftFormal.Hybrid.commutatorVariance_skewed_le
+#print axioms SqDriftFormal.Hybrid.sqdrift_effective_variance_sample_complexity
+#print axioms SqDriftFormal.Hybrid.sqdrift_sampling_tv_bound
+#print axioms SqDriftFormal.Hybrid.sqdrift_krylov_hybrid_bound
+#print axioms SqDriftFormal.Hybrid.sqdrift_krylov_aposteriori_variance_bound
+#print axioms SqDriftFormal.Algebra.rayleigh_nested_optimal_prefix_bound
