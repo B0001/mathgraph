@@ -43,3 +43,9 @@ elab "#audit_sqdrift" : command => do
 #print axioms SqDriftFormal.Hybrid.sqdrift_krylov_hybrid_bound
 #print axioms SqDriftFormal.Hybrid.sqdrift_krylov_aposteriori_variance_bound
 #print axioms SqDriftFormal.Algebra.rayleigh_nested_optimal_prefix_bound
+
+-- Symmetric deterministic drift and residual sampling.
+#print axioms SqDriftFormal.Hybrid.strang_unitary_peano_bound
+#print axioms SqDriftFormal.Hybrid.driftSplit_trajectory_variance_bound
+#print axioms SqDriftFormal.Hybrid.driftSplit_asymmetric_cubic_bound
+#print axioms SqDriftFormal.Hybrid.driftSplit_trace_leakage_eq_zero

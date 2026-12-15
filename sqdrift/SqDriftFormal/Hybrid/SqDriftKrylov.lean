@@ -286,6 +286,40 @@ theorem sqdrift_trajectory_variance_master_bound
   have h_full := h_tele.trans h_sum_bound
   linarith
 
+/-- State-dependent cubic remainder coefficient before the Taylor factor. -/
+def qdriftCubic (p : PMF (Fin L)) (lam : ℝ) (Hs : Fin L → Op d) (H σ : Op d) : ℝ :=
+  traceNorm (liouvillian H (liouvillian H (liouvillian H σ))) +
+    ∑ j : Fin L, (p j).toReal *
+      traceNorm (liouvillian ((lam : ℂ) • Hs j)
+        (liouvillian ((lam : ℂ) • Hs j) (liouvillian ((lam : ℂ) • Hs j) σ)))
+
+theorem qdriftCubic_le (p : PMF (Fin L)) (lam : ℝ) (Hs : Fin L → Op d) (H σ : Op d)
+    (hlam_pos : 0 < lam) (hHs_norm : ∀ j, ‖Hs j‖ ≤ 1) (hσ : traceNorm σ ≤ 1) :
+    qdriftCubic p lam Hs H σ ≤ 8 * ‖H‖ ^ 3 + 8 * lam ^ 3 := by
+  have h1 : traceNorm (liouvillian H (liouvillian H (liouvillian H σ))) ≤ 8 * ‖H‖ ^ 3 :=
+    (liouvillian_cube_traceNorm_le H σ).trans
+      (mul_le_of_le_one_right (by positivity) hσ)
+  have h2 : ∑ j : Fin L, (p j).toReal *
+      traceNorm (liouvillian ((lam : ℂ) • Hs j)
+        (liouvillian ((lam : ℂ) • Hs j) (liouvillian ((lam : ℂ) • Hs j) σ))) ≤
+      8 * lam ^ 3 := by
+    calc ∑ j : Fin L, (p j).toReal * traceNorm _
+      _ ≤ ∑ j : Fin L, (p j).toReal * (8 * lam ^ 3) := by
+          refine Finset.sum_le_sum fun j _ =>
+            mul_le_mul_of_nonneg_left ?_ ENNReal.toReal_nonneg
+          have hnj : ‖(lam : ℂ) • Hs j‖ ≤ lam := by
+            rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg hlam_pos.le]
+            exact mul_le_of_le_one_right hlam_pos.le (hHs_norm j)
+          refine (liouvillian_cube_traceNorm_le ((lam : ℂ) • Hs j) σ).trans ?_
+          calc 8 * ‖(lam : ℂ) • Hs j‖ ^ 3 * traceNorm σ
+            _ ≤ 8 * lam ^ 3 * 1 :=
+                mul_le_mul
+                  (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hnj 3) (by norm_num))
+                  hσ (traceNorm_nonneg σ) (by positivity)
+            _ = 8 * lam ^ 3 := mul_one _
+      _ = 8 * lam ^ 3 := by rw [← Finset.sum_mul, pmf_toReal_sum p, one_mul]
+  exact add_le_add h1 h2
+
 /-- **Corollary 1a (Asymmetric `‖H‖³ + λ³` Cubic Remainder Trajectory Bound):**
 Collapses the third-order Liouvillian sum uniformly for any `traceNorm ρ₀ ≤ 1` to
 `(2 / 3) * (‖H‖³ + λ³) * t³ / N²`. -/
@@ -336,29 +370,7 @@ theorem sqdrift_trajectory_asymmetric_cubic_bound
     set σ := exactChannel H ((r : ℝ) * τ) ρ₀
     have hσ : traceNorm σ ≤ 1 :=
       (exactChannel_traceNorm_le H hH_sa ((r : ℝ) * τ) ρ₀).trans hρ₀
-    have h1 : traceNorm (liouvillian H (liouvillian H (liouvillian H σ))) ≤ 8 * ‖H‖ ^ 3 :=
-      (liouvillian_cube_traceNorm_le H σ).trans
-        (mul_le_of_le_one_right (by positivity) hσ)
-    have h2 : ∑ j : Fin L, (p j).toReal *
-        traceNorm (liouvillian ((lam : ℂ) • Hs j)
-          (liouvillian ((lam : ℂ) • Hs j) (liouvillian ((lam : ℂ) • Hs j) σ))) ≤
-        8 * lam ^ 3 := by
-      calc ∑ j : Fin L, (p j).toReal * traceNorm _
-        _ ≤ ∑ j : Fin L, (p j).toReal * (8 * lam ^ 3) := by
-            refine Finset.sum_le_sum fun j _ =>
-              mul_le_mul_of_nonneg_left ?_ ENNReal.toReal_nonneg
-            have hnj : ‖(lam : ℂ) • Hs j‖ ≤ lam := by
-              rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg hlam_pos.le]
-              exact mul_le_of_le_one_right hlam_pos.le (hHs_norm j)
-            refine (liouvillian_cube_traceNorm_le ((lam : ℂ) • Hs j) σ).trans ?_
-            calc 8 * ‖(lam : ℂ) • Hs j‖ ^ 3 * traceNorm σ
-              _ ≤ 8 * lam ^ 3 * 1 :=
-                  mul_le_mul
-                    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hnj 3) (by norm_num))
-                    hσ (traceNorm_nonneg σ) (by positivity)
-              _ = 8 * lam ^ 3 := mul_one _
-        _ = 8 * lam ^ 3 := by rw [← Finset.sum_mul, pmf_toReal_sum p, one_mul]
-    exact add_le_add h1 h2
+    exact qdriftCubic_le p lam Hs H σ hlam_pos hHs_norm hσ
   calc (τ ^ 3 / 12) * ∑ r ∈ Finset.range N, _
     _ ≤ (τ ^ 3 / 12) * ∑ _r ∈ Finset.range N, (8 * ‖H‖ ^ 3 + 8 * lam ^ 3) :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum h_each)

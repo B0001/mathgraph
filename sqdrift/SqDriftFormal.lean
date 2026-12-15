@@ -7,6 +7,7 @@ public import SqDriftFormal.Stochastic.Tripotent
 public import SqDriftFormal.Stochastic.Cascade
 public import SqDriftFormal.Hybrid.ErrorBudget
 public import SqDriftFormal.Hybrid.SqDriftKrylov
+public import SqDriftFormal.Hybrid.DriftSplit
 public import SqDriftFormal.Norms.SchattenDiamond
 
 /-!
@@ -23,6 +24,7 @@ Re-exports all formalization layers for `mathgraph` semantic extraction:
 - `SqDriftFormal.Stochastic.Cascade`: Single-mask path expansion and cascade equality
   for masks linearly independent over GF(2).
 - `SqDriftFormal.Hybrid.ErrorBudget`: One-time reference-state half-trace-distance bound and rational certificate.
+- `SqDriftFormal.Hybrid.DriftSplit` proves Strang and drift-split trajectory bounds and sector invariance.
 - `SqDriftFormal.Norms.SchattenDiamond`: Concrete Schatten-1 trace norm and stabilized diamond norm.
 -/
 
@@ -50,6 +52,10 @@ Re-exports all formalization layers for `mathgraph` semantic extraction:
 #print axioms SqDriftFormal.Hybrid.sqdrift_sampling_tv_bound
 #print axioms SqDriftFormal.Hybrid.sqdrift_krylov_hybrid_bound
 #print axioms SqDriftFormal.Hybrid.sqdrift_krylov_aposteriori_variance_bound
+#print axioms SqDriftFormal.Hybrid.strang_unitary_peano_bound
+#print axioms SqDriftFormal.Hybrid.driftSplit_trajectory_variance_bound
+#print axioms SqDriftFormal.Hybrid.driftSplit_asymmetric_cubic_bound
+#print axioms SqDriftFormal.Hybrid.driftSplit_trace_leakage_eq_zero
 #print axioms SqDriftFormal.Algebra.rayleigh_nested_optimal_prefix_bound
 #print axioms SqDriftFormal.Norms.cptp_traceNorm_contractive
 #print axioms SqDriftFormal.Norms.diamondNorm_comp_cptp_left
