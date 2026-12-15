@@ -30,3 +30,9 @@ The separate [cyclic book](../../../sandbox-handoffs/mathgraph-wens.md)
 attains 154/72 on 56 vertices. Run
 `uv run python experiments/cloud50/wkg-27-gap/replay_wens.py` from the
 repository root to verify the graph, packing and sampled exclusions.
+
+## Cyclic deletions and quotients (mathgraph-bizi)
+
+[All 48,829 distinct cases](../../../sandbox-handoffs/mathgraph-bizi.md)
+have OPT/PACK < 2. Replay the saved integer packings and exact coverage
+with `uv run python experiments/cloud50/wkg-27-gap/replay_bizi.py`.
