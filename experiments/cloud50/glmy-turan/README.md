@@ -23,7 +23,36 @@ The degree of a vertex counts its distinct neighbours.
 - **Theorem B (proof).** β̃_k ≤ T_k(n) holds for transitive DAGs, and for
   every DAG when k is at least the length of its longest path.
 - **Conjecture E.** β̃_k ≤ T_k(n) for every DAG and every k.
-- **Conjecture F.** β₁ ≤ ⌊(n−2)²/4⌋ for every digraph with n ≥ 4.
+- **Conjecture F (proved, mathgraph-fyjt).** β₁ ≤ ⌊(n−2)²/4⌋ for every
+  digraph with n ≥ 4 over every field. The balanced one-way complete
+  bipartite graph attains equality.
+
+## The link lemma and the seven-vertex check
+
+Section 6 of [the paper](paper/main.tex) proves the bound by induction.
+If every vertex had more than ⌊n/2⌋ link classes, each would have a
+singleton class. For a singleton x at u, every common neighbour of u
+and x completes a directed triangle with them. Those common neighbours
+belong to one class at u. Counting them rules out even n. For odd n it
+forces the neighbours of x to form a perfect matching whose partners
+have too many common neighbours. The proof only uses (R1) and (R2).
+
+Separately, the preregistered seven-vertex check (mathgraph-3cfx) passed.
+For minimum degree at least four, the maximum β₁ was 4 over GF(2) and
+GF(3), and all digraphs had a vertex with at most two link classes using
+(R1)–(R3). The overall seven-vertex maximum is 6. Adding the reverse of
+an arc cannot increase either quantity, so 303,453 orientations up to
+isomorphism suffice for the 320,628,607 dense digraph classes.
+
+See the [proof and run notes](../../../sandbox-handoffs/mathgraph-3cfx.md),
+[protocol](../../../sandbox-handoffs/mathgraph-3cfx-prereg.md) and
+[evidence](../../../results/mathgraph-3cfx.json). From the repository root
+with nauty 2.9.3 on PATH, use a fresh output path for each reproduction.
+
+```sh
+uv run python -m pytest experiments/cloud50/glmy-turan
+uv run python experiments/cloud50/glmy-turan/seven.py --output /tmp/seven.json
+```
 
 ## Verdicts
 
@@ -56,9 +85,7 @@ digraphs (every pair adjacent) and tournaments are both.
     component D₁ is unique, and β₁(G) ≤ β₁(G[D₁]). Strong LiS digraphs are
     Hamiltonian. Along a Hamiltonian cycle some vertex has c_u = 1, unless G
     is a directed cycle. The vertex lemma then finishes the proof.
-  - Consequently Conjecture F holds whenever every component is LiS or LoS.
-  - A counterexample to F needs a component with both an unshielded
-    collider and an unshielded fork.
+  - If every component is LiS or LoS, additivity gives β₁ ≤ ⌊n/3⌋.
 - **Theorem S (proof).** For a semicomplete digraph:
   - H₁(G; ℤ) is 0 or ℤ, and β₁ ∈ {0, 1} over every field;
   - β₁ = κ, the number of "share an arc" components of induced directed

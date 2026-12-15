@@ -36,12 +36,14 @@ How large can a Betti number of the path homology of Grigor'yan, Lin, Muranov
 and Yau be on a digraph with $n$ vertices? For flag complexes the answer is
 known: the $k$-th reduced Betti number is at most
 $T_k(n)=\max\prod_{i=0}^{k}(a_i-1)$ over $a_0+\dots+a_k=n$, attained by
-Turán graphs. We prove the degree-one analogue for path homology. Let $G$
-have at least one arc, and suppose some vertex of maximum degree $\Delta$ lies
-on no induced directed triangle. Then
-$\beta_1\le(n-1-\Delta)(\Delta-1)\le\lfloor(n-2)^2/4\rfloor$ over every
-field. This covers every directed acyclic graph (DAG) and every digraph without
-induced directed triangles.
+Turán graphs. We prove that every digraph on $n\ge4$ vertices satisfies
+$\beta_1\le\lfloor(n-2)^2/4\rfloor$ over every field, with digons allowed.
+The bound is sharp. We find a vertex $u$ with
+$\beta_1(G)-\beta_1(G-u)\le\lfloor n/2\rfloor-1$ by studying how
+transitive triangles and pairs of directed paths identify its neighbours.
+If some vertex of maximum degree $\Delta>0$ lies on no induced directed
+triangle, we obtain
+the refinement $\beta_1\le(n-1-\Delta)(\Delta-1)$.
 
 For $n\ge4$ and digraphs without induced directed triangles we characterise
 equality: the underlying graph is $K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$,
@@ -53,16 +55,15 @@ reversed.
 In higher degrees, we prove the Turán bound for transitive DAGs and in the top
 degree of every DAG. Deleting a vertex of degree two can change $\bt_2$ by an
 arbitrary amount, so the vertex-by-vertex induction used for flag complexes
-does not carry over. The bound fails for general digraphs in every degree.
+does not carry over. In each positive
+degree $k$ a general digraph on fewer than $2k+2$ vertices can exceed $T_k$.
 Every connected digraph in which any two in-neighbours of a vertex are
 adjacent, or any two out-neighbours are, has $\beta_1\le1$. For semicomplete
 digraphs $\beta_1\in\{0,1\}$ over every field, and $\beta_1=1$ exactly when
 the digraph arises from a strong, locally transitive tournament on at least
-three vertices by substituting semicomplete digraphs for its vertices. Two
-conjectures are supported by exhaustive computations over $\F_2$ and $\F_3$:
-the Turán bound for DAGs in every degree, and the degree-one bound for all
-digraphs with $n\ge4$. The computations cover all $20{,}286{,}025$ DAGs on
-$8$ vertices and all $1{,}540{,}944$ digraphs on $6$ vertices.
+three vertices by substituting semicomplete digraphs for its vertices.
+Exhaustive computations over $\F_2$ and $\F_3$ support the Turán bound in
+every degree for DAGs through eight vertices.
 \end{abstract}
 
 \maketitle
@@ -106,14 +107,27 @@ when arcs implied by transitivity are added or removed.
 
 Throughout, a \emph{digraph} has no loops and at most one arc in each
 direction between two vertices, so digons $a\rightleftarrows b$ are allowed.
-Degrees count distinct neighbours in the underlying simple graph~$G^\circ$. An
+Degrees count distinct neighbours in the underlying simple graph~$G^\circ$,
+called the support. An
 \emph{induced directed triangle} is a set of three vertices that induces
 exactly the arcs of a directed $3$-cycle~$\Ct$. A \emph{diamond} is a pair of
 distinct directed $2$-paths $a\to b\to c$ and $a\to b'\to c$ with $a\ne c$.
 Note that $T_1(n)=\lfloor (n-2)^2/4\rfloor$ for $n\ge2$, and that
 $T_k(n)>0$ if and only if $n\ge 2k+2$.
 
-\begin{theorem}[Mantel bound]\label{thm:main}
+\begin{theorem}[Mantel bound for digraphs]\label{thm:mantel}
+For every digraph $G$ with $n\ge4$ vertices and every field $\F$,
+\[
+  \beta_1(G;\F)\le T_1(n)=\lfloor (n-2)^2/4\rfloor .
+\]
+\end{theorem}
+
+A one-way orientation of the balanced complete bipartite graph attains
+the bound. The directed triangle shows why the restriction $n\ge4$ is
+needed. We prove the theorem in Section~\ref{sec:mantel} by finding a
+vertex with few classes in the link of Definition~\ref{def:link}.
+
+\begin{theorem}[Maximum degree refinement]\label{thm:main}
 Let $G$ be a digraph with $n$ vertices, at least one arc, and maximum degree
 $\Delta$. Suppose some vertex of degree $\Delta$ lies on no induced directed
 triangle. Then for every field $\F$,
@@ -161,7 +175,8 @@ vertex of degree at least~$2k$, which exceeds $4$ when $k\ge3$.
 
 So there is no function $f$ with
 $|\bt_2(G)-\bt_2(G-v)|\le f(\deg v)$ for every DAG $G$ and every vertex~$v$.
-Lemma~\ref{lem:vertex} gives such a bound in degree one. For flag complexes,
+Lemma~\ref{lem:vertex} bounds the one-sided difference
+$\beta_1(G)-\beta_1(G-v)$ in degree one. For flag complexes,
 the Mayer--Vietoris sequence of a vertex star gives one in every degree, and
 the inductive proofs of~\cite{Ada,BB} rest on it. The proposition does not
 exclude a bound for a well-chosen vertex: deleting a source of $G_a$ changes
@@ -188,26 +203,11 @@ For every DAG $G$ with $n$ vertices, every $k\ge0$ and every field $\F$,
 $\bt_k(G;\F)\le T_k(n)$.
 \end{conjecture}
 
-\begin{conjecture}[Mantel bound for digraphs]\label{conj:digraph}
-For every digraph $G$ with $n\ge4$ vertices and every field $\F$,
-$\beta_1(G;\F)\le\lfloor (n-2)^2/4\rfloor$.
-\end{conjecture}
-
 Conjecture~\ref{conj:dag} holds in these cases:
 \begin{itemize}
 \item $k=0$, trivially, since $\bt_0=c(G)-1\le n-1$;
 \item $k=1$, by Theorem~\ref{thm:main}; a DAG without arcs has $\beta_1=0$;
 \item transitive DAGs, and $k\ge\ell$, by Theorem~\ref{thm:higher}.
-\end{itemize}
-In Section~\ref{sec:conj} we show the following:
-\begin{itemize}
-\item over a field of characteristic $0$, $2$ or $3$, a minimal counterexample
-  to Conjecture~\ref{conj:digraph} has at least $7$ vertices and minimum degree
-  greater than $n/2$, each of its vertices lies on an induced directed
-  triangle, and it contains an unshielded collider and an unshielded fork
-  (defined below);
-\item in those characteristics the conjecture would follow from a purely
-  combinatorial statement about links of vertices.
 \end{itemize}
 
 \subsection*{Locally semicomplete digraphs}
@@ -227,9 +227,9 @@ out-semicomplete. Then $\beta_1(G;\F)\le1$ for every field~$\F$.
 \end{theorem}
 
 Every directed cycle on at least three vertices attains the bound. Since
-$\beta_1$ is additive over components, Conjecture~\ref{conj:digraph} holds
-for every digraph whose components are locally in- or out-semicomplete
-(Corollary~\ref{cor:lisconj}).
+$\beta_1$ is additive over components, we obtain the stronger linear bound
+$\beta_1\le\lfloor n/3\rfloor$ when each component is locally in- or
+out-semicomplete (Corollary~\ref{cor:lisconj}).
 
 For semicomplete digraphs we determine $\beta_1$ exactly. A tournament is
 \emph{locally transitive} if every out-neighbourhood and every
@@ -258,6 +258,7 @@ Section~\ref{sec:comp} reports exhaustive computations:
 \begin{itemize}
 \item all DAGs with $n\le8$, in every degree;
 \item all digraphs with $n\le6$, in degrees $\le3$;
+\item the maximum of $\beta_1$ on seven vertices with minimum degree at least four;
 \item checks of Theorems~\ref{thm:lis} and~\ref{thm:semicomplete} on every
   tournament with $n\le9$, every semicomplete digraph with $n\le7$ and every
   connected locally in-semicomplete digraph with $n\le6$.
@@ -642,49 +643,84 @@ $\Ct$, $\Ct\ast D_m$ and $\Ct\ast\Ct$ were also computed directly
 (Section~\ref{sec:comp}).
 \end{proof}
 
-\section{The conjectures}\label{sec:conj}
+\section{The Mantel bound for all digraphs}\label{sec:mantel}
 
-\begin{proposition}\label{prop:reduction}
-Fix a field $\F$, and suppose Conjecture~\ref{conj:digraph} holds over $\F$
-for all digraphs with $4\le n\le n_0$, for some $n_0\ge4$. Let $G$ be a
-counterexample over $\F$ with the least number $n$ of vertices. Then
-$n>n_0$ and:
-\begin{enumerate}
-\item $c_u\ge\lfloor n/2\rfloor+1$ for every vertex $u$; in particular the
-  minimum degree is greater than $n/2$;
-\item every vertex lies on an induced directed triangle;
-\item $G$ contains an unshielded collider and an unshielded fork.
-\end{enumerate}
-Consequently, over $\F$, Conjecture~\ref{conj:digraph} follows from the
-following \emph{link lemma}. Every digraph with $n>n_0$ vertices and minimum
-degree greater than $n/2$, in which every vertex lies on an induced directed
-triangle, has a vertex $u$ with $c_u\le\lfloor n/2\rfloor$. By
-Section~\ref{sec:comp} one may take $n_0=6$ when $\F$ has characteristic $0$,
-$2$ or~$3$.
-\end{proposition}
+\begin{lemma}[Link lemma]\label{lem:link}
+Every digraph on $n\ge4$ vertices has a vertex $u$ with
+$c_u\le\lfloor n/2\rfloor$. This holds even if we omit (R3) from
+Definition~\ref{def:link}.
+\end{lemma}
 
 \begin{proof}
-Since $n>n_0\ge4$, minimality gives $\beta_1(G-u)\le T_1(n-1)$ for every
-vertex~$u$. If $u$ were isolated, then
-$\beta_1(G)=\beta_1(G-u)\le T_1(n-1)$, so $u$ is not isolated and $j_u\ge1$. By
-minimality and Lemma~\ref{lem:vertex},
+Use just (R1) and (R2), and write $k_v$ for the resulting number of classes
+at $v$, so $c_v\le k_v$. Put $h=\lfloor n/2\rfloor$ and $d_v=|N(v)|$.
+Suppose for a contradiction that $d_v\ge k_v\ge h+1$ for every $v$.
+
+Suppose $\{x\}$ is a singleton class at $u$. Every common neighbour $y$
+of $u$ and $x$ completes an induced directed triangle with them, since
+otherwise (R1) would identify $x$ and $y$ at $u$. There is at least one
+such $y$, as $d_u+d_x>n$. In particular the edge between $u$ and $x$
+has just one direction. If $u\to x$, then $x\to y\to u$ for every such
+$y$, so all these in-neighbours of $u$ have the common in-neighbour $x$.
+If $x\to u$, they are out-neighbours of $u$ with common out-neighbour $x$.
+In both cases (R2) puts them in a single class at $u$. The other $k_u-1$
+classes need at least one vertex each. Thus
 \[
-  T_1(n)<\beta_1(G)\le T_1(n-1)+c_u-1 .
+  d_u+d_x-n\le |N(u)\cap N(x)|\le d_u-k_u+1\le d_u-h .
 \]
-Since $T_1(n)-T_1(n-1)=\lfloor(n-2)/2\rfloor$, this gives
-$c_u\ge\lfloor n/2\rfloor+1$, and $\deg u\ge c_u$. This proves~(1).
+In particular $h+1\le d_x\le n-h$ whenever $\{x\}$ is a singleton at $u$.
 
-For~(2), suppose $u$ lies on no induced directed triangle, and let
-$d=\deg u$. Each $x\in N(u)$ has at most $n-1-d$ neighbours outside
-$N(u)\cup\{u\}$, so it has at least $\deg x+d-n\ge1$ neighbours in~$N(u)$.
-Each of these is $\approx$-related to $x$ by (R1). So every class has at least
-two elements, and $c_u\le\lfloor d/2\rfloor\le\lfloor n/2\rfloor$,
-contradicting~(1).
+Every vertex has a singleton class, since $2(h+1)>n-1$. The last
+inequality therefore rules out even $n$. For $n=2h+1$, choose such an
+$x$. Then $d_x=h+1=k_x$, so all classes at $x$ are singletons.
+Applying the same inequalities at $x$ to each $y\in N(x)$ gives
+\[
+   d_y=h+1,\qquad |N(x)\cap N(y)|=1 .
+\]
+Hence $N(x)$ induces a perfect matching in $G^\circ$. Each $y\in N(x)$
+is adjacent to $x$, its partner, and all $h-1$ vertices outside
+$N(x)\cup\{x\}$, by its degree. Let $y,z$ be partners. Since $h\ge2$,
+they share at least two neighbours, namely $x$ and any one of those
+outside vertices. But $d_y=k_y=h+1$, so $\{z\}$ is a singleton at $y$,
+and the same bound gives $|N(y)\cap N(z)|\le d_y-h=1$, a contradiction.
+\end{proof}
 
-For~(3), note that $G$ is connected, because by~(1) any two non-adjacent
-vertices have a common neighbour. If $G$ had no unshielded collider, or no
-unshielded fork, then Theorem~\ref{thm:lis} would give
-$\beta_1(G)\le1\le T_1(n)$.
+\begin{lemma}\label{lem:digon}
+Adding the reverse of an existing arc, when absent, cannot increase
+$\beta_1$ over any field or any of the numbers $c_u$.
+\end{lemma}
+
+\begin{proof}
+The cycle dimension increases by one. All old boundaries persist by
+inclusion of the spaces of allowed paths. In particular, if a square
+acquires a shortcut, its boundary is now a difference of two triangle
+boundaries. The new digon boundary has a nonzero coordinate on the new arc, so the
+boundary rank increases by at least one (Lemma~\ref{lem:omega2}).
+The underlying neighbour sets are unchanged. Every transitive triangle
+persists, as do the directed paths in (R2) and (R3), so no generating
+relation in Definition~\ref{def:link} is lost.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mantel}]
+For $n=4$, it suffices by Lemma~\ref{lem:digon} to consider orientations.
+A disconnected support has cycle dimension at most one, as does a
+connected support with at most four edges. With five edges the cycle
+dimension is two. The two triangles share an arc $a\to b$. A transitive
+triangle supplies a nonzero boundary. If both triangles are cyclic, the
+two paths from $b$ back to $a$ through the other vertices supply a
+nonzero square boundary. Finally a tournament on four vertices has cycle
+dimension three and at least two transitive triangles, since their number
+is $\sum_v\binom{|N^+(v)|}{2}\ge2$ by balancing the six outgoing arcs.
+Two such boundaries are independent by their distinct supports. Hence
+$\beta_1\le1=T_1(4)$ in all cases.
+
+For $n\ge5$, choose $u$ by Lemma~\ref{lem:link}. An isolated $u$ costs
+nothing to delete. Otherwise $j_u\ge1$, so Lemma~\ref{lem:vertex} and
+induction give
+\[
+  \beta_1(G)\le\beta_1(G-u)+\lfloor n/2\rfloor-1
+  \le T_1(n-1)+\lfloor n/2\rfloor-1=T_1(n).
+\]
 \end{proof}
 
 \section{Locally semicomplete digraphs}\label{sec:local}
@@ -1107,9 +1143,7 @@ one such triangle in each component of $\mathcal C$ is enough, and is also
 necessary. The union bound above is the one Chaplin uses for dense random
 digraphs.
 
-By Corollary~\ref{cor:lisconj}, every counterexample to
-Conjecture~\ref{conj:digraph} has a component that contains both an
-unshielded collider and an unshielded fork. We do not know whether
+We do not know whether
 $\beta_1(G;\F)$ is independent of $\F$ for every locally in-semicomplete
 digraph. In the computations of Section~\ref{sec:comp}, $\F_2$ and $\F_3$
 always agree.
@@ -1185,9 +1219,8 @@ $\max\bt_3$ & dense\\
 \end{table}
 
 \begin{itemize}
-\item \emph{Conjecture~\ref{conj:digraph}.} It holds for $4\le n\le6$ over
-  $\F_2$ and $\F_3$, and hence over every field of characteristic $0$, $2$
-  or~$3$ (Lemma~\ref{lem:omega2}).
+\item \emph{Mantel bound.} The maxima over $\F_2$ and $\F_3$ agree with
+  Theorem~\ref{thm:mantel} throughout.
 \item \emph{Without induced directed triangles.} Equality holds exactly for
   the digraphs of Theorem~\ref{thm:equality}, in $6$, $12$ and $10$
   isomorphism classes for $n=4,5,6$.
@@ -1197,13 +1230,40 @@ $\max\bt_3$ & dense\\
   directed $3$-cycles and no diamond. For these, $B=0$ and
   $\beta_1=9-6+1=4$.
 \item \emph{Other checks.} The cone lemma holds in every case. The link lemma
-  of Proposition~\ref{prop:reduction} holds for every digraph with $n=5,6$.
+  (with all three relations) holds for every digraph with $n=5,6$.
 \item \emph{Higher degrees.} The maxima of $\bt_2$ and $\bt_3$ equal the
   values $n-4$ and $1$ of the joins in Proposition~\ref{prop:joins}.
 \end{itemize}
 
+\subsection*{Seven vertices}
+An independent check of the Mantel bound at $n=7$ used the vertex lemma
+and the six-vertex results above. Deleting any vertex of degree at most
+three gives $\beta_1\le4+2=6$. On the remaining supports we found the
+stronger maximum $4$ over each field. In fact every such digraph has
+$\min_u c_u\le2$, using all three relations.
+
+By Lemma~\ref{lem:digon}, both maxima can be computed on orientations.
+We used \texttt{geng -d4 -q 7} and \texttt{directg -q -T -o}, obtaining
+$303{,}453$ orientation classes on $29$ supports. Expanding each orbit
+under the automorphisms of its support covered every labelled orientation
+of that representative. Burnside counts for each support and independently
+for the action of the symmetric group on seven vertices agreed on the
+orientation total and on $320{,}628{,}607$ classes allowing digons.
+Theorem~\ref{thm:mantel} uses none of these computations.
+
+An example attaining $4$ has the following out-neighbourhoods in
+order from vertex $0$ to vertex $6$.
+\[
+  \{3,4,5,6\},\quad\{3,4,5\},\quad\{3,4,6\},\quad
+  \{5\},\quad\{6\},\quad\{2\},\quad\{1\}.
+\]
+This orientation has a $4$-regular support and no diamond.
+Its transitive triangles are $(0,3,5)$, $(0,4,6)$, $(1,3,5)$ and $(2,4,6)$.
+Each shortcut occurs in just one of these boundaries, so their rank is
+four over every field and $\beta_1=14-7+1-4=4$.
+
 \subsection*{Locally semicomplete digraphs}
-A second protocol, also frozen before its run, checks
+A separate protocol, also frozen before its run, checks
 Theorems~\ref{thm:lis} and~\ref{thm:semicomplete} and the lemmas of
 Section~\ref{sec:local} over $\F_2$ and $\F_3$. It covers:
 \begin{itemize}
@@ -1288,10 +1348,11 @@ reached $T_k(n)$ in seven of twelve cells: every DAG cell with $n\le11$, and
 the digraph cell $n=7$. This is weak evidence, and we do not rely on it.
 
 \subsection*{Reproducibility}
-All code, the frozen protocol and the machine-readable results are available
-from the author. A first run was voided because of a defect in the code's
+The seven-vertex computation uses \texttt{seven.py} in the companion code,
+with protocol and results under the identifier \texttt{mathgraph-3cfx}.
+The first run for Table~\ref{tab:digraph} was voided because of a defect in the code's
 induced-triangle predicate, which mistook a digon plus an incident arc for a
-directed triangle. The numbers above come from the rerun with the defect
+directed triangle. That table comes from the rerun with the defect
 repaired and the protocol unchanged.
 
 \begin{thebibliography}{99}
