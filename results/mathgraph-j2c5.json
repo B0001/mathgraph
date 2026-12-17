@@ -1,0 +1,79 @@
+{
+  "bead": "mathgraph-j2c5",
+  "domains": {
+    "L2": {
+      "count": 2,
+      "lis": 2,
+      "strong": 1,
+      "ones": 0,
+      "reduction_strict": 0
+    },
+    "L3": {
+      "count": 13,
+      "lis": 10,
+      "strong": 4,
+      "ones": 1,
+      "reduction_strict": 0
+    },
+    "L4": {
+      "count": 199,
+      "lis": 91,
+      "strong": 37,
+      "ones": 7,
+      "reduction_strict": 1
+    },
+    "L5": {
+      "count": 9364,
+      "lis": 1652,
+      "strong": 749,
+      "ones": 121,
+      "reduction_strict": 15
+    },
+    "L6": {
+      "count": 1530843,
+      "lis": 65310,
+      "strong": 33889,
+      "ones": 2857,
+      "reduction_strict": 420
+    },
+    "O7": {
+      "count": 2120098,
+      "lis": 40734,
+      "strong": 6120,
+      "ones": 16316,
+      "reduction_strict": 5451
+    }
+  },
+  "primes": [
+    2,
+    3,
+    5,
+    7,
+    1000000007
+  ],
+  "scope": "Exhaustive connected LiS, L2..6 with digons, O7 oriented. Compare G and initial SCC.",
+  "limits": {
+    "wall_seconds": 1800,
+    "scorer_rss_bytes": 1073741824
+  },
+  "provenance": {
+    "checkout": "66be4027657c948bb9f99a71d24d086d84ec6845",
+    "protocol_sha256": "7a372e56b187884dda747a0d124ee01996c34dae3f7ff64d366a3d6a12a1fee5",
+    "sha256": {
+      "lis_integral.py": "66980125da293469359fcbf5a5a8362c212f64928b28d6459602369e3e38a17d",
+      "lis.py": "c7ec7025cd840980169cef40cbe9831329c9a627365c8346cffba5a41a82da57",
+      "run.py": "9e35fb3632fc40f545fda2e45e146f10e17c0a3f19131e3bd2794c0c27fdf01b",
+      "mathgraph-t1ez.json": "2cad880c4eaee377ff0f6b9b216a0c0d957d4f940c33c46b1c902fa53911312f",
+      "geng": "d101c89eea309041ea626d88f86e1408ca04080426ee1ce00ff9b13077d04f84",
+      "directg": "f86f17e413e3f0924648eb9c5b7921c9a2bc7cfae2f889fa2d508d9077348731"
+    },
+    "nauty": "/opt/homebrew/Cellar/nauty/2.9.3",
+    "stream": "geng -q -c n | directg -q -T [-o for O] -s0/1",
+    "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "command": "uv run python experiments/cloud50/glmy-turan/lis_integral.py"
+  },
+  "verdict": "PASS",
+  "seconds": 242.19,
+  "peak_rss_bytes": 24592384
+}

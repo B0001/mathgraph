@@ -129,6 +129,42 @@ uv run python -m pytest experiments/cloud50/glmy-turan/test_lis.py
 uv run python experiments/cloud50/glmy-turan/lis.py   # about 25 min on 8 cores
 ```
 
+## Integral first homology of locally in-semicomplete digraphs (mathgraph-j2c5)
+
+Theorem 7.14 in `paper/main.tex` proves that each connected LiS or LoS
+digraph has integral H₁ either zero or infinite cyclic. Thus β₁ is the
+same over every field. Reverse arcs for LoS and add ranks over components.
+
+For LiS, try an induced directed cycle in the initial strong component.
+Insert vertices along transitive triangles, carrying integer edge labels
+whose sum on the starting cycle is one. A trial succeeds exactly when the
+cycle survives in that component. If none succeeds, β₁ is zero. Otherwise
+β₁ is one unless a triangle with nonzero label sum has a common
+out-neighbour outside the initial component. The proof also explains how
+to limit the trials to a polynomial list by splitting fundamental cycles
+along chords. The small-graph scorer enumerates vertex subsets directly.
+
+`lis_integral.py` compares this criterion on both the initial component
+and the full graph with regular path boundary ranks over GF(p) for
+p = 2, 3, 5, 7 and 1,000,000,007. The preregistered census passed with
+no disagreements. These are the connected L and O domains of t1ez.
+A strict drop means the initial component has rank one and the full
+graph has rank zero.
+
+| Domain | LiS classes | Strong | Rank one | Strict drops |
+|---|---:|---:|---:|---:|
+| Digons allowed, 2–6 vertices | 67,065 | 34,680 | 2,986 | 436 |
+| Oriented, 7 vertices | 40,734 | 6,120 | 16,316 | 5,451 |
+
+See `sandbox-handoffs/mathgraph-j2c5-prereg.md` and
+`results/mathgraph-j2c5.json`. From the repository root with nauty 2.9.3
+on PATH, use a fresh output path to preserve the scored file.
+
+```sh
+uv run python -m pytest experiments/cloud50/glmy-turan/test_lis_integral.py
+uv run python experiments/cloud50/glmy-turan/lis_integral.py --output "$(mktemp -d)/replay.json"
+```
+
 ## Files
 
 - `run.py` scores the four preregistered stages and writes

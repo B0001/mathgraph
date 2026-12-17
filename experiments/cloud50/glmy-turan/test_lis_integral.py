@@ -67,3 +67,35 @@ def test_cycle_enumerator_excludes_disjoint_unions_and_chords():
                         (seq[i - 1], v) for i, v in enumerate(seq)}:
                     expected.add(seq)
         assert set(map(tuple, integral.induced_cycles(range(6), out, inn))) == expected
+
+
+def test_only_a_nonzero_triangle_can_kill_the_generator():
+    # A -> b -> c -> A with A itself cyclic. The first trial (A) must fail.
+    base = dicycle(3) + [(3, 4)] + [(v, 3) for v in range(3)] + [(4, v) for v in range(3)]
+    f = integral.certificate(set(range(5)), *lis.adjacency(5, base))
+    check_certificate(5, base, f)
+    assert sum(f[e] for e in dicycle(3)) == 0
+    assert abs(f[0, 3] + f[3, 4] + f[4, 0]) == 1
+    for clique, rank in [((0, 1, 2), 1), ((0, 3, 4), 0)]:
+        arcs = base + [(v, 5) for v in clique]
+        assert lis.is_lis(6, arcs)
+        assert integral.ranks(6, arcs) == (1, rank)
+        assert all(b[1] == rank for b in run.betti(6, arcs, integral.PRIMES, kmax=1).values())
+
+
+def test_census_stops_before_next_order_on_bad_count_or_witness(monkeypatch):
+    import pytest
+
+    def first_order(n, *_):
+        assert n == 2
+        yield [(0, 1)]
+
+    monkeypatch.setattr(lis, "stream", first_order)
+    with pytest.raises(RuntimeError, match="L2 count gate"):
+        integral.census({"domains": {}}, {"L2": {"count": 2}})
+
+    monkeypatch.setattr(integral, "ranks", lambda n, arcs: (0, 1))
+    result = {"domains": {}}
+    assert integral.census(result, {}) == "FALSIFIED"
+    assert result["witness"]["arcs"] == [(0, 1)]
+    assert result["witness"]["oracle_D_G"] == {p: [0, 0] for p in integral.PRIMES}

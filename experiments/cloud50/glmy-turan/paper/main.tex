@@ -58,7 +58,9 @@ arbitrary amount, so the vertex-by-vertex induction used for flag complexes
 does not carry over. In each positive
 degree $k$ a general digraph on fewer than $2k+2$ vertices can exceed $T_k$.
 Every connected digraph in which any two in-neighbours of a vertex are
-adjacent, or any two out-neighbours are, has $\beta_1\le1$. For semicomplete
+adjacent, or any two out-neighbours are, has integral first homology
+zero or infinite cyclic. We give a cycle test distinguishing the two
+cases, so $\beta_1$ is field-independent. For semicomplete
 digraphs $\beta_1\in\{0,1\}$ over every field, and $\beta_1=1$ exactly when
 the digraph arises from a strong, locally transitive tournament on at least
 three vertices by substituting semicomplete digraphs for its vertices.
@@ -231,7 +233,12 @@ $\beta_1$ is additive over components, we obtain the stronger linear bound
 $\beta_1\le\lfloor n/3\rfloor$ when each component is locally in- or
 out-semicomplete (Corollary~\ref{cor:lisconj}).
 
-For semicomplete digraphs we determine $\beta_1$ exactly. A tournament is
+We strengthen this bound in Theorem~\ref{thm:integrallis}. Integral
+first homology is zero or infinite cyclic, and we distinguish these
+cases by inserting vertices into induced directed cycles and checking
+integer labels on triangles.
+
+For semicomplete digraphs there is also a structural description. A tournament is
 \emph{locally transitive} if every out-neighbourhood and every
 in-neighbourhood induces a transitive tournament. For a digraph $R$ on
 $\{1,\dots,m\}$ and digraphs $G_1,\dots,G_m$, the \emph{substitution}
@@ -1143,10 +1150,193 @@ one such triangle in each component of $\mathcal C$ is enough, and is also
 necessary. The union bound above is the one Chaplin uses for dense random
 digraphs.
 
-We do not know whether
-$\beta_1(G;\F)$ is independent of $\F$ for every locally in-semicomplete
-digraph. In the computations of Section~\ref{sec:comp}, $\F_2$ and $\F_3$
-always agree.
+\subsection*{An integral criterion for the local classes}
+
+We give a cycle test for the larger class in Theorem~\ref{thm:lis}.
+Assume local in-semicompleteness throughout, reversing all arcs first
+for the out-neighbour version. Work over $\mathbb Z$.
+As in Proposition~\ref{prop:kappa}, quotienting by digons leaves
+oriented edges $[u,v]=-[v,u]$ of $G^\circ$. Every square splits into
+two transitive triangles since its middle vertices are in-neighbours
+of its last vertex and hence adjacent. Thus $H_1$ is the ordinary
+integral cycle lattice modulo the boundaries of transitive triangles.
+In particular, the chord splitting in Lemma~\ref{lem:chordless}
+works integrally. A \emph{labelling} $f$ assigns integers to oriented
+edges with $f(v,u)=-f(u,v)$. It is \emph{closed} if its sum around
+each transitive triangle is zero. A closed labelling evaluates on
+homology classes. Adding $p(v)-p(u)$ to $f(u,v)$ for any vertex
+potential $p$ preserves all cycle sums.
+
+\begin{lemma}\label{lem:unitcycle}
+In a strong locally in-semicomplete digraph, every induced directed
+cycle with nonzero class generates $H_1(G;\mathbb Z)$.
+\end{lemma}
+
+\begin{proof}
+Start with such a cycle $C$ and enlarge the directed cycle one vertex
+at a time, keeping the induced subdigraph on the vertices used.
+Until all vertices are used, strong connectivity gives an unused $x$
+with an arc to the current cycle. If no consecutive $a,b$ allow
+$a\to x\to b$, the predecessor argument in Lemma~\ref{lem:ham} gives
+$x\to v$ for every current vertex $v$. Coning the cycle to $x$ by
+transitive triangles would kill its class. Hence an insertion exists.
+It preserves the class by the transitive triangle $(a,x,b)$.
+
+At each insertion the inclusion of the old subdigraph surjects on
+first homology. Indeed, join two old neighbours of $x$ when they
+form a transitive triangle with $x$. All in-neighbours of $x$ form a
+clique in this auxiliary graph, including $a$. For every other
+neighbour $v$, its predecessor $u$ on the old cycle and $x$ both
+enter $v$. Thus $u$ is a neighbour of $x$ joined to $v$.
+Following predecessors reaches the clique, so this graph is connected.
+Consequently any passage through $x$ can be replaced modulo triangles
+by a path in the old graph, by summing triangles along an auxiliary
+path. Initially $C$ generates, so it still generates at the end.
+\end{proof}
+
+Here is the test on a strong digraph. Try each induced directed cycle
+$C$ of length at least three. Start with its directed order and label
+its successive arcs zero except for the closing arc, labelled one.
+At each step choose $x$ as in Lemma~\ref{lem:unitcycle}, rejecting this
+trial if there is no insertion. Choose any insertion $a\to x\to b$.
+\begin{enumerate}
+\item Rotate the old order to the path $b,\ldots,a$. Keep path labels
+zero and closing label one by adding the potential difference for the
+indicator of the suffix starting at $b$ in the previous order.
+\item Scan $b,\ldots,a$, writing $s_v=f(x,v)$ at neighbours of $x$.
+For $v\to x$, set $s_v=-1-f(v,a)$ with $f(a,a)=0$. Otherwise, for
+$x\to v$ only, copy the value at the predecessor, taking zero at $b$.
+The predecessor is a neighbour by the argument above.
+\item Reject the trial if $s_b\ne0$ or a transitive triangle through $x$
+has nonzero sum. Otherwise continue in order $x,b,\ldots,a$.
+\end{enumerate}
+A trial succeeds when it covers the graph without rejection.
+
+\begin{proposition}\label{prop:unitcycle}
+A trial succeeds exactly when $[z_C]\ne0$ in integral homology.
+In that case the final labels give an isomorphism $H_1\to\mathbb Z$.
+\end{proposition}
+
+\begin{proof}
+Success gives a closed labelling with sum one on $C$, since rotations
+preserve cycle sums. Apply Lemma~\ref{lem:unitcycle}.
+
+Conversely suppose $g=[z_C]\ne0$ in the final graph. At every stage
+the current cycle also represents $g$ there. In the current order
+maintain the additional invariant
+\[
+                   f(u,v)\in\{-1,0\}\qquad(u\text{ before }v)
+\]
+on adjacent pairs. It holds initially. Rotation preserves it since
+a pair that switches order has its forward label $t$ replaced by
+$-t-1$. Before an insertion the old labelling is closed and takes
+value one on the old cycle, which still represents the original
+induced cycle $C$ in the old subdigraph. This subdigraph is strong
+and $[z_C]$ maps to $g\ne0$. Hence Lemma~\ref{lem:unitcycle}
+makes evaluation an isomorphism there. In particular, every old
+cycle of sum $m$ represents $mg$ in the final graph. Moreover \emph{every old triangle has sum of absolute
+value at most one}. Indeed it is transitive or an induced directed
+cycle, and in the latter case its class is zero or a generator of the
+old infinite cyclic group.
+
+To track the new edges, use the spanning path $x,b,\ldots,a$.
+For adjacent $u,v$ let $h(u,v)$ be the class in the final graph of
+the edge $[u,v]$ followed by the path back from $v$ to $u$ in this
+tree. These classes sum to zero around transitive triangles, and on
+old pairs $h(u,v)=f(u,v)g$. We have $h(x,b)=0$ and $h(x,a)=-g$.
+For $v\to x$, the triangle on $v,a,x$ when $v\ne a$ gives
+$h(x,v)=(-1-f(v,a))g$. For an out-neighbour only, the predecessor
+triangle gives the copy rule. Thus $h(x,v)=s_vg$ throughout.
+All $s_v$ are zero or $-1$, so $h(x,b)=0$ forces $s_b=0$.
+
+The key point is that the $s_v$ on incoming neighbours are
+nonincreasing. For two such neighbours $u$ before $v$ the integer
+\[
+          s_u+f(u,v)-s_v=f(a,u)+f(u,v)+f(v,a)
+\]
+annihilates $g$, since both enter $x$. The right side is an old
+triangle sum (zero if $v=a$), hence has absolute value at most one.
+As $g\ne0$, the integer is zero. Thus $s_v=s_u+f(u,v)\le s_u$.
+The copy rule extends monotonicity to all neighbours, including the
+initial run of zeros. For \emph{any} transitive triangle through $x$
+with $u$ before $v$, we now have
+\[
+             -1\le s_u+f(u,v)-s_v\le1 .
+\]
+Again the integer annihilates $g$, so it vanishes. This excludes even
+a possible relation $2g=0$. All checks pass and the invariant holds
+in the new order, completing the induction.
+\end{proof}
+
+\begin{theorem}\label{thm:integrallis}
+For connected $G$ as in Theorem~\ref{thm:lis}, reverse arcs if needed
+to obtain local in-semicompleteness. Run the test on its initial
+strong component $D_1$. Set $\eta(G)=1$ if a trial succeeds and no
+triangle in $D_1$ of nonzero sum under its final labels has a common
+out-neighbour outside $D_1$. Otherwise set $\eta(G)=0$. Then
+\[
+ H_1(G;\mathbb Z)\cong\mathbb Z^{\eta(G)},\qquad
+ \beta_1(G;\F)=\eta(G)\quad\text{for every field }\F .
+\]
+For disconnected graphs sum the indicators over components.
+\end{theorem}
+
+\begin{proof}
+The strong case follows from Proposition~\ref{prop:unitcycle} and
+integral chord splitting. All successful labellings on $D_1$ give
+the same test for zero on a cycle, since each is an isomorphism.
+
+Add the remaining strong components in topological order. For each
+new component $D$, its external predecessors $P$ are nonempty and
+all dominate $D$ by Lemma~\ref{lem:initial}. They form a clique.
+The only new edges are internal to $D$ or join $P$ to $D$.
+On $P\cup D$ every cycle vanishes in homology. First replace each
+edge internal to $P$ by a path through any $d\in D$, using a
+transitive triangle. Choose $p\in P$. Every remaining edge meets
+$D$, so unless incident to $p$ it forms a transitive triangle with
+$p$. Replacing those edges by paths through $p$ leaves a cycle
+supported on a star, hence zero.
+
+It follows that adjoining $D$ quotients old homology precisely by
+the classes of cycles in $P$. For surjectivity replace excursions
+through $D$ by edges or constant paths in $P$. For the kernel, in any
+expression of an old cycle as a sum of triangle boundaries, the new
+triangles together must cancel on all edges meeting $D$. Their sum
+is therefore a cycle supported on $P$. Conversely all such cycles
+vanish as just shown.
+
+Cycles in the clique $P$ are generated by its triangles. A triangle
+meeting different strong components is transitive, and a triangle
+inside a previous noninitial component already vanished when that
+component was added. This leaves precisely the triangles in $D_1$
+with a common external out-neighbour. Each nonzero one generates
+by Lemma~\ref{lem:unitcycle}. This proves the integral formula.
+Finally a spanning tree gives the same fundamental cycle basis
+over $\mathbb Z$ and over any field, and the triangle relations have
+the same integer coefficients. Tensoring the presentation gives
+the asserted field formula. Reversal and component additivity work
+integrally as well.
+\end{proof}
+
+The criterion admits a polynomial implementation. Start with the
+fundamental cycles of a spanning tree of $D_1^\circ$ and recursively
+split each along chords. A cycle of length $l$ yields at most $l-2$
+leaves, since splitting preserves the sum of length minus two.
+Discard transitive triangles and orient the remaining leaves as
+directed cycles by Lemma~\ref{lem:chordless}. These classes generate,
+so it suffices to try just these cycles. Each trial needs only a
+linear number of insertions and polynomially many adjacency and
+label checks.
+
+For example, replace one vertex of a directed triangle by another
+directed triangle $A$, giving $A\to b\to c\to A$ with all indicated
+arcs. The rank is one by Theorem~\ref{thm:semicomplete}. The cycle
+inside $A$ vanishes by coning to $b$, whereas each triangle
+$a\to b\to c\to a$ with $a\in A$ generates (the three classes
+agree by Proposition~\ref{prop:kappa}). Thus one failed trial need
+not decide the test. Adding a sink fed by $A$ alone preserves the
+rank. Feeding it instead by $a,b,c$ reduces the rank to zero, with
+the same initial strong component in both cases.
 
 \section{Computations}\label{sec:comp}
 
@@ -1299,6 +1489,16 @@ For the other digraphs it checks:
 \end{itemize}
 
 Table~\ref{tab:local} gives the counts, and no violation occurred.
+
+A subsequent preregistered computation (\texttt{lis\_integral.py})
+checks Theorem~\ref{thm:integrallis} on the same connected locally
+in-semicomplete classes with $2\le n\le6$ and oriented classes
+with $n=7$. It enumerates candidate cycles by vertex subsets and
+compares the indicator on both $G$ and $G[D_1]$ with the regular
+path boundary ranks in characteristics $2,3,5,7$ and $1{,}000{,}000{,}007$.
+All $67{,}065+40{,}734$ classes agree in every characteristic tested.
+The rank drops from one on $D_1$ to zero on $G$ in $436$ and
+$5{,}451$ classes respectively.
 
 \begin{table}[ht]
 \centering
