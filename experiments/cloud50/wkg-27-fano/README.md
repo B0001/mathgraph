@@ -125,5 +125,7 @@ preregistered search. The claim is about one fixed finite object, so the search
 history does not affect the verdict. A networkx check confirmed that this
 labeling is isomorphic, with C fixed, to the session's original.
 
-The smallest counterexample is still open, with 9 ≤ n_min ≤ 16
-(mathgraph-ab9z). The gap ratio is tracked in mathgraph-3e9z.
+The historical bounds here were 9 ≤ n_min ≤ 16. The later
+[order-nine census](../wkg-27-min/README.md) and
+[ten-vertex witness](../../../sandbox-handoffs/mathgraph-iixy.md)
+settle n_min = 10. The gap ratio is tracked in mathgraph-3e9z.

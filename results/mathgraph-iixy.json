@@ -1,0 +1,1175 @@
+{
+  "bead": "mathgraph-iixy",
+  "by_d": {
+    "0": 2782610,
+    "1": 92255,
+    "10": 1,
+    "12": 1,
+    "2": 15950,
+    "3": 2675,
+    "4": 873,
+    "5": 156,
+    "6": 83,
+    "7": 11,
+    "8": 14,
+    "9": 3
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "counts": {
+    "cycles": 8353449,
+    "fallback": 1790,
+    "fan": 6245660,
+    "packed": 871441,
+    "scored_graphs": 2287,
+    "unfillable": 1236348
+  },
+  "coverage": {
+    "classes": 2894632,
+    "labeled": 8529223076239,
+    "labeled_by_extension": 8529223076239,
+    "peak_rss_bytes": 560496640
+  },
+  "domain": "K4-free simple graphs on 10 vertices",
+  "hashes": {
+    "experiments/cloud50/wkg-27-min/run.py": "cf24f0babaa7761653c4bcd55172e51c0c83c791a381bd650af15d8b7858506d",
+    "experiments/cloud50/wkg-27-min/test_min.py": "8d02b7426ee271de9ee8e4bc51d896267b569e7086df0b63d3fe0be1b24bd25e",
+    "experiments/cloud50/wkg-27-min/verify.py": "58ebe8869b5d497760580977b87fd09a1a7fbd42c5ff1d07427d1ede79287b69",
+    "experiments/cloud50/wkg-27-ten/audit.cpp": "ebbfa049d71b6a1c2445d9ded05f16600169be84ddc2240b8461ab79320c08b3",
+    "experiments/cloud50/wkg-27-ten/filter.cpp": "3ad159968298ba61e788fef3ecd09578d987556933c1e9d717c0e7ed73028e42",
+    "experiments/cloud50/wkg-27-ten/replay.py": "dc8d8b34acf19cd16537c654f6db4a13377ffa5561e75947ab507f73564b61d9",
+    "experiments/cloud50/wkg-27-ten/score.cpp": "a569f86097b5a943a97dae95cf17b2c1a23d43474393772b9e35e67992ba573d",
+    "experiments/cloud50/wkg-27-ten/ten.py": "1affaada35504331712bfe937abc8f23173381817b2b87337bea213761d1671f",
+    "experiments/cloud50/wkg-27-ten/test_ten.py": "1f2d95c8d367f75b5d62f78b96e961d7eeb4a8eb1f8be2542c8754e09c3cd624",
+    "sandbox-handoffs/mathgraph-iixy-prereg.md": "acc130cb646a82f1cacee16755d9c5e3b99cc7f8a6a2dad6efda669b550eaf3a"
+  },
+  "manifest_sha256": "8bbd843ebe8c3b74a2ab1dc333481101e21d35c4c7851cfb60167f99d6dd58d5",
+  "nauty": "Nauty&Traces version 2.9301 (32 bits)",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.13",
+  "revision": "5785c4de25abc4c5bf6eb51a06e0dbb6a7a5c764",
+  "shards": [
+    {
+      "by_d": {
+        "0": 319602,
+        "1": 10303,
+        "2": 1848,
+        "3": 220,
+        "4": 86,
+        "5": 8,
+        "6": 4,
+        "7": 1,
+        "8": 2
+      },
+      "counts": {
+        "cycles": 1248741,
+        "fallback": 252,
+        "fan": 955626,
+        "packed": 127253,
+        "scored_graphs": 321,
+        "unfillable": 165862
+      },
+      "elapsed_s": 9.906,
+      "extra_sha256": "b60632e18b6f91be79c5769992bc9b3bcd830eddaa9c615cf69c5da60a9510ae",
+      "input_sha256": "ca150b6d8cf902f1405b772457e4c06310cb96c48a60a8100963c093e8171cc5",
+      "log_sha256": "1e8f683b4d63346b1b45cbbfdf1873848554b8d8e19183d02c8e06162de59007",
+      "peak_rss_bytes": 97222656,
+      "shard": 0,
+      "statuses": {
+        "region_0": 252,
+        "route_region": 252
+      },
+      "todo_sha256": "93a26579a03a4e2a29613babf5ee6b9ffe85eefc38637f4475e9202ee50373d0",
+      "verdict": "PASS"
+    },
+    {
+      "by_d": {
+        "0": 331238,
+        "1": 10167,
+        "2": 1706,
+        "3": 281,
+        "4": 98,
+        "5": 24,
+        "6": 8,
+        "7": 2,
+        "8": 2
+      },
+      "elapsed_s": 77.929,
+      "error": "Incomplete('Joint J(9) returned status 1')",
+      "input_sha256": "accb374b4fba946f19f55de55f4a92f15dbe994645b1dc693978ae3e5d54f348",
+      "shard": 1,
+      "todo_sha256": "1d3acc9d66dae055cd13036f9e238c3e99460c5cf7b15f62427688eacdec1bb6",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "by_d": {
+        "0": 302522,
+        "1": 7811,
+        "2": 1451,
+        "3": 293,
+        "4": 129,
+        "5": 34,
+        "6": 20,
+        "7": 1,
+        "8": 7,
+        "9": 1
+      },
+      "elapsed_s": 94.97,
+      "error": "Incomplete('Joint J(9) returned status 1')",
+      "input_sha256": "690f56243d90792bd43971cf45503287577920df6a08ec7be28a2f26fb2fe7e8",
+      "shard": 2,
+      "todo_sha256": "39741dd700b2a5c245b8695fd70cbe171f4d5d48d81a671512b0c484ce602746",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "by_d": {
+        "0": 401248,
+        "1": 11383,
+        "2": 1669,
+        "3": 229,
+        "4": 74,
+        "5": 14,
+        "6": 6
+      },
+      "counts": {
+        "cycles": 1416651,
+        "fallback": 519,
+        "fan": 1036655,
+        "packed": 168510,
+        "scored_graphs": 323,
+        "unfillable": 211486
+      },
+      "elapsed_s": 12.702,
+      "extra_sha256": "85f7b49ad5517f1e3dab308cb57f410478d81711b242bfe6a9ae187a4ff80e19",
+      "input_sha256": "ab16ff189dc03e263f4fc69c953a57a65c3c5d9c4679c0227811cc46e67a1566",
+      "log_sha256": "5b1af738ff360024771edd7f6a218a8645ccd947a6c107ee0843cc803567727c",
+      "peak_rss_bytes": 94863360,
+      "shard": 3,
+      "statuses": {
+        "region_0": 519,
+        "route_region": 519
+      },
+      "todo_sha256": "3a4aeffaad04160303fef140bdda5beb5179176fb1c77e63f97d8350884dc3fa",
+      "verdict": "PASS"
+    },
+    {
+      "by_d": {
+        "0": 454111,
+        "1": 11550,
+        "2": 1597,
+        "3": 284,
+        "4": 96,
+        "5": 16,
+        "6": 15,
+        "7": 3,
+        "8": 2
+      },
+      "elapsed_s": 78.373,
+      "error": "Incomplete('Joint J(9) returned status 1')",
+      "input_sha256": "6fd0196e589395e1df8e3abe7084ba2820141da3e3a0c14691f3838a08eab13d",
+      "shard": 4,
+      "todo_sha256": "11f4666221767c7dba43896f35c7f9799871e2547e6e2146c95f25d0e0d1e22a",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "by_d": {
+        "0": 325430,
+        "1": 11475,
+        "2": 1920,
+        "3": 390,
+        "4": 117,
+        "5": 20,
+        "6": 15,
+        "8": 1
+      },
+      "counts": {
+        "cycles": 2209010,
+        "fallback": 414,
+        "fan": 1629770,
+        "packed": 221149,
+        "scored_graphs": 543,
+        "unfillable": 358091
+      },
+      "elapsed_s": 16.496,
+      "extra_sha256": "aa6c06db1c777811532e7e829ca4b0e1dc54f2d65dbf55fa03b46647fbf42f94",
+      "input_sha256": "e98a63d89c9f0bdc136f29a19538897e5370f50fd78f85c28b4620223d9b5d2a",
+      "log_sha256": "b65e7bed785210d2671c4256342a1e2cd693f504be093475baa5e2b96128f9d6",
+      "peak_rss_bytes": 98615296,
+      "shard": 5,
+      "statuses": {
+        "region_0": 414,
+        "route_region": 414
+      },
+      "todo_sha256": "db30409f1e3d1d4d5272dd23240267c0ff15f73f58dc2ecc4b45d782d82f11bc",
+      "verdict": "PASS"
+    },
+    {
+      "by_d": {
+        "0": 318032,
+        "1": 13059,
+        "10": 1,
+        "12": 1,
+        "2": 2536,
+        "3": 475,
+        "4": 133,
+        "5": 23,
+        "6": 14,
+        "7": 2,
+        "9": 2
+      },
+      "counts": {
+        "cycles": 1682013,
+        "fallback": 291,
+        "fan": 1279562,
+        "packed": 171682,
+        "scored_graphs": 508,
+        "unfillable": 230769
+      },
+      "elapsed_s": 38.367,
+      "extra_sha256": "4ca2e2c3e0bc823454a1f08503b18ddb4ade850eccc39fda6bab47688841a3ab",
+      "g6": "I?zTf^]~_",
+      "gap": {
+        "minimal": {
+          "cycle": [
+            1,
+            4,
+            8,
+            3,
+            9,
+            2,
+            7,
+            5
+          ],
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "fill": 1703424,
+          "n": 10,
+          "opt": 10,
+          "pack": 8,
+          "phis": [
+            1049088,
+            4194304,
+            16384,
+            8192,
+            262144,
+            131072,
+            35673088,
+            151794560
+          ],
+          "route": "lower"
+        },
+        "original": {
+          "cycle": [
+            1,
+            4,
+            8,
+            3,
+            9,
+            2,
+            7,
+            5
+          ],
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "fill": 1703424,
+          "n": 10,
+          "opt": 10,
+          "pack": 8,
+          "phis": [
+            1049088,
+            4194304,
+            16384,
+            8192,
+            262144,
+            131072,
+            35673088,
+            151794560
+          ],
+          "route": "lower"
+        },
+        "trace": [
+          {
+            "deleted": [
+              0,
+              4
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              0,
+              5
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              0,
+              6
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              0,
+              7
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              0,
+              8
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              0,
+              9
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              1,
+              7
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              1,
+              8
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              1,
+              9
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              2,
+              4
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              2,
+              6
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              3,
+              5
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              3,
+              6
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              4,
+              7
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              4,
+              9
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              5,
+              8
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              5,
+              9
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              6,
+              7
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              6,
+              8
+            ],
+            "opt": 10,
+            "pack": 10
+          },
+          {
+            "deleted": [
+              6,
+              9
+            ],
+            "opt": 10,
+            "pack": 10
+          }
+        ]
+      },
+      "graph": 507,
+      "input_sha256": "5a2d493104bd6f5b0b83d6b5d5d6c1881fd99806313118cbe45bda095930e2ab",
+      "log_sha256": "df9351a1a1a7b9d2449287986a1be15d9716cc293fe2dd486a79f26199f64f26",
+      "peak_rss_bytes": 146849792,
+      "shard": 6,
+      "statuses": {
+        "joint_2": 2,
+        "region_0": 312,
+        "route_lower": 1,
+        "route_region": 311
+      },
+      "todo_sha256": "96f651809639286c29c10fe4d90845fdea2b736df2feb959ca21e86e41dd6394",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "by_d": {
+        "0": 330427,
+        "1": 16507,
+        "2": 3223,
+        "3": 503,
+        "4": 140,
+        "5": 17,
+        "6": 1,
+        "7": 2
+      },
+      "counts": {
+        "cycles": 1797034,
+        "fallback": 314,
+        "fan": 1344047,
+        "packed": 182847,
+        "scored_graphs": 592,
+        "unfillable": 270140
+      },
+      "elapsed_s": 36.774,
+      "extra_sha256": "21daffff1dcc7bf40fec48a75839aa10f536c89d4768f583f8ec899a422de98d",
+      "g6": "I?zVevm~_",
+      "gap": {
+        "minimal": {
+          "cycle": [
+            0,
+            4,
+            1,
+            6,
+            9,
+            2,
+            8,
+            5,
+            3,
+            7
+          ],
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "fill": 8150180,
+          "n": 10,
+          "opt": 12,
+          "pack": 10,
+          "phis": [
+            393216,
+            262144,
+            917504,
+            33816576,
+            17694720,
+            8388608,
+            32768,
+            16384,
+            69225600,
+            138841216
+          ],
+          "route": "lower"
+        },
+        "original": {
+          "cycle": [
+            0,
+            4,
+            1,
+            6,
+            9,
+            2,
+            8,
+            5,
+            3,
+            7
+          ],
+          "edges": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "fill": 8150180,
+          "n": 10,
+          "opt": 12,
+          "pack": 10,
+          "phis": [
+            393216,
+            262144,
+            917504,
+            33816576,
+            17694720,
+            8388608,
+            32768,
+            16384,
+            69225600,
+            138841216
+          ],
+          "route": "lower"
+        },
+        "trace": [
+          {
+            "deleted": [
+              0,
+              5
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              0,
+              6
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              0,
+              8
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              0,
+              9
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              1,
+              5
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              1,
+              7
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              1,
+              8
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              1,
+              9
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              2,
+              4
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              2,
+              6
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              3,
+              6
+            ],
+            "opt": null,
+            "pack": null
+          },
+          {
+            "deleted": [
+              3,
+              9
+            ],
+            "opt": null,
+            "pack": null
+          },
+          {
+            "deleted": [
+              4,
+              7
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              4,
+              8
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              4,
+              9
+            ],
+            "opt": 12,
+            "pack": 12
+          },
+          {
+            "deleted": [
+              5,
+              9
+            ],
+            "opt": null,
+            "pack": null
+          },
+          {
+            "deleted": [
+              6,
+              7
+            ],
+            "opt": null,
+            "pack": null
+          },
+          {
+            "deleted": [
+              6,
+              8
+            ],
+            "opt": 12,
+            "pack": 12
+          }
+        ]
+      },
+      "graph": 591,
+      "input_sha256": "17e05627004d64c125a3707efa2a1f19f293bc5aec4e5900bd72ade471606ebd",
+      "log_sha256": "2eb2f11df37d868014f61e915f2dbcb078aaf077d69deff0dcce704f20fdf392",
+      "peak_rss_bytes": 236601344,
+      "shard": 7,
+      "statuses": {
+        "joint_2": 2,
+        "region_0": 329,
+        "route_lower": 1,
+        "route_region": 328,
+        "route_unfillable": 4
+      },
+      "todo_sha256": "026fdc7caffae14570b986215cf57560f49c3e662a9ab9d9e182fdbf0ec202dc",
+      "verdict": "FALSIFIED"
+    }
+  ],
+  "statuses": {
+    "joint_2": 4,
+    "region_0": 1826,
+    "route_lower": 2,
+    "route_region": 1824,
+    "route_unfillable": 4
+  },
+  "t1_graphs": 2890815,
+  "verdict": "FALSIFIED"
+}

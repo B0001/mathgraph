@@ -1,5 +1,10 @@
 # Unit-weight fill packing is exact on all nine-vertex graphs
 
+**Update.** [mathgraph-iixy](../../../sandbox-handoffs/mathgraph-iixy.md)
+found a K₄-free gap on ten vertices, settling **n_min = 10**. Its note also
+gives an elementary unit-weight proof of the T1 shortcut. The bounds and
+order-ten runtime projection below describe the original order-nine study.
+
 **EXHAUSTIVE PASS (mathgraph-ab9z).** This run checked every fillable simple
 cycle of every simple graph on nine vertices. In each case a minimum triangle
 fill has the same size as the largest set of odd certificates with pairwise
