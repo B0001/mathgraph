@@ -72,6 +72,19 @@ The proofs are in `paper/main.tex`, and in
 `sandbox-handoffs/mathgraph-xdt1.md` with the evidence tables. The protocol,
 frozen before scoring, is `sandbox-handoffs/mathgraph-xdt1-prereg.md`.
 
+## Conjecture E at nine vertices (mathgraph-satl)
+
+Across all 3,424,938,010 DAG classes, the reduced Betti vectors over
+GF(2) and GF(3) agreed. The maxima in degrees 0–3 were 8, 12, 8 and 2.
+All higher degrees vanished. The C implementation matched the Python
+S1 scorer on every DAG through order eight.
+
+A separate seeded search on 12–16 vertices reached the target in nine
+of ten cells. At n = 16 in degree 2 it reached 76 of 80, an inconclusive
+result. See the [run notes and reproduction commands](../../../sandbox-handoffs/mathgraph-satl.md),
+[protocol](../../../sandbox-handoffs/mathgraph-satl-prereg.md) and
+[shard counts and winning graphs](../../../results/mathgraph-satl.json).
+
 ## Locally semicomplete digraphs (mathgraph-t1ez)
 
 A digraph is *locally in-semicomplete* (LiS) if any two in-neighbours of a

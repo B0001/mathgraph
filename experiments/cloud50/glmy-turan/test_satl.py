@@ -96,3 +96,48 @@ def test_missing_or_failed_generator(monkeypatch, tmp_path, exe):
     with pytest.raises(RuntimeError, match='directg failed'):
         satl.shard(tmp_path, exe, 1, time.time() + 30)
     assert not (tmp_path / 'part-1.json').exists()
+
+
+def test_archived_evidence():
+    """Reaggregate each field independently and replay every empirical winner."""
+    import json
+
+    report = json.loads((satl_oracle.ROOT / 'results/mathgraph-satl.json').read_text())
+    for path in [satl_oracle.PROTOCOL, satl_oracle.BASELINE, satl.HERE / 'run.py',
+                 satl.HERE / 'satl.c', satl.HERE / 'satl.py', satl.HERE / 'satl_oracle.py']:
+        assert satl_oracle.sha(path) == report['hashes'][path.name]
+    census = report['census']
+    assert census['verdict'] == 'PASS' and census['seconds'] <= 21600
+    assert report['oracle_seconds'] <= 7200
+    baseline = json.loads(satl_oracle.BASELINE.read_text())['S1']['per_n']
+    assert set(census['gate']) == set(baseline)
+    for n, row in census['gate'].items():
+        for key in ('count', 'max', 'attain', 'field_diff'):
+            assert row[key] == baseline[n][key]
+    shards = census['shards']
+    assert sorted(s['residue'] for s in shards) == list(range(128))
+    assert all('witness' not in s and s['count'] > 0 for s in shards)
+    assert sum(s['supports'] for s in shards) == len(subprocess.check_output(
+        [satl_oracle.GENG, '-q', '9']).splitlines())
+    row = census['n9']
+    assert sum(s['count'] for s in shards) == row['count'] == 3_424_938_010
+    assert sum(s['field_diff'] for s in shards) == row['field_diff']
+    for p in ('2', '3'):
+        for key, op in [('attain', sum), ('max', max)]:
+            columns = zip(*(s[key][p] for s in shards), strict=True)
+            assert [op(col) for col in columns] == row[key][p]
+        assert row['max'][p] == row['target'] == [8, 12, 8, 2, 0, 0, 0, 0, 0]
+    search = report['search']
+    assert search['seconds'] <= 7200 and search['steps'] == 5000 and search['restarts'] == 32
+    assert [(c['n'], c['k']) for c in search['cells']] == satl.CELLS
+    for c in search['cells']:
+        n, k, w = c['n'], c['k'], c['winner']
+        assert len(c['starts']) == len(c['bests']) == 32
+        assert all(a <= b for a, b in zip(c['starts'], c['bests']))
+        assert w['best'] == max(c['bests'])
+        assert w['seed'] == 100000*n + 1000*k + c['bests'].index(w['best'])
+        assert all(0 <= u < v < n for u, v in w['arcs'])
+        b = satl.run.betti(n, w['arcs'], kmax=k)
+        assert c['replay'] == {str(p): v for p, v in b.items()}
+        assert b[2][k] == w['best'] <= c['target'] == satl.run.turan(k, n)
+        assert c['verdict'] == ('PASS' if w['best'] == c['target'] else 'INCONCLUSIVE')
