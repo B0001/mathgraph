@@ -24,7 +24,8 @@ class TestSyndromeAlgebra(unittest.TestCase):
         form = algebra.minimal_span(2, (1, 2, 3, 3))
         self.assertEqual(form.rows, (3, 14))
         self.assertEqual(form.change, (3, 2))
-        self.assertEqual(form.widths, (0, 1, 1, 2, 0))
+        # At cut three the suffix contains only column 3, in the prefix span.
+        self.assertEqual(form.widths, (0, 1, 1, 1, 0))
         self.assertEqual(algebra.minimal_span(2, (3, 1)).widths, (0, 0, 0))
 
     def test_y_pair_and_logical_spectator(self):
