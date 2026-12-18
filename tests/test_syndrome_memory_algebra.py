@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import unittest
 
 from mathgraph.discovery.syndrome_memory import algebra
@@ -42,9 +44,16 @@ class TestSyndromeAlgebra(unittest.TestCase):
         self.assertEqual(c["scaled_blocks"][2], [[(0, -2)]])
 
     def test_full_domain(self):
-        checks = algebra.exhaustive()
-        self.assertEqual(checks["matrices"], sum(2**(a*m) for a in range(4) for m in range(6)))
-        self.assertEqual(checks["cuts"], sum((m+1)*2**(a*m) for a in range(4) for m in range(6)))
+        # Fresh interpreter: the resource guard reads the process's peak RSS,
+        # which earlier corpus tests in a full suite run push past 4 GB.
+        code = ("import json; from mathgraph.discovery.syndrome_memory import algebra; "
+                "c = algebra.exhaustive(); print(json.dumps([c['matrices'], c['cuts']]))")
+        run = subprocess.run([sys.executable, "-c", code], cwd=algebra.ROOT,
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        matrices, cuts = json.loads(run.stdout)
+        self.assertEqual(matrices, sum(2**(a*m) for a in range(4) for m in range(6)))
+        self.assertEqual(cuts, sum((m+1)*2**(a*m) for a in range(4) for m in range(6)))
 
     def test_replay_rejects_drift(self):
         saved = {"run": {"usage": {"wall_seconds": 1, "peak_rss_bytes": 100}},
