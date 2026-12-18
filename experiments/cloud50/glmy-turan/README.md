@@ -85,6 +85,11 @@ result. See the [run notes and reproduction commands](../../../sandbox-handoffs/
 [protocol](../../../sandbox-handoffs/mathgraph-satl-prereg.md) and
 [shard counts and winning graphs](../../../results/mathgraph-satl.json).
 
+A [paired follow-up](../../../sandbox-handoffs/mathgraph-w8pq.md) used
+32 fresh seeds at n = 16 in degree 2. Both 5,000 and 20,000 proposals
+reached 80 on the same two seeds. The note verifies the four hits over
+any field using their [arc lists](../../../results/mathgraph-w8pq.json).
+
 ## Locally semicomplete digraphs (mathgraph-t1ez)
 
 A digraph is *locally in-semicomplete* (LiS) if any two in-neighbours of a
