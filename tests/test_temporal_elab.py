@@ -177,3 +177,24 @@ def test_ehq_bootstrap_and_verdict_gates():
     b_inf = cluster_bootstrap_enrichment(zero_ctrl, n_boot=500, seed=0)
     assert b_inf["enrichment_ratio"] == "inf" and b_inf["ci95"] == ["inf", "inf"]
     assert b_inf["raw_ci95"][0] > 1.5
+
+
+def test_ehq_strict_population_excludes_reverse_lean_before_binning():
+    import networkx as nx
+    from mathgraph.discovery.temporal_elab import strict_candidates
+
+    # The same reverse-reference rule applies to a mutual reference and
+    # a control. Neither pair should contribute to the cosine cutoffs.
+    pairs = [(u, "b") for u in ("z", "mutual", "control", "past", "reverse", "stmt", "proof", "a")]
+    graph = nx.DiGraph([("b", "reverse")])
+    reverse_refs = {("mutual", "b"), ("control", "b")}
+    assert strict_candidates(pairs, graph, {("past", "b")}, reverse_refs,
+                             {"stmt": {"b"}}, {"b": {"proof"}}) == [("z", "b"), ("a", "b")]
+
+
+def test_ehq_undefined_draws_cannot_certify_either_bound():
+    from mathgraph.discovery.temporal_elab import cluster_bootstrap_enrichment
+
+    result = cluster_bootstrap_enrichment([(0, 2, 0, 5), (1, 3, 0, 6)], n_boot=500)
+    assert result["nan_draws"] + result["inf_draws"] == 500
+    assert result["ci95"] == [0.0, "inf"]

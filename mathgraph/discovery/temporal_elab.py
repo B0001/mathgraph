@@ -689,6 +689,17 @@ def match_parent_controls(mapped_nodes, graph, cand_pairs, cos_by_pair, ref_by_b
     return matched_sets, unmatched
 
 
+def strict_candidates(pairs, graph, past_edges, reverse_refs, statements, proofs):
+    """One ordered population for strict deciles, references and controls."""
+    return [
+        (u, v) for u, v in pairs
+        if (u, v) not in reverse_refs and (u, v) not in past_edges
+        and not graph.has_edge(v, u)
+        and all(v not in refs.get(u, ()) and u not in refs.get(v, ())
+                for refs in (statements, proofs))
+    ]
+
+
 def enrichment_ratio(y_ref, n_ref, y_ctrl, n_ctrl):
     if n_ref == 0 or n_ctrl == 0 or (y_ref == 0 and y_ctrl == 0):
         return float("nan")
@@ -836,6 +847,7 @@ def _dump_uses_in_work(project, parent, tc, work, env, log, out_dir, deadline):
     if not mods:
         raise ValueError("no project modules built")
     peak = du(work)
+    template_sha = hashlib.sha256((ROOT / "lean/DumpUses.lean").read_bytes()).hexdigest()
     (work / "DumpUses_ehq.lean").write_text(uses_source(roots)(mods))
     subprocess.run(["lake", "env", "lean", "DumpUses_ehq.lean"], cwd=work, stdout=log,
                    stderr=subprocess.STDOUT, env=env, check=True, timeout=max(1, deadline - time.monotonic()))
@@ -852,6 +864,7 @@ def _dump_uses_in_work(project, parent, tc, work, env, log, out_dir, deadline):
     return {
         "project": project, "parent": parent, "toolchain": tc, "status": "OK",
         "source_modules": len(sources), "built_modules": len(mods),
+        "dumper_sha256": template_sha,
         "declarations": kept, "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
         "peak_disk_bytes": peak,
     }
@@ -1021,7 +1034,8 @@ def anticipate(data, out_path, uses_dir=None):
         "bead": "mathgraph-ehq",
         "source_revision": rev,
         "protocol_sha256": EHQ_PROTOCOL,
-        "dumper_sha256": dumper_sha,
+        # Legacy build manifests predate per-parent template hashes.
+        "scoring_checkout_dumper_sha256": dumper_sha,
         "verdict": "INCONCLUSIVE",
         "errors": {},
     }
@@ -1204,6 +1218,8 @@ def anticipate(data, out_path, uses_dir=None):
                         continue
 
                     u_path = uses_dir / key(project) / f"{parent}-uses.jsonl"
+                    if (b_rec["project"], b_rec["parent"], b_rec["toolchain"]) != (project, parent, tc):
+                        raise ValueError(f"DumpUses build identity mismatch for {project}@{parent}")
                     if hashlib.sha256(u_path.read_bytes()).hexdigest() != b_rec["sha256"]:
                         raise ValueError(f"DumpUses SHA-256 mismatch for {project}@{parent}")
 
@@ -1212,6 +1228,8 @@ def anticipate(data, out_path, uses_dir=None):
 
                     recs = [json.loads(line) for line in u_path.open()]
                     all_recs = {r["name"]: r for r in recs}
+                    if len(recs) != b_rec["declarations"] or len(all_recs) != len(recs):
+                        raise ValueError(f"DumpUses declaration count mismatch for {project}@{parent}")
                     uses_map = {r["name"]: r["uses"] for r in recs}
                     dump = {r["name"]: r for r in recs if not is_aux(r["name"])}
                     by_last = defaultdict(list)
@@ -1386,19 +1404,11 @@ def anticipate(data, out_path, uses_dir=None):
                         ))
 
                     # Sensitivity 2: strictly novel, one-way, mention-free candidates.
-                    def is_strict_ok(pair):
-                        u, v = pair
-                        if g_p.has_edge(v, u) or pair in past_edges:
-                            return False
-                        if v in stmt_m.get(u, ()) or u in stmt_m.get(v, ()) \
-                                or v in proof_m.get(u, ()) or u in proof_m.get(v, ()):
-                            return False
-                        return True
-
-                    s_cands = [pair for pair in cand_pairs if is_strict_ok(pair)]
-                    s_ref = {b: [p for p in rs if is_strict_ok(p)] for b, rs in ref_by_b.items()}
-                    s_pool = {b: [p for p in ps if is_strict_ok(p) and p not in rev_ref_pairs]
-                              for b, ps in pool_by_b.items()}
+                    s_cands = strict_candidates(cand_pairs, g_p, past_edges, rev_ref_pairs, stmt_m, proof_m)
+                    s_ref, s_pool = defaultdict(list), defaultdict(list)
+                    for pair in s_cands:  # cand_pairs is already sorted by source then target
+                        arm = s_ref if pair in witness_info else s_pool
+                        arm[pair[1]].append(pair)
                     st_sets, _ = match_parent_controls(
                         m_nodes, g_p, s_cands, cos_by_pair, s_ref, s_pool, rng_strict
                     )
@@ -1441,7 +1451,10 @@ def anticipate(data, out_path, uses_dir=None):
         tot_hres = sum(c["horizon_resolved_positive_endpoints"] for c in cov_by_proj.values())
         tot_hmap = sum(c["horizon_mapped_positive_endpoints"] for c in cov_by_proj.values())
 
-        pooled_clusters = [c for p in EHQ_PROJECTS for c in clusters_by_proj[p]]
+        # Bootstrap order is (project, first-parent position, parent).
+        # Matching uses a separately specified project traversal order.
+        bootstrap_order = sorted(EHQ_PROJECTS)
+        pooled_clusters = [c for p in bootstrap_order for c in clusters_by_proj[p]]
         pooled_boot = cluster_bootstrap_enrichment(pooled_clusters, EHQ_BOOT, EHQ_SEED)
         per_proj_boot = {p: cluster_bootstrap_enrichment(clusters_by_proj[p], EHQ_BOOT, EHQ_SEED)
                          for p in EHQ_PROJECTS}
@@ -1462,7 +1475,7 @@ def anticipate(data, out_path, uses_dir=None):
         }
 
         def summarize_boot(by_p):
-            pl = cluster_bootstrap_enrichment([c for p in EHQ_PROJECTS for c in by_p[p]], EHQ_BOOT, EHQ_SEED)
+            pl = cluster_bootstrap_enrichment([c for p in bootstrap_order for c in by_p[p]], EHQ_BOOT, EHQ_SEED)
             pl.pop("raw_ci95")
             pp = {}
             for p in EHQ_PROJECTS:
