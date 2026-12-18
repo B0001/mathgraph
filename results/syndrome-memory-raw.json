@@ -1,0 +1,123 @@
+{
+  "bead": "mathgraph-qe0c",
+  "budget": {
+    "cores": 2,
+    "rss_bytes": 3000000000,
+    "seconds": 5400
+  },
+  "checks": {
+    "exhaustive": {
+      "cases": 32882,
+      "lists": 6650,
+      "raw_effects": 255180,
+      "shapes": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          24
+        ],
+        [
+          0,
+          1,
+          1,
+          24
+        ],
+        [
+          0,
+          2,
+          0,
+          384
+        ],
+        [
+          0,
+          2,
+          1,
+          1152
+        ],
+        [
+          0,
+          2,
+          2,
+          384
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          96
+        ],
+        [
+          1,
+          1,
+          1,
+          96
+        ],
+        [
+          1,
+          2,
+          0,
+          6144
+        ],
+        [
+          1,
+          2,
+          1,
+          18432
+        ],
+        [
+          1,
+          2,
+          2,
+          6144
+        ]
+      ]
+    },
+    "route_control": {
+      "below_target": true,
+      "eta": [
+        "3/4",
+        "sqrt(7)/4"
+      ],
+      "target": 0.146446609407,
+      "worst_tv": {
+        "X": 0.11969980392,
+        "Z": 0.125
+      }
+    }
+  },
+  "command": "uv run python -m mathgraph.discovery.syndrome_memory.raw --record",
+  "inputs": "Ordered independent pivot lists of length 0..2 on 2 syndrome bits, k=0,1, all signs, Z and logical decorations, every D within the suffix span; qubit route control",
+  "replay": "uv run python -m mathgraph.discovery.syndrome_memory.raw --verify",
+  "run": {
+    "numpy": "2.5.1",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+    "revision": "1e1e9c38af236f9ddaf3ce390a572542287400f4",
+    "usage": {
+      "peak_rss_bytes": 50069504,
+      "wall_seconds": 8.972687
+    }
+  },
+  "scope": "Universal proof in raw.md plus exact finite checks; delayed choice only",
+  "sha256": {
+    "mathgraph/discovery/syndrome_memory/raw.py": "e5869f8e31e3527526e38f836e37ead687b8dfabd41865a8f0db970a80ee5efd",
+    "sandbox-handoffs/syndrome-memory/raw-prereg.md": "cb210ae38b8adb0f745ccedca893bed3068fd866fac156fb18010db26f73d8cc",
+    "sandbox-handoffs/syndrome-memory/raw.md": "20f2511dbb20d7246e9af13fcc5cf82c15b11852f3e5390ea925df448e70ff0d",
+    "tests/test_syndrome_memory_raw.py": "859978bd9be95acdcb7474d73289a11a823967813a36bc9c14c5ec658aae3075"
+  },
+  "verdict": "PASS",
+  "workers": 1
+}
