@@ -1,5 +1,9 @@
 # Building the SqDRIFT manuscript
 
+The [manuscript](../sandbox-handoffs/mathgraph-mtci-manuscript.md) is a
+local draft. The [independent review](../sandbox-handoffs/mathgraph-eknd-review.md)
+records all eight findings, their fixes and the checks used to verify them.
+
 Run these commands at the repository root. The figure script reads the
 saved JSON results. It needs no staged chemistry data or cloud access.
 
@@ -25,4 +29,30 @@ three vector figures in this directory.
 
 The energy and regime notes give the scoring commands for staged data.
 Appendix A maps the remaining results to the commands and research notes.
-The manuscript is a local draft for independent review.
+
+## Verification
+
+From the repository root, recompute the cascade and normal-ordering
+verdicts from the committed records and run the theorem regression tests.
+These checks need no chemistry inputs or hardware access.
+
+```bash
+uv run python -m mathgraph.discovery.verify_cascade
+uv run python -m mathgraph.discovery.verify_normal
+uv run python -m pytest tests/test_cascade.py
+```
+
+To check the [Lean proof](../sandbox-handoffs/mathgraph-cerf-lean.md) of
+the path expansion and cascade equality for independent masks, build the
+library and run the axiom audit with the toolchain pinned in `sqdrift/`.
+
+```bash
+(cd sqdrift && lake build SqDriftFormal && lake env lean checks/AuditAxioms.lean)
+```
+
+For the longer numerical checks in Appendix A, both
+[`cascade verify`](../sandbox-handoffs/mathgraph-ks6i-theorem.md) and
+[`cascade parity`](../sandbox-handoffs/mathgraph-z8kj-parity.md) exit
+with status 1 when they reproduce counterexamples to the original claims
+(T6 and R1, respectively). Check that the output JSON also reports
+`"finite_checks": "passed"` for the corrected statements.
