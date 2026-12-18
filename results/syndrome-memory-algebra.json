@@ -629,10 +629,10 @@
   "run": {
     "platform": "macOS-27.2.1-arm64-arm-64bit",
     "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
-    "revision": "b23154b11d1532b5b14b60eca67b4156ac20f5c3",
+    "revision": "34ea5d4973ec895397ef2d84f453fc6fd7c66186",
     "usage": {
-      "peak_rss_bytes": 49790976,
-      "wall_seconds": 1.28964
+      "peak_rss_bytes": 49741824,
+      "wall_seconds": 1.520869
     }
   },
   "scope": "Constructive proof and exact finite checks",
@@ -640,7 +640,7 @@
     "mathgraph/discovery/syndrome_memory/algebra.py": "e96bab4def23e38df0c624642a903486b0428ff23e31926cef511234e8fd4b5f",
     "sandbox-handoffs/syndrome-memory/algebra-prereg.md": "5c1828c41037a98d95bd9271c795f818c95b6a13c2d407f6008236475035f83f",
     "sandbox-handoffs/syndrome-memory/algebra.md": "8b4d554fb730c02db89d56d8f92a873508c95627c855891f1c84a2a46299fd26",
-    "tests/test_syndrome_memory_algebra.py": "a672c38d1dc77b8fdac2fe9397e5db131129af389c0d3dab77446f7499981026"
+    "tests/test_syndrome_memory_algebra.py": "37fb10028a15cb44c7a93893981fa569553735a6ceb5f5ddbc69a2a3bb2a0d9e"
   },
   "verdict": "PASS",
   "workers": 1
