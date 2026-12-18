@@ -1,8 +1,8 @@
 {
   "bead": "mathgraph-ehq",
-  "source_revision": "8a2363e7477f7d27b291638ad082be2767794924",
+  "source_revision": "27ffe05e1dfff1486ada8932804636f3f0cb18ef",
   "protocol_sha256": "9024905429c8ac4306ed5f6107c7ed85a19687267f362efed2484f7730e13fab",
-  "dumper_sha256": "6c2f0e3ffe1f14aa693eec06e698c918240f77c265b89f5a9e31407dbc9cda02",
+  "scoring_checkout_dumper_sha256": "9bebdaa3a0e21261f3e9a61c7396df11edae37b3a05ef26e92c77228ec880fd1",
   "verdict": "PASS",
   "errors": {},
   "data_snapshot": {
@@ -1593,13 +1593,13 @@
     "p_control": 0.0007005662910852939,
     "enrichment_ratio": 43.601090909090914,
     "ci95": [
-      25.287773480835376,
-      92.75461906432753
+      25.10819986562178,
+      93.74183049329228
     ],
     "bootstrap_resamples": 10000,
     "bootstrap_seed": 0,
     "nan_draws": 0,
-    "inf_draws": 1
+    "inf_draws": 0
   },
   "per_project": {
     "pfr": {
@@ -4826,13 +4826,13 @@
         "p_control": 0.000231000231000231,
         "enrichment_ratio": 59.23019683149304,
         "ci95": [
-          20.17402885820769,
+          20.214537518533227,
           "inf"
         ],
         "bootstrap_resamples": 10000,
         "bootstrap_seed": 0,
         "nan_draws": 0,
-        "inf_draws": 1276
+        "inf_draws": 1342
       },
       "per_project": {
         "pfr": {
@@ -4960,8 +4960,8 @@
         "p_control": 0.001254075746175069,
         "enrichment_ratio": 21.206565551631,
         "ci95": [
-          13.42598895907235,
-          42.251309603671906
+          13.328561619349145,
+          42.34387096798355
         ],
         "bootstrap_resamples": 10000,
         "bootstrap_seed": 0,
@@ -5029,47 +5029,47 @@
       "pooled": {
         "clusters": 58,
         "matched_referenced": 4828,
-        "matched_controls": 15307,
-        "referenced_positives": 130,
-        "control_positives": 6,
-        "p_referenced": 0.026926263463131733,
-        "p_control": 0.00039197752662180704,
-        "enrichment_ratio": 68.69338580502624,
+        "matched_controls": 15343,
+        "referenced_positives": 129,
+        "control_positives": 4,
+        "p_referenced": 0.02671913835956918,
+        "p_control": 0.00026070520758652156,
+        "enrichment_ratio": 102.48793496271747,
         "ci95": [
-          30.731238624203797,
-          375.39604615326726
+          39.504021393164166,
+          "inf"
         ],
         "bootstrap_resamples": 10000,
         "bootstrap_seed": 0,
         "nan_draws": 0,
-        "inf_draws": 55
+        "inf_draws": 470
       },
       "per_project": {
         "pfr": {
           "clusters": 32,
-          "matched_referenced": 2763,
-          "matched_controls": 7656,
-          "referenced_positives": 42,
-          "control_positives": 6,
-          "p_referenced": 0.01520086862106406,
-          "p_control": 0.0007836990595611285,
-          "enrichment_ratio": 19.396308360477743,
+          "matched_referenced": 2764,
+          "matched_controls": 7690,
+          "referenced_positives": 41,
+          "control_positives": 4,
+          "p_referenced": 0.014833574529667149,
+          "p_control": 0.0005201560468140442,
+          "enrichment_ratio": 28.517547033285094,
           "ci95": [
-            10.041617684266296,
-            75.38342259138483
+            11.892275525633607,
+            "inf"
           ],
           "bootstrap_resamples": 10000,
           "bootstrap_seed": 0,
           "nan_draws": 0,
-          "inf_draws": 51
+          "inf_draws": 415
         },
         "FLT": {
           "clusters": 12,
-          "matched_referenced": 543,
-          "matched_controls": 1944,
+          "matched_referenced": 542,
+          "matched_controls": 1947,
           "referenced_positives": 35,
           "control_positives": 0,
-          "p_referenced": 0.06445672191528545,
+          "p_referenced": 0.06457564575645756,
           "p_control": 0.0,
           "enrichment_ratio": "inf",
           "ci95": [
@@ -5084,7 +5084,7 @@
         "RemyDegenne/brownian-motion": {
           "clusters": 14,
           "matched_referenced": 1522,
-          "matched_controls": 5707,
+          "matched_controls": 5706,
           "referenced_positives": 53,
           "control_positives": 0,
           "p_referenced": 0.03482260183968462,
@@ -5342,8 +5342,8 @@
   ],
   "bounds": {
     "total_build_seconds": 8304,
-    "scoring_wall_seconds": 54.638,
-    "peak_rss_bytes": 166838272,
+    "scoring_wall_seconds": 62.936,
+    "peak_rss_bytes": 185876480,
     "within_budgets": true
   },
   "gates": {
