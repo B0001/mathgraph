@@ -1,0 +1,120 @@
+{
+  "bead": "mathgraph-9br0.1",
+  "base_revision": "95d31203b538fae822db81d3d22e65a0ebc43688",
+  "protocol_revision": "3512647f9ea3d3166fb81b23fb6c834c894ec1ad",
+  "protocol_sha256": "9743d8b0839fad8bf7c20dd3d7579b3f76c3b752abe59bfaf8764a8c2963bc50",
+  "code_sha256": "3653cbf16c36dde1e0c9cc74f840da19ce7b2fa41d442414f505b3ad1446f788",
+  "test_sha256": "b3831c180b307eb28a5fd0bc0df04728aa4ad9e9f365c0e1ff031d3d8e9373e2",
+  "inputs_sha256": {
+    "prior-queries.txt": "0f58a6b1ee25909f4d15e8760042028095156da752a8a4ebdca14586a15c04b7",
+    "prior-matrix.tsv": "7b773695a5d9552831a8fdceda6da21ef9621712836ed2082c10d8c3edbc0c45",
+    "prior.md": "4a2701d79ac435de094737abf10d2b37e8de2e4dd5efc37526be3c58abec4cfc",
+    "theorem.tex": "c4cc9f1d756eea7e6802c103c8d5ff168bbc14a12a50a53fae0c33094e1a5dfa"
+  },
+  "manual": true,
+  "verdict": "HOLD",
+  "follow_up": "mathgraph-qe0c",
+  "audit_utc": "2026-12-18",
+  "window_utc": [
+    "01:52",
+    "03:32"
+  ],
+  "manual_decision_utc": "02:01:28",
+  "recovery": {
+    "base_revision": "60e0daea47d421c0e71c5a2ce909c22df558fe93",
+    "after_deadline": true,
+    "new_queries": 0,
+    "new_works": 0,
+    "scope": "Recover the recorded HOLD and verify the saved evidence offline."
+  },
+  "tools_at_acquisition": [
+    "web search",
+    "curl 8.7.1",
+    "PyMuPDF 2.2",
+    "Python 3.12.13"
+  ],
+  "limits": {
+    "cores": 2,
+    "rss_bytes": 3000000000,
+    "minutes": 100,
+    "queries": 36,
+    "works": 45
+  },
+  "queries": 36,
+  "works_including_local": 44,
+  "local": {
+    "source": "paper/sections/theorem.tex",
+    "item_lines": [
+      69,
+      70,
+      72,
+      73,
+      76
+    ],
+    "A": "I",
+    "B": "-",
+    "C": "-"
+  },
+  "ingredients": {
+    "A": [
+      "0705.1384",
+      "quant-ph/0512041",
+      "2410.07897",
+      "2210.08039",
+      "2511.22712",
+      "2412.17209",
+      "2611.24044",
+      "2605.29944",
+      "2604.01059",
+      "2610.17612",
+      "2603.18457",
+      "1906.06270",
+      "1509.08376",
+      "1805.08802",
+      "2412.04414",
+      "2604.27058",
+      "2607.28600",
+      "2105.09324",
+      "1507.02184",
+      "2611.22232",
+      "2611.08247",
+      "2604.22588"
+    ],
+    "B": [
+      "2202.12980",
+      "quant-ph/0608014",
+      "0909.0950",
+      "1105.0649",
+      "1004.5179",
+      "1112.3853",
+      "2610.36972",
+      "2007.02718",
+      "2207.04080",
+      "2110.14435",
+      "1209.0082",
+      "1009.2242"
+    ],
+    "C": [
+      "0705.1384",
+      "2210.08039",
+      "2511.22712",
+      "2611.24044",
+      "2609.40279",
+      "2603.18457",
+      "2610.03545",
+      "2611.13098",
+      "1906.06270",
+      "1509.08376",
+      "1805.08802",
+      "2412.04414",
+      "2604.27058",
+      "2105.09324",
+      "1507.02184",
+      "2606.17140",
+      "2611.08247",
+      "2411.05785"
+    ]
+  },
+  "command": "uv run python -m mathgraph.discovery.syndrome_memory.prior --verify",
+  "tests": "uv run python -m pytest -q tests/test_syndrome_memory_prior.py"
+}

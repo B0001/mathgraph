@@ -1,0 +1,36 @@
+Kashyap 10.1137/070691152 matroid pathwidth trellis minimal span form arxiv
+site:arxiv.org 2611.24044 2609.40279 coherent syndrome quantum simulation
+site:arxiv.org "Matroid Pathwidth and Code Trellis Complexity" Kashyap
+site:arxiv.org minimal span form trellis Kschischang Sorokine Forney reduced basis cites
+site:arxiv.org "minimum memory" quantum convolutional encoders noncatastrophic cites Wilde Houshmand
+site:arxiv.org "memory cost" quantum combs instruments classical Bisio citations compression
+"qubit reuse" Pauli rotations mid-circuit measurement Clifford compression Pauli based computation width
+"coherent" syndrome simulation syndrome logical Pauli rotations compression trellis quantum error correction
+holographic simulation quantum error correction surface code mid circuit qubit reuse toric code holographic QEC
+"quantum memory" measurement compression mutually unbiased measurements post measurement information bounded storage arxiv
+site:arxiv.org stabilizer simulation coherent errors Clifford Pauli rotations qubit reduction width cutting syndrome
+"holographic" "syndrome" simulation surface codes coherent errors holographic quantum circuits qubits reuse
+"holographic" quantum error correction simulation "qubit reuse" topological order toric code circuits measurement
+site:arxiv.org "minimal-memory" "Houshmand" quantum convolutional encoders Wilde memory commutativity matrix
+"Simulability of high-dimensional quantum measurements" two mutually unbiased bases compression guessing dimension bounds arxiv
+site:arxiv.org compression "mutually unbiased bases" Schmidt number guessing probability high dimensional steering two measurements
+site:arxiv.org "Clifford" qubit reduction Pauli rotations circuit compression simulation active qubits mid-circuit measurements QEC
+site:arxiv.org "Emergent Unitary Designs" holographic surface codes Cheng
+site:arxiv.org high dimensional steering two bases "Schmidt number" Designolle Ioannou n simulability bounds
+site:arxiv.org "holographic" "syndrome measurements" surface code qubits space efficient simulation coherent errors Cheng Ippoliti
+site:arxiv.org "Memory cost of quantum protocols" quantum comb memory compression cost classical memory lower bound Bisio
+site:arxiv.org "quantum convolutional" "Houshmand" Wilde encoders minimal memory 2013..2026
+site:arxiv.org "Matroid pathwidth" minimal trellis span form stabilizer code qubit reuse
+"high-dimensional steering" "two" Schmidt number guessing probabilities mutually unbiased bases analytical bounds steering inequalities 2026
+"quantum memory" compression measurements "mutually unbiased" dimension guessing bounded storage guessing probability tight two bases
+site:arxiv.org "holographic" "Cheng" coherent surface codes logical circuit mapping simulation syndrome qubits Cheng Khemani 2026
+site:arxiv.org "Clifft" simulation "active" stabilizer rank qubits compilation Pauli rotations memory width
+site:arxiv.org "minimal span form" qubits quantum trellis stabilizer measurement circuit synthesis pathwidth
+site:arxiv.org "memory cost" "quantum protocols" Bisio quantum strategies comb classical memory dimension Chiribella 2025
+"Emergent unitary designs for encoded qubits" "holographic" coherent errors surface code 2026 staircase circuit simulation Cheng Ippoliti
+"Memory cost of quantum protocols" "quantum combs" sequential implementation Bisio et al. memory dimension simulation arxiv -site:aps.org
+"minimal-memory, non-catastrophic" "Houshmand" cites quantum convolutional encoders 2014 arxiv stabilizer
+"quantum error correction" "qubit reuse" "coherent" circuit simulation compressed syndrome logical circuits mid-circuit measurements Pauli rotation trellises
+site:arxiv.org Schmidt number witnesses mutually unbiased bases two bases guessing probability sqrt steering Tavakoli one sided dimension inequalities
+"qubit reuse" "Pauli rotations" circuit width qubit minimization measurement dependencies linear combinations Pauli based computation 2026 arxiv
+"minimal span form" "quantum" trellis quantum codes generator matrix cite Kschischang stabilizer trellises
