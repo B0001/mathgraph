@@ -1,0 +1,777 @@
+{
+  "beads": [
+    "mathgraph-9br0.10",
+    "mathgraph-9br0.11",
+    "mathgraph-9br0.12",
+    "mathgraph-9br0.13",
+    "mathgraph-9br0.14"
+  ],
+  "checks": {
+    "classification": [
+      [
+        1,
+        1,
+        "Walsh corner",
+        1
+      ],
+      [
+        2,
+        1,
+        "Walsh corner",
+        4
+      ],
+      [
+        2,
+        2,
+        "Walsh corner",
+        1
+      ],
+      [
+        4,
+        1,
+        "Walsh corner",
+        16
+      ],
+      [
+        4,
+        2,
+        "Walsh corner",
+        24
+      ],
+      [
+        4,
+        3,
+        "order obstruction",
+        0
+      ],
+      [
+        4,
+        4,
+        "Walsh corner",
+        1
+      ],
+      [
+        8,
+        1,
+        "Walsh corner",
+        64
+      ],
+      [
+        8,
+        2,
+        "Walsh corner",
+        448
+      ],
+      [
+        8,
+        3,
+        "order obstruction",
+        0
+      ],
+      [
+        8,
+        4,
+        "Walsh corner",
+        336
+      ],
+      [
+        8,
+        5,
+        "order obstruction",
+        0
+      ],
+      [
+        8,
+        6,
+        "order obstruction",
+        0
+      ],
+      [
+        8,
+        7,
+        "order obstruction",
+        0
+      ],
+      [
+        8,
+        8,
+        "Walsh corner",
+        1
+      ],
+      [
+        16,
+        1,
+        "Walsh corner",
+        null
+      ],
+      [
+        16,
+        2,
+        "Walsh corner",
+        null
+      ],
+      [
+        16,
+        3,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        4,
+        "Walsh corner",
+        null
+      ],
+      [
+        16,
+        5,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        6,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        7,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        8,
+        "Walsh corner",
+        null
+      ],
+      [
+        16,
+        9,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        10,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        11,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        12,
+        "difference set obstruction",
+        null
+      ],
+      [
+        16,
+        13,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        14,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        15,
+        "order obstruction",
+        null
+      ],
+      [
+        16,
+        16,
+        "Walsh corner",
+        null
+      ]
+    ],
+    "dyadic_events": 4328,
+    "optimization": [
+      {
+        "Q": 3,
+        "baseline": 0.146446609407,
+        "best_tv": 0.083333333333,
+        "certified_lower": 0.06704155158,
+        "columns": [
+          3,
+          2,
+          0
+        ],
+        "d": 4,
+        "events": 32,
+        "rows": [
+          2,
+          3,
+          1
+        ],
+        "seed": 0
+      },
+      {
+        "Q": 3,
+        "baseline": 0.25,
+        "best_tv": 0.205372174506,
+        "certified_lower": 0.193840908888,
+        "columns": [
+          7,
+          6,
+          0
+        ],
+        "d": 8,
+        "events": 512,
+        "rows": [
+          4,
+          7,
+          5
+        ],
+        "seed": 0
+      },
+      {
+        "Q": 5,
+        "baseline": 0.146446609407,
+        "best_tv": 0.122712794427,
+        "certified_lower": 0.104725058104,
+        "columns": [
+          3,
+          6,
+          4,
+          5,
+          7
+        ],
+        "d": 8,
+        "events": 512,
+        "rows": [
+          4,
+          5,
+          1,
+          2,
+          3
+        ],
+        "seed": 0
+      },
+      {
+        "Q": 6,
+        "baseline": 0.146446609407,
+        "best_tv": 0.083333333333,
+        "certified_lower": 0.066994079792,
+        "columns": [
+          7,
+          3,
+          4,
+          2,
+          1,
+          5
+        ],
+        "d": 8,
+        "events": 512,
+        "rows": [
+          3,
+          2,
+          5,
+          1,
+          7,
+          0
+        ],
+        "seed": 1
+      },
+      {
+        "Q": 7,
+        "baseline": 0.146446609407,
+        "best_tv": 0.046174757815,
+        "certified_lower": 0.032297809115,
+        "columns": [
+          6,
+          3,
+          7,
+          1,
+          4,
+          5,
+          2
+        ],
+        "d": 8,
+        "events": 512,
+        "rows": [
+          7,
+          0,
+          4,
+          3,
+          5,
+          2,
+          1
+        ],
+        "seed": 0
+      },
+      {
+        "Q": 3,
+        "baseline": 0.323223304703,
+        "best_tv": 0.291666666667,
+        "certified_lower": 0.283507212422,
+        "columns": [
+          15,
+          1,
+          0
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          9,
+          8,
+          11
+        ],
+        "seed": 0
+      },
+      {
+        "Q": 5,
+        "baseline": 0.25,
+        "best_tv": 0.233217658485,
+        "certified_lower": 0.220496385625,
+        "columns": [
+          0,
+          12,
+          3,
+          14,
+          13
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          8,
+          9,
+          11,
+          15,
+          13
+        ],
+        "seed": 7
+      },
+      {
+        "Q": 6,
+        "baseline": 0.25,
+        "best_tv": 0.205372174506,
+        "certified_lower": 0.193817172994,
+        "columns": [
+          15,
+          10,
+          5,
+          6,
+          8,
+          4
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          5,
+          4,
+          12,
+          14,
+          6,
+          13
+        ],
+        "seed": 6
+      },
+      {
+        "Q": 7,
+        "baseline": 0.25,
+        "best_tv": 0.190506507705,
+        "certified_lower": 0.169283577348,
+        "columns": [
+          8,
+          14,
+          3,
+          12,
+          1,
+          6,
+          9
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          14,
+          12,
+          5,
+          4,
+          13,
+          10,
+          6
+        ],
+        "seed": 6
+      },
+      {
+        "Q": 9,
+        "baseline": 0.146446609407,
+        "best_tv": 0.145836794277,
+        "certified_lower": 0.125001507041,
+        "columns": [
+          6,
+          4,
+          0,
+          5,
+          9,
+          1,
+          3,
+          2,
+          8
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          14,
+          5,
+          0,
+          11,
+          13,
+          12,
+          1,
+          10,
+          7
+        ],
+        "seed": 17
+      },
+      {
+        "Q": 10,
+        "baseline": 0.146446609407,
+        "best_tv": 0.122813955154,
+        "certified_lower": 0.104716513182,
+        "columns": [
+          9,
+          8,
+          10,
+          11,
+          13,
+          0,
+          4,
+          15,
+          12,
+          14
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          6,
+          3,
+          5,
+          8,
+          15,
+          12,
+          10,
+          9,
+          11,
+          4
+        ],
+        "seed": 6
+      },
+      {
+        "Q": 11,
+        "baseline": 0.146446609407,
+        "best_tv": 0.102227637205,
+        "certified_lower": 0.085422910051,
+        "columns": [
+          4,
+          15,
+          2,
+          6,
+          13,
+          1,
+          8,
+          0,
+          11,
+          7,
+          12
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          0,
+          5,
+          11,
+          12,
+          13,
+          4,
+          7,
+          6,
+          1,
+          3,
+          9
+        ],
+        "seed": 17
+      },
+      {
+        "Q": 12,
+        "baseline": 0.146446609407,
+        "best_tv": 0.08873824142,
+        "certified_lower": 0.066988145818,
+        "columns": [
+          9,
+          13,
+          2,
+          1,
+          14,
+          11,
+          3,
+          4,
+          7,
+          5,
+          10,
+          15
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          4,
+          3,
+          8,
+          15,
+          6,
+          14,
+          10,
+          13,
+          5,
+          9,
+          12,
+          0
+        ],
+        "seed": 4
+      },
+      {
+        "Q": 13,
+        "baseline": 0.146446609407,
+        "best_tv": 0.067242036396,
+        "certified_lower": 0.049306812877,
+        "columns": [
+          5,
+          15,
+          7,
+          8,
+          11,
+          3,
+          9,
+          10,
+          4,
+          1,
+          13,
+          6,
+          14
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          8,
+          11,
+          7,
+          14,
+          4,
+          1,
+          10,
+          3,
+          12,
+          15,
+          0,
+          6,
+          9
+        ],
+        "seed": 3
+      },
+      {
+        "Q": 14,
+        "baseline": 0.146446609407,
+        "best_tv": 0.046174757815,
+        "certified_lower": 0.032293449461,
+        "columns": [
+          12,
+          4,
+          10,
+          11,
+          9,
+          5,
+          6,
+          7,
+          1,
+          8,
+          14,
+          3,
+          15,
+          0
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          8,
+          1,
+          13,
+          3,
+          2,
+          6,
+          7,
+          4,
+          10,
+          12,
+          0,
+          9,
+          11,
+          15
+        ],
+        "seed": 0
+      },
+      {
+        "Q": 15,
+        "baseline": 0.146446609407,
+        "best_tv": 0.025,
+        "certified_lower": 0.015877624259,
+        "columns": [
+          15,
+          11,
+          2,
+          9,
+          5,
+          6,
+          12,
+          4,
+          14,
+          13,
+          0,
+          8,
+          7,
+          10,
+          1
+        ],
+        "d": 16,
+        "events": 0,
+        "rows": [
+          4,
+          2,
+          12,
+          14,
+          5,
+          10,
+          1,
+          0,
+          13,
+          3,
+          15,
+          7,
+          8,
+          9,
+          11
+        ],
+        "seed": 0
+      }
+    ],
+    "order_12": {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1023
+      ],
+      "d": 1024,
+      "rows": [
+        0,
+        453,
+        907,
+        790,
+        557,
+        91,
+        183,
+        366,
+        732,
+        440,
+        881,
+        738
+      ]
+    },
+    "predictions_percent": [
+      [
+        2,
+        1,
+        "14.6447"
+      ],
+      [
+        4,
+        1,
+        "25.0000"
+      ],
+      [
+        4,
+        2,
+        "14.6447"
+      ],
+      [
+        4,
+        3,
+        "6.6987"
+      ],
+      [
+        8,
+        2,
+        "25.0000"
+      ],
+      [
+        8,
+        4,
+        "14.6447"
+      ],
+      [
+        16,
+        2,
+        "32.3223"
+      ]
+    ],
+    "raw_events": 4608,
+    "three_level_events": 32
+  },
+  "command": "uv run python -m mathgraph.discovery.syndrome_memory.tradeoff --verify",
+  "manual_verdicts": {
+    "all_integers": "KILL (4,3)",
+    "excluded_optima": "INCONCLUSIVE",
+    "other_priority": "HOLD",
+    "qubit_construction_priority": "KILL",
+    "qubit_memory": "PASS",
+    "spectral_pair_iff": "PASS"
+  },
+  "parameters": {
+    "atol": 1e-10,
+    "bytes": 3000000000,
+    "cores": 2,
+    "generator": "binary Walsh v1",
+    "seconds": 7200,
+    "seeds": [
+      0,
+      31
+    ],
+    "steps": 64
+  },
+  "registration_revision": "6ff7d92d24786aa500a1cbe464589f061dd07d92",
+  "run": {
+    "numpy": "2.5.1",
+    "python": "3.12.13",
+    "revision": "4305f1d08536cf5bb86fb97a3453d5823eb18018",
+    "rss_bytes": 73170944,
+    "seconds": 1.9593834159895778
+  },
+  "sha256": {
+    "mathgraph/discovery/syndrome_memory/raw.py": "e5869f8e31e3527526e38f836e37ead687b8dfabd41865a8f0db970a80ee5efd",
+    "mathgraph/discovery/syndrome_memory/tradeoff.py": "18ecc5d6b01b66dca110982319bcfa4ce97574cc5debff88451f53e2d5345cc0",
+    "sandbox-handoffs/syndrome-memory/raw.md": "20f2511dbb20d7246e9af13fcc5cf82c15b11852f3e5390ea925df448e70ff0d",
+    "sandbox-handoffs/syndrome-memory/tradeoff-prereg.md": "24d400fcb704302c536476523e3b3420d53696bf33af4096bea1108b28ec5b92",
+    "sandbox-handoffs/syndrome-memory/tradeoff-prior.md": "7179648bf382a942bec32768c9897894a02492281f2c436fa54fcdff55d389b7",
+    "sandbox-handoffs/syndrome-memory/tradeoff.md": "7c1acbaa159aa0edafdd1df3faf56840d0cb7a89d905b7ad2edbddccffb0ba41",
+    "tests/test_syndrome_memory_tradeoff.py": "a8247b85734e633262ebd28f8040a4b5d26f1acb260d44396eba875d6c244a4c"
+  },
+  "tests": "uv run python -m pytest -q tests/test_syndrome_memory_tradeoff.py"
+}
