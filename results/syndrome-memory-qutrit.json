@@ -1,0 +1,52 @@
+{
+  "beads": [
+    "mathgraph-9br0.15",
+    "mathgraph-9br0.16",
+    "mathgraph-9br0.17"
+  ],
+  "budget": {
+    "cores": 2,
+    "rss_bytes": 3000000000,
+    "seconds": 5400
+  },
+  "checks": {
+    "branches_per_pair": 16,
+    "constants": {
+      "cutoff": "138376/303601",
+      "rounding_upper": "759/928"
+    },
+    "fourier_events": 32,
+    "raw_events": 512,
+    "signs": {
+      "extensions": 3072,
+      "invertible": 192,
+      "singular": 320
+    },
+    "walsh_events": 32
+  },
+  "command": "uv run python -m mathgraph.discovery.syndrome_memory.qutrit --verify",
+  "manual": {
+    "external_review": "outstanding",
+    "four_dimensional_mub": "1/12",
+    "novelty": "HOLD",
+    "qutrit": "PASS",
+    "walsh": "(1-5/(3 sqrt(d)))/2 for d>=4"
+  },
+  "prereg_revision": "de55a1f28f63443a464bb3fea04c06c8c52955e0",
+  "run": {
+    "numpy": "2.5.1",
+    "python": "3.12.13",
+    "revision": "75c1900f85ab147cecaf6efe532a53f57ba17afa",
+    "rss_bytes": 53149696,
+    "seconds": 0.03743183286860585
+  },
+  "sha256": {
+    "mathgraph/discovery/syndrome_memory/qutrit.py": "2cc1e4afbcb0ebb1fa344cdffbd4920e0124379a8dc30adf4590d67a8aca683b",
+    "mathgraph/discovery/syndrome_memory/raw.py": "e5869f8e31e3527526e38f836e37ead687b8dfabd41865a8f0db970a80ee5efd",
+    "sandbox-handoffs/syndrome-memory/qutrit-prereg.md": "2a7519044aad44387c41d22c580ced34c0bd1e8bf0acb13ce833ba3976486d03",
+    "sandbox-handoffs/syndrome-memory/qutrit.md": "f2c352bc0f21c96a55f62555426733feb6b1558e21ea0dcb6c03ead1fa4b88bf",
+    "sandbox-handoffs/syndrome-memory/raw.md": "20f2511dbb20d7246e9af13fcc5cf82c15b11852f3e5390ea925df448e70ff0d",
+    "sandbox-handoffs/syndrome-memory/tradeoff.md": "7c1acbaa159aa0edafdd1df3faf56840d0cb7a89d905b7ad2edbddccffb0ba41",
+    "tests/test_syndrome_memory_qutrit.py": "e81a3dfdb6e22e59a23e365547617a1da8f12b62fc88388a7cc78ef3d0b5d35b"
+  }
+}
