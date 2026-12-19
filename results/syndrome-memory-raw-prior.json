@@ -1,0 +1,158 @@
+{
+  "bead": "mathgraph-o731",
+  "base_revision": "a562c442ad844641fc52c9f9b41a94d9c84cab1a",
+  "protocol_revision": "e3d0254651a2de39eb09f5da33571dea76a1d1e0",
+  "protocol_sha256": "8fdc71e02794cfc91d0fe1fcd5081b7d41060e1fdf11541befc746f6d8ab95ea",
+  "code_sha256": "5e0c7013600b9d21dd604a6c100ed6df5b2b13bcb44e423f47cbfce5d5f2656c",
+  "test_sha256": "3572f8abad5065542c428715547738a5038d8846839aaadf2bdaa12ccca4987a",
+  "inputs_sha256": {
+    "sandbox-handoffs/syndrome-memory/prior.md": "4a2701d79ac435de094737abf10d2b37e8de2e4dd5efc37526be3c58abec4cfc",
+    "sandbox-handoffs/syndrome-memory/prior-matrix.tsv": "7b773695a5d9552831a8fdceda6da21ef9621712836ed2082c10d8c3edbc0c45",
+    "sandbox-handoffs/syndrome-memory/raw.md": "20f2511dbb20d7246e9af13fcc5cf82c15b11852f3e5390ea925df448e70ff0d",
+    "results/syndrome-memory-prior.json": "800ab8203386c4b1adee0a06a39eca35c50fb306eaca8aa28fb535b86e160220",
+    "results/syndrome-memory-raw.json": "b4be865cd418113aba1ee6c31a254f5a3c8fabdf9feeefe04f306b53532ff63f",
+    "mathgraph/discovery/syndrome_memory/prior.py": "3653cbf16c36dde1e0c9cc74f840da19ce7b2fa41d442414f505b3ad1446f788",
+    "mathgraph/discovery/syndrome_memory/raw.py": "e5869f8e31e3527526e38f836e37ead687b8dfabd41865a8f0db970a80ee5efd"
+  },
+  "audit_sha256": {
+    "raw-prior-queries.txt": "b319d0e14ecf00b4fe46b57bfb10fa4e82e41954f4a4143edeaa9b0f118e0d7b",
+    "raw-prior-matrix.tsv": "fe0a3f3ab8fb3318a004f80a954e5d636ce2eb4ddb584cb932b07774d5749f42",
+    "raw-prior.md": "96f3fb0fc10b807b6bdef0ed2fb6fac11c184ce72630b95802243b6bd4c5c7a4"
+  },
+  "manual": true,
+  "verdict": "KILL",
+  "scope": "Operational novelty of raw.md L1-L2 only",
+  "limits": {
+    "cores": 2,
+    "rss_bytes": 3000000000,
+    "minutes": 90,
+    "distinct_queries": 24,
+    "works": 30
+  },
+  "usage": {
+    "start_utc": "2026-12-19T02:45:44Z",
+    "decision_utc": "2026-12-19T02:47:18Z",
+    "distinct_queries": 6,
+    "works": 4,
+    "oracle_peak_rss_bytes": 50020352,
+    "pdf_extraction_peak_rss_bytes": 82100224
+  },
+  "anchor_pages": {
+    "2309.08676v1": 21,
+    "quant-ph/0304125v1": 3,
+    "quant-ph/0103162v3": 7,
+    "2202.12980v1": 2
+  },
+  "proper_subspace": {
+    "pivots": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "D": [
+      0,
+      2
+    ],
+    "plus_minus_y_classes": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "oracle": {
+    "command": "uv run python -m mathgraph.discovery.syndrome_memory.raw --verify",
+    "checks": {
+      "cases": 32882,
+      "lists": 6650,
+      "raw_effects": 255180,
+      "shapes": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          24
+        ],
+        [
+          0,
+          1,
+          1,
+          24
+        ],
+        [
+          0,
+          2,
+          0,
+          384
+        ],
+        [
+          0,
+          2,
+          1,
+          1152
+        ],
+        [
+          0,
+          2,
+          2,
+          384
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          96
+        ],
+        [
+          1,
+          1,
+          1,
+          96
+        ],
+        [
+          1,
+          2,
+          0,
+          6144
+        ],
+        [
+          1,
+          2,
+          1,
+          18432
+        ],
+        [
+          1,
+          2,
+          2,
+          6144
+        ]
+      ]
+    }
+  },
+  "command": "uv run python -m mathgraph.discovery.syndrome_memory.raw_prior --verify",
+  "tests": "uv run python -m pytest -q tests/test_syndrome_memory_raw_prior.py"
+}

@@ -1,0 +1,6 @@
+stabilizer circuit measurement POVM Clifford ancillas random outcomes projective measurement stabilizer instruments normal form arxiv
+stabilizer code projectors sandwich stabilizer projectors product lemma measurement Clifford projection stabilizer code arxiv
+arxiv Clifford isometry stabilizer circuits normal form measurement random logical outcomes Kliuchnikov
+site:arxiv.org Clifford stabilizer states quadratic form expansions Dehaene De Moor Pauli measurement
+site:arxiv.org mutually unbiased bases Pauli commuting classes Bandyopadhyay stabilizer projectors
+site:arxiv.org compression quantum measurements simulability multimeters dimension measurement compression mutually unbiased bases
